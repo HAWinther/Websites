@@ -1,0 +1,72 @@
+==> Solve the background
+
+============================================
+Info about cosmology class [LCDM]:
+============================================
+OmegaB:      0.05
+OmegaCDM:    0.267
+OmegaM:      0.317 (total matter)
+OmegaNu:     3.76583e-05
+OmegaR:      5.44377e-05
+OmegaRtot:   9.20959e-05 (total radiation)
+OmegaLambda: 0.682908
+OmegaK:      0
+A flat Universe
+Neff:        3.046
+h:           0.674
+TCMB:        2.7255 K
+H0:          2.18429e-18 1/sec
+Physical parameters: 
+OmegaBh2:    0.0227138
+OmegaCDMh2:  0.121292
+OmegaMh2:    0.144005
+OmegaLh2:    0.310229
+OmegaKh2:    0
+Mat-rad equality redshift 3441.06
+Mat-DE  equality redshift 0.291519
+Acc. exp. starts redshift 0.626702
+Equality scale:           0.0105025 1/Mpc
+The age of the universe   13.7665 Gyr
+Conformal time today      46.0186 Gyr
+Conformal distance today  14.109 Gpc
+============================================
+
+==> Solve recombination history
+
+============================================
+Info about recombination history class:
+============================================
+Using the cosmology  [LCDM]
+Yp:                   0.245
+Reionization:         true
+z_reion:              8
+delta_z_reion:        0.5
+Helium doubly reion:  true
+z_helium_reion:       3.5
+delta_z_helium_reion: 0.5
+Recombination (Xe = 0.5)           z       = 1274.01
+Recombination (Xe = 0.5) with Saha z       = 1370.26
+Last scattering (tau = 1.0) with Saha      = 1291.59 Xe: 0.18453
+Last scattering (dgdx = 0.0)       z       = 1085.56
+Last scattering (tau = 1.0)        zstar   = 1089.7 Xe: 0.13029
+                                   xstar   = -6.99458
+Sound horizon at decoupling        r_star  = 143.837 Mpc
+                           100 theta_star  = 1.04009
+                                  DA_star  = 13.8293 Gpc
+Drag epoch (tau_baryon = 1.0)      zdrag   = 1061.03
+Sound horizon at drag-epoch        r_zdrag = 146.361 Mpc
+Optical depth reionization             tau = 0.0563883
+Damping scale at LSS:                  kD  = 0.143856 1/Mpc
+============================================
+
+
+============================================
+All the recorded timings:
+============================================
+Total elapsed time for [                           All CMFB]:   0.459346 sec
+Total elapsed time for [         BACK::solve the background]:  0.0537276 sec
+Total elapsed time for [                REC::solving for Xe]:    0.28598 sec
+Total elapsed time for [               REC::solving for tau]:     0.0145 sec
+Total elapsed time for [                     Splining 1D...]: 0.00678136 sec
+============================================
+
