@@ -7,8 +7,8 @@
   <?php include('head.php'); ?>
 
   <!-- Set title and description -->
-  <title>Online Calculator for Background Evolution in $\Lambda$CDM</title>
-  <meta name="description" content="Compute the background evolution of a FLRW universe in your browser and download the data">
+  <title>Online Calculator for the Background and Recombination History</title>
+  <meta name="description" content="Compute the background evolution and the recombination history of a FLRW universe in your browser and download the data">
 
   <style>
     .bgc-root { --surface-1:#ffffff; --text-primary:#191919; --text-secondary:#666666; --grid:#e6e6e6; --axis:#999999;
@@ -55,6 +55,7 @@
 <p class="page-toc">
 <a href="index.php">Back to the main page</a><br>
 <a href="calc.php#run">1. Compute Background Evolution</a><br>
+<a href="calc.php#recomb">2. Compute Recombination History</a><br>
 </p>
 
 <hr/>
@@ -146,6 +147,86 @@ The first ten columns are exactly what the template's <code>BackgroundCosmology:
 
 <p>
 The supernova data in the luminosity distance plot are the binned JLA data from <a href="https://arxiv.org/abs/1401.4064" style="display: inline">Betoule et al. 2014</a> (<a href="data/supernovadata.txt" style="display: inline">file</a>). In the project you will use the newer Pantheon+ sample.
+</p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h1 class="entry-title" id="recomb">Compute Recombination History</h1>
+</header>
+<hr/>
+
+<p>
+This part solves the recombination history of <a href="milestone2.php" style="display: inline">Milestone II</a> for the cosmological parameters in the table above (both Compute buttons update both sections). As for the background, everything runs in your browser and the file you download can be compared directly with the <code>recombination.txt</code> that your own code writes.
+</p>
+
+<p>
+What is computed: the free electron fraction $X_e = n_e/n_H$ with $n_H = (1-Y_p)\frac{3H_0^2\Omega_{b0}}{8\pi G m_H a^3}$, from the Saha equation as long as $X_e > 0.99$ and from the Peebles equation after that (no fudge factor, $T_b = T_{\rm CMB 0}/a$). With helium switched on, the Saha phase uses the three Saha equations for H, He and He$^+$ from the <a href="milestone2.php#SahaHelium" style="display: inline">appendix</a>, so $X_e$ starts at $1 + \frac{Y_p}{2(1-Y_p)}\approx 1.16$. With reionization switched on we add the tanh model of the <a href="milestone2.php#Reionization" style="display: inline">reionization appendix</a> (plus He$^{+}$ reionization when helium is on). Then
+$$\tau' = -\frac{c\,n_e\sigma_T}{H},\qquad \tau_b' = R\,\tau',\qquad \tilde{g} = -\tau' e^{-\tau},\qquad \frac{ds}{dx} = \frac{c_s}{\mathcal{H}},\quad c_s = c\sqrt{\frac{R}{3(1+R)}},\quad R = \frac{4\Omega_{\gamma 0}}{3\Omega_{b 0}a},$$
+with $\tau(0) = \tau_b(0) = 0$. The Peebles equation is integrated with 4th order Runge-Kutta with step $\Delta x = 2.5\cdot 10^{-4}$ and the optical depths are integrated backwards from $x = 0$. Following the Milestone II page, $z_*$ ($\tau = 1$), $z_d$ ($\tau_b = 1$) and the other key numbers are always computed <i>without</i> reionization.
+</p>
+
+<div class="table-responsive">
+<table class="bgc-in">
+  <tr><td colspan="3"><h3>Parameters</h3></td></tr>
+  <tr><td>$Y_p$</td><td><input type="number" step="any" id="rec_Yp" value="0.245"></td><td>Primordial helium mass fraction (it always enters through $n_H = (1-Y_p)n_b$)</td></tr>
+  <tr><td>Helium</td><td><input type="checkbox" id="rec_helium" checked></td><td>Use the three Saha equations with helium (off: hydrogen-only Saha)</td></tr>
+  <tr><td>Reionization</td><td><input type="checkbox" id="rec_reion" checked></td><td>Add the tanh reionization model to $X_e$</td></tr>
+  <tr><td>$z_{\rm reion}$</td><td><input type="number" step="any" id="rec_z_reion" value="8"></td><td>Redshift of hydrogen reionization</td></tr>
+  <tr><td>$\Delta z_{\rm reion}$</td><td><input type="number" step="any" id="rec_dz_reion" value="0.5"></td><td>Width of hydrogen reionization</td></tr>
+  <tr><td>$z_{\rm He\,reion}$</td><td><input type="number" step="any" id="rec_z_He" value="3.5"></td><td>Redshift of He$^{+}$ reionization (only with helium)</td></tr>
+  <tr><td>$\Delta z_{\rm He\,reion}$</td><td><input type="number" step="any" id="rec_dz_He" value="0.5"></td><td>Width of He$^{+}$ reionization</td></tr>
+  <tr><td>Fudge factor $f$</td><td><input type="number" step="any" id="rec_fudge" value="1.0"></td><td>Multiplies $\alpha^{(2)}$ in the Peebles equation (1 = no fudge; Recfast uses 1.14)</td></tr>
+  <tr><td colspan="3"><h3>Output</h3></td></tr>
+  <tr><td>$x_{\rm min}$</td><td><input type="number" step="any" id="rec_xmin" value="-18.42"></td><td>First point in the data file (the last point is $x = 0$)</td></tr>
+  <tr><td>Points</td><td><input type="number" step="1" id="rec_npts" value="5000"></td><td>Number of points in the data file (evenly spaced in $x$)</td></tr>
+</table>
+</div>
+
+<button id="rec_run" type="button">Compute</button>
+<button id="rec_download" type="button" disabled>Download data</button>
+<button id="rec_reset" type="button">Reset to fiducial</button>
+<button id="rec_planck" type="button">Planck 2018 check</button>
+
+<p id="rec_error" style="color: #c0392b; font-weight: bold;"></p>
+
+<p>
+The <i>Planck 2018 check</i> button sets $h = 0.6736$, $\omega_b = 0.02237$, $\omega_c = 0.1200$ in the background table, turns helium off and computes. You should then get the numbers in the table on the <a href="milestone2.php" style="display: inline">Milestone II</a> page: $z_* = 1090.0$, $z_d = 1060.1$, $r_s = 144.43$ Mpc, $r_d = 147.08$ Mpc and $100\,\theta_* = 1.0395$.
+</p>
+
+<h3>Key numbers (without reionization)</h3>
+<div id="rec_summary"></div>
+
+<h3>Plots</h3>
+<div class="row" id="rec_plots">
+  <div class="col-xs-12 col-md-6"><div class="bgc-plot" id="rec_p1"></div></div>
+  <div class="col-xs-12 col-md-6"><div class="bgc-plot" id="rec_p2"></div></div>
+  <div class="col-xs-12 col-md-6"><div class="bgc-plot" id="rec_p3"></div></div>
+  <div class="col-xs-12 col-md-6"><div class="bgc-plot" id="rec_p4"></div></div>
+  <div class="col-xs-12 col-md-6"><div class="bgc-plot" id="rec_p5"></div></div>
+  <div class="col-xs-12 col-md-6"><div class="bgc-plot" id="rec_p6"></div></div>
+</div>
+
+<h3>The data file</h3>
+<p>
+The downloaded file <code>recombination.txt</code> has a header with the parameters, followed by one row per $x$ with the columns:
+</p>
+<ol>
+<li>$x$</li>
+<li>$X_e(x)$</li>
+<li>$n_e(x)$ (1/m$^3$)</li>
+<li>$\tau(x)$</li>
+<li>$\tau'(x)$</li>
+<li>$\tau''(x)$</li>
+<li>$\tilde{g}(x)$</li>
+<li>$\tilde{g}'(x)$</li>
+<li>$\tilde{g}''(x)$</li>
+<li>$X_e(x)$ from the Saha equation alone</li>
+<li>$\tau(x)$ without reionization</li>
+<li>$\tau_b(x)$ without reionization</li>
+<li>$s(x)$, the sound horizon (m)</li>
+</ol>
+<p>
+The first nine columns are what the template's <code>RecombinationHistory::output</code> writes (with derivatives taken with respect to $x$), so you can plot your own file on top of this one. Expect agreement to well below a percent; the largest differences are usually in $\tau''$ and $\tilde{g}''$ (which are sensitive to how you take derivatives) and in $X_e$ at late times.
 </p>
 
 <script type="text/javascript">
@@ -273,6 +354,196 @@ The supernova data in the luminosity distance plot are the binned JLA data from 
     return { p: p, H0: H0, OmegaR: OmegaR, OmegaNu: OmegaNu, OmegaLambda: OmegaLambda, OmegaM: OmegaM,
              Hp: Hp, dHpdx: dHpdx, ddHpddx: ddHpddx, Omegas: Omegas, eta: eta, t: t_of, chi: chi, dA: dA, dL: dL,
              D: D_of, f: f_of, eta0: eta0, events: ev };
+  }
+
+  //====================================================
+  // Recombination solver (Milestone II)
+  //====================================================
+  // Extra constants (same values as Utils.h in the template)
+  C.eV = 1.60217653e-19; C.m_e = 9.10938356e-31; C.m_H = 1.6735575e-27; C.sigma_T = 6.6524587158e-29;
+  C.lambda_2s1s = 8.227; C.epsilon_0 = 13.605693122994 * C.eV; C.xhi0 = 24.587387 * C.eV; C.xhi1 = 4.0 * C.epsilon_0;
+  C.alpha = 1.0 / 137.0359992; C.yr = 365.25 * 24 * 3600;
+
+  // r = { Yp, helium (bool), reion (bool), z_reion, dz_reion, z_He, dz_He, fudge }
+  function computeRecombination(bg, r){
+    var H0 = bg.H0, OmegaB = bg.p.OmegaB, OmegaR = bg.OmegaR, TCMB = bg.p.TCMB, Yp = r.Yp;
+    if(!(OmegaB > 0)) throw new Error("Recombination needs baryons (OmegaB > 0).");
+    var nb0 = 3.0 * H0 * H0 * OmegaB / (8.0 * Math.PI * C.G * C.m_H);
+    var fHe = Yp / (4.0 * (1.0 - Yp));
+    function nb(x){ return nb0 * Math.exp(-3 * x); }
+    function nH(x){ return (1.0 - Yp) * nb(x); }
+    function H(x){ return bg.Hp(x) * Math.exp(-x); }
+    function kT(x){ return C.kb * TCMB * Math.exp(-x); }
+    function Sfac(kt){ return Math.pow(C.m_e * kt / (2 * Math.PI * C.hbar * C.hbar), 1.5); }
+
+    // Saha. Hydrogen only: Xe^2/(1-Xe) = K. With helium: three Saha equations solved for f_e = n_e/n_b by bisection.
+    function sahaH(x){
+      var kt = kT(x), K = Sfac(kt) * Math.exp(-C.epsilon_0 / kt) / nH(x);
+      return K > 1e8 ? 1.0 : 2.0 / (1.0 + Math.sqrt(1.0 + 4.0 / K));
+    }
+    function sahaHe(x){
+      var kt = kT(x), S = Sfac(kt), n = nb(x);
+      var e0 = 4 * S * Math.exp(-C.xhi0 / kt), e1 = S * Math.exp(-C.xhi1 / kt), eH = S * Math.exp(-C.epsilon_0 / kt);
+      function fe(f){
+        var ne = f * n, a = e0 / ne, b = e1 / ne, c = eH / ne;
+        var xHep = 1.0 / (1.0 / a + 1.0 + b), xHepp = 1.0 / (1.0 + (1.0 + a) / (a * b)), xHp = 1.0 / (1.0 + 1.0 / c);
+        if(!isFinite(xHep)) xHep = 0; if(!isFinite(xHepp)) xHepp = 0;
+        return (2 * xHepp + xHep) * Yp / 4 + xHp * (1 - Yp);
+      }
+      var lo = Math.log(1e-40), hi = Math.log(2.0);
+      for(var it = 0; it < 80; it++){
+        var m = 0.5 * (lo + hi), f = Math.exp(m);
+        if(f - fe(f) > 0) hi = m; else lo = m;
+      }
+      return Math.exp(0.5 * (lo + hi)) / (1.0 - Yp);
+    }
+    var saha = (r.helium && Yp > 0) ? sahaHe : sahaH;
+
+    // Peebles equation (no fudge factor unless asked for)
+    function peebles(x, X){
+      var kt = kT(x), h = H(x), n = nH(x), eps = C.epsilon_0;
+      var alpha2 = r.fudge * 64 * Math.PI / Math.sqrt(27 * Math.PI) * C.alpha * C.alpha / (C.m_e * C.m_e) * C.hbar * C.hbar / C.c * Math.sqrt(eps / kt) * 0.448 * Math.log(eps / kt);
+      var pref = Sfac(kt);
+      var beta = alpha2 * pref * Math.exp(-eps / kt);
+      var beta2 = alpha2 * pref * Math.exp(-eps / (4 * kt)); // beta * exp(3 eps/4kT) with the exponents combined
+      var n1s = Math.max(1.0 - X, 1e-30) * n;
+      var Lalpha = h * Math.pow(3 * eps, 3) / (64 * Math.PI * Math.PI * Math.pow(C.hbar * C.c, 3) * n1s);
+      var Cr = (C.lambda_2s1s + Lalpha) / (C.lambda_2s1s + Lalpha + beta2);
+      return Cr / h * (beta * (1.0 - X) - n * alpha2 * X * X);
+    }
+    function Xreion(x){
+      if(!r.reion) return 0.0;
+      var z = Math.exp(-x) - 1, y = Math.pow(1 + z, 1.5), yre = Math.pow(1 + r.z_reion, 1.5), dy = 1.5 * Math.sqrt(1 + r.z_reion) * r.dz_reion;
+      var v = 0.5 * (1 + fHe) * (1 + Math.tanh((yre - y) / dy));
+      if(r.helium && Yp > 0) v += 0.5 * fHe * (1 + Math.tanh((r.z_He - z) / r.dz_He));
+      return v;
+    }
+
+    // Uniform grid in x from X_START to 0
+    var n = Math.ceil(-X_START / DX) + 1, dx = -X_START / (n - 1), i, j;
+    var X = new Float64Array(n), XE0 = new Float64Array(n), XES = new Float64Array(n), XE = new Float64Array(n);
+    for(i = 0; i < n; i++){ X[i] = X_START + i * dx; XES[i] = Math.max(saha(X[i]), 1e-30); }
+    var iswitch = n;
+    for(i = 0; i < n; i++){ if(XES[i] < 0.99){ iswitch = i; break; } XE0[i] = XES[i]; }
+    if(iswitch < n){
+      var Xv = XES[iswitch], sub = 4, hs = dx / sub;
+      XE0[iswitch] = Xv;
+      for(i = iswitch; i < n - 1; i++){
+        for(j = 0; j < sub; j++){
+          var xx = X[i] + j * hs;
+          var k1 = peebles(xx, Xv), k2 = peebles(xx + 0.5 * hs, Xv + 0.5 * hs * k1), k3 = peebles(xx + 0.5 * hs, Xv + 0.5 * hs * k2), k4 = peebles(xx + hs, Xv + hs * k3);
+          Xv += hs / 6 * (k1 + 2 * k2 + 2 * k3 + k4);
+        }
+        if(!(Xv > 0) || !isFinite(Xv)) throw new Error("The Peebles equation became unstable at z = " + fmt(Math.exp(-X[i]) - 1) + ".");
+        XE0[i + 1] = Xv;
+      }
+    }
+    for(i = 0; i < n; i++) XE[i] = XE0[i] + Xreion(X[i]);
+
+    // tau' = -c n_e sigma_T / H, tau_b' = R tau', and their integrals from x = 0 backwards
+    function build(XEarr){
+      var dt = new Float64Array(n), L = new Float64Array(n), ddt = new Float64Array(n), dddt = new Float64Array(n);
+      for(i = 0; i < n; i++){ dt[i] = -C.c * XEarr[i] * nH(X[i]) * C.sigma_T / H(X[i]); L[i] = Math.log(-dt[i]); }
+      // derivatives of L = ln(-tau') by finite differences (2nd order)
+      var Lp = new Float64Array(n), Lpp = new Float64Array(n);
+      for(i = 0; i < n; i++){
+        if(i == 0){ Lp[i] = (-3 * L[0] + 4 * L[1] - L[2]) / (2 * dx); Lpp[i] = (L[0] - 2 * L[1] + L[2]) / (dx * dx); }
+        else if(i == n - 1){ Lp[i] = (3 * L[i] - 4 * L[i - 1] + L[i - 2]) / (2 * dx); Lpp[i] = (L[i] - 2 * L[i - 1] + L[i - 2]) / (dx * dx); }
+        else { Lp[i] = (L[i + 1] - L[i - 1]) / (2 * dx); Lpp[i] = (L[i + 1] - 2 * L[i] + L[i - 1]) / (dx * dx); }
+        ddt[i] = dt[i] * Lp[i]; dddt[i] = dt[i] * (Lpp[i] + Lp[i] * Lp[i]);
+      }
+      // integrate (trapezoid with end correction) from x = 0 backwards: tau(x) = -int_x^0 tau' dx
+      var tau = new Float64Array(n), taub = new Float64Array(n);
+      tau[n - 1] = 0; taub[n - 1] = 0;
+      for(i = n - 2; i >= 0; i--){
+        var R0 = 4 * OmegaR / (3 * OmegaB * Math.exp(X[i])), R1 = 4 * OmegaR / (3 * OmegaB * Math.exp(X[i + 1]));
+        var f0 = dt[i], f1 = dt[i + 1], g0 = ddt[i], g1 = ddt[i + 1];
+        tau[i] = tau[i + 1] - dx / 2 * (f0 + f1) - dx * dx / 12 * (g0 - g1);
+        var b0 = R0 * f0, b1 = R1 * f1, bp0 = R0 * (g0 - f0), bp1 = R1 * (g1 - f1);
+        taub[i] = taub[i + 1] - dx / 2 * (b0 + b1) - dx * dx / 12 * (bp0 - bp1);
+      }
+      var g = new Float64Array(n), dg = new Float64Array(n), ddg = new Float64Array(n);
+      for(i = 0; i < n; i++){
+        var e = Math.exp(-tau[i]), t1 = dt[i], t2 = ddt[i], t3 = dddt[i];
+        g[i] = -t1 * e; dg[i] = (t1 * t1 - t2) * e; ddg[i] = (-t3 + 3 * t1 * t2 - t1 * t1 * t1) * e;
+      }
+      return { dtau: dt, ddtau: ddt, tau: tau, taub: taub, g: g, dg: dg, ddg: ddg };
+    }
+    var full = build(XE);
+    var nore = r.reion ? build(XE0) : full;
+
+    // sound horizon s(x) = int c_s/Hp dx with s(x_start) = c_s/Hp(x_start)
+    var S = new Float64Array(n);
+    function cs(x){ var R = 4 * OmegaR / (3 * OmegaB * Math.exp(x)); return C.c * Math.sqrt(R / (3 * (1 + R))); }
+    function dsdx(x){ return cs(x) / bg.Hp(x); }
+    S[0] = dsdx(X[0]);
+    for(i = 0; i < n - 1; i++){ var xa = X[i]; S[i + 1] = S[i] + dx / 6 * (dsdx(xa) + 4 * dsdx(xa + 0.5 * dx) + dsdx(xa + dx)); }
+
+    // 4-point Lagrange interpolation on the uniform grid
+    function interp(Y, x){
+      var s = (x - X_START) / dx, i0 = Math.floor(s) - 1;
+      if(i0 < 0) i0 = 0; if(i0 > n - 4) i0 = n - 4;
+      var t = s - i0, y0 = Y[i0], y1 = Y[i0 + 1], y2 = Y[i0 + 2], y3 = Y[i0 + 3];
+      return -y0 * (t - 1) * (t - 2) * (t - 3) / 6 + y1 * t * (t - 2) * (t - 3) / 2 - y2 * t * (t - 1) * (t - 3) / 2 + y3 * t * (t - 1) * (t - 2) / 6;
+    }
+    function interpLog(Y, x){ // for positive quantities spanning many decades
+      var s = (x - X_START) / dx, i0 = Math.floor(s);
+      if(i0 < 0) i0 = 0; if(i0 > n - 2) i0 = n - 2;
+      var t = s - i0;
+      return Math.exp((1 - t) * Math.log(Y[i0]) + t * Math.log(Y[i0 + 1]));
+    }
+    function F(arrs){
+      return { tau: function(x){ return interp(arrs.tau, x); }, dtau: function(x){ return interp(arrs.dtau, x); }, ddtau: function(x){ return interp(arrs.ddtau, x); },
+               taub: function(x){ return interp(arrs.taub, x); }, g: function(x){ return interp(arrs.g, x); }, dg: function(x){ return interp(arrs.dg, x); },
+               ddg: function(x){ return interp(arrs.ddg, x); } };
+    }
+    var out = F(full), nr = F(nore);
+    out.Xe = function(x){ return interpLog(XE, x); };
+    out.Xe_noreion = function(x){ return interpLog(XE0, x); };
+    out.Xe_saha = function(x){ return interpLog(XES, x); };
+    out.ne = function(x){ return out.Xe(x) * nH(x); };
+    out.s = function(x){ return interp(S, x); };
+    out.noreion = nr;
+
+    // Derived numbers (always without reionization, as on the Milestone II page)
+    function findCross(Y, target, ilo, ihi){ // first crossing going backwards in time from ihi
+      for(var k = ihi; k > ilo; k--){
+        if((Y[k] - target) * (Y[k - 1] - target) <= 0 && Y[k] != Y[k - 1]){
+          var lo = X[k - 1], hi = X[k], flo = interp(Y, lo) - target;
+          for(var it = 0; it < 60; it++){ var m = 0.5 * (lo + hi), fm = interp(Y, m) - target; if(flo * fm <= 0) hi = m; else { lo = m; flo = fm; } }
+          return 0.5 * (lo + hi);
+        }
+      }
+      return null;
+    }
+    var i50 = Math.round((-Math.log(51.0) - X_START) / dx);
+    var d = {};
+    d.x_star = findCross(nore.tau, 1.0, 0, i50);
+    d.x_drag = findCross(nore.taub, 1.0, 0, i50);
+    var gmax = 0, ipk = 0;
+    for(i = 0; i < i50; i++) if(nore.g[i] > gmax){ gmax = nore.g[i]; ipk = i; }
+    // refine the peak with a parabola through the three points
+    var gm1 = nore.g[ipk - 1], g0 = nore.g[ipk], gp1 = nore.g[ipk + 1], den = gm1 - 2 * g0 + gp1;
+    d.x_peak = X[ipk] + (den != 0 ? 0.5 * dx * (gm1 - gp1) / den : 0);
+    d.g_peak = g0;
+    d.x_half_lo = findCross(nore.g, 0.5 * gmax, 0, ipk);
+    var hiHalf = null;
+    for(i = ipk; i < i50; i++) if(nore.g[i] < 0.5 * gmax){ hiHalf = findCross(nore.g, 0.5 * gmax, ipk, i); break; }
+    d.x_half_hi = hiHalf;
+    d.x_Xe_half = findCross(XE0, 0.5, iswitch > 0 ? iswitch - 1 : 0, i50);
+    d.x_Xe_half_saha = findCross(XES, 0.5, 0, i50);
+    d.x_switch = iswitch < n ? X[iswitch] : null;
+    d.Xe_today = XE0[n - 1];
+    d.Xe_today_reion = XE[n - 1];
+    d.tau_reion = r.reion ? interp(full.tau, -Math.log(51.0)) : 0.0;
+    d.rs = d.x_star !== null ? out.s(d.x_star) : null;
+    d.rd = d.x_drag !== null ? out.s(d.x_drag) : null;
+    d.theta = (d.x_star !== null) ? d.rs / (bg.dA(d.x_star) / Math.exp(d.x_star)) : null;
+    // normalisation check of the visibility function: int g dx = 1 - exp(-tau(x_start))
+    var I = 0; for(i = 0; i < n - 1; i++) I += 0.5 * dx * (full.g[i] + full.g[i + 1]);
+    d.g_integral = I;
+    out.derived = d; out.r = r; out.bg = bg; out.fHe = fHe;
+    return out;
   }
 
   //====================================================
@@ -621,6 +892,7 @@ The supernova data in the luminosity distance plot are the binned JLA data from 
       document.getElementById("bgc_summary").innerHTML = summary(last);
       plots(last);
       document.getElementById("bgc_download").disabled = false;
+      if(document.getElementById("rec_run")) recRun();
     } catch(e){
       err.textContent = e.message;
       document.getElementById("bgc_download").disabled = true;
@@ -642,14 +914,203 @@ The supernova data in the luminosity distance plot are the binned JLA data from 
     run();
   }
 
+  //====================================================
+  // Recombination: page logic
+  //====================================================
+  var REC_FIDUCIAL = { Yp: 0.245, helium: true, reion: true, z_reion: 8, dz_reion: 0.5, z_He: 3.5, dz_He: 0.5, fudge: 1.0, xmin: -18.42, npts: 5000 };
+  var REC_NUM = ["Yp", "z_reion", "dz_reion", "z_He", "dz_He", "fudge", "xmin", "npts"], REC_BOOL = ["helium", "reion"];
+  var lastRec = null;
+
+  function readRecParams(){
+    var r = {}, bad = [];
+    REC_NUM.forEach(function(k){ var v = parseFloat(document.getElementById("rec_" + k).value); if(!isFinite(v)) bad.push(k); r[k] = v; });
+    REC_BOOL.forEach(function(k){ r[k] = document.getElementById("rec_" + k).checked; });
+    if(bad.length) throw new Error("Not a number: " + bad.join(", "));
+    if(!(r.Yp >= 0 && r.Yp < 1)) throw new Error("Yp must be between 0 and 1.");
+    if(r.reion && !(r.z_reion > 0 && r.dz_reion > 0)) throw new Error("z_reion and dz_reion must be positive.");
+    if(r.reion && r.helium && !(r.z_He > 0 && r.dz_He > 0)) throw new Error("z_He and dz_He must be positive.");
+    if(!(r.fudge > 0)) throw new Error("The fudge factor must be positive.");
+    if(r.xmin < X_START - 1e-6) r.xmin = X_START;
+    if(!(r.xmin < 0)) throw new Error("xmin must be negative.");
+    r.npts = Math.round(r.npts);
+    if(!(r.npts >= 2 && r.npts <= 100000)) throw new Error("The number of points must be between 2 and 100000.");
+    return r;
+  }
+
+  function recSummary(rc){
+    var d = rc.derived, bg = rc.bg;
+    function row(name, x){
+      if(x === null || x === undefined) return "<tr><td>" + name + "</td><td colspan='3'>does not happen</td></tr>";
+      return "<tr><td>" + name + "</td><td>" + x.toFixed(4) + "</td><td>" + (Math.exp(-x) - 1).toFixed(2) + "</td><td>" + fmt(bg.t(x) / C.yr) + "</td></tr>";
+    }
+    var h = "<table class='bgc-out'><tr><th></th><th>x</th><th>z</th><th>t (years)</th></tr>";
+    h += row("Saha &rarr; Peebles (X<sub>e</sub> = 0.99)", d.x_switch);
+    h += row("Recombination, X<sub>e</sub> = 0.5 (Peebles)", d.x_Xe_half);
+    h += row("X<sub>e</sub> = 0.5 from Saha alone", d.x_Xe_half_saha);
+    h += row("Last scattering, &tau; = 1", d.x_star);
+    h += row("Peak of the visibility function g&#771;", d.x_peak);
+    h += row("Drag epoch, &tau;<sub>b</sub> = 1", d.x_drag);
+    h += "</table>";
+    h += "<table class='bgc-out'>";
+    if(d.x_half_lo !== null && d.x_half_hi !== null){
+      h += "<tr><td>Width of last scattering (FWHM of g&#771;)</td><td>&Delta;z = " + (Math.exp(-d.x_half_lo) - Math.exp(-d.x_half_hi)).toFixed(1) +
+           ", &Delta;&chi; = " + ((bg.chi(d.x_half_lo) - bg.chi(d.x_half_hi)) / C.Mpc).toFixed(2) + " Mpc</td></tr>";
+    }
+    if(d.rs !== null) h += "<tr><td>Sound horizon at last scattering r<sub>s</sub> = s(x<sub>*</sub>)</td><td>" + (d.rs / C.Mpc).toFixed(3) + " Mpc</td></tr>";
+    if(d.rd !== null) h += "<tr><td>Sound horizon at the drag epoch r<sub>d</sub> = s(x<sub>d</sub>)</td><td>" + (d.rd / C.Mpc).toFixed(3) + " Mpc</td></tr>";
+    if(d.theta !== null) h += "<tr><td>100&theta;<sub>*</sub> = 100 r<sub>s</sub>/D<sub>M</sub>(z<sub>*</sub>)</td><td>" + (100 * d.theta).toFixed(5) + "</td></tr>";
+    h += "<tr><td>X<sub>e</sub> today (Peebles, no reionization)</td><td>" + d.Xe_today.toExponential(4) + "</td></tr>";
+    if(rc.r.reion){
+      h += "<tr><td>X<sub>e</sub> today with reionization</td><td>" + d.Xe_today_reion.toFixed(5) + "</td></tr>";
+      h += "<tr><td>Optical depth to reionization &tau;(z = 50)</td><td>" + d.tau_reion.toFixed(5) + "</td></tr>";
+    }
+    h += "<tr><td>Normalisation check &int;g&#771; dx</td><td>" + d.g_integral.toFixed(6) + "</td></tr>";
+    h += "</table>";
+    return h;
+  }
+
+  // Scale factor that makes max|y| of a series about max|g| (a "nice" number)
+  function niceScale(ref, y){
+    var a = 0, b = 0;
+    ref.forEach(function(v){ a = Math.max(a, Math.abs(v)); }); y.forEach(function(v){ b = Math.max(b, Math.abs(v)); });
+    if(!(a > 0 && b > 0)) return 1;
+    var s = b / a, e = Math.pow(10, Math.floor(Math.log10(s))), m = s / e;
+    m = m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10;
+    return m * e;
+  }
+  function recPlots(rc){
+    var d = rc.derived, nplot = 800;
+    var xinfo = function(x){ return "x = " + x.toFixed(3) + " (z = " + fmt(Math.exp(-x) - 1) + ")"; };
+    var xs = linspace(-12, 0, nplot), map = function(f){ return xs.map(f); };
+    var vl = [{ x: d.x_star, label: "τ = 1" }];
+    if(rc.r.reion) vl.push({ x: -Math.log(1 + rc.r.z_reion), label: "reion" });
+
+    var Xe = map(rc.Xe), XeS = map(rc.Xe_saha);
+    var Xmin = Math.min(1e-4, d.Xe_today / 3);
+    plot(document.getElementById("rec_p1"), {
+      title: "Free electron fraction Xₑ(x)", xlabel: "x = ln a", ylabel: "Xₑ", ylog: true, xlim: [-12, 0], ylim: [Xmin, 2], xinfo: xinfo, vlines: vl,
+      series: [{ name: "Saha + Peebles" + (rc.r.reion ? " + reionization" : ""), x: xs, y: Xe, color: COL.s1 },
+               { name: "Saha only", x: xs, y: XeS, color: COL.s2, dash: true }],
+      caption: "Saha fails as soon as X<sub>e</sub> drops below 1: recombination is delayed by the Lyman-&alpha; and 2s&rarr;1s bottlenecks and X<sub>e</sub> freezes out at a few &times; 10<sup>&minus;4</sup>."
+    });
+
+    var tau = map(rc.tau), mdt = map(function(x){ return -rc.dtau(x); }), ddt = map(rc.ddtau);
+    var tmax = 0; [tau, mdt, ddt].forEach(function(a){ a.forEach(function(v){ if(v > tmax) tmax = v; }); });
+    plot(document.getElementById("rec_p2"), {
+      title: "Optical depth τ(x) and its derivatives", xlabel: "x = ln a", ylabel: "", ylog: true, xlim: [-12, 0], ylim: [1e-8, 2 * tmax], xinfo: xinfo, vlines: vl,
+      hlines: [{ y: 1, label: "" }],
+      series: [{ name: "τ", x: xs, y: tau, color: COL.s1 }, { name: "−τ′", x: xs, y: mdt, color: COL.s2 }, { name: "τ″", x: xs, y: ddt, color: COL.s3 }],
+      caption: "Gaps in &tau;&Prime; are where it is negative (log axis)."
+    });
+
+    function gplot(id, title, xa, xb, fns, caption){
+      var xg = linspace(xa, xb, nplot);
+      var g = xg.map(fns.g), dg = xg.map(fns.dg), ddg = xg.map(fns.ddg);
+      var s1 = niceScale(g, dg), s2 = niceScale(g, ddg);
+      plot(document.getElementById(id), {
+        title: title, xlabel: "x = ln a", ylabel: "", xlim: [xa, xb], xinfo: xinfo, vlines: vl, hlines: [{ y: 0, label: "" }],
+        series: [{ name: "g̃", x: xg, y: g, color: COL.s1 },
+                 { name: "g̃′" + (s1 != 1 ? " / " + fmtTick(s1) : ""), x: xg, y: dg.map(function(v){ return v / s1; }), color: COL.s2 },
+                 { name: "g̃″" + (s2 != 1 ? " / " + fmtTick(s2) : ""), x: xg, y: ddg.map(function(v){ return v / s2; }), color: COL.s3 }],
+        caption: caption
+      });
+    }
+    var xc = d.x_peak;
+    gplot("rec_p3", "Visibility function around recombination", xc - 0.6, xc + 0.6, rc,
+          "The derivatives are divided by the numbers shown so that all three fit in the same plot. &int;g&#771; dx = 1: g&#771; is the probability that a CMB photon last scattered at x.");
+    if(rc.r.reion){
+      var xr = -Math.log(1 + rc.r.z_reion);
+      gplot("rec_p4", "Visibility function around reionization", Math.max(xr - 1.0, -4), 0, rc,
+            "The bump from reionization. The fraction of CMB photons that scattered here is about &tau;<sub>reion</sub> &asymp; " + d.tau_reion.toFixed(3) + ".");
+    } else {
+      var c4 = document.getElementById("rec_p4");
+      c4.innerHTML = "<h4>Visibility function around reionization</h4><div class='bgc-caption'>Reionization is switched off.</div>";
+    }
+
+    var xs5 = linspace(-14, 0, nplot);
+    plot(document.getElementById("rec_p5"), {
+      title: "Sound horizon s(x)", xlabel: "x = ln a", ylabel: "s (Mpc)", ylog: true, xlim: [-14, 0], xinfo: xinfo,
+      vlines: [{ x: d.x_star, label: "τ = 1" }],
+      series: [{ name: "s", x: xs5, y: xs5.map(function(x){ return rc.s(x) / C.Mpc; }), color: COL.s1 }],
+      caption: "The comoving distance a sound wave in the photon-baryon plasma has travelled. It keeps growing after decoupling, but only r<sub>s</sub> = s(x<sub>*</sub>) and r<sub>d</sub> = s(x<sub>d</sub>) matter."
+    });
+
+    var x6a = d.x_star - 0.5, x6b = d.x_star + 0.5, xs6 = linspace(x6a, x6b, nplot);
+    plot(document.getElementById("rec_p6"), {
+      title: "Photon and baryon optical depths (no reionization)", xlabel: "x = ln a", ylabel: "", ylog: true, xlim: [x6a, x6b], xinfo: xinfo,
+      vlines: [{ x: d.x_star, label: "z∗" }, { x: d.x_drag, label: "z_d" }], hlines: [{ y: 1, label: "" }],
+      series: [{ name: "τ", x: xs6, y: xs6.map(rc.noreion.tau), color: COL.s1 }, { name: "τ_b", x: xs6, y: xs6.map(rc.noreion.taub), color: COL.s2 }],
+      caption: "The baryons feel the photons less than the photons feel the baryons (&tau;<sub>b</sub> = R&tau; integrated, R &lt; 1), so the drag epoch z<sub>d</sub> comes after last scattering z<sub>*</sub>."
+    });
+  }
+
+  function makeRecFile(rc){
+    var r = rc.r, p = rc.bg.p, d = rc.derived, lines = [];
+    lines.push("# Recombination history computed with https://cmb.wintherscoming.no/calc.php");
+    lines.push("# h = " + p.h + "  OmegaB = " + p.OmegaB + "  OmegaCDM = " + p.OmegaCDM + "  OmegaK = " + p.OmegaK + "  Neff = " + p.Neff + "  TCMB = " + p.TCMB + " K  w0 = " + p.w0 + "  wa = " + p.wa);
+    lines.push("# Yp = " + r.Yp + "  helium = " + (r.helium ? "yes" : "no") + "  reionization = " + (r.reion ? "yes (z_reion = " + r.z_reion + ", dz = " + r.dz_reion + (r.helium ? ", z_He = " + r.z_He + ", dz_He = " + r.dz_He : "") + ")" : "no") + "  fudge = " + r.fudge);
+    var z = function(x){ return x === null ? "none" : (Math.exp(-x) - 1).toFixed(3); };
+    lines.push("# Without reionization: z* (tau=1) = " + z(d.x_star) + "  z_d (tau_b=1) = " + z(d.x_drag) + "  r_s = " + (d.rs / C.Mpc).toFixed(4) + " Mpc  r_d = " + (d.rd / C.Mpc).toFixed(4) + " Mpc  100theta* = " + (100 * d.theta).toFixed(6));
+    lines.push("# Columns: 1:x  2:Xe  3:ne [1/m^3]  4:tau  5:dtau/dx  6:d2tau/dx2  7:g  8:dg/dx  9:d2g/dx2");
+    lines.push("#          10:Xe (Saha only)  11:tau (no reionization)  12:tau_b (no reionization)  13:s [m]");
+    linspace(r.xmin, 0.0, r.npts).forEach(function(x){
+      var v = [x, rc.Xe(x), rc.ne(x), rc.tau(x), rc.dtau(x), rc.ddtau(x), rc.g(x), rc.dg(x), rc.ddg(x), rc.Xe_saha(x), rc.noreion.tau(x), rc.noreion.taub(x), rc.s(x)];
+      lines.push(v.map(function(a, k){ return k == 0 ? a.toFixed(8) : a.toExponential(9); }).join(" "));
+    });
+    return lines.join("\n") + "\n";
+  }
+
+  function recRun(){
+    var err = document.getElementById("rec_error");
+    err.textContent = "";
+    try {
+      var p = readParams();
+      var r = readRecParams();
+      var bg = computeBackground(p);
+      lastRec = computeRecombination(bg, r);
+      document.getElementById("rec_summary").innerHTML = recSummary(lastRec);
+      recPlots(lastRec);
+      document.getElementById("rec_download").disabled = false;
+    } catch(e){
+      err.textContent = e.message;
+      document.getElementById("rec_download").disabled = true;
+      lastRec = null;
+    }
+  }
+  function recDownload(){
+    if(!lastRec) return;
+    var blob = new Blob([makeRecFile(lastRec)], { type: "text/plain" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "recombination.txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function recSet(vals){
+    REC_NUM.forEach(function(k){ document.getElementById("rec_" + k).value = vals[k]; });
+    REC_BOOL.forEach(function(k){ document.getElementById("rec_" + k).checked = vals[k]; });
+  }
+  function recReset(){ recSet(REC_FIDUCIAL); recRun(); }
+  function recPlanck(){
+    var h = 0.6736, bgv = { h: h, OmegaB: +(0.02237 / (h * h)).toPrecision(10), OmegaCDM: +(0.1200 / (h * h)).toPrecision(10), OmegaK: 0, Neff: 3.046, TCMB: 2.7255, w0: -1, wa: 0 };
+    for(var k in bgv) document.getElementById("bgc_" + k).value = bgv[k];
+    var r = {}; for(var q in REC_FIDUCIAL) r[q] = REC_FIDUCIAL[q];
+    r.helium = false; recSet(r);
+    run();
+  }
+
   // Exposed for testing outside the browser
-  if(typeof window !== "undefined") window.bgcCompute = computeBackground;
+  if(typeof window !== "undefined"){ window.bgcCompute = computeBackground; window.recCompute = computeRecombination; }
   if(typeof document === "undefined" || !document.getElementById("bgc_run")) return;
 
   document.getElementById("bgc_run").addEventListener("click", run);
   document.getElementById("bgc_download").addEventListener("click", download);
   document.getElementById("bgc_reset").addEventListener("click", reset);
   KEYS.forEach(function(k){ document.getElementById("bgc_" + k).addEventListener("keydown", function(e){ if(e.key === "Enter") run(); }); });
+  document.getElementById("rec_run").addEventListener("click", recRun);
+  document.getElementById("rec_download").addEventListener("click", recDownload);
+  document.getElementById("rec_reset").addEventListener("click", recReset);
+  document.getElementById("rec_planck").addEventListener("click", recPlanck);
+  REC_NUM.forEach(function(k){ document.getElementById("rec_" + k).addEventListener("keydown", function(e){ if(e.key === "Enter") recRun(); }); });
 
   // Load the supernova data (same folder on the server) and compute with the default parameters
   fetch("data/supernovadata.txt").then(function(r){ if(!r.ok) throw new Error(); return r.text(); }).then(function(txt){
