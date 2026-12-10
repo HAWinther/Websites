@@ -406,21 +406,12 @@ We will study this is varying levels of difficulty starting with a free oscillat
 </p>
 
 
-<p>
-<div align="center" id="the-container">
-  <span>Page: <span id="page_num"></span> / <span id="page_count"></span></span>
-  <br>
-  <canvas id="the-canvas"></canvas>
-  <br>
-  <button id="prev">Previous</button>
-  <button id="next">Next</button>
-  <button id="start">First page</button>
-  <button id="last">Last page</button>
-  <button id="zoomin">Zoom in</button>
-  <button id="zoomout">Zoom out</button>
-</div>
-<br>
-Figure 5: Comparison between the evolution of $\Theta_0(t,k)$ and the peaks (slide 1 vs 2) and troughs (slide 3 vs 4) in the CMB power-spectrum $\ell(\ell+1)C_\ell$. The peaks in the CMB spectrum correspond to the modes $k$ ($k \sim \ell / \eta_0$) that was at its maximum excursion at the time of recombination when photons decoupled. The troughs correspond to modes $k$ for which $\Theta_0 \approx 0$ at recombination. 
+<p align="center">
+<img src="images/acoustic_peaks.png" width="90%"><br>
+<img src="images/acoustic_troughs.png" width="90%"><br>
+<img src="images/acoustic_snapshot.png" width="75%"><br>
+<ul></ul>
+Figure 5: How the acoustic oscillations become the peaks of the CMB spectrum (fiducial cosmology). Top: the effective temperature $\Theta_0+\Psi$, the combination that sets the observed temperature, for three modes that are at an extremum (maximum compression or rarefaction) when the photons decouple; the grey band marks last scattering. These modes give the peaks of $D_\ell$. Middle: three modes for which $\Theta_0+\Psi$ crosses zero at last scattering; they give the troughs. The troughs are not zero because the Doppler term $\Theta_1$ (dashed), which oscillates out of phase, is at its largest there. Bottom: a snapshot of every mode at last scattering against $k(\eta_0-\eta_*)$, compared with the spectrum. Both compressions and rarefactions give a peak, since $C_\ell$ depends on the square; the compressions are deeper than the rarefactions because of the baryons, which is why odd peaks are higher than even ones. The projection from $k$ to $\ell$ is not exact ($\ell$ is spread over $\ell \lesssim k(\eta_0-\eta_*)$), so the peaks sit at slightly lower $\ell$ than the extrema; the first peak is shifted most, because the Doppler and early ISW terms add to it. For the slides that used to be here, see <a href="pdfs/CL_peaks.pdf" style="display: inline">these slides by Haavard Ihle</a>.
 </p>
 
 <hr/>
@@ -1164,102 +1155,6 @@ The matter power-spectrum:
 </ul>
 </p>
 
-<script id="pdf1">
-  var url = 'pdfs/CL_peaks.pdf';
-  var pdfjsLib = window['pdfjs-dist/build/pdf'];
-  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.worker.min.js';
-  var pdfDoc = null,
-      pageNum = 1,
-      pageRendering = false,
-      pageNumPending = null,
-      canvas = document.getElementById('the-canvas'),
-      ctx = canvas.getContext('2d');
-  var global_scale = 0.9;
-  
-  function renderPage(num) {
-    pageRendering = true;
-    pdfDoc.getPage(num).then(function(page) {
-
-      var container = document.getElementById('the-container');
-      var viewport = page.getViewport({scale: 1.0});
-      var scale = global_scale * container.clientWidth / viewport.width;
-
-      viewport = page.getViewport({scale: scale});
-      canvas.height = viewport.height;
-      canvas.width = viewport.width;
-  
-      var renderContext = {
-        canvasContext: ctx,
-        viewport: viewport
-      };
-      var renderTask = page.render(renderContext);
-  
-      renderTask.promise.then(function() {
-        pageRendering = false;
-        if (pageNumPending !== null) {
-          renderPage(pageNumPending);
-          pageNumPending = null;
-        }
-      });
-    });
-    document.getElementById('page_num').textContent = num;
-  }
-  
-  function queueRenderPage(num) {
-    if (pageRendering) {
-      pageNumPending = num;
-    } else {
-      renderPage(num);
-    }
-  }
-  
-  function onZoomInPage() {
-    global_scale *= 1.5;
-    queueRenderPage(pageNum);
-  }
-  document.getElementById('zoomin').addEventListener('click', onZoomInPage);
-  function onZoomOutPage() {
-    global_scale /= 1.5;
-    queueRenderPage(pageNum);
-  }
-  document.getElementById('zoomout').addEventListener('click', onZoomOutPage);
-  
-  function onStartPage() {
-    pageNum = 1;
-    queueRenderPage(pageNum);
-  }
-  document.getElementById('start').addEventListener('click', onStartPage);
- 
-  function onPrevPage() {
-    if (pageNum <= 1) {
-      return;
-    }
-    pageNum--;
-    queueRenderPage(pageNum);
-  }
-  document.getElementById('prev').addEventListener('click', onPrevPage);
-  
-  function onNextPage() {
-    if (pageNum >= pdfDoc.numPages) {
-      return;
-    }
-    pageNum++;
-    queueRenderPage(pageNum);
-  }
-  document.getElementById('next').addEventListener('click', onNextPage);
-  
-  function onLastPage() {
-    pageNum = pdfDoc.numPages;
-    queueRenderPage(pageNum);
-  }
-  document.getElementById('last').addEventListener('click', onLastPage);
-  
-  pdfjsLib.getDocument(url).promise.then(function(pdfDoc_) {
-    pdfDoc = pdfDoc_;
-    document.getElementById('page_count').textContent = pdfDoc.numPages;
-    renderPage(pageNum);
-  });
-</script>
 
 <script id="pdf2">
   var url2 = 'pdfs/cmb_math.pdf';

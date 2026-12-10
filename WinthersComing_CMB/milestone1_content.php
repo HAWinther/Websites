@@ -556,10 +556,11 @@ For testing $\mathcal{H}$ and it derivatives: you can derive an expression for w
 </p>
 
 <p align="center">
-<img src="images/Hp.png" width="30%"><img src="images/eta.png" width="30%"><br>
-<img src="images/etaHp.png" width="30%"><img src="images/densityparam.png" width="30%"><br>
+<img src="images/fid_m1_Hp.png" width="45%"><img src="images/fid_m1_eta.png" width="45%"><br>
+<img src="images/fid_m1_etaHp.png" width="45%"><img src="images/fid_m1_Hp_derivatives.png" width="45%"><br>
+<img src="images/fid_m1_omegas.png" width="45%"><img src="images/fid_m1_distances.png" width="45%"><br>
 <ul></ul>
-Figure 2: Here are some plots to compare your results to. We show $\mathcal{H}(x),\eta(x)$ and $\frac{\eta(x)\mathcal{H}(x)}{c}$ and the density parameters for a toy-cosmology with parameters $\Omega_{m 0} = \Omega_{b 0} + \Omega_{\rm CDM 0} = 0.5$, $\Omega_{\Lambda 0} = 0.5$, $\Omega_{\nu 0} = 0$ and $h=0.7$. You can also use the <a href="calc.php" style="display: inline">online calculator</a> to compute the background for any parameters, look at the plots and download the data in the same format as <code>cosmology.txt</code> in the template.
+Figure 2: Plots to compare your results to, all for the fiducial cosmology: $h = 0.674$, $\Omega_{b0} = 0.05$, $\Omega_{\rm CDM 0} = 0.267$, $\Omega_{k0} = 0$, $T_{\rm CMB 0} = 2.7255$ K, $N_{\rm eff} = 3.046$, $Y_p = 0.245$, reionization at $z = 8$ ($\Delta z = 0.5$) with helium reionization at $z = 3.5$, $A_s = 2.1\cdot 10^{-9}$, $n_s = 0.965$ ($k_{\rm pivot} = 0.05$/Mpc). We show $\mathcal{H}(x)$, $\eta(x)$, $\eta\mathcal{H}/c$, the derivatives $\mathcal{H}'/\mathcal{H}$ and $\mathcal{H}''/\mathcal{H}$ with their analytic plateaus, the density parameters and the distances. Dotted vertical lines mark matter-radiation equality, the start of acceleration and today. The data behind the plots: <a href="PowerspectrumFiducial/BfYFKAGEuM_cosmology.txt" style="display: inline">BfYFKAGEuM_cosmology.txt</a> (same columns as <code>cosmology.txt</code> in the template, plus a few more). You can also use the <a href="calc.php" style="display: inline">online calculator</a> to compute the background for any parameters and download the data.
 </p>
 
 <hr/>

@@ -408,12 +408,11 @@ Compare your results to the plots below and those in <a href="https://arxiv.org/
 </p>
 
 <p align="center">
-<img src="images/tau.png" width="30%"><img src="images/tau_reion.png" width="30%"><br>
-<img src="images/Xe.png" width="30%"><img src="images/Xe_helium.png" width="30%"><br>
-<img src="images/g.png" width="30%"><img src="images/dg.png" width="30%"><br>
-<img src="images/ddg.png" width="30%"><br>
+<img src="images/fid_m2_Xe.png" width="45%"><img src="images/fid_m2_tau.png" width="45%"><br>
+<img src="images/fid_m2_g.png" width="45%"><img src="images/fid_m2_dg.png" width="45%"><br>
+<img src="images/fid_m2_ddg.png" width="45%"><br>
 <ul></ul>
-Figure 1: Here are some plots to compare your results to. We show the free electron fraction $X_e(x)$, the optical depth $\tau$ and the visibility function $\tilde{g}$ and its derivatives with and without including reionization for a toy-cosmology with parameters $\Omega_{b 0} = 0.05$, $\Omega_{\rm CDM 0} = 0.45$, $\Omega_{\Lambda 0} = 0.5$, $\Omega_{\nu 0} = 0$, $Y_p = 0$ and $h=0.7$. For reionization we used $z_{\rm reion} = 11$ and $\Delta z_{\rm reion} = 0.5$. For the $X_e$ plot with Helium recombination we have $Y_p = 0.24$ and $z_{\rm reion He} = 3.5$ and $\Delta z_{\rm reion He} = 0.5$. 
+Figure 1: Plots to compare your results to, all for the fiducial cosmology: $h = 0.674$, $\Omega_{b0} = 0.05$, $\Omega_{\rm CDM 0} = 0.267$, $\Omega_{k0} = 0$, $T_{\rm CMB 0} = 2.7255$ K, $N_{\rm eff} = 3.046$, $Y_p = 0.245$, reionization at $z = 8$ ($\Delta z = 0.5$) with helium reionization at $z = 3.5$, $A_s = 2.1\cdot 10^{-9}$, $n_s = 0.965$ ($k_{\rm pivot} = 0.05$/Mpc). We show the free electron fraction $X_e(x)$ (with the Saha approximation for comparison), the optical depth $\tau$ and its derivatives, and the visibility function $\tilde{g}$ and its first two derivatives around recombination, with the reionization bump in the insets. Without helium $X_e$ ends at $1$ instead of $1+Y_p/(2(1-Y_p))\approx 1.16$ after reionization. This run includes helium, neutrinos and polarization. If you leave some of them out (as is fine for AST5220) your curves will differ slightly, typically by a few percent, and $h = 0.67$ instead of $0.674$ only shifts things by a fraction of a percent. The data behind the plots: <a href="PowerspectrumFiducial/BfYFKAGEuM_recombination.txt" style="display: inline">BfYFKAGEuM_recombination.txt</a>.
 </p>
 
 <hr/>
