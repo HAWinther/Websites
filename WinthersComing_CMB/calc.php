@@ -7,8 +7,8 @@
   <?php include('head.php'); ?>
 
   <!-- Set title and description -->
-  <title>Online Calculator for the Background and Recombination History</title>
-  <meta name="description" content="Compute the background evolution and the recombination history of a FLRW universe in your browser and download the data">
+  <title>Online Calculator for the Background, Recombination and Perturbations</title>
+  <meta name="description" content="Compute the background evolution, the recombination history and the perturbations of a FLRW universe in your browser and download the data">
 
   <style>
     .bgc-root { --surface-1:#ffffff; --text-primary:#191919; --text-secondary:#666666; --grid:#e6e6e6; --axis:#999999;
@@ -56,6 +56,7 @@
 <a href="index.php">Back to the main page</a><br>
 <a href="calc.php#run">1. Compute Background Evolution</a><br>
 <a href="calc.php#recomb">2. Compute Recombination History</a><br>
+<a href="calc.php#perturbations">3. Compute Perturbations (one k)</a><br>
 </p>
 
 <hr/>
@@ -156,7 +157,7 @@ The supernova data in the luminosity distance plot are the binned JLA data from 
 <hr/>
 
 <p>
-This part solves the recombination history of <a href="milestone2.php" style="display: inline">Milestone II</a> for the cosmological parameters in the table above (both Compute buttons update both sections). As for the background, everything runs in your browser and the file you download can be compared directly with the <code>recombination.txt</code> that your own code writes.
+This part solves the recombination history of <a href="milestone2.php" style="display: inline">Milestone II</a> for the cosmological parameters in the table above (all Compute buttons update all sections). As for the background, everything runs in your browser and the file you download can be compared directly with the <code>recombination.txt</code> that your own code writes.
 </p>
 
 <p>
@@ -227,6 +228,81 @@ The downloaded file <code>recombination.txt</code> has a header with the paramet
 </ol>
 <p>
 The first nine columns are what the template's <code>RecombinationHistory::output</code> writes (with derivatives taken with respect to $x$), so you can plot your own file on top of this one. Expect agreement to well below a percent; the largest differences are usually in $\tau''$ and $\tilde{g}''$ (which are sensitive to how you take derivatives) and in $X_e$ at late times.
+</p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h1 class="entry-title" id="perturbations">Compute Perturbations (one k)</h1>
+</header>
+<hr/>
+
+<p>
+This part solves the Einstein-Boltzmann equations of <a href="milestone3.php" style="display: inline">Milestone III</a> for a single wavenumber $k$, using the background and the recombination history computed above (all Compute buttons update all sections). The equations, initial conditions and tight coupling approximation are exactly those on the Milestone III page, with $\Psi = -1/(\frac{3}{2}+\frac{2f_\nu}{5})$ initially. Tight coupling ends when $|\tau'| = 10\max(1, ck/\mathcal{H})$, but no later than $x = -8.3$. The ODEs are solved from $a = 10^{-8}$ with an adaptive Runge-Kutta (Dormand-Prince) method with relative tolerance $10^{-7}$. This is an explicit method, so after tight coupling it has to take steps of order $(\mathcal{H}/ck)^2$ to stay stable (see the remark about stiff solvers on the Milestone III page): it takes about 0.1 s for $k = 0.1/$Mpc and a few seconds for $k = 0.5/$Mpc.
+</p>
+
+<div class="table-responsive">
+<table class="bgc-in">
+  <tr><td colspan="3"><h3>Parameters</h3></td></tr>
+  <tr><td>$k$ (1/Mpc)</td><td><input type="number" step="any" id="pert_k" value="0.1"></td><td>Wavenumber, between $10^{-5}$ and $1$/Mpc (note: not $h$/Mpc)</td></tr>
+  <tr><td>Polarization</td><td><input type="checkbox" id="pert_polarization" checked></td><td>Include the polarization multipoles $\Theta^P_\ell$</td></tr>
+  <tr><td>Neutrinos</td><td><input type="checkbox" id="pert_neutrinos" checked></td><td>Include the neutrino multipoles $\mathcal{N}_\ell$ (without them, set $N_{\rm eff} = 0$ in the background as well)</td></tr>
+  <tr><td>$\ell_{\rm max}+1$</td><td><input type="number" step="1" id="pert_lmax" value="8"></td><td>Number of photon (and neutrino) multipoles, $\ell = 0, 1, \ldots$ (at least 4)</td></tr>
+  <tr><td colspan="3"><h3>Output</h3></td></tr>
+  <tr><td>Points</td><td><input type="number" step="1" id="pert_npts" value="5000"></td><td>Number of points in the data file (evenly spaced in $x$ from $\ln 10^{-8}$ to 0)</td></tr>
+</table>
+</div>
+
+<button id="pert_run" type="button">Compute</button>
+<button id="pert_download" type="button" disabled>Download data</button>
+<button id="pert_reset" type="button">Reset to default</button>
+
+<p id="pert_error" style="color: #c0392b; font-weight: bold;"></p>
+
+<h3>Key numbers</h3>
+<div id="pert_summary"></div>
+
+<h3>Plots</h3>
+<div class="row" id="pert_plots">
+  <div class="col-xs-12 col-md-6"><div class="bgc-plot" id="pert_p1"></div></div>
+  <div class="col-xs-12 col-md-6"><div class="bgc-plot" id="pert_p2"></div></div>
+  <div class="col-xs-12 col-md-6"><div class="bgc-plot" id="pert_p3"></div></div>
+  <div class="col-xs-12 col-md-6"><div class="bgc-plot" id="pert_p4"></div></div>
+  <div class="col-xs-12 col-md-6"><div class="bgc-plot" id="pert_p5"></div></div>
+  <div class="col-xs-12 col-md-6"><div class="bgc-plot" id="pert_p6"></div></div>
+  <div class="col-xs-12 col-md-6"><div class="bgc-plot" id="pert_p7"></div></div>
+  <div class="col-xs-12 col-md-6"><div class="bgc-plot" id="pert_p8"></div></div>
+</div>
+
+<h3>The data file</h3>
+<p>
+The downloaded file <code>perturbations_k&lt;k&gt;.txt</code> has a header with the parameters, followed by one row per $x$ with the columns:
+</p>
+<ol>
+<li>$x$</li>
+<li>$\Theta_0$</li>
+<li>$\Theta_1$</li>
+<li>$\Theta_2$</li>
+<li>$\Phi$</li>
+<li>$\Psi$</li>
+<li>$\Pi = \Theta_2 + \Theta^P_0 + \Theta^P_2$</li>
+<li>$\tilde{S}_T(k,x)$, the temperature source function of Milestone IV</li>
+<li>$\tilde{S}_T(k,x)\,j_5(k(\eta_0-\eta))$</li>
+<li>$\tilde{S}_T(k,x)\,j_{50}(k(\eta_0-\eta))$</li>
+<li>$\tilde{S}_T(k,x)\,j_{500}(k(\eta_0-\eta))$</li>
+<li>$\delta_{\rm CDM}$</li>
+<li>$\delta_b$</li>
+<li>$v_{\rm CDM}$</li>
+<li>$v_b$</li>
+<li>$\Theta^P_0$</li>
+<li>$\Theta^P_1$</li>
+<li>$\Theta^P_2$</li>
+<li>$\mathcal{N}_0$</li>
+<li>$\mathcal{N}_1$</li>
+<li>$\mathcal{N}_2$</li>
+<li>$\Delta_M = \frac{c^2k^2\Phi}{\frac{3}{2}\Omega_{M0}H_0^2/a}$, the comoving matter density contrast</li>
+</ol>
+<p>
+The first eleven columns are what the template's <code>Perturbations::output</code> writes. The perturbations themselves should agree with yours to better than a percent until well after recombination. The photon multipoles at late times depend on $\ell_{\rm max}$ (the truncation of the hierarchy reflects power back into the low multipoles), and the source function is more sensitive to numerical details than the rest because it contains derivatives.
 </p>
 
 <script type="text/javascript">
@@ -544,6 +620,231 @@ The first nine columns are what the template's <code>RecombinationHistory::outpu
     d.g_integral = I;
     out.derived = d; out.r = r; out.bg = bg; out.fHe = fHe;
     return out;
+  }
+
+  //====================================================
+  // Perturbations for a single k (Milestone III)
+  //====================================================
+  // Spherical Bessel function j_l(x): upward recurrence for x > l, Miller's downward recurrence otherwise
+  function sphBessel(l, x){
+    if(x == 0) return l == 0 ? 1 : 0;
+    var j0 = Math.sin(x) / x;
+    if(l == 0) return j0;
+    var j1 = Math.sin(x) / (x * x) - Math.cos(x) / x;
+    if(l == 1) return j1;
+    if(x > l){
+      var jm = j0, jc = j1;
+      for(var n = 1; n < l; n++){ var jp = (2 * n + 1) / x * jc - jm; jm = jc; jc = jp; }
+      return jc;
+    }
+    if(x < 1e-3 * l) return 0; // underflows anyway
+    var L = l + Math.ceil(Math.sqrt(40 * l)) + 20, fp = 0, f = 1e-300, res = 0;
+    for(var m = L; m > 0; m--){
+      var fm = (2 * m + 1) / x * f - fp; fp = f; f = fm;
+      if(m - 1 == l) res = f;
+      if(Math.abs(f) > 1e250){ f *= 1e-250; fp *= 1e-250; res *= 1e-250; }
+    }
+    return res * j0 / f;
+  }
+
+  // o = { k [1/Mpc], polarization, neutrinos, lmax (number of photon/neutrino multipoles) }
+  function computePerturbations(bg, rc, o){
+    var t0 = (typeof performance !== "undefined" ? performance.now() : Date.now());
+    var c = C.c, H0 = bg.H0, k = o.k / C.Mpc;
+    var Og = bg.OmegaR, On = o.neutrinos ? bg.OmegaNu : 0.0, Ob = bg.p.OmegaB, Oc = bg.p.OmegaCDM;
+    var lT = o.lmax, lN = o.neutrinos ? o.lmax : 0, pol = o.polarization;
+    var iT = 5, iP = 5 + lT, iN = 5 + 2 * lT, nv = 5 + 2 * lT + lN;
+    var fnu = o.neutrinos ? bg.OmegaNu / (bg.OmegaR + bg.OmegaNu) : 0.0;
+
+    function Psi_of(x, y){
+      var a = Math.exp(x);
+      return -y[4] - 12 * H0 * H0 / (c * c * k * k * a * a) * (Og * y[iT + 2] + (lN ? On * y[iN + 2] : 0));
+    }
+    function fillSlaved(x, y){
+      var ckHt = c * k / (bg.Hp(x) * rc.dtau(x)), l;
+      y[iT + 2] = (pol ? -8.0 / 15.0 : -20.0 / 45.0) * ckHt * y[iT + 1];
+      for(l = 3; l < lT; l++) y[iT + l] = -l / (2 * l + 1) * ckHt * y[iT + l - 1];
+      for(l = 0; l < lT; l++) y[iP + l] = 0;
+      if(pol){
+        y[iP] = 1.25 * y[iT + 2]; y[iP + 1] = -0.25 * ckHt * y[iT + 2]; y[iP + 2] = 0.25 * y[iT + 2];
+        for(l = 3; l < lT; l++) y[iP + l] = -l / (2 * l + 1) * ckHt * y[iP + l - 1];
+      }
+    }
+    function initial(x){
+      var y = new Float64Array(nv), ckH = c * k / bg.Hp(x), a = Math.exp(x);
+      var Psi = -1.0 / (1.5 + 0.4 * fnu);
+      y[4] = -(1 + 0.4 * fnu) * Psi;
+      y[0] = y[1] = -1.5 * Psi;
+      y[2] = y[3] = -0.5 * ckH * Psi;
+      y[iT] = -0.5 * Psi; y[iT + 1] = ckH / 6 * Psi;
+      if(lN){
+        y[iN] = -0.5 * Psi; y[iN + 1] = ckH / 6 * Psi;
+        y[iN + 2] = -c * c * k * k * a * a * (y[4] + Psi) / (12 * H0 * H0 * On);
+        for(var l = 3; l < lN; l++) y[iN + l] = ckH / (2 * l + 1) * y[iN + l - 1];
+      }
+      fillSlaved(x, y);
+      return y;
+    }
+    function common(x, y, dy){
+      var a = Math.exp(x), Hp = bg.Hp(x), ckH = c * k / Hp, Psi = Psi_of(x, y);
+      var N0 = lN ? y[iN] : 0;
+      var dPhi = Psi - ckH * ckH / 3 * y[4] + H0 * H0 / (2 * Hp * Hp) * (Oc / a * y[0] + Ob / a * y[1] + 4 * Og / (a * a) * y[iT] + 4 * On / (a * a) * N0);
+      dy[4] = dPhi;
+      dy[0] = ckH * y[2] - 3 * dPhi;
+      dy[2] = -y[2] - ckH * Psi;
+      dy[1] = ckH * y[3] - 3 * dPhi;
+      dy[iT] = -ckH * y[iT + 1] - dPhi;
+      if(lN){
+        var l, eta = bg.eta(x);
+        dy[iN] = -ckH * y[iN + 1] - dPhi;
+        dy[iN + 1] = ckH / 3 * (y[iN] - 2 * y[iN + 2] + Psi);
+        for(l = 2; l < lN - 1; l++) dy[iN + l] = ckH / (2 * l + 1) * (l * y[iN + l - 1] - (l + 1) * y[iN + l + 1]);
+        l = lN - 1; dy[iN + l] = ckH * y[iN + l - 1] - c * (l + 1) / (Hp * eta) * y[iN + l];
+      }
+      return { a: a, Hp: Hp, ckH: ckH, Psi: Psi, dPhi: dPhi };
+    }
+    var ytmp = new Float64Array(nv);
+    function rhsTC(x, yin, dy){
+      for(var i = 0; i < nv; i++){ ytmp[i] = yin[i]; dy[i] = 0; }
+      var y = ytmp; fillSlaved(x, y);
+      var q0 = common(x, y, dy), Hp = q0.Hp, ckH = q0.ckH, Psi = q0.Psi;
+      var dHp = bg.dHpdx(x), R = 4 * Og / (3 * Ob * q0.a), dtau = rc.dtau(x), ddtau = rc.ddtau(x);
+      var Th0 = y[iT], Th1 = y[iT + 1], Th2 = y[iT + 2], dTh0 = dy[iT];
+      var q = (-((1 - R) * dtau + (1 + R) * ddtau) * (3 * Th1 + y[3]) - ckH * Psi + (1 - dHp / Hp) * ckH * (-Th0 + 2 * Th2) - ckH * dTh0) / ((1 + R) * dtau + dHp / Hp - 1);
+      dy[3] = (-y[3] - ckH * Psi + R * (q + ckH * (-Th0 + 2 * Th2) - ckH * Psi)) / (1 + R);
+      dy[iT + 1] = (q - dy[3]) / 3;
+    }
+    function rhsFull(x, y, dy){
+      for(var i = 0; i < nv; i++) dy[i] = 0;
+      var q0 = common(x, y, dy), Hp = q0.Hp, ckH = q0.ckH, Psi = q0.Psi;
+      var R = 4 * Og / (3 * Ob * q0.a), dtau = rc.dtau(x), eta = bg.eta(x), l;
+      var Pi = y[iT + 2] + (pol ? y[iP] + y[iP + 2] : 0);
+      dy[3] = -y[3] - ckH * Psi + dtau * R * (3 * y[iT + 1] + y[3]);
+      dy[iT + 1] = ckH / 3 * (y[iT] - 2 * y[iT + 2] + Psi) + dtau * (y[iT + 1] + y[3] / 3);
+      for(l = 2; l < lT - 1; l++) dy[iT + l] = ckH / (2 * l + 1) * (l * y[iT + l - 1] - (l + 1) * y[iT + l + 1]) + dtau * (y[iT + l] - (l == 2 ? Pi / 10 : 0));
+      l = lT - 1; dy[iT + l] = ckH * y[iT + l - 1] - c * (l + 1) / (Hp * eta) * y[iT + l] + dtau * y[iT + l];
+      if(pol){
+        dy[iP] = -ckH * y[iP + 1] + dtau * (y[iP] - Pi / 2);
+        for(l = 1; l < lT - 1; l++) dy[iP + l] = ckH / (2 * l + 1) * (l * y[iP + l - 1] - (l + 1) * y[iP + l + 1]) + dtau * (y[iP + l] - (l == 2 ? Pi / 10 : 0));
+        l = lT - 1; dy[iP + l] = ckH * y[iP + l - 1] - c * (l + 1) / (Hp * eta) * y[iP + l] + dtau * y[iP + l];
+      }
+    }
+
+    // Adaptive Dormand-Prince 5(4) that stops at every output point
+    var nfev = 0, nsteps = 0;
+    function dopri(f, y, xs, store){
+      var A = [[], [1/5], [3/40, 9/40], [44/45, -56/15, 32/9], [19372/6561, -25360/2187, 64448/6561, -212/729],
+               [9017/3168, -355/33, 46732/5247, 49/176, -5103/18656], [35/384, 0, 500/1113, 125/192, -2187/6784, 11/84]];
+      var Cs = [0, 1/5, 3/10, 4/5, 8/9, 1, 1];
+      var E = [71/57600, 0, -71/16695, 71/1920, -17253/339200, 22/525, -1/40];
+      var K = []; for(var s = 0; s < 7; s++) K.push(new Float64Array(nv));
+      var yt = new Float64Array(nv), y5 = new Float64Array(nv), rtol = 1e-7, atol = 1e-10;
+      var x = xs[0], h = 1e-4, i, j, m;
+      store(0, x, y);
+      f(x, y, K[0]); nfev++;
+      for(var io = 1; io < xs.length; io++){
+        var xe = xs[io];
+        while(x < xe){
+          var last = false;
+          if(x + h >= xe){ h = xe - x; last = true; }
+          for(s = 1; s < 7; s++){
+            for(i = 0; i < nv; i++){ var acc = y[i]; for(j = 0; j < s; j++) acc += h * A[s][j] * K[j][i]; yt[i] = acc; }
+            f(x + Cs[s] * h, yt, K[s]); nfev++;
+          }
+          for(i = 0; i < nv; i++) y5[i] = yt[i]; // FSAL: stage 7 is the 5th order solution
+          var err = 0;
+          for(i = 0; i < nv; i++){
+            var e = 0; for(j = 0; j < 7; j++) e += E[j] * K[j][i];
+            var sc = atol + rtol * Math.max(Math.abs(y[i]), Math.abs(y5[i]));
+            var r = h * e / sc; err += r * r;
+          }
+          err = Math.sqrt(err / nv);
+          if(!isFinite(err)) err = 1e10;
+          if(err <= 1){
+            x = last ? xe : x + h;
+            for(i = 0; i < nv; i++){ y[i] = y5[i]; K[0][i] = K[6][i]; }
+            nsteps++;
+            h *= Math.min(5, Math.max(0.2, 0.9 * Math.pow(err, -0.2)));
+          } else {
+            h *= Math.max(0.1, 0.9 * Math.pow(err, -0.25));
+            if(h < 1e-14) throw new Error("The perturbation ODE solver failed at x = " + x.toFixed(4) + ".");
+          }
+          if(nsteps > 5e6) throw new Error("Too many steps: try a smaller k.");
+        }
+        store(io, x, y);
+      }
+    }
+
+    // Output grid: sparse early, dense from x = -10
+    var xa = linspace(X_START, -10, 300), xb = linspace(-10, 0, 4001), X = xa.concat(xb.slice(1)), nx = X.length;
+    // End of tight coupling: |tau'| = 10 max(1, ck/Hp), but no later than x = -8.3
+    var x_tc = -8.3;
+    for(var ii = 0; ii < 4000; ii++){
+      var xx = X_START + (-8.3 - X_START) * ii / 3999;
+      if(Math.abs(rc.dtau(xx)) < 10 * Math.max(1, c * k / bg.Hp(xx))){ x_tc = xx; break; }
+    }
+    var Y = new Array(nx), DY = new Array(nx);
+    var itc = 0; while(itc < nx && X[itc] < x_tc) itc++;
+    var y = initial(X_START);
+    var xs1 = X.slice(0, itc).concat([x_tc]);
+    dopri(rhsTC, y, xs1, function(i, x, yy){
+      if(i < itc){ var s = Float64Array.from(yy); fillSlaved(x, s); Y[i] = s; var d = new Float64Array(nv); rhsTC(x, yy, d); DY[i] = d; }
+    });
+    fillSlaved(x_tc, y);
+    var xs2 = [x_tc].concat(X.slice(itc));
+    dopri(rhsFull, y, xs2, function(i, x, yy){
+      if(i > 0){ Y[itc + i - 1] = Float64Array.from(yy); var d = new Float64Array(nv); rhsFull(x, yy, d); DY[itc + i - 1] = d; }
+    });
+
+    // Derived quantities on the grid
+    var Q = { x: X, dcdm: [], db: [], vcdm: [], vb: [], Phi: [], Psi: [], Pi: [], T0: [], T1: [], T2: [], P0: [], P1: [], P2: [], N0: [], N1: [], N2: [], DeltaM: [], ST: [] };
+    var OmegaM = Ob + Oc, i;
+    for(i = 0; i < nx; i++){
+      var yy = Y[i], x = X[i];
+      Q.dcdm.push(yy[0]); Q.db.push(yy[1]); Q.vcdm.push(yy[2]); Q.vb.push(yy[3]); Q.Phi.push(yy[4]); Q.Psi.push(Psi_of(x, yy));
+      Q.Pi.push(yy[iT + 2] + (pol ? yy[iP] + yy[iP + 2] : 0));
+      Q.T0.push(yy[iT]); Q.T1.push(yy[iT + 1]); Q.T2.push(yy[iT + 2]);
+      Q.P0.push(yy[iP]); Q.P1.push(yy[iP + 1]); Q.P2.push(yy[iP + 2]);
+      Q.N0.push(lN ? yy[iN] : 0); Q.N1.push(lN ? yy[iN + 1] : 0); Q.N2.push(lN ? yy[iN + 2] : 0);
+      Q.DeltaM.push(c * c * k * k * yy[4] / (1.5 * OmegaM * H0 * H0 * Math.exp(-x)));
+    }
+    // Derivative on the non-uniform grid (3-point)
+    function deriv(F){
+      var D = new Array(nx);
+      for(var i = 0; i < nx; i++){
+        var i0 = i == 0 ? 0 : (i == nx - 1 ? nx - 3 : i - 1);
+        var xa_ = X[i0], xb_ = X[i0 + 1], xc_ = X[i0 + 2], fa = F[i0], fb = F[i0 + 1], fc = F[i0 + 2], xx = X[i];
+        D[i] = fa * (2 * xx - xb_ - xc_) / ((xa_ - xb_) * (xa_ - xc_)) + fb * (2 * xx - xa_ - xc_) / ((xb_ - xa_) * (xb_ - xc_)) + fc * (2 * xx - xa_ - xb_) / ((xc_ - xa_) * (xc_ - xb_));
+      }
+      return D;
+    }
+    // Temperature source function (Milestone IV), for comparison with the template output
+    var PmP = [], Hgvb = [], HgPi = [];
+    for(i = 0; i < nx; i++){
+      var Hp = bg.Hp(X[i]), g = rc.g(X[i]);
+      PmP.push(Q.Psi[i] - Q.Phi[i]); Hgvb.push(Hp * g * Q.vb[i]); HgPi.push(Hp * g * Q.Pi[i]);
+    }
+    var dPmP = deriv(PmP), dHgvb = deriv(Hgvb), dHgPi = deriv(HgPi), inner = [];
+    for(i = 0; i < nx; i++) inner.push(bg.Hp(X[i]) * dHgPi[i]);
+    var dinner = deriv(inner);
+    for(i = 0; i < nx; i++){
+      var g2 = rc.g(X[i]);
+      Q.ST.push(g2 * (Q.T0[i] + Q.Psi[i] + Q.Pi[i] / 4) + Math.exp(-rc.tau(X[i])) * dPmP[i] - dHgvb[i] / (c * k) + 3 / (4 * c * c * k * k) * dinner[i]);
+    }
+    Q.k = o.k; Q.x_tc = x_tc; Q.nsteps = nsteps; Q.nfev = nfev; Q.o = o; Q.bg = bg; Q.rc = rc;
+    Q.ms = (typeof performance !== "undefined" ? performance.now() : Date.now()) - t0;
+    // Interpolation (cubic Lagrange on the non-uniform grid; the grid is uniform in each part)
+    Q.at = function(F, x){
+      var lo = 0, hi = nx - 1;
+      while(hi - lo > 1){ var m = (lo + hi) >> 1; if(X[m] <= x) lo = m; else hi = m; }
+      var i0 = Math.min(Math.max(lo - 1, 0), nx - 4), s = 0;
+      for(var a = 0; a < 4; a++){
+        var w = 1; for(var b = 0; b < 4; b++) if(b != a) w *= (x - X[i0 + b]) / (X[i0 + a] - X[i0 + b]);
+        s += w * F[i0 + a];
+      }
+      return s;
+    };
+    return Q;
   }
 
   //====================================================
@@ -1071,6 +1372,7 @@ The first nine columns are what the template's <code>RecombinationHistory::outpu
       document.getElementById("rec_summary").innerHTML = recSummary(lastRec);
       recPlots(lastRec);
       document.getElementById("rec_download").disabled = false;
+      if(document.getElementById("pert_run")) pertRun();
     } catch(e){
       err.textContent = e.message;
       document.getElementById("rec_download").disabled = true;
@@ -1098,8 +1400,165 @@ The first nine columns are what the template's <code>RecombinationHistory::outpu
     run();
   }
 
+  //====================================================
+  // Perturbations: page logic
+  //====================================================
+  var PERT_DEFAULT = { k: 0.1, polarization: true, neutrinos: true, lmax: 8, npts: 5000 };
+  var PERT_NUM = ["k", "lmax", "npts"], PERT_BOOL = ["polarization", "neutrinos"];
+  var lastPert = null;
+
+  function readPertParams(){
+    var o = {}, bad = [];
+    PERT_NUM.forEach(function(k){ var v = parseFloat(document.getElementById("pert_" + k).value); if(!isFinite(v)) bad.push(k); o[k] = v; });
+    PERT_BOOL.forEach(function(k){ o[k] = document.getElementById("pert_" + k).checked; });
+    if(bad.length) throw new Error("Not a number: " + bad.join(", "));
+    if(!(o.k >= 1e-5 && o.k <= 1.0)) throw new Error("k must be between 1e-5 and 1 (1/Mpc).");
+    o.lmax = Math.round(o.lmax);
+    if(!(o.lmax >= 4 && o.lmax <= 50)) throw new Error("The number of multipoles must be between 4 and 50.");
+    o.npts = Math.round(o.npts);
+    if(!(o.npts >= 2 && o.npts <= 100000)) throw new Error("The number of points must be between 2 and 100000.");
+    return o;
+  }
+
+  function pertEvents(Q){
+    var bg = Q.bg, k = Q.k / C.Mpc, X = Q.x, ev = { tc: Q.x_tc, star: Q.rc.derived.x_star, entry: null };
+    for(var i = 1; i < X.length; i++){
+      var a = C.c * k / bg.Hp(X[i - 1]) - 1, b = C.c * k / bg.Hp(X[i]) - 1;
+      if(a < 0 && b >= 0){ ev.entry = X[i - 1] + (X[i] - X[i - 1]) * a / (a - b); break; }
+    }
+    return ev;
+  }
+
+  function pertSummary(Q){
+    var ev = pertEvents(Q), bg = Q.bg;
+    function row(name, x){
+      if(x === null || x === undefined) return "<tr><td>" + name + "</td><td colspan='2'>does not happen before today</td></tr>";
+      return "<tr><td>" + name + "</td><td>" + x.toFixed(4) + "</td><td>" + fmt(Math.exp(-x) - 1) + "</td></tr>";
+    }
+    var h = "<table class='bgc-out'><tr><th></th><th>x</th><th>z</th></tr>";
+    h += row("Horizon entry, ck = &#8459;", ev.entry);
+    h += row("End of tight coupling", ev.tc);
+    h += row("Last scattering, &tau; = 1", ev.star);
+    h += "</table><table class='bgc-out'>";
+    h += "<tr><td>k</td><td>" + fmt(Q.k) + " /Mpc = " + fmt(Q.k / bg.p.h) + " h/Mpc</td></tr>";
+    h += "<tr><td>Wavelength 2&pi;/k</td><td>" + fmt(2 * Math.PI / Q.k) + " Mpc</td></tr>";
+    h += "<tr><td>ck/H<sub>0</sub></td><td>" + fmt(C.c * Q.k / C.Mpc / bg.H0) + "</td></tr>";
+    h += "<tr><td>&Phi; today / &Phi; initial</td><td>" + (Q.Phi[Q.Phi.length - 1] / Q.Phi[0]).toFixed(5) + "</td></tr>";
+    h += "<tr><td>&delta;<sub>CDM</sub> today</td><td>" + fmt(Q.dcdm[Q.dcdm.length - 1]) + "</td></tr>";
+    h += "<tr><td>Time to solve</td><td>" + Q.ms.toFixed(0) + " ms (" + Q.nsteps + " Runge-Kutta steps)</td></tr>";
+    h += "</table>";
+    return h;
+  }
+
+  function pertPlots(Q){
+    var X = Q.x, ev = pertEvents(Q), x0 = -15;
+    var vl = [{ x: ev.entry, label: "ck = ℋ" }, { x: ev.tc, label: "tc end" }, { x: ev.star, label: "τ = 1" }];
+    var xinfo = function(x){ return "x = " + x.toFixed(3) + " (z = " + fmt(Math.exp(-x) - 1) + ")"; };
+    var sel = [], i;
+    for(i = 0; i < X.length; i++) if(X[i] >= x0) sel.push(i);
+    var xs = sel.map(function(i){ return X[i]; });
+    function S(F, f){ return sel.map(function(i){ return f ? f(F[i], i) : F[i]; }); }
+    var ab = function(v){ return Math.abs(v); };
+    var kt = " (k = " + fmt(Q.k) + "/Mpc)";
+    plot(document.getElementById("pert_p1"), {
+      title: "Density perturbations" + kt, xlabel: "x = ln a", ylabel: "|δ|", ylog: true, xlim: [x0, 0], xinfo: xinfo, vlines: vl,
+      series: [{ name: "δ_CDM", x: xs, y: S(Q.dcdm, ab), color: COL.s1 }, { name: "δ_b", x: xs, y: S(Q.db, ab), color: COL.s2, dash: true },
+               { name: "δ_γ = 4Θ₀", x: xs, y: S(Q.T0, function(v){ return Math.abs(4 * v); }), color: COL.s3 }],
+      caption: "Absolute values on a log axis (the dips are zero crossings). The baryons oscillate with the photons until decoupling and then fall into the dark matter potential wells."
+    });
+    plot(document.getElementById("pert_p2"), {
+      title: "Velocity perturbations" + kt, xlabel: "x = ln a", ylabel: "|v|", ylog: true, xlim: [x0, 0], xinfo: xinfo, vlines: vl,
+      series: [{ name: "v_CDM", x: xs, y: S(Q.vcdm, ab), color: COL.s1 }, { name: "v_b", x: xs, y: S(Q.vb, ab), color: COL.s2, dash: true },
+               { name: "v_γ = −3Θ₁", x: xs, y: S(Q.T1, function(v){ return Math.abs(3 * v); }), color: COL.s3 }]
+    });
+    plot(document.getElementById("pert_p3"), {
+      title: "Photon temperature multipoles" + kt, xlabel: "x = ln a", ylabel: "", xlim: [x0, 0], xinfo: xinfo, vlines: vl, hlines: [{ y: 0, label: "" }],
+      series: [{ name: "Θ₀", x: xs, y: S(Q.T0), color: COL.s1 }, { name: "Θ₁", x: xs, y: S(Q.T1), color: COL.s2 }, { name: "Θ₂", x: xs, y: S(Q.T2), color: COL.s3 }]
+    });
+    plot(document.getElementById("pert_p4"), {
+      title: "Metric perturbations" + kt, xlabel: "x = ln a", ylabel: "", xlim: [x0, 0], xinfo: xinfo, vlines: vl, hlines: [{ y: 0, label: "" }],
+      series: [{ name: "Φ", x: xs, y: S(Q.Phi), color: COL.s1 }, { name: "Ψ", x: xs, y: S(Q.Psi), color: COL.s2 },
+               { name: "Φ + Ψ", x: xs, y: S(Q.Phi, function(v, i){ return v + Q.Psi[i]; }), color: COL.s3 }],
+      caption: "&Phi; + &Psi; is nonzero only through the anisotropic stress of photons and neutrinos (&Theta;<sub>2</sub>, N<sub>2</sub>)."
+    });
+    if(Q.o.neutrinos){
+      plot(document.getElementById("pert_p5"), {
+        title: "Neutrino multipoles" + kt, xlabel: "x = ln a", ylabel: "", xlim: [x0, 0], xinfo: xinfo, vlines: vl, hlines: [{ y: 0, label: "" }],
+        series: [{ name: "𝒩₀", x: xs, y: S(Q.N0), color: COL.s1 }, { name: "𝒩₁", x: xs, y: S(Q.N1), color: COL.s2 }, { name: "𝒩₂", x: xs, y: S(Q.N2), color: COL.s3 }]
+      });
+    } else document.getElementById("pert_p5").innerHTML = "<h4>Neutrino multipoles</h4><div class='bgc-caption'>Neutrinos are switched off.</div>";
+    if(Q.o.polarization){
+      plot(document.getElementById("pert_p6"), {
+        title: "Polarization multipoles" + kt, xlabel: "x = ln a", ylabel: "", xlim: [x0, 0], xinfo: xinfo, vlines: vl, hlines: [{ y: 0, label: "" }],
+        series: [{ name: "Θᴾ₀", x: xs, y: S(Q.P0), color: COL.s1 }, { name: "Θᴾ₁", x: xs, y: S(Q.P1), color: COL.s2 },
+                 { name: "Θᴾ₂", x: xs, y: S(Q.P2), color: COL.s3 }, { name: "Π", x: xs, y: S(Q.Pi), color: COL.s4 }],
+        caption: "Polarization is generated by the quadrupole &Theta;<sub>2</sub> when tight coupling starts to break down around recombination."
+      });
+    } else document.getElementById("pert_p6").innerHTML = "<h4>Polarization multipoles</h4><div class='bgc-caption'>Polarization is switched off.</div>";
+    var sel7 = [], xa = Math.max(ev.star - 1.0, -9);
+    for(i = 0; i < X.length; i++) if(X[i] >= xa) sel7.push(i);
+    var xs7 = sel7.map(function(i){ return X[i]; });
+    plot(document.getElementById("pert_p7"), {
+      title: "Temperature source function S̃_T(k,x)" + kt, xlabel: "x = ln a", ylabel: "S̃_T", xlim: [xa, 0], xinfo: xinfo, vlines: vl, hlines: [{ y: 0, label: "" }],
+      series: [{ name: "S̃_T", x: xs7, y: sel7.map(function(i){ return Q.ST[i]; }), color: COL.s1 }],
+      caption: "The source function of Milestone IV. The large peak is the last scattering surface; the late-time contribution (&propto; e<sup>&minus;&tau;</sup>(&Psi; &minus; &Phi;)&prime;) is the integrated Sachs-Wolfe effect."
+    });
+    plot(document.getElementById("pert_p8"), {
+      title: "Comoving matter density contrast Δ_M" + kt, xlabel: "x = ln a", ylabel: "|Δ_M|", ylog: true, xlim: [x0, 0], xinfo: xinfo, vlines: vl,
+      series: [{ name: "Δ_M", x: xs, y: S(Q.DeltaM, ab), color: COL.s1 }, { name: "δ_CDM", x: xs, y: S(Q.dcdm, ab), color: COL.s2, dash: true }],
+      caption: "&Delta;<sub>M</sub> = c<sup>2</sup>k<sup>2</sup>&Phi;/((3/2)&Omega;<sub>M0</sub>H<sub>0</sub><sup>2</sup>/a) is the gauge-invariant density used for the matter power spectrum in Milestone IV. Inside the horizon it agrees with &delta;<sub>CDM</sub> (up to the baryon fraction)."
+    });
+  }
+
+  function makePertFile(Q){
+    var bg = Q.bg, p = bg.p, r = Q.rc.r, o = Q.o, lines = [];
+    var eta0 = bg.eta0, k = Q.k / C.Mpc;
+    lines.push("# Perturbations computed with https://cmb.wintherscoming.no/calc.php");
+    lines.push("# k = " + Q.k + " /Mpc  polarization = " + (o.polarization ? "yes" : "no") + "  neutrinos = " + (o.neutrinos ? "yes" : "no") + "  number of multipoles = " + o.lmax);
+    lines.push("# h = " + p.h + "  OmegaB = " + p.OmegaB + "  OmegaCDM = " + p.OmegaCDM + "  OmegaK = " + p.OmegaK + "  Neff = " + p.Neff + "  TCMB = " + p.TCMB + " K  w0 = " + p.w0 + "  wa = " + p.wa);
+    lines.push("# Yp = " + r.Yp + "  helium = " + (r.helium ? "yes" : "no") + "  reionization = " + (r.reion ? "yes (z_reion = " + r.z_reion + ", dz = " + r.dz_reion + ")" : "no") + "  fudge = " + r.fudge);
+    lines.push("# Columns: 1:x  2:Theta0  3:Theta1  4:Theta2  5:Phi  6:Psi  7:Pi  8:S_T  9:S_T*j_5  10:S_T*j_50  11:S_T*j_500");
+    lines.push("#          12:delta_cdm  13:delta_b  14:v_cdm  15:v_b  16:ThetaP0  17:ThetaP1  18:ThetaP2  19:Nu0  20:Nu1  21:Nu2  22:Delta_M");
+    linspace(X_START, 0.0, o.npts).forEach(function(x){
+      var A = function(F){ return Q.at(F, x); }, arg = k * (eta0 - bg.eta(x)), st = A(Q.ST);
+      var v = [x, A(Q.T0), A(Q.T1), A(Q.T2), A(Q.Phi), A(Q.Psi), A(Q.Pi), st, st * sphBessel(5, arg), st * sphBessel(50, arg), st * sphBessel(500, arg),
+               A(Q.dcdm), A(Q.db), A(Q.vcdm), A(Q.vb), A(Q.P0), A(Q.P1), A(Q.P2), A(Q.N0), A(Q.N1), A(Q.N2), A(Q.DeltaM)];
+      lines.push(v.map(function(a, j){ return j == 0 ? a.toFixed(8) : a.toExponential(9); }).join(" "));
+    });
+    return lines.join("\n") + "\n";
+  }
+
+  function pertRun(){
+    var err = document.getElementById("pert_error");
+    err.textContent = "";
+    try {
+      if(!lastRec) throw new Error("Fix the recombination section first.");
+      lastPert = computePerturbations(lastRec.bg, lastRec, readPertParams());
+      document.getElementById("pert_summary").innerHTML = pertSummary(lastPert);
+      pertPlots(lastPert);
+      document.getElementById("pert_download").disabled = false;
+    } catch(e){
+      err.textContent = e.message;
+      document.getElementById("pert_download").disabled = true;
+      lastPert = null;
+    }
+  }
+  function pertDownload(){
+    if(!lastPert) return;
+    var blob = new Blob([makePertFile(lastPert)], { type: "text/plain" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "perturbations_k" + lastPert.k + ".txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function pertReset(){
+    PERT_NUM.forEach(function(k){ document.getElementById("pert_" + k).value = PERT_DEFAULT[k]; });
+    PERT_BOOL.forEach(function(k){ document.getElementById("pert_" + k).checked = PERT_DEFAULT[k]; });
+    pertRun();
+  }
+
   // Exposed for testing outside the browser
-  if(typeof window !== "undefined"){ window.bgcCompute = computeBackground; window.recCompute = computeRecombination; }
+  if(typeof window !== "undefined"){ window.bgcCompute = computeBackground; window.recCompute = computeRecombination; window.pertCompute = computePerturbations; }
   if(typeof document === "undefined" || !document.getElementById("bgc_run")) return;
 
   document.getElementById("bgc_run").addEventListener("click", run);
@@ -1111,6 +1570,10 @@ The first nine columns are what the template's <code>RecombinationHistory::outpu
   document.getElementById("rec_reset").addEventListener("click", recReset);
   document.getElementById("rec_planck").addEventListener("click", recPlanck);
   REC_NUM.forEach(function(k){ document.getElementById("rec_" + k).addEventListener("keydown", function(e){ if(e.key === "Enter") recRun(); }); });
+  document.getElementById("pert_run").addEventListener("click", recRun);
+  document.getElementById("pert_download").addEventListener("click", pertDownload);
+  document.getElementById("pert_reset").addEventListener("click", pertReset);
+  PERT_NUM.forEach(function(k){ document.getElementById("pert_" + k).addEventListener("keydown", function(e){ if(e.key === "Enter") recRun(); }); });
 
   // Load the supernova data (same folder on the server) and compute with the default parameters
   fetch("data/supernovadata.txt").then(function(r){ if(!r.ok) throw new Error(); return r.text(); }).then(function(txt){
