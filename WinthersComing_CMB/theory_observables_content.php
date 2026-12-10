@@ -84,7 +84,7 @@ Figure: The temperature of the CMB on the sky. The temperature is almost uniform
 </p>
 
 <p align="center">
-Slides: (<a href="pdfs/cmb_math.pdf" style="display: inline">PDF</a>; <a href="pdfs/cmb_math.key" style="display: inline">Keynote</a>)
+Slides: (<a href="pdfs/cmb_math_2027.pdf" style="display: inline">PDF</a>)
 </p>
 
 <p align="center">
@@ -1157,7 +1157,7 @@ The matter power-spectrum:
 
 
 <script id="pdf2">
-  var url2 = 'pdfs/cmb_math.pdf';
+  var url2 = 'pdfs/cmb_math_2027.pdf';
   var pdfjsLib2 = window['pdfjs-dist/build/pdf'];
   pdfjsLib2.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.worker.min.js';
   var pdfDoc2 = null,

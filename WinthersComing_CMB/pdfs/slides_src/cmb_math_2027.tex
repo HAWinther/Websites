@@ -1,0 +1,206 @@
+%% Describing the CMB sky: spherical harmonics, C_ell and cosmic variance. AST5220 / AST9420, Spring 2027.
+%% Compile with:  pdflatex cmb_math_2027.tex   (or `make` in this folder)
+%% The harm_*.png plots are made by make_harmonics_plots.py (healpy + the fiducial C_ell in fiducial/).
+\documentclass[8pt,aspectratio=169,t]{beamer}
+\usetheme{AST5220}
+\graphicspath{{images/}}
+\title{Describing the CMB sky}
+\author{Hans A. Winther}
+\date{Spring 2027}
+\newcommand{\credit}[1]{{\fontsize{5.6}{7}\selectfont\color{astmuted}#1\par}}
+\begin{document}
+
+% ---- cover
+\coverslide[cmb_sky_sim_dark.jpg]{AST5220 / AST9420 \textperiodcentered{} THE OBSERVABLES}%
+  {Describing the CMB sky}%
+  {Spherical harmonics, the power spectrum and cosmic variance}%
+  {Spring 2027 \textperiodcentered{} Hans A. Winther \textperiodcentered{} Institute of Theoretical Astrophysics, University of Oslo}
+
+% ---- one theory, many universes
+\begin{frame}{One theory, many possible skies}{WHY STATISTICS}
+\pic[0.3\textheight]{harm_realizations.png}{Three simulated skies from exactly the same $\Lambda$CDM model. Only the random initial conditions differ.}
+\vspace{1mm}
+\begin{cards}{3}
+\card[THE PROBLEM]{We cannot predict our map}{Inflation sets up \emph{random} initial fluctuations. Theory can't say that a hot spot sits in Orion.}
+\card[THE SOLUTION]{Predict the statistics}{How big are the spots on average, and how common is each size? That we can compute.}
+\card[THE TOOL]{Split into scales}{Different physics acts on different scales: inflation on all of them, photon diffusion only on the smallest.}
+\end{cards}
+\end{frame}
+
+% ---- the map
+\begin{frame}{The sky is a sphere}{MAPS}
+\begin{columns}[T,onlytextwidth]
+\column{0.4\textwidth}
+\pic[0.6\textheight]{mollweide_projection.jpg}{}
+\credit{Animation stills: NASA / WMAP Science Team.}
+\column{0.56\textwidth}
+\begin{itemize}
+\item The CMB temperature is a function on a sphere: $T(\hat n)$, one number for each direction $\hat n$ on the sky.
+\item We show it flat in the \textbf{Mollweide} projection, like a world map. It keeps areas right, so spots near the edge are squashed but not inflated.
+\item A real map is a list of pixels. Planck used about $50$ million of them (HEALPix, equal area).
+\item We now want the sphere's version of a Fourier transform: a way to say how much of the map lives on each scale.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---- spherical harmonics
+\begin{frame}{Spherical harmonics: Fourier series on a sphere}{THE BASIS}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}
+\item In flat space any function is a sum of waves $e^{i\vec k\cdot\vec x}$. On a sphere the waves are the \textbf{spherical harmonics} $Y_{\ell m}(\hat n)$.
+\item Any map can be written as
+\end{itemize}
+\eqbox{$\displaystyle T(\hat n) = \sum_{\ell=0}^{\infty}\sum_{m=-\ell}^{\ell} a_{\ell m}\,Y_{\ell m}(\hat n)$}
+\begin{itemize}
+\item The coefficients are found by projecting the map onto each wave:
+\end{itemize}
+\eqbox{$\displaystyle a_{\ell m} = \int T(\hat n)\,Y^*_{\ell m}(\hat n)\,d\Omega$}
+\muted{The same functions as the electron orbitals of hydrogen. A real map has a finite resolution, so the sum stops at some $\ell_{\max}$.}
+\column{0.46\textwidth}
+\pic[0.62\textheight]{ylm_orbitals.jpg}{$|Y_{\ell m}|$ as a radius and the sign as colour, for $\ell = 0$ to $3$.}
+\credit{Image: Inigo Quilez, Wikimedia Commons (CC BY-SA 3.0).}
+\end{columns}
+\end{frame}
+
+% ---- Ylm on the sky
+\begin{frame}{What the $Y_{\ell m}$ look like on the sky}{$\ell$ AND $m$}
+\begin{columns}[T,onlytextwidth]
+\column{0.58\textwidth}
+\pic[0.68\textheight]{harm_ylm_grid.png}{The real part of $Y_{\ell m}$ in Mollweide projection, for $\ell \le 4$ and $m \ge 0$.}
+\column{0.38\textwidth}
+\vspace{4mm}
+\begin{itemize}
+\item \hl{$\ell$ is the wavelength.} It counts the nodal lines in total. Larger $\ell$ means smaller features.
+\item \hl{$m$ is the shape.} It says how many of the lines run through the poles: $m = 0$ gives bands, $m = \ell$ gives slices like an orange.
+\item For each $\ell$ there are $2\ell+1$ values of $m$ (negative $m$ are the same shapes rotated).
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---- ell and scale
+\begin{frame}{$\ell$ is an angular scale}{$\theta \approx 180^\circ/\ell$}
+\pic[0.3\textheight]{harm_ell_scales.png}{Random skies made of a single multipole. Higher $\ell$, smaller spots.}
+\vspace{1mm}
+\begin{cards}{4}
+\card[$\ell = 1$]{Dipole}{Hot on one side, cold on the other. Dominated by our motion.}
+\card[$\ell = 2$]{Quadrupole}{Spots of $\sim 90^\circ$. The largest scale we can learn about the early Universe from.}
+\hcard[$\ell \approx 220$]{First peak}{Spots of about $1^\circ$: two full Moons. The sound horizon at recombination.}
+\card[$\ell \approx 2500$]{Planck's limit}{About $5'$. Ground telescopes go to $\ell \sim 10\,000$.}
+\end{cards}
+\end{frame}
+
+% ---- split the map
+\begin{frame}{A map is the sum of all its scales}{DECOMPOSITION}
+\begin{center}\includegraphics[width=0.92\textwidth]{map_multipoles.png}\end{center}
+\vspace{2mm}
+\lead{The $a_{\ell m}$ hold the same information as the map. We have only changed basis: from pixels to scales.}
+\vspace{1mm}
+\muted{Fast codes (HEALPix, \texttt{healpy}) go between the two for millions of pixels in seconds.}
+\end{frame}
+
+% ---- power spectrum
+\begin{frame}{The angular power spectrum $C_\ell$}{HOW BIG ARE THE SPOTS?}
+\begin{columns}[T,onlytextwidth]
+\column{0.46\textwidth}
+\begin{itemize}
+\item We cannot predict the value of a single $a_{\ell m}$, but we can predict its \textbf{typical size}:
+\end{itemize}
+\eqbox{$\displaystyle \langle a_{\ell m}\,a^*_{\ell' m'}\rangle = \delta_{\ell\ell'}\,\delta_{mm'}\,C_\ell$}
+\begin{itemize}
+\item $C_\ell$ is the variance of the fluctuations on the scale $\ell$. Exactly like $P(k)$ in flat space.
+\item Different scales are \emph{uncorrelated}: they are independent waves.
+\item We plot $\ell(\ell+1)C_\ell/2\pi$: roughly the power per $\ln\ell$, so a flat line means equal power on all scales.
+\end{itemize}
+\column{0.5\textwidth}
+\vspace{4mm}\includegraphics[width=\linewidth]{planck_tt.png}\par
+\muted{Planck 2018 and the fiducial $\Lambda$CDM model. Your Milestone IV computes the line.}
+\end{columns}
+\end{frame}
+
+% ---- isotropy
+\begin{frame}{Why $C_\ell$ does not depend on $m$}{ISOTROPY}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\pic[0.56\textheight]{harm_ylm_grid.png}{}
+\column{0.46\textwidth}
+\begin{itemize}
+\item $m$ depends on where we put the north pole. That is a choice of coordinates, not physics.
+\item The Universe has no preferred direction (it is \textbf{isotropic}), so all $m$ must have the same variance.
+\item That gives $2\ell+1$ independent samples of the same $C_\ell$ for each $\ell$. Average them:
+\end{itemize}
+\eqbox{$\displaystyle \hat C_\ell = \frac{1}{2\ell+1}\sum_{m=-\ell}^{\ell}|a_{\ell m}|^2$}
+\muted{The hat marks what we measure on our sky. The plain $C_\ell$ is the theory: the average over all possible universes.}
+\end{columns}
+\end{frame}
+
+% ---- Gaussian
+\begin{frame}{The fluctuations are Gaussian}{ALL THE INFORMATION IS IN $C_\ell$}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\pic[0.6\textheight]{harm_alm_gaussian.png}{The $a_{\ell m}$ of a simulated sky, each divided by its expected size. They follow a bell curve.}
+\column{0.46\textwidth}
+\begin{itemize}
+\item The simplest inflation models predict that the $a_{\ell m}$ are drawn from a \textbf{Gaussian} distribution with mean zero.
+\item A Gaussian is fixed by its mean and variance. So the \hl{whole statistical content} of the CMB map is in $C_\ell$.
+\item That is why the power spectrum is \emph{the} observable of the CMB: millions of pixels compressed to a few thousand numbers, with nothing lost.
+\item Planck found no departure from Gaussianity. Finding one would point to more complicated inflation.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---- cosmic variance
+\begin{frame}{We only have one sky}{COSMIC VARIANCE}
+\begin{columns}[T,onlytextwidth]
+\column{0.56\textwidth}
+\pic[0.62\textheight]{harm_cosmic_variance.png}{$\hat C_\ell$ measured in the three skies from the first slide (perfect experiment, full sky), and the theory they were drawn from.}
+\column{0.4\textwidth}
+\begin{itemize}
+\item At each $\ell$ we average only $2\ell+1$ numbers. Even a perfect measurement scatters around the theory:
+\end{itemize}
+\eqbox{$\displaystyle \frac{\Delta C_\ell}{C_\ell} = \sqrt{\frac{2}{2\ell+1}}$}
+\begin{itemize}
+\item For the quadrupole, $\ell = 2$, that is $63\%$. At $\ell = 1000$ it is $3\%$.
+\item No telescope can beat it: to do better we would need another universe.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---- observed vs theory
+\begin{frame}{Comparing theory and observation}{TWO KINDS OF SPECTRA}
+\begin{cards}{2}
+\card[OBSERVED]{$\hat C_\ell$: our sky}{Computed from the $a_{\ell m}$ of the one map we have. One random draw.}
+\card[THEORY]{$C_\ell$: the ensemble average}{The average over all the skies the model could have made. This is what your code computes.}
+\end{cards}
+\vspace{3mm}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\lead{We test the model by asking: is our $\hat C_\ell$ a likely draw from this $C_\ell$?}
+\vspace{2mm}
+\begin{itemize}
+\item That is the likelihood used to fit the parameters.
+\item The low-$\ell$ points of Planck that seem a bit low are within what cosmic variance allows.
+\end{itemize}
+\column{0.46\textwidth}
+\cardtag{REAL EXPERIMENTS ADD}
+\begin{itemize}
+\item \textbf{Noise}: adds a known spectrum $N_\ell$, important at high $\ell$.
+\item \textbf{Beam}: the telescope blurs small scales.
+\item \textbf{Mask}: the Milky Way hides part of the sky, so the error grows by $1/\sqrt{f_{\rm sky}}$.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---- summary
+\begin{frame}{Summary}{THE KEY IDEAS}
+\begin{steps}
+\item Theory predicts the \textbf{statistics} of the CMB, not the map itself.
+\item Spherical harmonics split a map into scales: $\ell \approx 180^\circ/\theta$, with $2\ell+1$ shapes $m$ for each.
+\item The power spectrum $C_\ell = \langle|a_{\ell m}|^2\rangle$ is the variance on each scale. For Gaussian fluctuations it holds all the information.
+\item We only have one sky: \textbf{cosmic variance} $\sqrt{2/(2\ell+1)}$ limits what we can learn on large scales.
+\end{steps}
+\vspace{3mm}
+\notebox{Next: from the perturbations you solve for in Milestone III to $C_\ell$ through the line-of-sight integral. The derivation is in the lecture notes.}
+\end{frame}
+
+\end{document}
