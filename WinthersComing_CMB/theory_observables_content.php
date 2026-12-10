@@ -105,12 +105,12 @@ $$\left&lt;a_{\ell m}a^*_{\ell' m'}\right&gt;= \delta_{\ell\ell'}\delta_{mm'}C_\
 where the brackets denotes an ensemble average (average over many different realizations of our Universes). And since it's Gaussian all the statistical information about $\Theta$ is contained in $C_\ell$ (in practice there will be some deviations from pure gaussianity depending on the model of inflation so higher order moments do potentially contain interesting information).
 </p>
 <p>
-<b>Why the two-point function is everything for a Gaussian field.</b> For zero-mean Gaussian variables $a_i$ with covariance $C_{ij} = \left<a_ia_j\right>$ the probability distribution is
+<b>Why the two-point function is everything for a Gaussian field.</b> For zero-mean Gaussian variables $a_i$ with covariance $C_{ij} = \left\langle a_ia_j\right\rangle $ the probability distribution is
 $$p(\vec{a}) = \frac{1}{\sqrt{(2\pi)^N\det C}}\exp\left(-\frac{1}{2}\vec{a}^TC^{-1}\vec{a}\right)$$
 which is completely fixed by the covariance. All odd moments vanish and all higher even moments are sums of products of two-point functions (Wick's theorem), e.g.
-$$\left<a_1a_2a_3a_4\right> = C_{12}C_{34} + C_{13}C_{24} + C_{14}C_{23}$$
+$$\left\langle a_1a_2a_3a_4\right\rangle  = C_{12}C_{34} + C_{13}C_{24} + C_{14}C_{23}$$
 For the CMB the covariance of the $a_{\ell m}$'s is ${\rm diag}(C_\ell)$, so the set of $C_\ell$'s contains all the statistical information. Non-Gaussianity would show up as a non-zero three-point function (bispectrum); Planck finds $f_{\rm NL}^{\rm local} = -0.9\pm 5.1$, consistent with zero. In real space the same information is contained in the angular two-point correlation function, which using the addition theorem $\sum_m Y_{\ell m}(\hat{n})Y_{\ell m}^*(\hat{n}') = \frac{2\ell+1}{4\pi}P_\ell(\hat{n}\cdot\hat{n}')$ becomes
-$$C(\theta) \equiv \left<\Theta(\hat{n})\Theta(\hat{n}')\right> = \sum_\ell \frac{2\ell+1}{4\pi}C_\ell P_\ell(\cos\theta),\qquad \cos\theta = \hat{n}\cdot\hat{n}'$$
+$$C(\theta) \equiv \left\langle \Theta(\hat{n})\Theta(\hat{n}')\right\rangle  = \sum_\ell \frac{2\ell+1}{4\pi}C_\ell P_\ell(\cos\theta),\qquad \cos\theta = \hat{n}\cdot\hat{n}'$$
 In particular the variance of the map is $C(0) = \sum_\ell \frac{2\ell+1}{4\pi}C_\ell \approx \int \frac{\ell(\ell+1)C_\ell}{2\pi}d\log\ell$, so $\ell(\ell+1)C_\ell/2\pi$ is the contribution to the temperature variance per logarithmic interval in $\ell$. This is one reason why the CMB spectrum is plotted as $\mathcal{D}_\ell = \frac{\ell(\ell+1)}{2\pi}C_\ell T_{\rm CMB}^2$ (another reason is given in the discussion of the Sachs-Wolfe plateau below).
 </p>
 <p>

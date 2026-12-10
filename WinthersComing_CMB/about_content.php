@@ -42,7 +42,7 @@ You can download the code template from <a href="https://github.com/HAWinther/AS
   <div style="width:600px;display: inline-block;text-align: left">
     <pre class="prettyprint">double x = 1.0; // Make a double precision floating point number
 int n = 1; // Declare an integer
-std::vector<double> x(10); // Make an array with 10 elements of doubles</pre>
+std::vector&lt;double&gt; x(10); // Make an array with 10 elements of doubles</pre>
   </div>
 </div>
 </p>
