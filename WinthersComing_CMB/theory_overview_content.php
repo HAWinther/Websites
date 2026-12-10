@@ -25,7 +25,7 @@ The aim of this course is to understand how the large scale structures - of both
 </p>
 
 <p>
-Below you can find the slides (<a href="pdfs/lecture1_2026.pdf" style="display: inline">PDF</a>; <a href="pdfs/lecture1_2026.key" style="display: inline">Keynote</a>) for the first lecture in Spring 2026 if you want a more detailed overview:
+Below you can find the slides (<a href="pdfs/lecture1_2027.pdf" style="display: inline">PDF</a>) for the first lecture in Spring 2027 if you want a more detailed overview:
 <div align="center" id="the-container">
   <span>Page: <span id="page_num"></span> / <span id="page_count"></span></span>
   <br>
@@ -155,7 +155,7 @@ In the <a href="milestone4.php" style="display: inline">numerical project</a> we
 </p>
 
 <script id="pdf1">
-  var url = 'pdfs/lecture1_2026.pdf';
+  var url = 'pdfs/lecture1_2027.pdf';
   var pdfjsLib = window['pdfjs-dist/build/pdf'];
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.worker.min.js';
   var pdfDoc = null,
