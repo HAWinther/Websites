@@ -109,7 +109,7 @@ In the <a href="milestone2.php" style="display: inline">numerical project</a> we
 <p>
 <ul>
 <li><a href="theory_perturbations.php" style="display: inline">Cosmological perturbation theory</a></li>
-<li><a href="theory_initial.php" style="display: inline">Initial conditions and inflation</a></li>
+<li><a href="theory_perturbations.php#init" style="display: inline">Initial conditions and inflation</a></li>
 </ul>
 </p>
 

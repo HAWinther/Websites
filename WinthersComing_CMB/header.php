@@ -18,16 +18,14 @@
             <li><a href="theory_overview.php">Overview</a></li>
             <li><a href="theory_math.php">Mathematical tools</a></li>
             <li><a href="theory_units.php">Units &amp; conventions</a></li>
-            <li class="divider"></li>
-            <li><a href="theory_background.php">Background cosmology</a></li>
-            <li><a href="theory_thermodynamics.php">Thermodynamics</a></li>
-            <li><a href="theory_GR.php">General relativity</a></li>
-            <li><a href="theory_perturbations.php">Perturbations</a></li>
-            <li><a href="theory_initial.php">Initial conditions</a></li>
-            <li><a href="theory_cmb.php">CMB power spectrum</a></li>
-            <li><a href="theory_observables.php">Observables</a></li>
-            <li><a href="theory_nonlinear.php">Non-linear structure</a></li>
             <li><a href="theory_numerical.php">Numerical methods</a></li>
+            <li class="divider"></li>
+            <li><a href="theory_GR.php">General relativity</a></li>
+            <li><a href="theory_background.php">M1: Background cosmology</a></li>
+            <li><a href="theory_thermodynamics.php">M2: Recombination history</a></li>
+            <li><a href="theory_perturbations.php">M3: Perturbations</a></li>
+            <li><a href="theory_observables.php">M4: Observables</a></li>
+            <li><a href="theory_nonlinear.php">Non-linear structure</a></li>
           </ul>
         </li>
 

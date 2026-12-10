@@ -10,6 +10,8 @@
 <a href="#obs">1. From perturbations to statistical observables</a><br>
 <a href="#cmbex" class="toc-sub">1.1 What do CMB experiments measure?</a><br>
 <a href="#cmbpow" class="toc-sub">1.2 The CMB power-spectrum</a><br>
+<a href="#spharm" class="toc-sub2">1.2.1 Spherical harmonics</a><br>
+<a href="#cells" class="toc-sub2">1.2.2 From perturbations to the angular power-spectrum</a><br>
 <a href="#los" class="toc-sub">1.3 Line of sight integration</a><br>
 <a href="#mpow" class="toc-sub">1.4 The matter power-spectrum</a><br>
 <a href="#polgrav" class="toc-sub">1.5 Polarisation and gravitational waves</a><br>
@@ -92,6 +94,38 @@ Slides: (<a href="pdfs/cmb_math_2027.pdf" style="display: inline">PDF</a>)
 <br>
 Figure 1: The CMB angular power-spectrum as measured by Planck (2018), together with the $\Lambda$CDM prediction for the fiducial cosmology.
 </p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="spharm">Spherical harmonics</h3>
+</header>
+<hr/>
+
+<p>
+<a href="https://en.wikipedia.org/wiki/Spherical_harmonics" style="display: inline">Spherical harmonics</a> $Y_{\ell m}$ (the indices here are just indices - it's not a tensor and it does not matter if they are up or down) are orthogonal basis functions for functions defined on a sphere. They are eigenfunctions of the square of the angular momentum operator $\hat{L} = {\bf x}\times \nabla$ (i.e. $\hat{L}^2 Y_{\ell m} = \ell(\ell+1)Y_{\ell m}$) and pop up when trying to solve Laplace equation in spherical coordinates using separation of variables. These properties makes them the natural choice when we are going to expand the CMB temperature field. Let's review some properties (this depends on the particular convention one uses - there are different ways to define $Y$'s that lead to slightly different formulas):
+</p>
+
+<p>
+An explicit expression for $Y_{\ell m}$ (which we will not need very much):
+$$Y_{\ell m}(\theta,\phi) = (-1)^m\sqrt{\frac{(2\ell+1)(\ell-m)!}{4\pi(\ell+m)!}}P_{\ell m}(\cos(\theta))e^{im\varphi}$$
+The orthogonality conditions:
+$$\int d\Omega_{\hat{p}} Y_{\ell m} Y^*_{\ell' m'} = \delta_{\ell\ell'}\delta_{mm'}$$
+The expansion of Legendre polynomials in spherical harmonics:
+$$\mathcal{P}_\ell(\hat{a}\cdot \hat{b}) = \frac{4\pi}{2\ell+1}\sum_{m=-\ell}^\ell Y_{\ell m}(\hat{a}) Y^*_{\ell m}(\hat{b})$$
+where $P_{\ell m}$ are <a href="https://en.wikipedia.org/wiki/Associated_Legendre_polynomials" style="display: inline">associated Legendre polynomials</a>. When $m=0$ we have $P_{\ell m} = \mathcal{P}_{\ell}$ the usual Legendre polynomials (the ones we used when expanding the temperature perturbations in the Boltzmann equation in multipoles).
+</p>
+
+<p>
+Another useful relation that we will need (which follows from the above is)
+$$\int d\Omega_{\hat{p}} \mathcal{P}_\ell(\hat{k}\cdot\hat{p}) Y_{\ell'm}^*(\hat{p}) = \delta_{\ell\ell'} \frac{4\pi}{2\ell+1} Y_{\ell m}^*(\hat{k}) $$
+A word on notation: we will sometimes write $Y_{\ell m}(\theta,\phi)$ and sometimes $Y_{\ell m}(\hat{n})$ where $\hat{n}$ is some direction (unit vector). These are equivalent and with the latter we simply mean the first where the angles $(\theta,\phi)$ are those associated with $\hat{n}$ (i.e. the angles we get when $\hat{n}$ is written in spherical coordinates).
+</p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="cells">From perturbations to the angular power-spectrum</h3>
+</header>
+<hr/>
 
 <p>
 The expansion of $\Theta(\vec{x},\hat{p},t)$ above implies that

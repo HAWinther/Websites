@@ -103,14 +103,14 @@ The theory needed in this course is covered in <a href="https://www.google.com/s
 <p>
 [Milestone III] Initial conditions and the theory of inflation - <i>A New Hope for Isotropy</i>:
 <ul>
-  <li><a href="theory_initial.php#init">1 Initial conditions</a></li>
-  <li><a href="theory_initial.php#inflation">1.1 Inflation</a></li>
-  <li><a href="theory_initial.php#basics">1.2 Why do we need inflation and how does it work?</a></li>
-  <li><a href="theory_initial.php#pred">1.3 Predictions of inflation: primordial power-spectrum</a></li>
-  <li><a href="theory_initial.php#curv">1.4 Connecting inflation to initial conditions: Conserved curvature perturbation</a></li>
-  <li><a href="theory_initial.php#adiabatic">2 Adiabatic initial conditions</a></li>
-  <li><a href="theory_initial.php#trunc">3 Truncating the Boltzmann hierarchy</a></li>
-  <li><a href="theory_initial.php#summary">4 Summary</a></li>
+  <li><a href="theory_perturbations.php#init">1 Initial conditions</a></li>
+  <li><a href="theory_perturbations.php#inflation">1.1 Inflation</a></li>
+  <li><a href="theory_perturbations.php#basics">1.2 Why do we need inflation and how does it work?</a></li>
+  <li><a href="theory_perturbations.php#pred">1.3 Predictions of inflation: primordial power-spectrum</a></li>
+  <li><a href="theory_perturbations.php#curv">1.4 Connecting inflation to initial conditions: Conserved curvature perturbation</a></li>
+  <li><a href="theory_perturbations.php#adiabatic">2 Adiabatic initial conditions</a></li>
+  <li><a href="theory_perturbations.php#trunc">3 Truncating the Boltzmann hierarchy</a></li>
+  <li><a href="theory_perturbations.php#icsummary">4 Summary</a></li>
 </ul>
 </p>
 

@@ -341,7 +341,7 @@ You should know the physical arguments for what scattering processes including b
 <h3>Lectures:</h3>
 <ul>
 <li>[Lecture 15] <a href="theory_perturbations.php#eeq" style="display: inline">The perturbed Einstein equations</a>. Also covered in Dodelson Chapter 5.1.</li> 
-<li>[Lecture 16] <a href="theory_initial.php" style="display: inline">Inflation and initial conditions</a>. Also covered in Dodelson Chapter 6.</li>
+<li>[Lecture 16] <a href="theory_perturbations.php#init" style="display: inline">Inflation and initial conditions</a>. Also covered in Dodelson Chapter 6.</li>
 </ul>
 </p>
 <p>
