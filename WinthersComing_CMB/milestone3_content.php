@@ -34,7 +34,7 @@ $\delta_{\rm CDM}(x,k)$, $\delta_b(x,k)$, $v_{\rm CDM}(x,k)$, $v_b(x,k)$, $\Thet
 </p>
 
 <p style="border: 5px solid #FF0000;">
-The deliverables are the following. There is 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report:
+The deliverables are the following. There are 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report:
 <ul style="border: 5px solid #FF0000;">
   <li>The source code used for the evaluation. This should be possible for us to easily compile and run. A common way students have chosen to do this in previous years is to make a GitHub account, upload your code there and just provide the link. This is no requirement, you can just as easily include this together with your report in Devilry.</li>
   <li>A copy of your paper. This should have a section about this milestone which should contain: introduction (what we do and why this is relevant for the project), a short theory section with all relevant equations, tests showing the code gives expected results, the actual plots/results asked for and any other things you deem relevant and finally a proper description and discussion of the results tying it together with the physics.</li>
@@ -112,7 +112,7 @@ should be pointed out. First, at early times the optical depth,
 $\tau$, is very large. The ODE we solve for the perturbations 
 becomes numerically unstable in this regime and we must deal with this. 
 Large $\tau$ means that electrons at a given place only
-observe temperature fluctions that are very nearby. This, in turn,
+observe temperature fluctuations that are very nearby. This, in turn,
 implies that it will only see very smooth fluctuations, since the full
 system is in thermodynamic equilibrium, and all gradients are
 efficiently washed out. The only relevant quantities in this regime
@@ -185,7 +185,7 @@ $$
 \begin{align}
 \mathcal{N}^\prime_0 &= -\frac{ck}{\mathcal{H}} \mathcal{N}_1 - \Phi^\prime, \\
 \mathcal{N}^\prime_1 &=  \frac{ck}{3\mathcal{H}}\left[\mathcal{N}_0 - 2\mathcal{N}_2 + \Psi\right] \\
-\mathcal{N}^\prime_\ell &= \frac{ck}{(2\ell+1)\mathcal{H}}\left[\ell\mathcal{N}_{\ell-1} - (\ell+1)\mathcal{N}_{\ell+1},\right]\quad\quad 2 \le \ell \lt
+\mathcal{N}^\prime_\ell &= \frac{ck}{(2\ell+1)\mathcal{H}}\left[\ell\mathcal{N}_{\ell-1} - (\ell+1)\mathcal{N}_{\ell+1}\right],\quad\quad 2 \le \ell \lt
 \ell_{\textrm{max},\nu} \\
 \mathcal{N}_{\ell}^\prime &= \frac{ck}{\mathcal{H}}\left[\mathcal{N}_{\ell-1}-\frac{\ell+1}{k\eta(x)}\mathcal{N}_{\ell}\right],
 \quad\quad \ell = \ell_{\textrm{max},\nu}\\
@@ -215,7 +215,7 @@ a^{-2}\Theta_0 + 4\Omega_{\nu 0}a^{-2}\mathcal{N}_0\right] \\
 \end{align}
 }
 $$
-In the equations above $\Pi = \Theta_2 + \Theta_0^P + \Theta_2^P$ and $R = \frac{4\Omega_{\gamma 0}}{3\Omega_{b 0} a}$ (note that our $R$ is $1/R$ in Dodelson). Note that only one of the potentials are dynamical - $\Psi$ follows from $\Phi$ so you don't have to solve this. If you are a master student you don't have to implement neutrinos and polarization. In that case just ignore the neutrino and polarization equations and put $\mathcal{N}_\ell = 0$ and $\Theta^P_\ell = 0$ in all the other equations above.
+In the equations above $\Pi = \Theta_2 + \Theta_0^P + \Theta_2^P$ and $R = \frac{4\Omega_{\gamma 0}}{3\Omega_{b 0} a}$ (note that our $R$ is $1/R$ in Dodelson). Note that only one of the potentials is dynamical - $\Psi$ follows from $\Phi$ so you don't have to solve this. If you are a master student you don't have to implement neutrinos and polarization. In that case just ignore the neutrino and polarization equations and put $\mathcal{N}_\ell = 0$ and $\Theta^P_\ell = 0$ in all the other equations above.
 </p>
 
 <p>
@@ -315,7 +315,7 @@ Implement a class/module (<a href="https://github.com/HAWinther/AST5220-Cosmolog
 </p>
 
 <p>
-The vector of the perturbations that we integral will have between $10$ and $30$ or so elements depending on how many multipoles we include (and this vector will be different in the two regimes). This means it's very important to keep track over which index in the vector corresponds to which quantity. For example if we don't have polarization or neutrinos then one possible way to do this is to place (for the full system): $\delta_{\rm CDM}$ is $[0]$, $v_{\rm CDM}$ is $[1]$, $\delta_b$ is $[2]$, $v_b$ is $[3]$, $\Phi$, is $[4]$ and $\Theta_\ell$ is $[5+\ell]$ for $\ell = 0,1,\ldots,\ell_{\rm max}$ for a total of $6+\ell_{\rm max}$ components. And in the tight coupling regime we just have $7$. You can choose to do this "by hand", however it's easy to make a mistake. A much better way, less prone to making index mistakes (plus it would make it much easier to add new components if you needed to do that), is to precompute indices for the different components (in both regimes) and have variables that tells us what is the index of each component. Thus to access $\Phi$ we write something like $y[$index_Phi$]$. In the code template I have added such a system with examples for how to use it, but do what you think is best (and understands!).
+The vector of the perturbations that we integrate will have between $10$ and $30$ or so elements depending on how many multipoles we include (and this vector will be different in the two regimes). This means it's very important to keep track over which index in the vector corresponds to which quantity. For example if we don't have polarization or neutrinos then one possible way to do this is to place (for the full system): $\delta_{\rm CDM}$ is $[0]$, $v_{\rm CDM}$ is $[1]$, $\delta_b$ is $[2]$, $v_b$ is $[3]$, $\Phi$, is $[4]$ and $\Theta_\ell$ is $[5+\ell]$ for $\ell = 0,1,\ldots,\ell_{\rm max}$ for a total of $6+\ell_{\rm max}$ components. And in the tight coupling regime we just have $7$. You can choose to do this "by hand", however it's easy to make a mistake. A much better way, less prone to making index mistakes (plus it would make it much easier to add new components if you needed to do that), is to precompute indices for the different components (in both regimes) and have variables that tells us what is the index of each component. Thus to access $\Phi$ we write something like $y[$index_Phi$]$. In the code template I have added such a system with examples for how to use it, but do what you think is best (and understand!).
 </p>
 
 <hr/>
@@ -325,7 +325,7 @@ The vector of the perturbations that we integral will have between $10$ and $30$
 <hr/>
 
 <p>
-The most useful thing for you is probably going to be comparing to plots shown below, but we can also do some more quantitative checks by comparing to analytical solutions. We don't have exact analytical solutions to the full equation set - it's way to complicated for that - however we can derive some analytical approximation for some of the quantities in certain regimes that we can use to check that we are computing things correctly. Here are just some simple examples:
+The most useful thing for you is probably going to be comparing to plots shown below, but we can also do some more quantitative checks by comparing to analytical solutions. We don't have exact analytical solutions to the full equation set - it's way too complicated for that - however we can derive some analytical approximation for some of the quantities in certain regimes that we can use to check that we are computing things correctly. Here are just some simple examples:
 </p>
 
 <p>
@@ -333,11 +333,11 @@ We can check that the temperature multipoles are integrated correctly by compari
 </p>
 
 <p>
-We can check that the gravitational potential is solved correctly by comparing this to analytical expections (see Dodelson or Baumann for expressions). For example one simple and concrete test: if we make a run with just matter and radiation then on super-horizon scales (e.g. $k \lesssim 0.001/$Mpc) the gravitational potential in the radiation dominated regime is related to the gravitational potential in the matter dominated regime via $\Phi_{\rm matter-era} = \frac{9}{10}\Phi_{\rm radiation-era}$. We also have $\Phi \approx \Phi_{\rm ini} \frac{\sin(y) -y \cos(y)}{y^3/3}$ with $y = k\eta/\sqrt{3}$ for small scale modes that enter the horizon in the radiation era ($k\gtrsim 0.1/Mpc$) and we expect $\Phi \approx $ constant in the matter era.
+We can check that the gravitational potential is solved correctly by comparing this to analytical expectations (see Dodelson or Baumann for expressions). For example one simple and concrete test: if we make a run with just matter and radiation then on super-horizon scales (e.g. $k \lesssim 0.001/$Mpc) the gravitational potential in the radiation dominated regime is related to the gravitational potential in the matter dominated regime via $\Phi_{\rm matter-era} = \frac{9}{10}\Phi_{\rm radiation-era}$. We also have $\Phi \approx \Phi_{\rm ini} \frac{\sin(y) -y \cos(y)}{y^3/3}$ with $y = k\eta/\sqrt{3}$ for small scale modes that enter the horizon in the radiation era ($k\gtrsim 0.1/Mpc$) and we expect $\Phi \approx $ constant in the matter era.
 </p>
 
 <p>
-We can check that the dark matter perturbations are integrated correctly by comparing to analytical approximations (the Meszaros equation, see Dodelson or Baumann for equations). For example on subhorizon scales $k\gg \mathcal{H}$ we should have $\delta \propto a = e^x$ in the matter era and $\delta\propto \log(a)$ (so basically frozen) in the radiation era. Another useful analytical approximation is that the growth rate of matter perturbations satisfy $f \equiv \frac{1}{\delta}\frac{d\delta}{dx} \approx \Omega_M(x)^{0.55}$ in the matter era.
+We can check that the dark matter perturbations are integrated correctly by comparing to analytical approximations (the Meszaros equation, see Dodelson or Baumann for equations). For example on subhorizon scales $ck\gg \mathcal{H}$ we should have $\delta \propto a = e^x$ in the matter era and $\delta\propto \log(a)$ (so basically frozen) in the radiation era. Another useful analytical approximation is that the growth rate of matter perturbations satisfy $f \equiv \frac{1}{\delta}\frac{d\delta}{dx} \approx \Omega_M(x)^{0.55}$ in the matter era.
 </p>
 
 <p align="center">
@@ -363,7 +363,7 @@ Figure 1: Here are some plots to compare your results to. We show the evolution 
 <p>
 Tight coupling should be used when all the following conditions holds: 1)  $\left|\frac{d\tau}{dx}\right| &gt; 10$, 2) $\left|\frac{d\tau}{dx}\right| &gt; 10\cdot \frac{ck}{\mathcal{H}}$ and 3) we are not past the onset of recombination which we here just take to be $x=-8.3$ ($z=4000$).
 
-You should make a routine that, for a given $k$, starts at the initial time and then searches for when tight coupling ends. This would be the time when $\left|\frac{d\tau}{dx}\right| = 10 \cdot \text{min}(1, \frac{ck}{\mathcal{H}})$ and if the time you find has $x &gt; -8.3$ then set the end time of tight coupling to be $-8.3$. Note that it will only be for the very smallest scales modes ($k \gtrsim 0.3 /$ Mpc or so) that you will find that tight coupling ends earlier than this so if we use $k_{\rm max} \lesssim 0.3/$Mpc for the perturbations then this function will always return the minimal time $x=-8.3$.
+You should make a routine that, for a given $k$, starts at the initial time and then searches for when tight coupling ends. This would be the time when $\left|\frac{d\tau}{dx}\right| = 10 \cdot \text{max}(1, \frac{ck}{\mathcal{H}})$ and if the time you find has $x &gt; -8.3$ then set the end time of tight coupling to be $-8.3$. Note that it will only be for the very smallest-scale modes ($k \gtrsim 0.3 /$ Mpc or so) that you will find that tight coupling ends earlier than this so if we use $k_{\rm max} \lesssim 0.3/$Mpc for the perturbations then this function will always return the minimal time $x=-8.3$.
 </p>
 
 <hr/>
@@ -382,13 +382,14 @@ Taking the derivative of this expression, using $R^\prime = - R$, gives us
 $$[3\Theta_1 + v_b]^{\prime\prime} = -\frac{ck}{\mathcal{H}}\frac{\mathcal{H}^\prime}{\mathcal{H}}( \Theta_0 - 2\Theta_2) + \frac{ck}{\mathcal{H}}( \Theta_0 - 2\Theta_2)^\prime + (\tau^{\prime\prime}(1+R) - R\tau^\prime)\left[3\Theta_1 + v_b\right] + (\tau^\prime(1+R) - 1)\left[3\Theta_1 + v_b\right]^\prime + 3\Theta_1^\prime$$
 where we have used $-v_b^\prime  = -[3\Theta_1 + v_b]^\prime + 3\Theta_1^\prime$ to get rid of the $-v_b^\prime$ term. Substituting in the equation for $\Theta_1^\prime$ in this last term we arrive at
 $$[3\Theta_1 + v_b]^{\prime\prime} = (\tau^{\prime\prime}(1+R) + (1-R)\tau^\prime)\left[3\Theta_1 + v_b\right] + (\tau^\prime(1+R) - 1)\left[3\Theta_1 + v_b\right]^\prime + \frac{ck}{\mathcal{H}}\left( \Theta_0 - 2\Theta_2 + \Psi + \Theta_0' - 2\Theta_2' - \frac{\mathcal{H}^\prime}{\mathcal{H}}(\Theta_0 - 2\Theta_2)\right)$$
-Now comes the approximation. In the tight coupling regime one can show that to a good approximation $(3\Theta_1 + v_b) \propto \frac{1}{\tau'} \propto \eta$ since $\tau' \propto \frac{1}{a}$ and $\eta \propto a$ in a radiation dominated Universe. This means that $\frac{d^2}{d\eta^2}(3\Theta_1 + v_b) \approx 0$ or in terms of $x$
+Now comes the approximation. Note that the first derivative $[3\Theta_1 + v_b]^\prime$ appears in the equation above multiplied by the large factor $\tau^\prime(1+R)$, while the second derivative only has a coefficient $1$. We therefore only need a rough estimate of $[3\Theta_1 + v_b]^{\prime\prime}$: an error of order $[3\Theta_1 + v_b]^\prime$ in it only changes the result for $[3\Theta_1 + v_b]^\prime$ by a relative amount of order $1/|\tau^\prime(1+R)|$. A convenient choice (the one used by Callin) is to take $\frac{d^2}{d\eta^2}(3\Theta_1 + v_b) \approx 0$, or in terms of $x$
 $$[3\Theta_1 + v_b]^{\prime\prime} \approx -\frac{\mathcal{H}^\prime}{\mathcal{H}}[3\Theta_1 + v_b]^{\prime}$$
+This is not exact. To leading order in $1/\tau^\prime$ equation (A) gives $\tau^\prime(1+R)(3\Theta_1 + v_b) \approx v_b - \frac{ck}{\mathcal{H}}(\Theta_0 - 2\Theta_2)$, and in the radiation era $\frac{ck}{\mathcal{H}}\propto a$, $v_b \propto a$ and $\tau^\prime \propto 1/a$, so $3\Theta_1 + v_b \propto a^2 \propto \eta^2$ (on super-horizon scales the leading terms cancel and the power is even higher). For $3\Theta_1 + v_b\propto a^n$ we have $[3\Theta_1 + v_b]^{\prime\prime} = n[3\Theta_1 + v_b]^\prime$ while the approximation above gives $[3\Theta_1 + v_b]^\prime$ (as $\mathcal{H}^\prime/\mathcal{H} = -1$ in the radiation era). By the argument above the resulting relative error in $q$ is of order $(n-1)/|\tau^\prime(1+R)|$, which is $\lesssim 10^{-3}$ for modes where tight coupling ends at $x = -8.3$ (where $|\tau^\prime|\sim 500-700$) and below $\mathcal{H}/(10ck)$ for the smallest scales. Since $q$ is itself a small term (of order $1/\tau^\prime$ compared to the other terms in the equations for $\Theta_1^\prime$ and $v_b^\prime$) this is more than accurate enough.
 Using this approximation in the expression above and solving for $q\equiv \left[3\Theta_1 + v_b\right]^\prime \to \Theta_1' = \frac{q-v_b'}{3}$ we arrive at
 $$q = \frac{-(\tau^{\prime\prime}(1+R) + (1-R)\tau^\prime)\left[3\Theta_1 + v_b\right] - \frac{ck}{\mathcal{H}}\left(\Psi + \Theta_0' - 2\Theta_2' + (1- \frac{\mathcal{H}^\prime}{\mathcal{H}})(\Theta_0 - 2\Theta_2)\right)}{\tau^\prime(1+R) + \frac{\mathcal{H}^\prime}{\mathcal{H}} - 1}$$
-Further we can show that $\Theta_2^\prime \sim 3\Theta_2 \ll \Theta_0$ so this term can be ignored. Finally using (A) to solve for $\tau^\prime(1+R)\left[3\Theta_1 + v_b\right]$ we get
-$$\tau^\prime(1+R)\left[3\Theta_1 + v_b\right] = \frac{q - \frac{ck}{\mathcal{H}}( \Theta_0 - 2\Theta_2) + v_b}{1+R}$$
-which can be substitute into the equation for $v_b^\prime$ to give us
+Further we can show that $\Theta_2^\prime \sim 3\Theta_2 \ll \Theta_0$ so this term can be ignored. Finally using (A) to solve for $\tau^\prime\left[3\Theta_1 + v_b\right]$ we get
+$$\tau^\prime\left[3\Theta_1 + v_b\right] = \frac{q - \frac{ck}{\mathcal{H}}( \Theta_0 - 2\Theta_2) + v_b}{1+R}$$
+which can be substituted into the equation for $v_b^\prime$ to give us
 $$v_b^\prime = \frac{1}{1+R} \left[-v_b - \frac{ck}{\mathcal{H}}\Psi + R(q + \frac{ck}{\mathcal{H}}(-\Theta_0 + 2\Theta_2) - \frac{ck}{\mathcal{H}}\Psi)\right]$$
 </p>
 
@@ -416,7 +417,7 @@ for(int i = 0; i &lt; n_k_values; i++){
 </div>
 
 <p>
-Thats it. But... you will have to be very careful with what you do inside that loop or things can go very wrong. You have to make sure that the multiple threads you start don't write to the same place in memory - if that happens things will go wrong. If you want to try this now is the time to go and read an introduction to OpenMP so that you understand what is going on. And for debugging (does not work on a Mac) you can add the compiler flag -fsanitize=thread and it will check for errors. In any case: if you want to try this then only do this when you have made it work. That way you have something to compare to and you won't waste time you don't have.
+That's it. But... you will have to be very careful with what you do inside that loop or things can go very wrong. You have to make sure that the multiple threads you start don't write to the same place in memory - if that happens things will go wrong. If you want to try this now is the time to go and read an introduction to OpenMP so that you understand what is going on. And for debugging (does not work on a Mac) you can add the compiler flag -fsanitize=thread and it will check for errors. In any case: if you want to try this then only do this when you have made it work. That way you have something to compare to and you won't waste time you don't have.
 </p>
 
 <script id="script">

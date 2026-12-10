@@ -47,14 +47,14 @@ For us it's easy to explain why we need (something like) inflation because we ne
 
 <h3 class="entry-title" id="">Horizon problem</h3>
 <p>
-Measurements of the cosmic microwave radiation have revealed that the temperature is the same in <i>any</i> direction to high precision. Light coming from the "north pole" (any direction) of our Universe wasn't in causal contact with light coming from the "south pole" (the opposite direction) at the time of recombination so how is this possible? The main mechanism we know for making the temperature of two different things equal is by having these things in contact for a longer period of time so that they can obtain thermal equilibrium. We can compute how far a sound wave in the radiation field starting from the big-bang have traveled until recombination. This is called the <a href="https://en.wikipedia.org/wiki/Baryon_acoustic_oscillations#Cosmic_sound" style="display: inline"><i>sound-horizon</i></a>:
-$$r_s = \int_0^{\eta_{\rm rec}} c_sd\eta$$
-where $c_s$ is the sound speed which in the absence of baryons is just $\frac{c}{\sqrt{3}}$. <a href="https://en.wikipedia.org/wiki/Horizon_problem#Horizon_problem" style="display: inline">If we compare</a> this to the angular diameter distance at the last scattering surface $d_A = (\eta_0 - \eta_{\rm rec})a_{\rm rec} \sim 14$ Mpc we find that only photons coming from direction separated by $\sim 2$ degrees on the sky could have been in thermal contact. Thus the full CMB contains $\sim$ 10000 independent patches for which there are no reason for why they should have the same temperature to one part in ten thousand (the full sky is $4\pi$ which is $4\pi(360/2\pi)^2 \sim 42000$ square degrees). This, the so-called <a href="https://en.wikipedia.org/wiki/Horizon_problem" style="display: inline">horizon problem</a>, represents a serious problem in need of an explanation. And inflation provides such an explanation. The regions we today observe at different directions was indeed in causal contact in the very early Universe and could thermalize before a very rapid expansion kicked in and separated these regions.
+Measurements of the cosmic microwave radiation have revealed that the temperature is the same in <i>any</i> direction to high precision. Light coming from the "north pole" (any direction) of our Universe wasn't in causal contact with light coming from the "south pole" (the opposite direction) at the time of recombination so how is this possible? The main mechanism we know for making the temperature of two different things equal is by having these things in contact for a longer period of time so that they can obtain thermal equilibrium. We can compute how far light starting from the big-bang has traveled until recombination. This is the comoving particle horizon, which is just the conformal time
+$$\eta_{\rm rec} = \int_0^{t_{\rm rec}} \frac{c\,dt}{a} \approx 280\,{\rm Mpc}$$
+(a sound wave in the radiation field travels a bit less: the <a href="https://en.wikipedia.org/wiki/Baryon_acoustic_oscillations#Cosmic_sound" style="display: inline"><i>sound-horizon</i></a> $r_s = \int_0^{\eta_{\rm rec}} \frac{c_s}{c}d\eta$, where the sound speed $c_s$ in the absence of baryons is just $\frac{c}{\sqrt{3}}$). <a href="https://en.wikipedia.org/wiki/Horizon_problem#Horizon_problem" style="display: inline">If we compare</a> the physical size of this region, $a_{\rm rec}\eta_{\rm rec}$, to the angular diameter distance at the last scattering surface $d_A = (\eta_0 - \eta_{\rm rec})a_{\rm rec} \sim 13$ Mpc we find that only photons coming from direction separated by $\sim 2$ degrees on the sky could have been in thermal contact. Thus the full CMB contains $\sim$ 10000 independent patches for which there are no reason for why they should have the same temperature to one part in a hundred thousand (the full sky is $4\pi$ which is $4\pi(360/2\pi)^2 \sim 42000$ square degrees). This, the so-called <a href="https://en.wikipedia.org/wiki/Horizon_problem" style="display: inline">horizon problem</a>, represents a serious problem in need of an explanation. And inflation provides such an explanation. The regions we today observe at different directions was indeed in causal contact in the very early Universe and could thermalize before a very rapid expansion kicked in and separated these regions.
 </p>
 
 <h3 class="entry-title" id="">Flatness problem</h3>
 <p>
-There are also some additional problems inflation solves like the <a href="https://en.wikipedia.org/wiki/Flatness_problem" style="display: inline">flatness problem</a>. If the Universe turns out to not be perfectly flat then for the Universe to close to flat as we observe it today it had to be extremely close (see problem set) to flat in the early Universe. With the exponential expansion in inflation the curvature evolves as $\Omega_k(a) \propto e^{-2Ht}$ providing a natural explanation for why the Universe is flat no matter what $\Omega_k$ was at the start of inflation. 
+There are also some additional problems inflation solves like the <a href="https://en.wikipedia.org/wiki/Flatness_problem" style="display: inline">flatness problem</a>. If the Universe turns out to not be perfectly flat then for the Universe to be close to flat as we observe it today it had to be extremely close (see problem set) to flat in the early Universe. With the exponential expansion in inflation the curvature evolves as $\Omega_k(a) \propto e^{-2Ht}$ providing a natural explanation for why the Universe is flat no matter what $\Omega_k$ was at the start of inflation. 
 </p>
 
 <h3 class="entry-title" id="">Exotic relic problem</h3>
@@ -70,9 +70,9 @@ Figure 1: Inflationary  solution  to  the  horizon  problem.   The  comoving  Hu
 
 <h3 class="entry-title" id="">How do we get an inflation period?</h3>
 <p>
-As we know from dark energy to have exponential expansion $a = e^{Ht}$ the equation of state $w$ should be close to $-1$. We could do this with a cosmological constant, however then inflation would never end! A simple way of generating this is to add a scalar field (in the standard mode the Higgs is an example of a scalar field) $\phi$ with some self-interaction potential $V$. The equation of state of such a model is given by
+As we know from dark energy to have exponential expansion $a = e^{Ht}$ the equation of state $w$ should be close to $-1$. We could do this with a cosmological constant, however then inflation would never end! A simple way of generating this is to add a scalar field (in the standard model the Higgs is an example of a scalar field) $\phi$ with some self-interaction potential $V$. The equation of state of such a model is given by
 $$w = \frac{\frac{1}{2}\dot{\phi}^2 - V}{\frac{1}{2}\dot{\phi}^2 + V}$$
-so if the kinetic energy of the scalar field is much less than the potential energy (called <a href="https://en.wikipedia.org/wiki/Inflation_(cosmology)#Slow-roll_inflation" style="display: inline">slow-roll</a> - the field slowly rolls down its potential) we have $w\simeq -1$. Once the field reaches the bottom of the potential we have $V \approx 0 \to w \approx 1$ and inflation stops. At the bottom it will oscillate and the energy in the scalar field is converted into standard model particles in a process (that we don't know the details off, but know of several physical mechanisms to achieve this) called <a href="https://arxiv.org/abs/1907.04402" style="display: inline"><i>reheating</i></a>. After this (presumably complicated and highly out of equilibrium process) we have the normal Big Bang picture we discussed when going through the thermal history of the Universe. I should also mention that the scenario discussed here is only one possible way of realizing an inflationary epoch and that there are other proposals out there. There are also other scenarios that have been proposed to solve the problems we have talked about here, but that is beyond the scope of this course.
+so if the kinetic energy of the scalar field is much less than the potential energy (called <a href="https://en.wikipedia.org/wiki/Inflation_(cosmology)#Slow-roll_inflation" style="display: inline">slow-roll</a> - the field slowly rolls down its potential) we have $w\simeq -1$. Inflation stops when the potential becomes too steep for slow-roll, i.e. when the kinetic energy becomes comparable to the potential energy and $w$ rises above $-1/3$ (so that $\ddot{a} &lt; 0$). The field then reaches the bottom of the potential where it will oscillate (for a quadratic minimum it behaves, averaged over the oscillations, like pressureless matter with $\left&lt;w\right&gt; \approx 0$) and the energy in the scalar field is converted into standard model particles in a process (that we don't know the details off, but know of several physical mechanisms to achieve this) called <a href="https://arxiv.org/abs/1907.04402" style="display: inline"><i>reheating</i></a>. After this (presumably complicated and highly out of equilibrium process) we have the normal Big Bang picture we discussed when going through the thermal history of the Universe. I should also mention that the scenario discussed here is only one possible way of realizing an inflationary epoch and that there are other proposals out there. There are also other scenarios that have been proposed to solve the problems we have talked about here, but that is beyond the scope of this course.
 
 Our presentation here has been very brief and schematic and we will not get into much more detail about this. What is important for us is to know the basic problems with the standard Big Bang model and the predictions for the initial conditions models like inflation introduce that are relevant for our goal of computing the predictions for the CMB. I refer you to Baumann for more technical details regarding inflation if you want to learn more.
 </p>
@@ -111,7 +111,7 @@ One particular important combination of metric perturbations is the so-called cu
 $$\mathcal{R} = \Phi + \frac{\mathcal{H}^2(\frac{d\Phi}{d\log a} - \Psi)}{4\pi G a^2 (\overline{\rho} + \overline{P})}$$
 Why is this so important? First of all it's a gauge invariant quantity, secondly it has the property that
 $$\frac{d\mathcal{R}}{dt} \approx 0$$
-for any mode that is outside the horizon $k \ll \mathcal{H}$. This is what makes it possible to connect the initial conditions in the early Universe (but long after inflation) to what was generated in inflation. A lot of complicated physics happens (like reheating) between inflation and the time we start solving our equations, but we don't have to know this to know the initial conditions which is great. All the modes we observe today were inside the horizon in the very early Universe. Inflation set up these initial fluctuations and as inflation goes on the co-moving horizon decreases with time so a given mode will eventually leave the horizon and get frozen in there. Since $\mathcal{R}$ is conserved outside the horizon we can easily connect the predictions for the fluctuations put up by inflation to what we should put as the initial conditions for $\Phi$. The next step is how to relate fluctuations in the metric to density perturbations in the different matter components.
+for any mode that is outside the horizon $ck \ll \mathcal{H}$. This is what makes it possible to connect the initial conditions in the early Universe (but long after inflation) to what was generated in inflation. A lot of complicated physics happens (like reheating) between inflation and the time we start solving our equations, but we don't have to know this to know the initial conditions which is great. All the modes we observe today were inside the horizon in the very early Universe. Inflation set up these initial fluctuations and as inflation goes on the co-moving horizon decreases with time so a given mode will eventually leave the horizon and get frozen in there. Since $\mathcal{R}$ is conserved outside the horizon we can easily connect the predictions for the fluctuations put up by inflation to what we should put as the initial conditions for $\Phi$. The next step is how to relate fluctuations in the metric to density perturbations in the different matter components.
 </p>
 
 <hr/>
@@ -121,7 +121,7 @@ for any mode that is outside the horizon $k \ll \mathcal{H}$. This is what makes
 <hr/>
 
 <p>
-We now know how to set the initial conditions for the metric potential, but how do we relate that to the perturbations in the energy density of the different species? This is where we need some assumptions to proceed (that importantly can be tested with observations). Density fluctuations could be present initially or they can be generated from stresses in the matter which causally push matter around. The former assumption is that of <a href="https://en.wikipedia.org/wiki/Adiabatic_process" style="display: inline">adiabatic</a> initial conditions while the latter represents so-called isocurvature perturbations. For adiabatic perturbations the number density in every species is the same everywhere: 
+We now know how to set the initial conditions for the metric potential, but how do we relate that to the perturbations in the energy density of the different species? This is where we need some assumptions to proceed (that importantly can be tested with observations). Density fluctuations could be present initially or they can be generated from stresses in the matter which causally push matter around. The former assumption is that of <a href="https://en.wikipedia.org/wiki/Adiabatic_process" style="display: inline">adiabatic</a> initial conditions while the latter represents so-called isocurvature perturbations. For adiabatic perturbations the ratio of the number densities of the different species is the same everywhere: 
 $$\frac{n_i}{n_\gamma} = \frac{\overline{n}_i}{\overline{n}_\gamma}$$
 where $i$ is baryons, cold dark matter, neutrinos etc. Another way of phrasing this is to say that the energy density of all matter matter components is the same as in the background at some slightly different time that varies from place to place. 
 </p>
@@ -133,12 +133,12 @@ Figure 4: Adiabatic initial conditions can be thought of as starting with a homo
 <p>
 Since $\overline{\rho}_i(a) \propto 1/a^{3(1+w_i)}$ we have $\rho_i(x,a) = \overline{\rho}_i(a+\delta a(x)) \simeq \overline{\rho}_i(a)(1 - 3(1+w_i)\delta a(x)/a)$ so $\delta_i(x,a) = -3(1+w_i)\delta a(x) / a$ and adiabatic perturbations therefore have
 $$\frac{\delta_i}{1+w_i} = \frac{\delta_j}{1+w_j}$$
-for any two species $i,j$. In particular this implies that
-$$4\Theta_0 = 4\mathcal{N}_0 = \delta_b = \delta_{\rm CDM}$$
+for any two species $i,j$. In particular this implies (since $\delta_\gamma = 4\Theta_0$ and $\delta_\nu = 4\mathcal{N}_0$ have $w=1/3$ while baryons and CDM have $w=0$) that
+$$3\Theta_0 = 3\mathcal{N}_0 = \delta_b = \delta_{\rm CDM}$$
 Now that we have all this what remains is to relate this to $\Phi,\Psi$. We'll give a simplified treatment of this here. A proper analysis would do this systematically by expanding every term in a power-series of $\frac{ck}{\mathcal{H}} \simeq k \eta \ll 1$ and using the evolution equations to match order by order. Anyway, let's study the equations. First of all remember that initially all modes of interest today is outside the horizon so $\frac{ck}{\mathcal{H}} \ll 1$. Secondly the metric perturbations evolves very slowly outside the horizon so we roughly have $\Phi^\prime \approx 0$ and $\Psi^\prime \approx 0$. Looking at the Poisson equation we then see that
 $$2\Theta_0 = 2\mathcal{N}_0 \simeq -\Psi$$
-which together with $4\Theta_0 = 4\mathcal{N}_0 = \delta_b = \delta_{\rm CDM}$ gives us the initial condition for all the density perturbations. Then let's consider the other Einstein equation. Since the photons are tightly coupled to baryons (remember this drives $\Theta \to \Theta_0$ so the higher order multipoles are very small) so $\Theta_2 \ll \mathcal{N}_2$ which gives us
-$$\mathcal{N}_2 \simeq -\frac{(\Phi + \Psi)c^2k^2a^2}{12 f_\nu H_0^2}$$
+which together with $3\Theta_0 = 3\mathcal{N}_0 = \delta_b = \delta_{\rm CDM}$ gives us the initial condition for all the density perturbations. Then let's consider the other Einstein equation. Since the photons are tightly coupled to baryons (remember this drives $\Theta \to \Theta_0$ so the higher order multipoles are very small) so $\Theta_2 \ll \mathcal{N}_2$ which gives us
+$$\mathcal{N}_2 \simeq -\frac{(\Phi + \Psi)c^2k^2a^2}{12 \Omega_{\nu 0} H_0^2}$$
 where $f_\nu = \frac{\Omega_\nu}{\Omega_\gamma + \Omega_\nu}$. Next looking at the velocity equations. The $v_{\rm CDM}$ equation $v_{\rm CDM}^\prime = - v_{\rm CDM} - \frac{ck}{\mathcal{H}}\Psi$ can be written
 $$(v_{\rm CDM}a)^\prime = -\frac{cka}{\mathcal{H}}\Psi$$
 The right hand side is $\propto a^2$ since $\mathcal{H} \propto 1/a$ and $\Psi$ is constant. Integrating gives us
@@ -156,9 +156,9 @@ $$\mathcal{R} \simeq \Phi - \frac{1}{2}\Psi$$
 The relation between the two potentials is given by (see Exercise 2 in Chapter 6 of Dodelson)
 $$\Phi + \Psi \simeq -\frac{2f_\nu}{5}\Psi$$
 so $\mathcal{R} = 1$ gives us
-$$\Psi \simeq \frac{1}{\frac{3}{2} + \frac{2f_\nu}{5}}$$
+$$\Psi \simeq -\frac{1}{\frac{3}{2} + \frac{2f_\nu}{5}}$$
 $$\Phi \simeq -(1 + \frac{2f_\nu}{5})\Psi$$
-Note that if you don't include massless neutrinos then we simply have $\Phi = -\Psi = 1$. This completes the discussion regarding initial conditions. We skipped a lot of details here so see Chapter 6 in Dodelson for a more thorough treatment. The important thing to remember here is what assumptions you are can make when massaging the equations to extract the initial conditions we need 1) small derivatives outside the horizon 2) $k\eta \ll 1$ 3) tight coupling which implies tiny multipoles for photons compared to the monopole and dipole 4) in the radiation era $\mathcal{H} \propto 1/a = e^{-x}$.
+Note that if you don't include massless neutrinos then we simply have $\Phi = -\Psi = 2/3$. This completes the discussion regarding initial conditions. We skipped a lot of details here so see Chapter 6 in Dodelson for a more thorough treatment. The important thing to remember here is what assumptions you are can make when massaging the equations to extract the initial conditions we need 1) small derivatives outside the horizon 2) $k\eta \ll 1$ 3) tight coupling which implies tiny multipoles for photons compared to the monopole and dipole 4) in the radiation era $\mathcal{H} \propto 1/a = e^{-x}$.
 </p>
 
 <p>
@@ -183,7 +183,7 @@ $$j_{\ell+1}(x) = \frac{2\ell+1}{x}j_\ell(x) - j_{\ell-1}(x)$$
 so if we simply assume that $\Theta_\ell$ satisfy the relation above, i.e.
 $$\Theta_{\ell+1}(x) \approx \frac{2\ell+1}{k\eta}\Theta_\ell - \Theta_{\ell-1}$$
 and use this to rewrite the $\Theta_{\ell+1}$ term we get
-$$\Theta^\prime_\ell \approx \frac{ck}{\mathcal{H}}\Theta_{\ell-1}  - \frac{(\ell+1)}{\eta\mathcal{H}}\Theta_\ell + \tau^\prime \Theta_\ell$$
+$$\Theta^\prime_\ell \approx \frac{ck}{\mathcal{H}}\Theta_{\ell-1}  - \frac{c(\ell+1)}{\eta\mathcal{H}}\Theta_\ell + \tau^\prime \Theta_\ell$$
 This equation no longer depends on higher order multipoles than $\ell$ and can be used to truncate the hierarchy by using this for the largest multipole we include $\ell = \ell_{\rm max}$. This turns out to work really well and allows us to use a really low $\ell_{\rm max}\sim 6-8$ and still get an accurate solution for the three lowest multipoles (the only ones we need to compute the CMB power-spectrum using the line of sight integration technique we will go through in the next chapter). The same procedure as here also applies for the neutrino and polarization multipoles.
 </p>
 
@@ -204,7 +204,7 @@ This equation no longer depends on higher order multipoles than $\ell$ and can b
 The (adiabatic) initial conditions are given by:
 $$
 \begin{align}
-\Psi &= \frac{1}{\frac{3}{2} + \frac{2f_\nu}{5}}\\
+\Psi &= -\frac{1}{\frac{3}{2} + \frac{2f_\nu}{5}}\\
 \Phi &= -(1+\frac{2f_\nu}{5})\Psi \\
 \delta_{\rm CDM} &= \delta_b = -\frac{3}{2} \Psi \\
 v_{\rm CDM} &= v_b = -\frac{ck}{2\mathcal{H}} \Psi\\
@@ -230,9 +230,9 @@ where $f_{\nu} = \frac{\Omega_{\nu 0}}{\Omega_{\gamma 0} + \Omega_{\nu 0}}$. If 
 </p>
 <p>
 The Boltzmann hierarchy can be truncated by using a modified equation for the last multipole we include:
-$$\Theta^\prime_\ell = \frac{ck}{\mathcal{H}}\Theta_{\ell-1}  - \frac{(\ell+1)}{\eta\mathcal{H}}\Theta_\ell + \tau^\prime \Theta_\ell$$
-$$\Theta^\prime_{P\, \ell} = \frac{ck}{\mathcal{H}}\Theta^P_{\ell-1}  - \frac{(\ell+1)}{\eta\mathcal{H}}\Theta^P_\ell + \tau^\prime \Theta^P_\ell$$
-$$\mathcal{N}^\prime_\ell = \frac{ck}{\mathcal{H}}\mathcal{N}_{\ell-1}  - \frac{(\ell+1)}{\eta\mathcal{H}}\mathcal{N}_\ell$$ 
+$$\Theta^\prime_\ell = \frac{ck}{\mathcal{H}}\Theta_{\ell-1}  - \frac{c(\ell+1)}{\eta\mathcal{H}}\Theta_\ell + \tau^\prime \Theta_\ell$$
+$$\Theta^\prime_{P\, \ell} = \frac{ck}{\mathcal{H}}\Theta^P_{\ell-1}  - \frac{c(\ell+1)}{\eta\mathcal{H}}\Theta^P_\ell + \tau^\prime \Theta^P_\ell$$
+$$\mathcal{N}^\prime_\ell = \frac{ck}{\mathcal{H}}\mathcal{N}_{\ell-1}  - \frac{c(\ell+1)}{\eta\mathcal{H}}\mathcal{N}_\ell$$ 
 We only need to include $6-8$ multipoles for photons and polarization and $10-12$ for neutrinos (a bit more are needed as the higher multipoles don't have the additional $1/\tau'$ suppression as photons have in the early Universe) to get a reasonably accurate result.
 </p>
 

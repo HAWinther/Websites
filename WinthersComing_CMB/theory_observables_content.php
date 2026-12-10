@@ -102,14 +102,26 @@ $$a_{\ell m}(\vec{x},t) = \int\frac{d^3k}{(2\pi)^3}e^{i\vec{k}\cdot\vec{x}}\int 
 <p>
 Inflation predicts that the initial perturbations (like $\Theta$) are (very close to being) a Gaussian random field. Consequently the $a_{\ell m}$'s will also be a gaussian random field with mean $0$ and some variance $C_\ell$, i.e.
 $$\left&lt;a_{\ell m}a^*_{\ell' m'}\right&gt;= \delta_{\ell\ell'}\delta_{mm'}C_\ell$$
-where the brackets denotes an ensemble average (average over many different realizations of our Universes). And since it's Gaussian all the statistical information about $\Theta$ is contained in $C_\ell$ (in practice there will be some deviations from pure gaussianity depending on the model of inflation so higher order moments do potentially contain interesting information). For a fixed $\ell$, each $a_{\ell m}$ have the same variance and for each value of $\ell$ there are $2\ell+1$ possible values of $m$. Thus in an experiment after measuring the $a_{\ell m}$'s we can estimate the power-spectrum as
+where the brackets denotes an ensemble average (average over many different realizations of our Universes). And since it's Gaussian all the statistical information about $\Theta$ is contained in $C_\ell$ (in practice there will be some deviations from pure gaussianity depending on the model of inflation so higher order moments do potentially contain interesting information).
+</p>
+<p>
+<b>Why the two-point function is everything for a Gaussian field.</b> For zero-mean Gaussian variables $a_i$ with covariance $C_{ij} = \left<a_ia_j\right>$ the probability distribution is
+$$p(\vec{a}) = \frac{1}{\sqrt{(2\pi)^N\det C}}\exp\left(-\frac{1}{2}\vec{a}^TC^{-1}\vec{a}\right)$$
+which is completely fixed by the covariance. All odd moments vanish and all higher even moments are sums of products of two-point functions (Wick's theorem), e.g.
+$$\left<a_1a_2a_3a_4\right> = C_{12}C_{34} + C_{13}C_{24} + C_{14}C_{23}$$
+For the CMB the covariance of the $a_{\ell m}$'s is ${\rm diag}(C_\ell)$, so the set of $C_\ell$'s contains all the statistical information. Non-Gaussianity would show up as a non-zero three-point function (bispectrum); Planck finds $f_{\rm NL}^{\rm local} = -0.9\pm 5.1$, consistent with zero. In real space the same information is contained in the angular two-point correlation function, which using the addition theorem $\sum_m Y_{\ell m}(\hat{n})Y_{\ell m}^*(\hat{n}') = \frac{2\ell+1}{4\pi}P_\ell(\hat{n}\cdot\hat{n}')$ becomes
+$$C(\theta) \equiv \left<\Theta(\hat{n})\Theta(\hat{n}')\right> = \sum_\ell \frac{2\ell+1}{4\pi}C_\ell P_\ell(\cos\theta),\qquad \cos\theta = \hat{n}\cdot\hat{n}'$$
+In particular the variance of the map is $C(0) = \sum_\ell \frac{2\ell+1}{4\pi}C_\ell \approx \int \frac{\ell(\ell+1)C_\ell}{2\pi}d\log\ell$, so $\ell(\ell+1)C_\ell/2\pi$ is the contribution to the temperature variance per logarithmic interval in $\ell$. This is one reason why the CMB spectrum is plotted as $\mathcal{D}_\ell = \frac{\ell(\ell+1)}{2\pi}C_\ell T_{\rm CMB}^2$ (another reason is given in the discussion of the Sachs-Wolfe plateau below).
+</p>
+<p>
+ For a fixed $\ell$, each $a_{\ell m}$ have the same variance and for each value of $\ell$ there are $2\ell+1$ possible values of $m$. Thus in an experiment after measuring the $a_{\ell m}$'s we can estimate the power-spectrum as
 $$\hat{C}_\ell = \frac{1}{2\ell +1}\sum_{m=-\ell}^\ell |a_{\ell m}|^2$$
 There is an important difference with what we measure and what the theory says. The theory is formulated in terms on an ensemble average (average of many Universes) whereas we only have one Universe to measure in. This is where the ergodic assumption comes into play (see the section "Power-Spectrum" in the Appendix for more info) which tells us that as long as we have enough modes the mean of these will be the same as the ensemble average. This means that for large $\ell$'s we have enough statistical power to accurately estimate $C_\ell$, while for very low $\ell$ we will run into cosmic variance: we have very few $m$'s to estimate $C_\ell$ from so there is a fundamental uncertainty that is due to us only having one single Universe to measure this in that we cannot get around. The variance of this uncertainty is given by $\frac{\text{Var}(C_\ell)}{C_\ell^2} = \frac{2}{2\ell+1}$ (we have $C_\ell = \frac{1}{2\ell +1}\sum_m |a_{\ell m}|^2$ which follows a <a href="https://en.wikipedia.org/wiki/Chi-squared_distribution" style="display: inline">$\chi^2$ distribution</a>). This uncertainty is what is depicted by the green shaded region (and the large red error-bars) for low $\ell$ in Figure 1 and shows that our current measurements for temperature fluctuations is close to as good as we can get. 
 </p>
 
 <p>
 To derive an expression for $C_\ell$ we expand $\Theta$ in multipoles
-$$a_{\ell m}(\vec{x},t) = \sum_\ell (2\ell + 1)(-i)^\ell\int\frac{d^3k}{(2\pi)^3}e^{i\vec{k}\cdot\vec{x}}\int d\Omega_{\hat{p}} Y_{\ell m}^*(\hat{p})\mathcal{P}_\ell(\mu)\Theta_\ell(\vec{k},t)$$
+$$a_{\ell m}(\vec{x},t) = \sum_{\ell'} (2\ell' + 1)(-i)^{\ell'}\int\frac{d^3k}{(2\pi)^3}e^{i\vec{k}\cdot\vec{x}}\int d\Omega_{\hat{p}} Y_{\ell m}^*(\hat{p})\mathcal{P}_{\ell'}(\mu)\Theta_{\ell'}(\vec{k},t)$$
 where $\mu = \hat{p} \cdot \hat{k}$ which gives us
 $$a_{\ell m}a_{\ell' m'}^* = \sum_{\ell_1,\ell_2} (2\ell_1 + 1)(2\ell_2+1)(-i)^{\ell_1-\ell_2}\int\frac{d^3kd^3k'}{(2\pi)^6}e^{i(\vec{k} - \vec{k}')\cdot\vec{x}}\int d\Omega_{\hat{p}} d\Omega_{\hat{p}'} Y_{\ell m}^*(\hat{p}) Y_{\ell'm'}(\hat{p}')\mathcal{P}_{\ell_1}(\mu)\mathcal{P}_{\ell_2}(\mu')\Theta_{\ell_1}(\vec{k},t) \Theta_{\ell_2}^*(\vec{k}',t)$$
 </p>
@@ -197,11 +209,11 @@ $$
 &{\color{blue}{+ \int_{\eta_{\rm ini}}^{\eta_0}d\eta \,e^{ik\mu(\eta - \eta_0)} \frac{3}{4k^2}\frac{d^2}{d\eta^2}(g\Pi)}}
 \end{align}
 $$
-We can now finally take multipoles of this expression by multiplying by $\frac{i^\ell}{2}P_\ell(\mu)$ and integrate $\mu$ over $[-1,1]$. The term on the left is easy: by definition of the multipoles we just get $\Theta_\ell$. The $\Psi$-term does not have a directional ($\mu$) dependence so this term will only give a non-zero term for $\ell=0$ which is nothing but an (unobservable) shift in the CMB temperature. The other terms give rise to spherical Bessel functions: $j_\ell(x) = \frac{i^\ell}{2}\int_{-1}^1 P_\ell(x) e^{-ix\mu} d\mu$. The end result is simply
+We can now finally take multipoles of this expression by multiplying by $\frac{i^\ell}{2}P_\ell(\mu)$ and integrate $\mu$ over $[-1,1]$. The term on the left is easy: by definition of the multipoles we just get $\Theta_\ell$. The $\Psi$-term does not have a directional ($\mu$) dependence so this term will only give a non-zero term for $\ell=0$ which is nothing but an (unobservable) shift in the CMB temperature. The other terms give rise to spherical Bessel functions: $j_\ell(x) = \frac{i^\ell}{2}\int_{-1}^1 P_\ell(\mu) e^{-ix\mu} d\mu$. The end result is simply
 $$\Theta_\ell^{\rm today}(k) = \int_{\eta_{\rm ini}}^{\eta_0}d\eta\left[g[\Theta_0 + \Psi + \frac{\Pi}{4}] + \frac{\partial (\Psi-\Phi)}{\partial \eta}e^{-\tau} - \frac{1}{k}\frac{d}{d\eta}(gv_b) + \frac{3}{4k^2}\frac{d^2}{d\eta^2}(g\Pi)\right]j_\ell(k(\eta_0-\eta))$$
 or in the form we will implement it in the code where derivatives are written in terms of $x = \log a$
-$$\Theta_\ell^{\rm today}(k) = \int_{x_{\rm ini}}^{0}dx\left[\tilde{g}[\Theta_0 + \Psi + \frac{\Pi}{4}]  + \frac{\partial (\Psi-\Phi)}{\partial x}e^{-\tau} - \frac{1}{k}\frac{d}{dx}(\mathcal{H}\tilde{g}v_b) + \frac{3}{4k^2}\frac{d}{dx}(\mathcal{H}\frac{d}{dx}(\mathcal{H}\tilde{g}\Pi))\right]j_\ell(k(\eta_0-\eta))$$
-where $\tilde{g} = -\frac{d\tau}{dx} e^{-\tau} = \mathcal{H} g$ is the visibility function in terms of $x$. Let's reflect a bit on this formula: it tells us that we can compute <i>any</i> multipole $\Theta_\ell$ from simply knowing $\Pi,\Phi,\Psi,\Theta_0,v_b$ and its time derivatives and performing this integral. The highest photon multipole that enter the equation above is $\Theta_2$ (in $\Pi$) so we only have to choose $\ell_{\rm max}$ large enough to ensure that this one is computed accurately which is typically something like $\ell_{\rm max} = 6-8$. This simple calculation have reduced the computational needs of having $1000$'s of coupled ODEs down to a few dozen! We'll get back to the physical interpretation of this formula.
+$$\Theta_\ell^{\rm today}(k) = \int_{x_{\rm ini}}^{0}dx\left[\tilde{g}[\Theta_0 + \Psi + \frac{\Pi}{4}]  + \frac{\partial (\Psi-\Phi)}{\partial x}e^{-\tau} - \frac{1}{ck}\frac{d}{dx}(\mathcal{H}\tilde{g}v_b) + \frac{3}{4c^2k^2}\frac{d}{dx}(\mathcal{H}\frac{d}{dx}(\mathcal{H}\tilde{g}\Pi))\right]j_\ell(k(\eta_0-\eta))$$
+where $\tilde{g} = -\frac{d\tau}{dx} e^{-\tau} = \frac{c\,g}{\mathcal{H}}$ is the visibility function in terms of $x$ (here $\eta$ is measured in units of length, $d\eta = c\,dx/\mathcal{H}$, so $g\,d\eta = \tilde{g}\,dx$). Let's reflect a bit on this formula: it tells us that we can compute <i>any</i> multipole $\Theta_\ell$ from simply knowing $\Pi,\Phi,\Psi,\Theta_0,v_b$ and its time derivatives and performing this integral. The highest photon multipole that enter the equation above is $\Theta_2$ (in $\Pi$) so we only have to choose $\ell_{\rm max}$ large enough to ensure that this one is computed accurately which is typically something like $\ell_{\rm max} = 6-8$. This simple calculation have reduced the computational needs of having $1000$'s of coupled ODEs down to a few dozen! We'll get back to the physical interpretation of this formula.
 </p>
 <p>
 The only downside here is that we also need to know how to compute the spherical Bessel function. See the math notes for this.
@@ -227,7 +239,7 @@ Figure 2: The matter power-spectrum as measured by a variety of probes (above). 
 Computing the matter power-spectrum is much easier than the CMB power-spectrum, it's simply the square of the fourier components of the matter overdensity field: 
 $$P(k,x) = |\Delta_M(k,x)|^2$$
 where $\Delta_M(k,x) \equiv \frac{c^2k^2\Phi(k,x)}{\frac{3}{2}\Omega_{M 0} a^{-1} H_0^2}$ and $\Omega_{M 0}$ is the total matter density parameter today. This is often plotted as $k$ in units of $h/\text{Mpc}$ versus $P(k)$ in units of $(\text{Mpc}/h)^3$. For what we compute in the numerical project (where the curvature perturbations are normalized to $1$ at the initial time) we must multiply this by the primordial power-spectrum to get the full result so 
-$$P(k,x) = |\Delta_M^{\rm code}(k,x)|^2 P(k) = |\Delta_M^{\rm code}(k,x)|^2\frac{2\pi^2}{k^3} \left(\frac{k}{k_{\rm pivot}}\right)^{n_s-1}$$
+$$P(k,x) = |\Delta_M^{\rm code}(k,x)|^2 P(k) = |\Delta_M^{\rm code}(k,x)|^2\frac{2\pi^2}{k^3} A_s\left(\frac{k}{k_{\rm pivot}}\right)^{n_s-1}$$
 </p>
 
 <hr/>
@@ -340,7 +352,7 @@ These papers are great for getting a deeper understanding of the features in the
 
 <p>
 Recall the line of sight integral solution to the temperature multipoles
-$$\Theta_\ell^{\rm today}(k) = \int_{x_{\rm ini}}^{0}dx\left[\tilde{g}[\Theta_0 + \Psi + \frac{\Pi}{4}]  + \frac{\partial (\Psi-\Phi)}{\partial x}e^{-\tau} - \frac{1}{k}\frac{d}{dx}(\mathcal{H}\tilde{g}v_b) + \frac{3}{4k^2}\frac{d}{dx}(\mathcal{H}\frac{d}{dx}(\mathcal{H}\tilde{g}\Pi))\right]j_\ell(k(\eta_0-\eta))$$
+$$\Theta_\ell^{\rm today}(k) = \int_{x_{\rm ini}}^{0}dx\left[\tilde{g}[\Theta_0 + \Psi + \frac{\Pi}{4}]  + \frac{\partial (\Psi-\Phi)}{\partial x}e^{-\tau} - \frac{1}{ck}\frac{d}{dx}(\mathcal{H}\tilde{g}v_b) + \frac{3}{4c^2k^2}\frac{d}{dx}(\mathcal{H}\frac{d}{dx}(\mathcal{H}\tilde{g}\Pi))\right]j_\ell(k(\eta_0-\eta))$$
 Let's try to understand the CMB from this equation. The dominant term is the first one, the so-called Sachs-Wolfe term, so let's start by studying this one. As we saw earlier in this course the visibility function sharply peaks at recombination so a rough approximation is $\tilde{g} \approx \delta(x-x_{\rm rec})$ and in the line of sight integral this gives us
 $$\Theta_\ell^{\rm today}(k) \approx [\Theta_0 + \Psi + \frac{\Pi}{4}]_{\rm rec}\cdot j_\ell(k(\eta_0-\eta_{\rm rec})) \approx [\Theta_0 + \Psi]_{\rm rec}\cdot j_\ell(k\eta_0)$$
 since $\eta_{\rm rec} \ll \eta_0$ and the final term is very small. Recall photons in a gravitational well gets a gravitational redshift given by $\Psi$ so the term in the brackets is nothing but an effective photon temperature (with a tiny quadrupolar correction). What this tells us is that the CMB <i>anisotropies</i> we observe today comes from temperature <i>inhomogeneities</i> that were present at recombination and froze in when the Universe became transparent. The last factor $j_\ell(k(\eta_0-\eta_{\rm rec}))$ comes from the fact that these inhomogeneities are free-streamed to the current time and then projected on a sphere.
@@ -355,8 +367,10 @@ The last term, proportional to $\frac{3}{4k^2}\frac{d^2}{d\eta^2}(g\Pi)$, encode
 
 <p>
 The final part we need to understand is how features in $\Theta_\ell(k)$ gets mapped into the power-spectrum. We know that
-$$C_\ell = \frac{2}{\pi}\int k^2 P(k)|\Theta_\ell|^2\frac{dk}{k}$$
+$$C_\ell = \frac{2}{\pi}\int k^2 P(k)|\Theta_\ell|^2 dk = 4\pi\int \mathcal{P}_\mathcal{R}(k)|\Theta_\ell|^2\frac{dk}{k}$$
 The spherical Bessel function $j_\ell(x)$ has a maximum around $x\sim \ell$ and since $\Theta_\ell \propto j_\ell(k\eta_0)$ the value of $C_\ell$ will very roughly be proportional to $\Theta_\ell(k = \ell / \eta_0)$. Don't take this too literally - it's a rough approximation - but what this argument is telling us is that a feature on some scale $k$ will get mapped into a feature on an angular scale $\ell \sim k \eta_0$.
+
+The geometric picture behind this: a single Fourier mode is a plane wave with wavelength $2\pi/k$ painted on the last scattering sphere of radius $D_* = \eta_0 - \eta_{\rm rec}$. If $\vec{k}$ lies in the plane of the sky we see the full wavelength, which subtends an angle $2\pi/(kD_*)$, i.e. $\ell \approx kD_*$. If $\vec{k}$ has a component along the line of sight the projected pattern on the sky has a <i>longer</i> wavelength, so it contributes to lower $\ell$, but never to higher $\ell$ (mathematically: $j_\ell(x)$ is exponentially small for $x \lt \ell$, peaks at $x\approx \ell$ and has a long tail for $x \gt \ell$). A given mode $k$ therefore contributes to all $\ell \lesssim kD_*$, mostly to $\ell \approx kD_*$. This one-sided smearing is one reason why the troughs in $C_\ell$ are not zero and why the first peak, $\ell_1\approx 220$, sits below the naive estimate $\pi D_*/r_s \approx 300$. Numerically $D_*\approx 13.9$ Gpc, so $k = 0.01/$Mpc maps to $\ell\approx 140$ and $k=0.1/$Mpc to $\ell\approx 1400$.
 
 Thus we can understand the basic structure of the CMB power-spectrum by studying how the effective temperature perturbation $(\Theta_0 + \Psi)(k,t)$ evolves up until recombination. This is what we will look at next.
 </p>
@@ -383,7 +397,7 @@ This is the equation of a simple <a href="https://en.wikipedia.org/wiki/Harmonic
 
 <p>
 Let's try to understand this equation a bit better. First of all we know why $\Psi$ is present in this equation: the energy of photons change as we move in or out of gravitational potentials. We also know that $\Theta_0$ is nothing but the overdensity of photons (i.e. $\delta_\gamma = 4\Theta_0$). If we now go to real-space then the equation, in the absence of the driving term, can therefore by rewritten as
-$$\frac{\partial^2 \delta_\gamma}{\partial \eta^2} - c_s^2\nabla^2\delta_\gamma = -\frac{4}{3}\nabla^2\Psi$$
+$$\frac{\partial^2 \delta_\gamma}{\partial \eta^2} - c_s^2\nabla^2\delta_\gamma = \frac{4}{3}\nabla^2\Psi$$
 This is nothing but a simple wave-equation describing waves moving with velocity $c_s = 1/\sqrt{3}$ as we would expect. The right hand side is just the gravitational force (which from the Poisson equation is  $\simeq \frac{4}{3}\cdot 4\pi G a^2\overline{\rho}_\gamma \delta_\gamma$ when radiation dominates the energy budget) and the $c_s^2$ term is the pressure force. The rough picture is that gravitational force will try to create bigger overdensities and the pressure force will resist this. We shall get back to how to describe the evolution of the perturbations in real space later on, but to understand all the fine details of this equation and how it maps onto the CMB power-spectrum it's much more convenient to continue in Fourier space and analyze the harmonic oscillator.
 </p>
 
@@ -467,11 +481,11 @@ $$\Theta_0 + \Psi = (\Theta_0 + \Psi)_{\rm ini}\cos(ks) + \frac{1}{kc_s}(\Theta_
 where $s = \int_0^\eta c_s d\eta$ and $c_s$ is the sound speed (in this case $c_s^2 = \frac{1}{3}$ and $s = \eta / \sqrt{3}$). Note that $s$ is nothing but the distance a sound wave have travelled since the big bang. With the usual adiabatic initial conditions that we are assuming then the last term above is zero and $(\Theta_0 + \Psi)_{\rm ini} = \frac{\Psi_{\rm ini}}{2}$ and we are left with
 $$\Theta_0 + \Psi = \frac{\Psi_{\rm ini}}{2}\cos(ks)$$
 You can see these oscillations in Figure 7. In real-space the solution would be $(\Theta_0 + \Psi)(x,\eta) = f(x-c_s\eta)$, i.e. travelling waves. For a given $k$, the effective temperature in fourier space is initially outside the horizon and will stay frozen (here $ks \ll 1$ so $\cos(ks) \approx 1$) and then start to oscillate when it enters the horizon as $k\sim \mathcal{H}$. The modes $k$ for which the temperature perturbation is at a maximum at recombination will then correspond to a peak in the power-spectrum at $\ell \sim k \eta_0$. The maxima of $|\cos(x)| = 1$ is $x = n\pi$ so the peaks of the power-spectrum will be at
-$$\ell_{\rm peak} \sim n\frac{\eta_0}{r_s}$$
+$$\ell_{\rm peak} \sim n\pi\frac{\eta_0}{r_s}$$
 for $n=1,2,3,\ldots$ where $r_s = s(\eta=\eta_{\rm rec})$ is the sound-horizon at recombination. Note that there are a few $O(1)$ constants flying around here that I have ignored for simplicity. 
 
 What about the troughs? Those correpond to modes for which the temperature perturbation is close to zero at recombination. Since $\cos(x) = 0$ for $x = \frac{\pi}{2} + n\pi$ this gives us
-$$\ell_{\rm trough} \sim (n + \frac{1}{2})\frac{\eta_0}{r_s}$$
+$$\ell_{\rm trough} \sim (n + \frac{1}{2})\pi\frac{\eta_0}{r_s}$$
 This gives us the basic picture of the acoustic oscillations we see in the CMB power-spectrum and this is illustrated in Figure 5. 
 </p>
 
@@ -483,18 +497,18 @@ This gives us the basic picture of the acoustic oscillations we see in the CMB p
 
 <p>
 We now want to add in the effect of baryons. To do this we start with the Euler equation for photons and baryons which reads (using $v_\gamma = -3\Theta_1$)
-$$\frac{dv_\gamma}{d\eta} = -k\Theta_0 + 2\Theta_2 - k\Psi + \frac{d\tau}{d\eta}[v_\gamma-v_b]$$ 
-$$\frac{dv_b}{d\eta} = -kv_b - k\Psi - R\frac{d\tau}{d\eta}[v_\gamma-v_b]$$ 
+$$\frac{dv_\gamma}{d\eta} = -k\Theta_0 + 2k\Theta_2 - k\Psi + \frac{d\tau}{d\eta}[v_\gamma-v_b]$$ 
+$$\frac{dv_b}{d\eta} = -\mathcal{H}v_b - k\Psi - \frac{1}{R}\frac{d\tau}{d\eta}[v_\gamma-v_b]$$ 
 where $R \equiv \frac{3\bar{\rho}_b}{4\bar{\rho}_\gamma}$ (note: this scales as $a$ and is not constant) from which it follows that
-$$\frac{d(v_\gamma + Rv_b)}{d\eta} = -k\Theta_0 + 2\Theta_2 - k(1+R)\Psi$$ 
-where the interaction term have dropped out since the left hand side is related to the change of the total momentum of the photon baryon fluid (this is the same thing we did to derive the interaction term for baryons from knowing it for photons). 
+$$\frac{d(v_\gamma + Rv_b)}{d\eta} = -k\Theta_0 + 2k\Theta_2 - k(1+R)\Psi$$ 
+(the Hubble drag term $-R\mathcal{H}v_b$ is cancelled exactly by $\frac{dR}{d\eta}v_b = \mathcal{H}Rv_b$) where the interaction term have dropped out since the left hand side is related to the change of the total momentum of the photon baryon fluid (this is the same thing we did to derive the interaction term for baryons from knowing it for photons). 
 
 Now assuming that we can neglect the time-variation of $R$ and that we have tight coupling such that $v_b = v_\gamma$ and $\Theta_2 = 0$ then
 $$\frac{dv_\gamma}{d\eta} = -\frac{k}{1+R}\Theta_0 - k\Psi$$ 
 This can be combined with the continuity equation for photons $\frac{d\Theta_0}{d\eta} = \frac{k}{3}v_\gamma - \frac{d\Phi}{d\eta}$ to give us
 $$\frac{d^2(\Theta_0+(1+R)\Psi)}{d\eta^2} + k^2c_s^2(\Theta_0+(1+R)\Psi) = 0$$
 where we have also assumed that the derivative of $\Phi,\Psi$ can be neglected (we'll get to this in the next section). It's also instructive to see how this comes about from the original oscillator equation. The calculations above imply that
-$$-k\frac{d\tau}{d\eta}(\Theta_1 + \frac{v_b}{3}) \approx k^2\frac{R}{1+R}\Theta_0$$
+$$-k\frac{d\tau}{d\eta}(\Theta_1 + \frac{v_b}{3}) \approx \frac{k^2}{3}\frac{R}{1+R}\Theta_0$$
 so it comes from the photon-baryon momentum exchange term that we have in the driving force $F$. 
 
 We see that the effect of baryons is to lower the sound speed of the fluid
@@ -503,7 +517,7 @@ and from the solution (again under the same approximations as above)
 $$\Theta_0 + (1+R)\Psi = \left(\Theta_0 + (1+R)\Psi\right)_{\rm ini}\cos(ks)$$
 we get
 $$(\Theta_0 + \Psi)_{\rm rec} = (\Theta_0 + (1+R)\Psi)_{\rm ini}\cos(ks) - (R\Psi)_{\rm rec}$$
-which shows the second effect: the oscillations are no longer symmetric around zero, but offset by $-(R\Psi)_{\rm rec}$. This has direct implications for the CMB peaks (remember that these are determined by $|\Theta_0+\Psi|_{\rm  rec}^2$). The even peaks, corresponding to $\cos(ks_{\rm rec}) = +1$, have a smaller amplitude while the odd peaks, $\cos(ks_{\rm rec}) = -1$, are enhanced. The relative height of the first three peaks can be used to tell us how much baryons and dark matter there is in our Universe. For example, as we shall see later, the fact that observations show that the third peak is higher than the second peak gives us strong evidence for non-baryonic (i.e. dark) matter.
+which shows the second effect: the oscillations are no longer symmetric around zero, but offset by $-(R\Psi)_{\rm rec}$. This has direct implications for the CMB peaks (remember that these are determined by $|\Theta_0+\Psi|_{\rm  rec}^2$). The even peaks, corresponding to $\cos(ks_{\rm rec}) = +1$, have a smaller amplitude while the odd peaks, $\cos(ks_{\rm rec}) = -1$, are enhanced. The relative height of the first three peaks can be used to tell us how much baryons and dark matter there is in our Universe. For example, as we shall see later, the fact that observations show that the third peak is about as high as the second peak gives us strong evidence for non-baryonic (i.e. dark) matter.
 </p>
 
 <hr/>
@@ -513,7 +527,17 @@ which shows the second effect: the oscillations are no longer symmetric around z
 <hr/>
 
 <p>
-If we look at the driving force $F$ this has three terms: the quadrupole term $\Theta_2$ (which is typically very small and only relevant for very precise calculations so we continue to ignore it here), the photon-baryon momentum transfer term $\propto \frac{d\tau}{d\eta}$ which we saw lead to the reduction of the sound speed in the previous section and finally we have the term dealing with time-variation of the gravitational potentials $\frac{d^2(\Psi-\Phi)}{d\eta^2}$. This last term acts as a driving force to our oscillator. In the radiation dominated era's the gravitational potentials decays as they enter the horizon (radiation has pressure and therefore cannot cluster enough to fight the expansion of the Universe and keep the potentials up). Our oscillator starts its first compression phase as soon as it enters the horizon and when it turns around and starts it rarefaction phase the gravitational potentials are gone so it does not have to fight gravity on its way out and this leads to it getting a much higher amplitude. The effect of this is to drive up the amplitude by a factor of $4-5$. 
+If we look at the driving force $F$ this has three terms: the quadrupole term $\Theta_2$ (which is typically very small and only relevant for very precise calculations so we continue to ignore it here), the photon-baryon momentum transfer term $\propto \frac{d\tau}{d\eta}$ which we saw lead to the reduction of the sound speed in the previous section and finally we have the term dealing with time-variation of the gravitational potentials $\frac{d^2(\Psi-\Phi)}{d\eta^2}$. This last term acts as a driving force to our oscillator. In the radiation dominated era's the gravitational potentials decays as they enter the horizon (radiation has pressure and therefore cannot cluster enough to fight the expansion of the Universe and keep the potentials up). Our oscillator starts its first compression phase as soon as it enters the horizon and when it turns around and starts it rarefaction phase the gravitational potentials are gone so it does not have to fight gravity on its way out and this leads to it getting a much higher amplitude. The effect of this is to drive up the amplitude by a factor of $4-5$.
+</p>
+<p>
+<b>Quantifying the driving.</b> In the radiation era (ignoring neutrinos and baryons, so $\Phi=-\Psi$ and $c_s^2=1/3$) the potential can be solved for exactly:
+$$\Phi = 3\Phi_p\frac{\sin y - y\cos y}{y^3},\qquad y = \frac{k\eta}{\sqrt{3}}$$
+It is constant, $\Phi\to\Phi_p$, outside the horizon and decays as $\Phi\approx -3\Phi_p\cos y/y^2$ after horizon entry. The combination $\Theta_0+\Phi$ satisfies $\frac{d^2(\Theta_0+\Phi)}{dy^2} + (\Theta_0+\Phi) = 2\Phi$ with $\Theta_0+\Phi = \frac{3}{2}\Phi_p$ initially, which has the solution
+$$(\Theta_0+\Phi)(y) = \frac{3}{2}\Phi_p\cos y + 2\int_0^y \Phi(y')\sin(y-y')dy'$$
+Solving this numerically one finds that at late times $|\Theta_0+\Psi| \to \frac{3}{2}|\Phi_p|$: three times the initial value $\frac{1}{2}|\Phi_p|$. The potential decays during the first compression, i.e. exactly when the fluid would have had to climb back out of the well, so the driving is automatically in phase with the oscillation. Compared to the Sachs-Wolfe amplitude $|\Psi_{\rm MD}|/3 = 0.3|\Phi_p|$ of modes that enter in the matter era the driven amplitude is about five times larger, which is where the factor $4-5$ comes from.
+</p>
+<p>
+ 
 <!--
 To tie this to our review about the driven harmonic oscillator the solution starts off as $\Theta+\Psi = \frac{\Psi_{\rm ini}}{2}\cos(ks)$ and the driving term is initially $\sim 2\frac{d^2\Psi}{d\eta^2} \sim -2\Psi_{\rm ini}k^2c_s^2 \cos(ks) / (ks)^2$ so the driving term is in phase with the oscillator
 -->
@@ -555,7 +579,17 @@ where
 $$D(k) = e^{-(k/k_D(\eta))^2}$$
 just as we expected from the diffusion equation and the characteristic scale is given by
 $$k_D^{-2} = \int_0^\eta\frac{d\eta'}{6(1+R)n_e\sigma_T a}\left[\frac{R^2}{1+R} + \frac{8}{9}\right]$$
-You can see this damping in Figure 7. 
+You can see this damping in Figure 7.
+</p>
+<p>
+<b>Deriving the damping.</b> The damping can be derived directly from the photon and baryon equations. Neglect gravity and expansion (this is a small-scale effect) and look for solutions $\Theta_0, \Theta_1, v_b \propto e^{-i\int\omega d\eta}$. To leading order in $1/\frac{d\tau}{d\eta}$ the quadrupole equation gives $\Theta_2 = -\frac{4k}{9\frac{d\tau}{d\eta}}\Theta_1$ (ignoring polarization) and the baryon Euler equation gives
+$$v_b = -\frac{3\Theta_1}{1 + i\omega R/\frac{d\tau}{d\eta}} \approx -3\Theta_1\left[1 - \frac{i\omega R}{\frac{d\tau}{d\eta}} - \frac{\omega^2R^2}{(\frac{d\tau}{d\eta})^2}\right]$$
+Inserting this into the $\Theta_1$ equation and using $\frac{d\Theta_0}{d\eta} = -k\Theta_1$ gives the dispersion relation
+$$\omega^2(1+R) - \frac{i\omega}{\frac{d\tau}{d\eta}}\left[\frac{8k^2}{27} + \omega^2R^2\right] = \frac{k^2}{3}$$
+To zeroth order $\omega = kc_s$ with $c_s^2 = \frac{1}{3(1+R)}$ as before; to first order $\omega = kc_s + \delta\omega$ with
+$$\delta\omega = \frac{ik^2}{6(1+R)\frac{d\tau}{d\eta}}\left[\frac{R^2}{1+R} + \frac{8}{9}\right]$$
+Since $\frac{d\tau}{d\eta} = -n_e\sigma_T a \lt 0$ this is a damping: $e^{-i\int\omega d\eta} = e^{-ikr_s}e^{-k^2/k_D^2}$ with $k_D$ exactly as given above. The $R^2/(1+R)$ term comes from the baryons not quite following the photons (heat conduction) and the $8/9$ from the photon quadrupole (viscosity); with polarization included $8/9\to 16/15$. At recombination $k_D\approx 0.14/$Mpc, so the amplitude is damped by $e^{-1}$ at $\ell\approx k_DD_* \approx 2000$ and the power is halved already around $\ell \sim 1100$.
+ 
 </p>
 
 <p align="center">
@@ -574,15 +608,15 @@ Figure 7: This Figure shows the evolution of $\Theta_0+\Psi$ as function of $ks/
 Putting it all together <a href="https://arxiv.org/pdf/astro-ph/9510117.pdf" style="display: inline">one can show</a> (see also Dodelson) that in the tighly coupled limit the full solution can to a very good approximation be written (but deriving this is not in the curriculum)
 $$
 \begin{align}
-(\Theta_0+\Psi)(\eta,k) &= [(\Theta_0+\Psi)_{\rm ini}\cos(ks(\eta)) \\
+(\Theta_0+\Phi)(\eta,k) &= [(\Theta_0+\Phi)_{\rm ini}\cos(ks(\eta)) \\
 &+ \frac{k}{\sqrt{3}}\int_0^\eta d\eta'(\Phi(\eta') - \Psi(\eta'))\sin(ks(\eta)- ks(\eta'))]D_{\rm damp}\\
-\Theta_1(\eta,k) &= [\frac{1}{\sqrt{3}}(\Theta_0+\Psi)_{\rm ini}\sin(ks(\eta)) \\
+\Theta_1(\eta,k) &= [\frac{1}{\sqrt{3}}(\Theta_0+\Phi)_{\rm ini}\sin(ks(\eta)) \\
 &- \frac{k}{3}\int_0^\eta d\eta'(\Phi(\eta') - \Psi(\eta'))\cos(ks(\eta)- ks(\eta'))]D_{\rm damp}
 \end{align}
 $$
 where $D_{\rm damp}(k,\eta) = e^{-k^2/k_D^2(\eta)}$ with 
 $$k_D^{-2}(\eta) = \int_0^\eta\frac{c_s^2}{2|\frac{d\tau}{d\eta}|}\left[3c_s^2 R^2 + \frac{8}{9}\right]d\eta'$$
-where $R \equiv \frac{3\bar{\rho}_b}{4\bar{\rho}_\gamma}$ and $c_s^2(\eta) = \frac{1}{3(1+R)}$. This approximate solution is good to $\sim 10\%$! The line of sight integral tells us that
+where $R \equiv \frac{3\bar{\rho}_b}{4\bar{\rho}_\gamma}$ and $c_s^2(\eta) = \frac{1}{3(1+R)}$. The effective temperature then follows from $\Theta_0+\Psi = (\Theta_0+\Phi) + (\Psi-\Phi)$ (for constant potentials this reduces to $(\Theta_0+\Psi)_{\rm ini}\cos(ks)$, the free oscillator). This approximate solution is good to $\sim 10\%$! The line of sight integral tells us that
 $$\Theta_\ell^{\rm today} \approx (\Theta_0+\Psi)j_\ell(k\eta_0) + 3\Theta_1(j_{\ell-1}(k\eta_0) - \frac{\ell+1}{k\eta_0}j_\ell(k\eta_0)) + \int_0^{\eta_0}d\eta[e^{-\tau}\frac{d(\Psi-\Phi)}{d\eta}]j_\ell(k\eta_0-k\eta)$$
 </p>
 
@@ -661,8 +695,8 @@ Figure 7.0a: Anatomy of the CMB TT power spectrum $\mathcal{D}_\ell^{TT}$. The m
 <li>$\Omega_{b0}$ - The baryon density parameter. Sets the average baryon density of our Universe: $\rho_{b0} = \Omega_{b0}\rho_{\rm crit 0} \propto \Omega_{b0}H_0^2$.</li>
 <li>$\Omega_{\rm CDM 0}$ - The cold dark matter density parameter. Sets the average CDM density of our Universe: $\rho_{\rm CDM 0} = \Omega_{\rm CDM 0}\rho_{\rm crit 0} \propto \Omega_{\rm CDM 0}H_0^2$.</li>
 <li>$\Omega_{\rm \Lambda 0}$ - The dark energy density parameter. Sets the average dark energy density of our Universe: $\rho_{\Lambda} = \Omega_{\Lambda 0}\rho_{\rm crit 0} \propto \Omega_{\Lambda 0}H_0^2$.</li>
-<li>$\Omega_{\gamma 0}$ - The radiation density parameter. Sets the average radiation energy density of our Universe: $\rho_{\gamma 0}H_0^2 \propto T_{\rm CMB 0}^4$.</li>
-<li>$N_{\rm eff}$ - The number of effective relativistic degrees of freedom (neutrinos). Sets the average neutrino energy density in our Universe: $\rho_{\nu 0} \propto N_{\rm eff}\Omega_{\nu 0}^2H_0^2\propto N_{\rm eff}T_{\rm CMB 0}^4$. In the standard model, with three neutrinos, it equals $3.046$.</li>
+<li>$\Omega_{\gamma 0}$ - The radiation density parameter. Sets the average radiation energy density of our Universe: $\rho_{\gamma 0} = \Omega_{\gamma 0}\rho_{\rm crit 0} \propto \Omega_{\gamma 0}H_0^2 \propto T_{\rm CMB 0}^4$.</li>
+<li>$N_{\rm eff}$ - The number of effective relativistic degrees of freedom (neutrinos). Sets the average neutrino energy density in our Universe: $\rho_{\nu 0} = \Omega_{\nu 0}\rho_{\rm crit 0} \propto \Omega_{\nu 0}H_0^2\propto N_{\rm eff}T_{\rm CMB 0}^4$. In the standard model, with three neutrinos, it equals $3.046$.</li>
 </ul>
 Note that not all these are independent: recall $\sum \Omega_{i0}=1$ so one of the density parameters is often set from the others. Another thing to note is that in the Hubble function, recombination and perturbation equation the density parameters always enter in the combinaton $\Omega_{i0}H_0^2$. It therefore makes sense to study the effect of varying parameters on the power-spectra by using this combination.
 
@@ -683,7 +717,7 @@ The table below summarises how each key parameter affects the major features of 
 <tr><td>$n_s$</td><td>tilt (red: &#8593; low-$\ell$)</td><td>unchanged</td><td>unchanged</td><td>less damping</td><td>unchanged</td></tr>
 <tr><td>$\tau_{\rm reion}$</td><td>unchanged</td><td>unchanged</td><td>unchanged</td><td>suppressed ($e^{-2\tau}$)</td><td>&#8593;</td></tr>
 <tr><td>$\Omega_{b0}h^2$</td><td>unchanged</td><td>slight shift</td><td>odd peaks &#8593;</td><td>less damping</td><td>unchanged</td></tr>
-<tr><td>$\Omega_{\rm CDM}h^2$</td><td>unchanged</td><td>slight shift</td><td>all peaks &#8595;</td><td>slight change</td><td>unchanged</td></tr>
+<tr><td>$\Omega_{\rm CDM}h^2$</td><td>unchanged</td><td>slight shift</td><td>all peaks &#8595; (less driving); 3rd/2nd &#8593;</td><td>slight change</td><td>unchanged</td></tr>
 <tr><td>$\Omega_{K0}$</td><td>ISW &#8593;</td><td>shift to higher $\ell$</td><td>unchanged</td><td>shift</td><td>unchanged</td></tr>
 <tr><td>$\Omega_{\Lambda 0}$</td><td>ISW &#8593;</td><td>shift to lower $\ell$</td><td>unchanged</td><td>shift</td><td>unchanged</td></tr>
 <tr><td>$N_{\rm eff}$</td><td>unchanged</td><td>shift to higher $\ell$</td><td>unchanged</td><td>more damping</td><td>unchanged</td></tr>
@@ -710,9 +744,19 @@ C_\ell &= 4\pi \int \frac{dk}{k} |\Theta_\ell|^2A_s (k/k_{\rm pivot})^{n_s-1} \\
 $$
 For the case of a scale-invariant power-spectrum $n_s=1$ and the integral above is $\frac{1}{2\ell(\ell+1)}$ (this is the reason why the CMB power-spectrum is plotted as $\ell(\ell+1)C_\ell$ instead of just $C_\ell$) so
 $$\ell(\ell+1)C_\ell/(2\pi) = A_s |(\Theta_0 + \Psi)_{\rm ini}|^2 = {\rm constant}$$
-This is called the Sachs-Wolfe plateau. The constant itself is a measure of the primordial amplitude $A_s$ which again tells us something about the dynamic of inflation (if we know $A_s$ and the tensor-to-scalar ratio $r$ we would directly know the energy scale of inflation $H_{\rm inflation}$ as $H_{\rm inflation}^2 = A_s r / (16 G)$).
+This is called the Sachs-Wolfe plateau.
+</p>
+<p>
+What is the value of $\Theta_0+\Psi$ for these modes? They are still outside the horizon at recombination, but recombination happens in the matter dominated era, so the radiation-era initial value $\Psi_{\rm ini}/2$ has changed. For $k\to 0$ the photon continuity equation $\frac{d\Theta_0}{d\eta} = -k\Theta_1 - \frac{d\Phi}{d\eta}$ says that $\Theta_0+\Phi$ is conserved. Ignoring neutrinos ($\Phi=-\Psi$), in the radiation era $\Theta_0 = \Phi_{\rm RD}/2$, and when going from radiation to matter domination the potential drops to $\Phi_{\rm MD} = \frac{9}{10}\Phi_{\rm RD}$. Thus
+$$\Theta_0^{\rm MD} = \frac{3}{2}\Phi_{\rm RD} - \Phi_{\rm MD} = \frac{2}{3}\Phi_{\rm MD} \implies (\Theta_0+\Psi)_{\rm rec} = \frac{2}{3}\Phi_{\rm MD} - \Phi_{\rm MD} = \frac{\Psi_{\rm MD}}{3} = -\frac{\mathcal{R}}{5}$$
+where we used $\Phi_{\rm MD} = \frac{3}{5}\mathcal{R}$ (which also holds with neutrinos). An overdense region ($\Psi\lt 0$) is intrinsically hotter, $\Theta_0 = -\frac{2}{3}\Psi \gt 0$, but the photons lose more energy climbing out of the potential well, so it appears as a cold spot. The Sachs-Wolfe term on large scales is therefore $\Theta_\ell \approx \frac{\Psi_{\rm MD}}{3}j_\ell(k(\eta_0-\eta_{\rm rec}))$ and the plateau value is
+$$\frac{\ell(\ell+1)C_\ell}{2\pi} = \frac{A_s}{25} \approx 8.4\times 10^{-11}\quad\implies\quad \mathcal{D}_\ell \approx T_{\rm CMB}^2\cdot 8.4\times 10^{-11}\approx 600\,\mu{\rm K}^2$$
+The observed low-$\ell$ spectrum is somewhat higher, $\sim 1000\,\mu{\rm K}^2$, because of the late ISW effect and the rise towards the first peak.
+</p>
+<p>
+ The constant itself is a measure of the primordial amplitude $A_s$ which again tells us something about the dynamic of inflation (if we know $A_s$ and the tensor-to-scalar ratio $r$ we would directly know the energy scale of inflation $H_{\rm inflation}$ as $H_{\rm inflation}^2 = \pi A_s r / (16 G)$ in units $\hbar = c = 1$).
 
-If $n_s\not = 1$ then this would induce a tilt $\ell(\ell+1)C_\ell \propto \ell^{n_s-1}$. Since $n_s \approx 0.96 \lt 1$ in our Universe it tilts up at low $\ell$ and down for high $\ell$. Note that both the spectral index and the primordial amplitude makes it mark on the whole CMB spectrum, but as we will later see the effect of the amplitude is degenerate with the optical depth (which can be broken by adding in polarization data) and the tilt is degenerate with anything that changes the damping tail.
+If $n_s\not = 1$ then this would induce a tilt $\ell(\ell+1)C_\ell \propto \ell^{n_s-1}$. Since the primordial spectrum is defined relative to the pivot scale $k_{\rm pivot} = 0.05/$Mpc, which maps to $\ell_{\rm pivot}\approx k_{\rm pivot}D_*\approx 700$, changing $n_s$ at fixed $A_s$ rotates the whole spectrum about $\ell\approx 700$: increasing $n_s$ by $0.02$ lowers $\mathcal{D}_2$ by about $12\%$ and raises $\mathcal{D}_{2000}$ by about $2\%$. Since $n_s \approx 0.96 \lt 1$ in our Universe it tilts up at low $\ell$ and down for high $\ell$. Note that both the spectral index and the primordial amplitude makes it mark on the whole CMB spectrum, but as we will later see the effect of the amplitude is degenerate with the optical depth (which can be broken by adding in polarization data) and the tilt is degenerate with anything that changes the damping tail.
 
 We have ignored the late-time ISW effect above. As dark energy starts to dominate the energy budget the Universe starts to accelerate and expansion beats gravitational collapse and gravitational potentials, which stayed constant in the matter era, starts to decay. We get a similar effect if the Universe has a significant curvature component. Increasing each of these components (i.e. $\Omega_{K0}$ and/or $\Omega_{\Lambda 0}$) further tilts up the power-spectrum for the smallest $\ell$'s as can be seen in Figure 7.2 below. 
 
@@ -727,11 +771,13 @@ or phrased in terms of the angular size $\theta$ ($\ell \sim \pi / \theta $)
 $$\theta = \frac{r_s}{\eta_0 - \eta_{\rm rec}}$$
 The right hand side is the ratio of the distance sounds waves have traveled since the Big Bang to the comoving distance to the last scattering surface. If we have curvature this changes to
 $$\theta = \frac{r_s}{D_A(a_{\rm rec})/a_{\rm rec}}$$
-where $D_A$ is the angular diameter distance (the distance to the last scattering surface when interpreted in a flat Euclidean geometry). The sound horizon depends on $\Omega_{b0}h^2$ (through the sound-speed), $\Omega_{M0}h^2$ (though the Hubble function) and any possible extra relativistic degrees of freedom in the early Universe $N_{\rm eff}$ while the angular diameter distance depends on $\Omega_{M0}h^2$, $\Omega_{\Lambda 0} h^2$ and $\Omega_{K0}h^2$. If we add curvature then the spots in a CMB map will appear smaller or larger then what they really are (see Figure 7.1) and shifting $C_\ell$ to the left/right (see Figure 7.2). Dark energy has a similar effect as it changes the distance to the last scattering surface. The dependence on $\Omega_{M0}h^2$ and $N_{\rm eff}$ in the sound horizon $r_s$ is less dramatic. 
+where $D_A$ is the angular diameter distance (the distance to the last scattering surface when interpreted in a flat Euclidean geometry). The sound horizon depends on $\Omega_{b0}h^2$ (through the sound-speed), $\Omega_{M0}h^2$ (though the Hubble function) and any possible extra relativistic degrees of freedom in the early Universe $N_{\rm eff}$ while the angular diameter distance depends on $\Omega_{M0}h^2$, $\Omega_{\Lambda 0} h^2$ and $\Omega_{K0}h^2$. If we add curvature then the spots in a CMB map will appear smaller or larger then what they really are (see Figure 7.1) and shifting $C_\ell$ to the left/right (see Figure 7.2). The reason is how light rays move in a curved space. Think of the surface of a sphere of radius $R$ (a 2D closed universe): two geodesics (meridians) leaving the north pole with a small angle $\alpha$ between them are separated by $\alpha R\sin(s/R) \lt \alpha s$ after a distance $s$, i.e. light rays converge. To see the two ends of a ruler of fixed length at a fixed distance the rays must therefore leave us at a larger angle than in flat space: in a closed Universe the spots look bigger and the peaks move to lower $\ell$. In an open Universe light rays diverge and the spots look smaller. Quantitatively, for a ruler at comoving distance $\chi$ we have $\theta = r_s/D_M$ with
+$$D_M = \begin{cases} R_c\sin(\chi/R_c) & \Omega_{K0}\lt 0\ \text{(closed)}\\ \chi & \Omega_{K0}=0\ \text{(flat)}\\ R_c\sinh(\chi/R_c) & \Omega_{K0}\gt 0\ \text{(open)}\end{cases},\qquad R_c = \frac{c}{H_0\sqrt{|\Omega_{K0}|}}$$
+For small curvature $D_M \approx \chi\left[1 + \frac{\Omega_{K0}}{6}\left(\frac{H_0\chi}{c}\right)^2\right]$, and with $H_0\chi_*/c\approx 3.1$ a curvature of $\Omega_{K0}=\mp 0.01$ shifts the first peak by about $\mp 1.5\%$ (an often-quoted rule of thumb is $\ell_1\approx 220/\sqrt{\Omega_{\rm tot}}$). Dark energy has a similar effect as it changes the distance to the last scattering surface. The dependence on $\Omega_{M0}h^2$ and $N_{\rm eff}$ in the sound horizon $r_s$ is less dramatic. 
 
 Observations from Planck <a href="https://arxiv.org/pdf/1807.06209.pdf" style="display: inline">have measured</a> the angular size of the first peak to great precision
 $$100\theta = 1.04097 \pm 0.00046 \implies \theta = 0.59643^\circ \pm 0.00026^\circ$$
-corresponding to a $0.05\%$ measurement. This again places strong constraints on the curvature and dark energy content of our Universe. The current best CMB-only constraint on spatial curvature from Planck is $|\Omega_{K0}| \lesssim 0.005$, consistent with a spatially flat Universe.
+corresponding to a $0.05\%$ measurement. This again places strong constraints on the curvature and dark energy content of our Universe. On its own the Planck power-spectrum only weakly constrains curvature (because of the geometric degeneracy discussed below; TT,TE,EE+lowE gives $\Omega_{K0} = -0.044^{+0.018}_{-0.015}$), but adding CMB lensing and BAO gives $\Omega_{K0} = 0.0007 \pm 0.0019$, consistent with a spatially flat Universe.
 </p>
 
 <p align="center">
@@ -762,6 +808,8 @@ $$\Omega_{b0}h^2 = 0.02237 \pm 0.00015$$
 $$\Omega_{\rm CDM 0}h^2 = 0.1200\pm 0.0012$$
 and for the total matter density 
 $$\Omega_{M0} = 0.3153 \pm 0.007$$
+
+Why does the third peak require non-baryonic dark matter? In a Universe with only baryons ($\Omega_{b0}h^2 = 0.0224$) matter-radiation equality would happen at $1+z_{\rm eq} = \Omega_{b0}h^2/\Omega_{R0}h^2\approx 540$, so recombination would take place in the radiation era ($\rho_r/\rho_m\approx 2$ at recombination). All modes would be strongly driven, there would be a large early ISW effect, and since the baryons oscillate together with the photons there would be no non-oscillating potential wells at recombination and hence hardly any $-R\Psi$ offset. The result would be a high first peak followed by monotonically damped peaks, with the third well below the second. The observed third peak, about as high as the second despite damping, needs potential wells that persist through recombination: matter that does not couple to photons.
 </p>
 
 <p align="center">
@@ -772,9 +820,9 @@ Figure 7.3: How the first three peaks change as we adjust $\Omega_{M0}h^2$ and $
 
 <h4><b>Damping tail ($\ell \gtrsim 800$):</b></h4>
 <p>
-The amount of damping is determined by the diffusion damping scale $k_D^{-1}$. Decreasing the amount of baryons $\Omega_{b0}h^2$ decreases the number density of free electrons which again increases the diffusion length and leads to more damping. Increasing the total amount of matter $\Omega_{M0}h^2$ we increase the expansion rate at recombination which again increases the diffusion length and leads to more damping. This can be seen in Figure 7.4. The damping tail is often said to be a consistency check of the CMB power-spectrum: we can measure the baryon and total matter content from the first three peaks and this then tells us exactly what the diffusion damping scale is so we know the amount of damping we would expect there to be. However it is interesting in its own right as it allows us to constrain other parameters and also new physics.
+The amount of damping is determined by the diffusion damping scale $k_D^{-1}$. Decreasing the amount of baryons $\Omega_{b0}h^2$ decreases the number density of free electrons which again increases the diffusion length and leads to more damping. Increasing the total amount of matter $\Omega_{M0}h^2$ we increase the expansion rate at recombination. This shrinks the sound horizon ($r_s\propto 1/H$) more than the diffusion length ($\lambda_D\propto 1/\sqrt{n_e\sigma_T H}$), so relative to the acoustic scale the diffusion length grows and we get more damping. This can be seen in Figure 7.4. The damping tail is often said to be a consistency check of the CMB power-spectrum: we can measure the baryon and total matter content from the first three peaks and this then tells us exactly what the diffusion damping scale is so we know the amount of damping we would expect there to be. However it is interesting in its own right as it allows us to constrain other parameters and also new physics.
 
-For example if we have extra relativistic degrees of freedom in the early Universe, something we can parametrize with the $N_{\rm eff}$ parameter (which is $3.046$ for just having neutrinos). Increasing $N_{\rm eff}$ increases the expansion rate at recombination. This also changes the peak position (the sound horizon gets larger) so if we keep the position of the first peak fixed we end up with less damping.
+For example if we have extra relativistic degrees of freedom in the early Universe, something we can parametrize with the $N_{\rm eff}$ parameter (which is $3.046$ for just having neutrinos). Increasing $N_{\rm eff}$ increases the expansion rate at recombination. This also changes the peak position (the sound horizon gets smaller), and if we keep the position of the first peak fixed (by adjusting $h$) we end up with more damping since $\lambda_D/r_s\propto H^{1/2}$. Free-streaming neutrinos also leave a distinct signature in the peak positions: they travel at the speed of light, ahead of the photon-baryon sound wave, and pull the plasma slightly forward. This shifts all the peaks by a constant phase, $\ell_n \approx (n\pi - \phi_\nu)/\theta_*$ with $\phi_\nu\approx 0.19\pi f_\nu$ and $f_\nu = \rho_\nu/(\rho_\gamma+\rho_\nu)\approx 0.41$, i.e. all peaks move to slightly lower $\ell$ by the same amount, whereas a change in $\theta_*$ stretches the pattern. This phase shift has been detected in the Planck data and shows that the cosmic neutrino background exists and free-streams. Helium does not produce it, which helps break the $N_{\rm eff}$-$Y_p$ degeneracy discussed below.
 
 Another parameter we haven't talked about so much is the primordial helium abundance $Y_p\approx 0.245$. This is a prediction of big bang nucleosyntesis, but if new physics is at play in this era it could be different. Increasing $Y_p$ decreases the number density of free electrons which again increases the diffusion length and leads to more damping. Thus $Y_p$ and $N_{\rm eff}$ are degenerate (and anti-correlated).
 
@@ -800,7 +848,9 @@ Figure 7.6: Constraints on $Y_p$ and $N_{\rm eff}$ from Planck data showing the 
 <p>
 At late times when stars have formed they emit high energy radiation which reionizes hydrogen and helium atoms. When the Universe reionizes photons can start to scatter and this again washes away some of the CMB fluctuations. The fluctuations will be suppressed by $e^{-\tau_{\rm reion}}$ where $\tau_{\rm reion}$ is the optical depth at reionization whose value depends on what redshift $z_{\rm reion}$ the Universe gets reionized at. The effect on the CMB temperature power-spectrum is therefore roughly captured by
 $$C_\ell \propto e^{-2\tau_{\rm reion}}$$
-for all sub-horizon modes. Thus the whole spectrum apart from the largest scales (corresponding to modes that entered the horizon close to the present time) will be suppressed. This effect is degenerate with the primordial amplitude so the overall amplitude of the CMB power-spectrum is really a measure of $A_s e^{-2\tau_{\rm reion}}$. 
+for all sub-horizon modes. Thus the whole spectrum apart from the largest scales (corresponding to modes that entered the horizon close to the present time) will be suppressed. This effect is degenerate with the primordial amplitude so the overall amplitude of the CMB power-spectrum is really a measure of $A_s e^{-2\tau_{\rm reion}}$. For instantaneous reionization at $z_{\rm re}$ with hydrogen and helium singly ionized, $n_e = n_{e0}(1+z)^3$ with $n_{e0} = n_{b0}[(1-Y_p) + Y_p/4]\approx 0.205\,{\rm m}^{-3}$, and the optical depth in flat $\Lambda$CDM is
+$$\tau_{\rm reion} = \int_0^{z_{\rm re}}\frac{n_e\sigma_T c\,dz}{(1+z)H(z)} = \frac{2c\sigma_Tn_{e0}}{3\Omega_{M0}H_0}\left[\sqrt{\Omega_{M0}(1+z_{\rm re})^3 + \Omega_{\Lambda 0}}-1\right]$$
+which gives $\tau_{\rm reion}\approx 0.053$ for $z_{\rm re} = 7.7$ (the second ionization of helium at $z\lesssim 3$ adds about $0.002$). 
 </p>
 <p>
 Mathematically we can see this as follows. If we imagine starting integrating $\frac{d\tau}{dt}$ from the early Universe going forward in time: one time with and one time without reionisation using the same initial condition. Prior to the reionization time we have $\tau^{\rm with} = \tau^{\rm without}$ as $X_e$ is the same before. Now if the initial conditions are chosen such that $\tau^{\rm without}(t_{\rm today}) = 0$ then we would have $\tau^{\rm with}(t_{\rm today}) = \tau_{\rm reion}$. When we now normalise the solution such that $\tau^{\rm with}(t_{\rm today}) = 0$ as it should be then we see that
@@ -808,11 +858,11 @@ $$\tau^{\rm with}(t) = \tau^{\rm without}(t) + \tau_{\rm reion}$$
 and for the visibility function 
 $$g^{\rm with}(t) = g^{\rm without}(t) e^{- \tau_{\rm reion}}$$
 prior to reionisation. Thus all the terms in the line of sight integral is multiplied by $e^{- \tau_{\rm reion}}$ in the times prior to reionization which leads $C_\ell$ to be suppressed by $e^{-2\tau_{\rm reion}}$. Dodelson gives a simpler, physical argument: from the photons released from the last scattering surface (with temperature $T(1+\Theta)$) only $T(1+\Theta)e^{-\tau_{\rm reion}}$ will not be scattered and we also get a fraction $T(1-e^{-\tau_{\rm reion}})$ from the reionized region (the scattered light will on average just have the mean temperature) so what we observe is the sum
-$$T(1+\Theta)e^{-\tau_{\rm reion}} + T(1-e^{-\tau_{\rm reion}}) = T(1+\Theta e^{-\tau_{\rm reion}}))$$
+$$T(1+\Theta)e^{-\tau_{\rm reion}} + T(1-e^{-\tau_{\rm reion}}) = T(1+\Theta e^{-\tau_{\rm reion}})$$
 In other words the effect of reionization is to wash out perturbations as $\Theta\to \Theta e^{-\tau_{\rm reion}}$. The modes that have not entered the horizon prior to reionisation, corresponding to the low $\ell$'s, will also get a contribution from the visibility function peaking at reionization and the net effect is that the smallest $\ell$'s are not affected much by reionization.
 </p>
 <p>
-This combination is inferred from Planck to $0.5\%$ accuracy:
+This combination is inferred from Planck to $0.6\%$ accuracy:
 $$10^{10}A_s e^{-2\tau_{\rm reion}} = 18.84 \pm 0.12$$
 We can break this degeneracy with large scale polarization data (which call tell us $\tau_{\rm reion}$) or with gravitational lensing (which can tell us $A_s$). More on this below.
 </p>
@@ -849,7 +899,7 @@ However polarization is not only generated in the early Universe. When the Unive
 
 Measurements from Planck tells us that the optical depth is
 $$\tau_{\rm reion} = 0.054 \pm 0.007$$
-a $1\%$ measurement and corresponds to reionization at a redshift
+a $13\%$ measurement and corresponds to reionization at a redshift
 $$z_{\rm reion} = 7.7\pm 0.7$$
 This measurement also allows us to break the $A_s,\tau$ degeneracy and the best constraints from Planck are
 $$10^{10}A_s = 20.92 \pm 0.34$$
@@ -881,6 +931,9 @@ Several parameters affect the CMB in nearly identical ways, making it impossible
 <li><b>$N_{\rm eff}$&ndash;$Y_p$ degeneracy.</b> Extra relativistic species speed up expansion (increasing the damping scale) while extra helium reduces the free-electron density (also increasing the damping scale). Both effects suppress high-$\ell$ power nearly identically and the parameters are strongly anti-correlated in CMB-only fits.</li>
 <li><b>$n_s$&ndash;damping-tail degeneracy.</b> A tilt $n_s \lt 1$ and extra diffusion damping both suppress small-scale power. CMB lensing or external large-scale structure data help break this.</li>
 </ul>
+<b>Quantifying a degeneracy.</b> A useful way to make "degeneracy" precise is the Fisher matrix. For a full-sky, cosmic-variance-limited measurement
+$$F_{ij} = \sum_\ell \frac{2\ell+1}{2}\frac{\partial_i C_\ell\,\partial_j C_\ell}{C_\ell^2},\qquad \sigma(p_i)\geq\sqrt{(F^{-1})_{ii}}$$
+Two parameters are degenerate when their derivatives $\partial C_\ell/\partial p$ have the same shape. As an example take $p = (\log A_s,\tau)$ with $C_\ell\propto A_s$ for $\ell\leq 10$ and $C_\ell\propto A_se^{-2\tau}$ for $10\lt\ell\leq 2000$. Then $\det F = 4N_{\rm low}N_{\rm high}$ with $N_{\rm low} = \sum_{\ell=2}^{10}\frac{2\ell+1}{2}\approx 58$ and $N_{\rm high} = \sum_{\ell=11}^{2000}\frac{2\ell+1}{2}\approx 2\times 10^6$, and one finds $\sigma(\tau)\approx 1/(2\sqrt{N_{\rm low}})\approx 0.065$ and $\sigma(\log A_s)\approx 1/\sqrt{N_{\rm low}}\approx 0.13$. Two million modes measure $A_se^{-2\tau}$ to better than $0.1\%$, but temperature data alone cannot even detect $\tau\approx 0.05$. With $\sigma(\tau) = 0.007$ from polarization one gets $\sigma(\log A_s)\approx 2\sigma(\tau) = 1.4\%$, as Planck finds. If all $\ell$ were suppressed by $e^{-2\tau}$ the two derivatives would be proportional, $\det F = 0$, and the degeneracy would be perfect.
 </p>
 
 <p align="center">
@@ -908,7 +961,9 @@ thus in this setup a variation in $h$ implies a variation in $\Omega_{\Lambda 0}
 </p>
 
 <p>
-In Figure 7.10 we show the CMB spectrum for several different values of $h$ and the same plot where we have scaled the $\ell$-axis such that the position of the first peak agrees. This shows that the effect of changing $h$ is very similar to the effect of curvature: the peaks are just shifted. We also see an effect for small $\ell$ and this is caused by the fact that lowering $h$ increases $\Omega_{\Lambda 0}$ leading to a stronger late-time ISW effect. The position of the first peak can therefore not just tell us about $\Omega_{k0}$, but also something about $h$ and $\Omega_{\Lambda 0}$. External data is often needed to break these degeneracies (or as we do in this course and simply <i>assume</i> that the Universe is flat).
+In Figure 7.10 we show the CMB spectrum for several different values of $h$ and the same plot where we have scaled the $\ell$-axis such that the position of the first peak agrees. This shows that the effect of changing $h$ is very similar to the effect of curvature: the peaks are just shifted. We also see an effect for small $\ell$ and this is caused by the fact that raising $h$ increases $\Omega_{\Lambda 0}$ leading to a stronger late-time ISW effect. The position of the first peak can therefore not just tell us about $\Omega_{k0}$, but also something about $h$ and $\Omega_{\Lambda 0}$. External data is often needed to break these degeneracies (or as we do in this course and simply <i>assume</i> that the Universe is flat).
+
+Within flat $\Lambda$CDM, once $\Omega_{b0}h^2$ and $\Omega_{\rm CDM 0}h^2$ are fixed by the peak heights, the measured angle $\theta_*$ picks out a single $h$. With $\Omega_{M0}h^2 = 0.143$ fixed, going from $h=0.67$ to $h=0.73$ reduces the distance to the last scattering surface by $1.7\%$ and moves the peaks to lower $\ell$ by the same amount. The CMB therefore constrains the combination $\Omega_{M0}h^3 = 0.09633\pm 0.00030$ very precisely, which with $\Omega_{M0}h^2 = 0.143$ gives $h\approx 0.674$. This is how the CMB "measures" $H_0$: indirectly, through a model. If we allow for curvature (or evolving dark energy) a whole range of $h$ fits the data equally well.
 </p>
 
 <p align="center">
@@ -940,7 +995,7 @@ Lets start with the continuity and Euler equation for the dark matter perturbati
 $$\frac{d\delta_{\rm CDM}}{d\eta} = kv_{\rm CDM} - 3\frac{d\Phi}{d\eta}$$
 $$\frac{dv_{\rm CDM}}{d\eta} = -\mathcal{H}v_{\rm CDM} - k\Psi$$
 The baryon perturbations satisfy the same equations after photon decouping and we will in the following work with the total matter contrast $\delta_M = \frac{\Omega_{\rm CDM 0}\delta_{\rm CDM} + \Omega_{b0}\delta_b}{\Omega_{M0}}$ (which also satisfy the equaions above). Taking the derivative of the first equation and using the second we get
-$$\frac{d^2\delta_{\rm M}}{d\eta^2} + \mathcal{H}\frac{d\delta_{\rm M}}{d\eta} = -k^2\Psi + 3\left(\mathcal{H}\frac{d\Phi}{d\eta} - \frac{d^2\Phi}{d\eta^2}\right)$$
+$$\frac{d^2\delta_{\rm M}}{d\eta^2} + \mathcal{H}\frac{d\delta_{\rm M}}{d\eta} = -k^2\Psi - 3\left(\frac{d^2\Phi}{d\eta^2} + \mathcal{H}\frac{d\Phi}{d\eta}\right)$$
 On small scales $k\gg \mathcal{H}$ the last term on the right hand side can be neglected and the Poisson equation tells us that
 $$-k^2\Psi = 4\pi G \overline{\rho}_M a^2 \delta_M$$
 when radiation perturbations can be neglected. With this the equation above reduces to
@@ -952,7 +1007,7 @@ where we have introduced the sound-speed $c_{sM}^2 = 0$. This is yet another wav
 
 <p>
 How the perturbations grow depends on if we are in the radiation dominated era or the matter era and inside or outside the horizon. See <a href="pdfs/baumann.pdf#subsection.5.2.3" style="display: inline">Section 5.2.3 in Baumann</a> or Chapter 7 in Dodelson for how to derive this. Working with the gauge-invariant density perturbation
-$$\Delta = \delta - \frac{\mathcal{3H}}{k}v$$
+$$\Delta = \delta - \frac{3\mathcal{H}}{k}v$$
 is more convenient so we will do this here ($\Delta$ will satisfy the same equation as given above on sub-horizon scales). The results can be summarized as follows:
 <ul>
 <li>
@@ -973,8 +1028,14 @@ Matter era:
 </p>
 
 <p>
+These results can be derived as follows. <b>Outside the horizon</b> the comoving density perturbation follows from the Poisson equation $k^2\Phi = \frac{3}{2}\mathcal{H}^2\Delta$ with $\Phi$ constant: $\Delta\propto (k/\mathcal{H})^2$, and since $\mathcal{H} = 1/\eta\propto a^{-1}$ in the radiation era and $\mathcal{H} = 2/\eta\propto a^{-1/2}$ in the matter era we get $\Delta\propto a^2$ and $\Delta\propto a$ respectively. When a mode enters the horizon $\Delta\sim\Phi$, so all modes enter with the same amplitude. <b>Inside the horizon in the matter era</b> $4\pi G\overline{\rho}_Ma^2 = \frac{3}{2}\mathcal{H}^2 = 6/\eta^2$, so $\frac{d^2\delta}{d\eta^2} + \frac{2}{\eta}\frac{d\delta}{d\eta} - \frac{6}{\eta^2}\delta = 0$ with the solutions $\delta\propto\eta^2\propto a$ and $\delta\propto\eta^{-3}\propto a^{-3/2}$. <b>Inside the horizon in the radiation era</b> matter is not the dominant component and its self-gravity is weak compared to the Hubble friction (the radiation perturbations oscillate and average out, so they do not source growth either). Writing the growth equation in terms of $y = a/a_{\rm eq}$ gives the Meszaros equation
+$$\frac{d^2\delta}{dy^2} + \frac{2+3y}{2y(1+y)}\frac{d\delta}{dy} - \frac{3}{2y(1+y)}\delta = 0$$
+and one can check that the growing solution is $\delta\propto 1 + \frac{3}{2}y$. It hardly grows for $y\ll 1$ (more precisely $\delta = A + B\log a$, where the logarithm comes from the velocity the mode had when it entered the horizon) and grows as $a$ for $y\gg 1$. Between $y = 0.01$ and $y=1$ it grows by a factor of $2.5$ while the scale factor grows by a factor of $100$.
+</p>
+
+<p>
 For the following recall that the matter power-spectrum is (with the way we normalize our perturbations initially)
-$$P(k,t) = |\Delta_M(k,t)|^2 \cdot A_s \left(\frac{k}{k_{\rm pivot}}\right)^{n_s-1}$$
+$$P(k,t) = |\Delta_M(k,t)|^2 \cdot \frac{2\pi^2}{k^3}A_s \left(\frac{k}{k_{\rm pivot}}\right)^{n_s-1}$$
 </p>
 
 <p align="center">
@@ -984,7 +1045,7 @@ Figure 8: This Figure shows (schematically) the time evolution of an over-densit
 </p>
 
 <p>
-A mode enter the horizon when $k \sim \mathcal{H}$. The largest scales (small $k$) correspond to modes that enter late in the matter era (or haven't entered yet). The smallest scales (large $k$) corresponds to modes that entered early in the radiation era. Due to the fact that perturbations hardly grow inside the horizon in the radiation era the small scale power-spectrum will be suppressed relative to the large-scale power-spectrum. The largest scale that does not get any suppression corresponds to those that enter exactly when the matter era starts $k_{\rm eq} = \mathcal{H}(a_{\rm eq})$ where $a_{\rm eq} = \Omega_{R0} / \Omega_{M0}$ (where $\Omega_{R0} = \Omega_{\gamma 0} + \Omega_{\nu 0}$) is the scale-factor for matter-radiation equality. This represents the peak of the matter power-spectrum. At larger scales it grows at $k^{n_s}$ (so roughly $\propto k$) while at smaller scales $\Delta_M$ is suppressed by roughly $(k_{\rm eq}/k)^2$ and consequently the power-spectrum is suppressed by $(k_{\rm eq}/k)^4$ and therefore it goes down as $k^{-3}$. See the figure above. This explains the basic shape.
+A mode enter the horizon when $k \sim \mathcal{H}$. The largest scales (small $k$) correspond to modes that enter late in the matter era (or haven't entered yet). The smallest scales (large $k$) corresponds to modes that entered early in the radiation era. Due to the fact that perturbations hardly grow inside the horizon in the radiation era the small scale power-spectrum will be suppressed relative to the large-scale power-spectrum. The largest scale that does not get any suppression corresponds to those that enter exactly when the matter era starts $k_{\rm eq} = \mathcal{H}(a_{\rm eq})$ where $a_{\rm eq} = \Omega_{R0} / \Omega_{M0}$ (where $\Omega_{R0} = \Omega_{\gamma 0} + \Omega_{\nu 0}$) is the scale-factor for matter-radiation equality. This represents the peak of the matter power-spectrum. At larger scales it grows at $k^{n_s}$ (so roughly $\propto k$) while at smaller scales $\Delta_M$ is suppressed by roughly $(k_{\rm eq}/k)^2$ and consequently the power-spectrum is suppressed by $(k_{\rm eq}/k)^4$ and therefore it goes down as $k^{-3}$. See the figure above. This explains the basic shape. More precisely: modes with $k\ll k_{\rm eq}$ enter in the matter era and today $\Delta\propto (k/\mathcal{H}_0)^2\Phi\propto k^2\mathcal{R}$, giving $P(k)\propto \frac{k^4}{k^3}k^{n_s-1} = k^{n_s}$. A mode with $k\gg k_{\rm eq}$ enters at $a_k\propto 1/k$ (since $\mathcal{H}\propto 1/a$ in the radiation era) and then grows only logarithmically until $a_{\rm eq}$, while a mode still outside the horizon grows as $a^2$. Relative to a mode entering at equality it is suppressed by $(a_k/a_{\rm eq})^2\log(a_{\rm eq}/a_k) = (k_{\rm eq}/k)^2\log(k/k_{\rm eq})$, which gives $P(k)\propto k^{n_s-4}\log^2(k/k_{\rm eq})$. The equality scale is $k_{\rm eq} = \frac{H_0}{c}\sqrt{2\Omega_{M0}(1+z_{\rm eq})}\approx 0.010(\Omega_{M0}h^2/0.14)/$Mpc $\approx 0.015h/$Mpc.
 </p>
 
 <!--
@@ -994,6 +1055,20 @@ A mode enter the horizon when $k \sim \mathcal{H}$. The largest scales (small $k
 Figure 8: Comparison of the CMB temperature fluctuations and the matter power-spectrum in $k$-space (Figure by Martin White).
 </p>
 -->
+
+<h4><b>Cosmological parameters and the matter power-spectrum</b></h4>
+<p>
+Putting this together, in the matter era (with a growth factor $D(a)$ that is $\propto a$ until dark energy takes over)
+$$P(k,a) = \frac{2\pi^2}{k^3}A_s\left(\frac{k}{k_{\rm pivot}}\right)^{n_s-1}\left(\frac{2}{5}\frac{c^2k^2}{\Omega_{M0}H_0^2}\right)^2T^2(k)D^2(a)$$
+where the transfer function $T(k)$ is $1$ for $k\ll k_{\rm eq}$ and falls as $\log(k)/k^2$ for $k\gg k_{\rm eq}$ (the factor $\frac{2}{5}$ comes from $\Phi = \frac{3}{5}\mathcal{R}$ in the matter era). The main parameter dependencies are:
+<ul>
+<li>$\Omega_{M0}h$: the position of the turnover. $k_{\rm eq}\propto\Omega_{M0}h^2$ in units of $1/$Mpc, but galaxy surveys measure distances in units of $c/H_0$, i.e. $k$ in units of $h/$Mpc, where $k_{\rm eq}\propto\Omega_{M0}h$ (the classic "shape parameter").</li>
+<li>$f_b = \Omega_{b0}/\Omega_{M0}$: before the drag epoch ($z_d\approx 1060$) baryons oscillate with the photons and do not grow; afterwards they fall into the dark matter potential wells. This suppresses the small-scale power by an amount of order $f_b\approx 0.16$ and imprints the BAO wiggles (with an amplitude also of order $f_b$).</li>
+<li>$A_s$ (or $\sigma_8$, the rms density fluctuation in spheres of radius $8$ Mpc$/h$, $\approx 0.81$ today) sets the amplitude and $n_s$ the tilt.</li>
+<li>Massive neutrinos: below their free-streaming scale neutrinos do not cluster. A fraction $f_\nu = \Omega_{\nu 0}/\Omega_{M0}$ (with $\Omega_{\nu 0}h^2 = \sum m_\nu/93.1$ eV) of the matter does not take part in the gravitational collapse, and the growth in the matter era becomes $\delta\propto a^{1-3f_\nu/5}$. Integrated from equality to today this gives the well-known suppression $\Delta P/P\approx -8f_\nu$ on small scales, about $-4\%$ for $\sum m_\nu = 0.06$ eV.</li>
+<li>Dark energy: once it dominates, growth slows down. In GR the growth rate is well approximated by $f = \frac{d\log D}{d\log a}\approx\Omega_M(a)^{0.55}$ ($f\approx 0.53$ today and $0.88$ at $z=1$), which can be measured with redshift-space distortions and weak lensing.</li>
+</ul>
+</p>
 
 <p>
 To understand the more fine features (e.g. the small oscillations seen in Figure 2) it's useful to go back and look at this in real-space instead.
@@ -1018,7 +1093,7 @@ Figure 9: A Universe with just one sharp peak of perturbations in dark matter, p
 <p>
 How do we compute how this evolves? Well we already know how it evolves in fourier space $\delta_i(\vec{k},t)$ and if we take the initial profile $\delta_i(\vec{k},t^{\rm ini}) = 1$ (the fourier transform of a delta-function $\delta^{(3)}(\vec{x})$ in real space) then we can find the profile $\delta_i(\vec{x},t)$ in real space by just doing a fourier transform
 $$\delta_i(\vec{x},t) = \int \frac{d^3k}{(2\pi)^3}e^{i\vec{k}\cdot \vec{x}}\delta_i(\vec{k},t) = \int_0^\infty \frac{k^2dk}{2\pi^2} \frac{\sin(kr)}{kr} \delta_i(k,t)$$
-where $r = |\vec{x}|$. The system is initially (and therefore stays) spherically symmetric so the integral becomes as simple 1D integral (a Henkel transform that can here easily be rewritten as a 1D Fourier transform). This can easily be solved numerically by direct integration, as an ODE or by performing a Fourier transform using, say, the FFTW library (one can also use the so-called <a href="https://fml.wintherscoming.no/corrfunc.php#FFTLog" style="display: inline">FFTLog</a> algorithm). In the movie below we show the results of such a calculation.
+where $r = |\vec{x}|$. The system is initially (and therefore stays) spherically symmetric so the integral becomes as simple 1D integral (a Hankel transform that can here easily be rewritten as a 1D Fourier transform). This can easily be solved numerically by direct integration, as an ODE or by performing a Fourier transform using, say, the FFTW library (one can also use the so-called <a href="https://fml.wintherscoming.no/corrfunc.php#FFTLog" style="display: inline">FFTLog</a> algorithm). In the movie below we show the results of such a calculation.
 </p>
 
 <p align="center">
@@ -1035,7 +1110,7 @@ The initial peak will attract matter from the surroundings so it grows in time (
 </p>
 
 <p>
-When we get to recombination $z\sim 1100$ the photons and baryons finally decouple from each other and photons travel outwards by itself. When this happens we have a spherical shell of matter at the so-called sound-horizon $r_s \sim 150$ Mpc (the distance this sound wave have travelled since the big bang). This shell - the <a href="https://en.wikipedia.org/wiki/Baryon_acoustic_oscillations" style="display: inline">BAO</a> peak - remains in place and dark matter will also start to cluster around the excess of matter here. This leaves us with a so-called <a href="https://en.wikipedia.org/wiki/Standard_ruler" style="display: inline">standard-ruler</a> - a distance we can compute theoretically and can also measure from the correlation function of matter. Just as the first peak of the CMB is determined by the sound horizon at decoupling $r_s$ and the angular diameter distance to the last scattering surface the BAO peak is determined by the sound horizon in the baryon drag era $r_{\rm drag}$ (which is just slightly larger than $r_s$) and the angular diameter distance to the redshift where we have our galaxy sample which we use to measure the peak in. With $r_{\rm drag}$ from the CMB a BAO galaxy survey is therefore able to measure the Hubble parameter at different redshifts. Because of this and the fact that its very robust (opposed to the full correlation function / power-spectrum which is complicated by the fact that we measure galaxies and not dark matter directly)  the standard ruler is one of the key things that we want to measure in galaxy surveys.
+When we get to recombination $z\sim 1100$ the photons and baryons finally decouple from each other and photons travel outwards by itself. When this happens we have a spherical shell of matter at the so-called sound-horizon $r_s \sim 150$ Mpc (the distance this sound wave have travelled since the big bang). This shell - the <a href="https://en.wikipedia.org/wiki/Baryon_acoustic_oscillations" style="display: inline">BAO</a> peak - remains in place and dark matter will also start to cluster around the excess of matter here. This leaves us with a so-called <a href="https://en.wikipedia.org/wiki/Standard_ruler" style="display: inline">standard-ruler</a> - a distance we can compute theoretically and can also measure from the correlation function of matter. Just as the first peak of the CMB is determined by the sound horizon at decoupling $r_s$ and the angular diameter distance to the last scattering surface the BAO peak is determined by the sound horizon in the baryon drag era $r_{\rm drag}$ (which is just slightly larger than $r_s$) and the angular diameter distance to the redshift where we have our galaxy sample which we use to measure the peak in. With $r_{\rm drag}$ from the CMB a BAO galaxy survey is therefore able to measure the Hubble parameter at different redshifts. Because of this and the fact that its very robust (opposed to the full correlation function / power-spectrum which is complicated by the fact that we measure galaxies and not dark matter directly)  the standard ruler is one of the key things that we want to measure in galaxy surveys. Concretely, the BAO scale seen across the line of sight subtends an angle $\Delta\theta = r_{\rm drag}/D_M(z)$ and along the line of sight a redshift interval $\Delta z = r_{\rm drag}H(z)/c$ (at $z=0.5$ about $4.3^\circ$ and $0.044$), so BAO measure $D_M(z)/r_{\rm drag}$ and $H(z)r_{\rm drag}$. On their own they constrain $\Omega_{M0}$ and the product $hr_{\rm drag}$; with $r_{\rm drag}\approx 147$ Mpc from the CMB (or from $\Omega_{b0}h^2$ from BBN) they give $H(z)$, $D_M(z)$ and $H_0$, independently of the distance ladder.
 </p>
 
 <p align="center">
@@ -1067,7 +1142,7 @@ The CMB power-spectra $\ell(\ell+1)C_\ell$:
 <li>TT has a (Sachs-Wolfe) plateau for low $\ell \lesssim 30$ whose amplitude tells us about inflation.</li>
 <li>TT has peaks corresponding to acoustic oscillations that froze in at their maximum excursion at decoupling. There are three main effects that modify this: baryon loading, radiation driving and diffusion damping.</li>
 <li>Decay of potentials after recombination increases the height of the first peak and potentials decay again when the Universe starts to accelerate when dark energy takes over leading to an increase in the low $\ell$ power-spectrum. This is the so-called ISW effect (early time ISW and late time ISW respectively).</li>
-<li>The location of the first peak in TT is determined by the sound-horizon at decoupling to the angular diameter distance to the last scattering surface. It can therefore tell us about the geometry of our Universe (how curved is it) and how much dark energy there is.</li>
+<li>The location of the first peak in TT is determined by the ratio of the sound-horizon at decoupling to the angular diameter distance to the last scattering surface. It can therefore tell us about the geometry of our Universe (how curved is it) and how much dark energy there is.</li>
 <li>The relative height of the first three peaks in TT tells us about the amount of baryons and dark matter in our Universe.</li>
 <li>Diffusion of photons close to decoupling washes away perturbation and gives us a damping tail. This acts as a consistency check and allows us to search for new exotic physics in the early Universe.</li>
 <li>E-mode polarization is generated by the temperature quadrupole which is generated by photon diffusion close to decoupling.</li>
@@ -1083,7 +1158,7 @@ The CMB power-spectra $\ell(\ell+1)C_\ell$:
 The matter power-spectrum:
 <ul>
 <li>Grows as $P \propto k^{n_s}$ on large scales</li>
-<li>Has a peak close to the equality scale $k_{\rm eq} = \mathcal{H}(a_{\rm eq}) \sim 10^{-2} h/\text{Mpc}$ (wavelength of $\sim 400$ Mpc/h) where $a_{\rm eq} = \Omega_{R0}/\Omega_{m0} \sim 3500$ (where $\Omega_{R0} = \Omega_{\gamma 0} + \Omega_{\nu 0}$) is the scale factor for matter-radiation equality.</li>
+<li>Has a peak close to the equality scale $k_{\rm eq} = \mathcal{H}(a_{\rm eq}) \sim 10^{-2} h/\text{Mpc}$ (wavelength of $\sim 400$ Mpc/h) where $a_{\rm eq} = \Omega_{R0}/\Omega_{m0} \approx 1/3400$ (where $\Omega_{R0} = \Omega_{\gamma 0} + \Omega_{\nu 0}$) is the scale factor for matter-radiation equality.</li>
 <li>Decays (roughly) as $P \propto k^{n_s-4} \sim k^{-3}$ on small scales.</li>
 <li>Has oscillations due to the fact that baryons were dragged along with the photons in the early Universe leading to an excess of matter at separations $r_{\rm drag} \sim 150$ Mpc (the sound-horizon in the drag era which is roughly equal to $r_s$). These oscillations corresponds to a peak at $r = r_{\rm drag}$ in the two point correlation function and this distance is a standard ruler that we can measure in galaxy surveys.</li>
 </ul>

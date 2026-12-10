@@ -42,11 +42,11 @@ Figure 2: Comparison of the theory result for the linear matter power-spectrum w
 </p>
 
 <p style="border: 5px solid #FF0000;">
-The deliverables are the following. There is 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report:
+The deliverables are the following. There are 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report:
 <ul style="border: 5px solid #FF0000;">
   <li>The source code used for the evaluation. This should be possible for us to easily compile and run. A common way students have chosen to do this in previous years is to make a GitHub account, upload your code there and just provide the link. This is no requirement, you can just as easily include this together with your report in Devilry.</li>
   <li>A copy of your paper. This should have a section about this milestone which should contain: introduction (what we do and why this is relevant for the project), a short theory section with all relevant equations, tests showing the code gives expected results, the actual plots/results asked for and any other things you deem relevant and finally a proper description and discussion of the results tying it together with the physics.</li>
-  <li>Implement all the required functions in the template solve for the multipoles and the power-spectra.</li>
+  <li>Implement all the required functions in the template to solve for the multipoles and the power-spectra.</li>
   <li>Plot of the transfer function $\Theta_\ell(k)$ for a few different values of $\ell$. Hint: use an "appropriate" $x$-axis (e.g. $k\eta_0$) (10p).</li>
   <li>Plot of the integrand of the $C_\ell$ integral $|\Theta_\ell(k)|^2/k$ for a few different values of $\ell$ (10p).</li>
   <li>Plot of the CMB power-spectrum. Optional (but recommended as it's useful for debugging): include the contribution to $C_\ell$ from each individual components in the source function (SW, ISW, doppler and polarization term; you simply set the other terms to zero in your source function and run the code as usual) (20p).</li>
@@ -173,7 +173,7 @@ the local CMB monopole (weighted by the visibility function) along the
 line of sight from us to infinity. That's the first $\Theta_0$ term in
 the source function. However, there are a number of corrections to
 this effect. First, the $\Psi$ term encodes the fact that the photons
-have to climb out of a gravitational potential, and therefore loose
+have to climb out of a gravitational potential, and therefore lose
 energy on its way to us. $\Pi$ is a small quadrupolar (+ polarization) correction to the
 original monopole contribution.
 </p>
@@ -214,7 +214,7 @@ $\ell$).
   directions). The CMB power spectrum then reads
   $$C_\ell = \frac{2}{\pi}\int k^2P_{\rm primordial}(k) \Theta_\ell^2(k)dk.$$
   However, this can be massaged a bit further, by noting that most
-  inflation models predict a so-called Harrison-Zel'dovich spectrum, for
+  inflation models predict a nearly scale-invariant spectrum ($n_s = 1$ is the so-called Harrison-Zel'dovich spectrum), for
   which 
   $$\frac{k^3}{2\pi^2} P_{\rm primordial}(k) = A_s \left(\frac{k}{k_{\rm pivot}}\right)^{n_s-1},$$
   where $n_s$ is the spectral index of scalar perturbations ($n_s \sim 0.96$), and expected
@@ -225,7 +225,7 @@ $\ell$).
 
 <p>
 Two final comments: First, the power spectrum is most often plotted in
-units of $\ell(\ell+1)/2\pi$ in $\mu \textrm{K}^2$, because it's overall
+units of $\ell(\ell+1)/2\pi$ in $\mu \textrm{K}^2$, because its overall
 trend is to drop as $\ell^{-2}$. It is therefore easier to see features
 when plotted in these units (i.e. you multiply $C_\ell$ by $\frac{\ell(\ell+1)}{2\pi}\left(10^6T_{\rm CMB 0}\right)^2$).
 </p>
@@ -290,7 +290,7 @@ These things are optional, but here are some extra things one can compute.
 </p>
 
 <p>
-Healpix has routines for generating maps directly from a power-spectrum or from $a_{\ell m}$'s. If you want to generate your own realization of $T(\hat{n})$ then note that the $a_{\ell m} = x + iy$ with $x,y$ being random numbers drawn from a gaussian distribution with variance $C_\ell/\sqrt{2}$. A simple way to generate a realization is to draw (for each value of $\ell,m$) two random numbers $A,\theta$ from a uniform distribution on $[0,1)$ and set
+Healpix has routines for generating maps directly from a power-spectrum or from $a_{\ell m}$'s. If you want to generate your own realization of $T(\hat{n})$ then note that the $a_{\ell m} = x + iy$ with $x,y$ being random numbers drawn from a gaussian distribution with variance $C_\ell/2$ (for $m=0$ the coefficient is real with variance $C_\ell$). A simple way to generate a realization is to draw (for each value of $\ell,m$) two random numbers $A,\theta$ from a uniform distribution on $[0,1)$ and set
 $$a_{\ell m} = \sqrt{-\log(A)C_\ell}e^{2\pi i \theta}$$
 Note that $T = T^*$ is real so
 $$a_{\ell, -m} = (-1)^m a_{\ell m}^*$$
@@ -308,8 +308,8 @@ so it's just a simple SW + ISW term without the suppression of the optical depth
 <p>
 <b>Lensing potential: </b> The source function for the CMB lensing potential is given by
 $$\tilde{S}_\Psi = -\frac{2c\Psi}{\mathcal{H}(\eta_0 - \eta)} W(\chi,\chi_*)$$
-$$W(\chi,\chi_*) = \frac{S_k(\chi - \chi_*)}{S_k(\chi_*)}\,\,\,\text{for}\,\, x \geq x_*\,\,\text{and zero otherwise}$$
-where $x_*$ is the last scattering time ($\tau(x_*) = 1$), $\chi = \eta_0 - \eta$ and $S_k(\chi) = \chi$ for a flat Universe (see appendix of milestone 1 for a general expression when the curvature is non-zero). The usual normalization when plotting it is $\frac{\ell^2(\ell+1)^2}{2\pi}C_\Psi$.
+$$W(\chi,\chi_*) = \frac{S_k(\chi_* - \chi)}{S_k(\chi_*)}\,\,\,\text{for}\,\, x \geq x_*\,\,\text{and zero otherwise}$$
+where $x_*$ is the last scattering time ($\tau(x_*) = 1$), $\chi = \eta_0 - \eta$ and $S_k(\chi) = \chi$ for a flat Universe (see milestone 1 for a general expression when the curvature is non-zero). The usual normalization when plotting it is $\frac{\ell^2(\ell+1)^2}{2\pi}C_\Psi$.
 </p>
 
 <p>

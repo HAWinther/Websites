@@ -52,7 +52,7 @@ $$\rho = \frac{g}{(2\pi)^3}\int Ef d^3p$$
 $$P = \frac{g}{(2\pi)^3}\int \frac{p^2}{3E}f d^3p$$
 and in general the average of some quantity $Q$ is given as
 $$\left\lt Q \right\gt = \frac{1}{n}\frac{g}{(2\pi)^3}\int Q f d^3 p = \frac{\int Q f d^3 p}{\int f d^3 p}$$
-In thermal equilibrium it turns out the distribution function has a simple form that allows us to compute what $n,P,T$ are as functions of temperature and going beyond thermal equilibrium we can find how the distribution function evolves by solving the Boltzmann equation
+In thermal equilibrium it turns out the distribution function has a simple form that allows us to compute what $n,\rho,P$ are as functions of temperature and going beyond thermal equilibrium we can find how the distribution function evolves by solving the Boltzmann equation
 $$
 \frac{df_{\rm particle~A}}{dt} = C_{\rm interactions}(f_{\rm particle~A},f_{\rm particle~B},\ldots)
 $$
@@ -117,7 +117,7 @@ We define the usual 3-momentum via $p^2 \equiv g_{ij}P^i P^j$ and the direction 
 </p>
 
 <p>
-The first thing we need is to express $P^0$ and $P^i$ in terms of $E,p,\hat{p}^i$ and the metric components. For this we can use the relations $p^2 \equiv g_{ij}P^i P^j$ and $g_{\mu\nu}P^\mu P^\nu = -m^2$. For example for a diagonal metric we find $P^0 = E(-g_{00})^{-1/2}$ and $P^i = p\hat{p}^i(-g_{ii})^{-1/2}$. 
+The first thing we need is to express $P^0$ and $P^i$ in terms of $E,p,\hat{p}^i$ and the metric components. For this we can use the relations $p^2 \equiv g_{ij}P^i P^j$ and $g_{\mu\nu}P^\mu P^\nu = -m^2$. For example for a diagonal metric we find $P^0 = E(-g_{00})^{-1/2}$ and $P^i = p\hat{p}^i(g_{ii})^{-1/2}$. 
 </p>
 
 <p>
@@ -141,12 +141,12 @@ gives us an equation for $\frac{d\hat{p}^i}{d\lambda}$ (which turns out we won't
 <p>
 The last ingredient we need to understand is the collision term. This is where most of the complications of the Boltzmann equation enters. The most common process we will encounter is a $1+2\leftrightarrow 3+4$ process (e.g. $e^- + \gamma \leftrightarrow e^- + \gamma$ or $p^+ + e^- \leftrightarrow H + \gamma$) and for particle type $1$ this then reads
 $$\begin{align}
-C(f_1) &amp;= \int \frac{d^3p_2}{(2\pi)^32E_2}\int \frac{d^3p_3}{(2\pi)^32E_3}\int \frac{d^3p_4}{(2\pi)^32E_4} \times\\
+C(f_1) &amp;= \frac{1}{2}\int \frac{d^3p_2}{(2\pi)^32E_2}\int \frac{d^3p_3}{(2\pi)^32E_3}\int \frac{d^3p_4}{(2\pi)^32E_4} \times\\
 &amp; \times |\mathcal{M}|^2 (2\pi)\delta(E_1 + E_2 - E_3 - E_4)(2\pi)^3 \delta^{(3)}(\vec{p}_1 + \vec{p}_2 - \vec{p}_3 - \vec{p}_4) \times \\
 &amp; \times[f_3f_4(1\pm f_1)(1\pm f_2) - f_1f_2 (1\pm f_3)(1\pm f_4)]
 \end{align}
 $$
-where $E_i = \sqrt{m_i^2 + p_i^2}$, $f_i = f_i(t,\vec{x},E_i,\hat{p}_i)$ and the $\pm$ is a $+$ for bosons and $-$ for fermions (these $1\pm f$ factors represents quantum effects like stimulated emission and Pauli blocking respectively - the latter being the fact that two fermions cannot be in the same quantum state). To first order in perturbation theory these quantum effects will not be important and we can approximate $1\pm f_i \approx 1$. Note the form of the equation above: an integral over all the momenta involved in the process (apart from the momenta $p_1$ that we are considering), delta functions enforcing energy-momentum conservation, the <a href="https://en.wikipedia.org/wiki/Feynman_diagram" style="display: inline">Feynman amplitude</a> $|\mathcal{M}|^2$ describing the probability/efficiency of the interaction (this follows from quantum field theory calculations) and the two terms $f_3f_4$ and $-f_1f_2$ describing the interaction going to the left and right respectively (creation of particles $1$ and $2$ and destruction of particles $1$ and $2$). It's a beast of an equation, but its form is quite intuitive and its not hard to see how this should be generalized to other types of processes.
+where $E_i = \sqrt{m_i^2 + p_i^2}$, $f_i = f_i(t,\vec{x},E_i,\hat{p}_i)$ and the $\pm$ is a $+$ for bosons and $-$ for fermions (these $1\pm f$ factors represents quantum effects like stimulated emission and Pauli blocking respectively - the latter being the fact that two fermions cannot be in the same quantum state; $|\mathcal{M}|^2$ is summed over the spins of all particles, and the overall normalisation of $C$ differs between textbooks, e.g. Dodelson writes $\frac{df}{dt} = \frac{1}{2E_1}\int\cdots$, which is the same as the expression above since $\frac{df}{d\lambda} = E_1\frac{df}{dt}$). To first order in perturbation theory these quantum effects will not be important and we can approximate $1\pm f_i \approx 1$. Note the form of the equation above: an integral over all the momenta involved in the process (apart from the momenta $p_1$ that we are considering), delta functions enforcing energy-momentum conservation, the <a href="https://en.wikipedia.org/wiki/Feynman_diagram" style="display: inline">Feynman amplitude</a> $|\mathcal{M}|^2$ describing the probability/efficiency of the interaction (this follows from quantum field theory calculations) and the two terms $f_3f_4$ and $-f_1f_2$ describing the interaction going to the left and right respectively (creation of particles $1$ and $2$ and destruction of particles $1$ and $2$). It's a beast of an equation, but its form is quite intuitive and its not hard to see how this should be generalized to other types of processes.
 </p>
 
 <p align="center">
@@ -165,7 +165,7 @@ The distribution function provides a complete statistical description of the sys
 $$n = \frac{g}{(2\pi)^3}\int f d^3p$$
 $$\rho = \frac{g}{(2\pi)^3}\int Ef d^3p$$
 $$P = \frac{g}{(2\pi)^3}\int \frac{p^2}{3E}f d^3p$$
-The Boltzmann equation tells us how the distribution function evolves in time and <i>integrals of the Boltzmann equation</i>, i.e. integrals on the form $\int Q\frac{df}{d\lambda} d^3p = \int Q C d^3p $ some some function $Q$ of momenta, will tell us how the number density, velocity, velocity dispersion and so on evolve. This is as you can imagine super useful and its also helps with understanding the physics better as the distribution function can be a bit abstract while conservation equations (normal fluid equations) are something we have a lot more experience with.
+The Boltzmann equation tells us how the distribution function evolves in time and <i>integrals of the Boltzmann equation</i>, i.e. integrals on the form $\int Q\frac{df}{d\lambda} d^3p = \int Q C d^3p $ for some function $Q$ of momenta, will tell us how the number density, velocity, velocity dispersion and so on evolve. This is as you can imagine super useful and its also helps with understanding the physics better as the distribution function can be a bit abstract while conservation equations (normal fluid equations) are something we have a lot more experience with.
 </p>
 
 <p>
@@ -244,11 +244,11 @@ where $\alpha = \left&lt;\sigma v\right&gt;$ is the <i>thermally averaged cross-
 $$\beta = \alpha \left(\frac{n_1n_2}{n_3n_4}\right)_{\rm eq}$$
 and we get
 $$\frac{1}{a^3}\frac{d(n_1 a^3)}{dt} = -\left&lt;\sigma v\right&gt;  \left(n_1n_2 - n_3 n_4 \left(\frac{n_1n_2}{n_3n_4}\right)_{\rm eq}\right)$$
-This equation is very important and will play a big role in this course. Some examples of interactions of this type that we will enounter are
+This equation is very important and will play a big role in this course. Some examples of interactions of this type that we will encounter are
 $$e^- + p^+ \rightleftharpoons e^- + p^+$$
 $$e^- + \gamma \rightleftharpoons e^- + \gamma$$
 $$e^- + p^+ \rightleftharpoons H + \gamma$$
-The first one, Coulomb scattering, is key to keeping electrons and protons in equilibrium with each other (this is this interactions main "job" in cosmology). The second one, Thomson scattering, is key for understanding the CMB as its the main form of scattering of CMB photons (we also have the same interaction with protons, but the interactions efficicency is $\propto 1/m^2$ and electrons are much less massive than protons) and the last one described how electrons and protons can go together and from a hydrogen atom (and the reverse: how light hitting a hydrogen atom can ionize it) and will be crucial for understanding how the Universe became transparent via a process we call recombination. There are many more, but most these ones are for sure the most important ones for our purposes. For each of these interactions there is a corresponding cross-section $\left&lt;\sigma v\right&gt;$ given by QFT that we (luckily; though its a very nice calculation that you learn how to do if you take a QFT course) will just take the result from and use for our purposes of understanding the CMB.
+The first one, Coulomb scattering, is key to keeping electrons and protons in equilibrium with each other (this is this interactions main "job" in cosmology). The second one, Thomson scattering, is key for understanding the CMB as its the main form of scattering of CMB photons (we also have the same interaction with protons, but the interactions efficiency is $\propto 1/m^2$ and electrons are much less massive than protons) and the last one described how electrons and protons can go together and from a hydrogen atom (and the reverse: how light hitting a hydrogen atom can ionize it) and will be crucial for understanding how the Universe became transparent via a process we call recombination. There are many more, but most these ones are for sure the most important ones for our purposes. For each of these interactions there is a corresponding cross-section $\left&lt;\sigma v\right&gt;$ given by QFT that we (luckily; though its a very nice calculation that you learn how to do if you take a QFT course) will just take the result from and use for our purposes of understanding the CMB.
 </p>
 
 <hr/>
@@ -262,15 +262,15 @@ The Boltzmann equation we introduced in the previous section
 $$\frac{1}{a^3}\frac{d(n_1 a^3)}{dt} = -\left&lt;\sigma v\right&gt;  \left(n_1n_2 - n_3 n_4 \left(\frac{n_1n_2}{n_3n_4}\right)_{\rm eq}\right)$$
 can be rewritten on a more suggestive form
 $$\frac{1}{n_1a^3}\frac{d(n_1 a^3)}{d x} = - \frac{\Gamma_1}{H}\left(1 - \frac{n_3 n_4}{n_1n_2} \left(\frac{n_1n_2}{n_3n_4}\right)_{\rm eq}\right)$$
-where $\Gamma_1 \equiv n_2\left&lt;\sigma v\right&gt;$ is the interaction rate, $H$ the expansion rate and the second factor just tells us how close we are to equilibrium. Lets try to understand the solution of this general equation a bit better which will reveal a few concepts like <a href="https://en.wikipedia.org/wiki/Decoupling_(cosmology)" style="display: inline">decouping</a> and <a href="https://en.wikipedia.org/wiki/Relic_abundance" style="display: inline">freeze-out</a> that will be very useful later on. 
+where $\Gamma_1 \equiv n_2\left&lt;\sigma v\right&gt;$ is the interaction rate, $H$ the expansion rate and the second factor just tells us how close we are to equilibrium. Lets try to understand the solution of this general equation a bit better which will reveal a few concepts like <a href="https://en.wikipedia.org/wiki/Decoupling_(cosmology)" style="display: inline">decoupling</a> and <a href="https://en.wikipedia.org/wiki/Relic_abundance" style="display: inline">freeze-out</a> that will be very useful later on. 
 
-If $\Gamma_1 \gg H$ then the prefactor on the right hand side is huge and the system is efficiently driven towards chemical equlibrium. This is not hard to see from the form of the equation and is also easy to understand physically: if the interaction rate is large relative to the expansion rate of the Universe then we have many interactions in the time it takes the Universe to double in size and we are easily able to maintain equilibrium $n_i \approx n_i^{\rm eq}$ even though the number density of each species gets smaller and smaller. 
+If $\Gamma_1 \gg H$ then the prefactor on the right hand side is huge and the system is efficiently driven towards chemical equilibrium. This is not hard to see from the form of the equation and is also easy to understand physically: if the interaction rate is large relative to the expansion rate of the Universe then we have many interactions in the time it takes the Universe to double in size and we are easily able to maintain equilibrium $n_i \approx n_i^{\rm eq}$ even though the number density of each species gets smaller and smaller. 
 
-However this cannot last forever. Remember that the equilibrium distribution for massive partices $n_i^{\rm eq} \propto e^{-\frac{m}{T}}$ gets exponentially suppressed when the temperature goes down (so if equilibrium had lasted we would have no more massive particles left in the Universe today). 
+However this cannot last forever. Remember that the equilibrium distribution for massive particles $n_i^{\rm eq} \propto e^{-\frac{m}{T}}$ gets exponentially suppressed when the temperature goes down (so if equilibrium had lasted we would have no more massive particles left in the Universe today). 
 
 Thus the equilibrium we have must eventually fail. Once $\Gamma_1$ drops below $H$ then the interactions are no longer efficient enough to maintain equilibrium and we say that it <i>decouples</i>. After it decouples the interaction is no longer relevant so knowing when ($\Gamma_1 \sim H$) this happens already gives us important information. If a particle species has no more efficient interactions that ties it to the rest of the primordial plasma then it can no longer stay in equilibrium with it and will evolve on its own like all the other stuff wasn't there (and if anything happens in the plasma that changes, say, its temperature then that change will not be reflected in stuff that has decoupled - see the problem of computing the neutrino temperature today for an example).
 
-As we reach $\Gamma_1 \ll H$ the right hand side is practically zero and in this regime the equation reduces to $\frac{d(n_1 a^3)}{d x} \approx 0 \implies n_1 \propto 1/a^3$ which is just normal volume dilution in an expanding Universe (i.e. the number of particles in a co-moving volume stays constant, its the physical volume that gets bigger $\propto a^3$) which is what we would expect if there was no interactions at all. When this happens for a massive particle species we say that it <i>freezes out</i>. The evolution is exponential decay of $n_1 a^3$ until decoupling, $\Gamma_1 \sim H$, and then it flattens out us and leaves us with a freeze-out abundance $n_1a^3 \approx $ constant. What this freeze-out abundance really typically requires numerical solutions of the Boltzmann equation (though we shall see an example of dark matter production where we can do some analytical estimates).
+As we reach $\Gamma_1 \ll H$ the right hand side is practically zero and in this regime the equation reduces to $\frac{d(n_1 a^3)}{d x} \approx 0 \implies n_1 \propto 1/a^3$ which is just normal volume dilution in an expanding Universe (i.e. the number of particles in a co-moving volume stays constant, its the physical volume that gets bigger $\propto a^3$) which is what we would expect if there was no interactions at all. When this happens for a massive particle species we say that it <i>freezes out</i>. The evolution is exponential decay of $n_1 a^3$ until decoupling, $\Gamma_1 \sim H$, and then it flattens out and leaves us with a freeze-out abundance $n_1a^3 \approx $ constant. Computing this freeze-out abundance accurately typically requires a numerical solution of the Boltzmann equation (though we shall see an example of dark matter production where we can do some analytical estimates).
 
 We will encounter freeze-out in two main situations 1) when we look at recombination we will see that not all of the free electrons and protons will end up in atoms 2) freeze-out is one of the most common production mechanisms for producing dark matter (for example <a href="https://en.wikipedia.org/wiki/Weakly_interacting_massive_particles" style="display: inline">WIMPs</a>).
 </p>
@@ -296,11 +296,24 @@ Look through the slides below (or download the <a href="https://github.com/HAWin
 <li><a href="https://en.wikipedia.org/wiki/Neutrino_decoupling" style="display: inline">Neutrino decoupling</a> <br>$T\sim 1$ MeV, $z\sim 10^{10}$, $x=\log a \sim -23$, $t\sim 1$ sec</li>
 <li><a href="https://en.wikipedia.org/wiki/Electron%E2%80%93positron_annihilation" style="display: inline">Electron-positron annihilation</a> <br>$T\sim 0.5$ MeV, $z\sim 10^{9}$, $x=\log a \sim -21$, $t\sim 5$ sec. After neutrino decoupling at $T\sim1$ MeV the neutrinos no longer share in the entropy released when $e^+e^-$ pairs annihilate into photons. Entropy conservation in the photon-electron-positron fluid then gives $T_\gamma \propto (g_*)^{-1/3}\,a^{-1}$ before vs. after annihilation, leading to the ratio $T_\nu/T_\gamma = (4/11)^{1/3}\approx 0.714$ that persists to today.</li>
 <li><a href="https://en.wikipedia.org/wiki/Big_Bang_nucleosynthesis" style="display: inline">Big Bang Nucleosynthesis (BBN)</a> <br>$T\sim 0.1$ MeV, $z\sim 10^{8}$, $x=\log a \sim -18$, $t\sim 180$ sec</li>
-<li><a href="https://en.wikipedia.org/wiki/Recombination_(cosmology)" style="display: inline">Recombination</a> and the release of the <a href="https://en.wikipedia.org/wiki/Cosmic_microwave_background" style="display: inline">CMB</a> <br>$T\sim 0.4$ eV, $z\sim 1200$, $x=\log a \sim -7$, $t\sim 380{,}000$ years</li>
+<li><a href="https://en.wikipedia.org/wiki/Recombination_(cosmology)" style="display: inline">Recombination</a> and the release of the <a href="https://en.wikipedia.org/wiki/Cosmic_microwave_background" style="display: inline">CMB</a> <br>$T\sim 0.3$ eV, $z\sim 1100$, $x=\log a \sim -7$, $t\sim 380{,}000$ years</li>
 </ul>
 </p>
 <p>
 For this course we won't go through and do the calculations for BBN (even though we have all the mathematical tools to do so — the Boltzmann language is great in that it is super general; see <a href="pdfs/baumann.pdf?page=72" style="display: inline">Baumann Chapter 3.3.4</a> for this). It is enough to know the events mentioned above and the key observational predictions: the primordial helium mass fraction $Y_p \approx 0.245$, the deuterium-to-hydrogen ratio D/H $\approx 2.5\times10^{-5}$, and tiny amounts of ${}^3$He and ${}^7$Li. These abundances depend sensitively on the baryon-to-photon ratio (equivalently $\Omega_b h^2$), making BBN one of the most powerful probes of the baryon content of the Universe. The agreement between the predicted and measured abundances (especially D/H) is one of the great successes of the hot Big Bang model. The next topic (recombination) we will go through in much more detail.
+</p>
+
+<p>
+Even though we will not do the full BBN calculation, the basic estimate of the helium abundance only needs the tools from above:
+<ul>
+<li><b>Neutron-proton freeze-out.</b> Neutrons and protons are kept in equilibrium by weak interactions like $n + \nu_e \rightleftharpoons p + e^-$ and $n + e^+ \rightleftharpoons p + \overline{\nu}_e$. As long as these are efficient the Saha approximation gives $\left(\frac{n_n}{n_p}\right)_{\rm eq} = e^{-Q/T}$ with $Q = m_n - m_p = 1.293$ MeV. The weak interaction rate drops below $H$ at $T_f\approx 0.8$ MeV (the same physics as neutrino decoupling) which leaves $\frac{n_n}{n_p} \approx e^{-1.293/0.8} \approx 1/5$ (a more careful calculation gives $\approx 1/6$).</li>
+<li><b>The deuterium bottleneck.</b> The first step in building nuclei is $n + p \rightleftharpoons D + \gamma$. The binding energy of deuterium is $B_D = 2.2$ MeV, but just like for hydrogen recombination the enormous number of photons per baryon delays the formation: the Saha approximation gives $\frac{n_D}{n_b} \sim \eta_b \left(\frac{T}{m_p}\right)^{3/2} e^{B_D/T}$ which only becomes of order unity at $T\approx 0.07$ MeV, i.e. after $t\approx 4$ minutes.</li>
+<li><b>Neutron decay.</b> While waiting for deuterium to form, free neutrons decay ($\tau_n \approx 880$ s) so that $\frac{n_n}{n_p} \approx 1/7$ when nucleosynthesis finally starts.</li>
+<li><b>Helium.</b> Once deuterium forms, essentially all the remaining neutrons end up in $^4$He, the most tightly bound light nucleus. With two neutrons per helium nucleus this gives
+$$Y_p \equiv \frac{\rho_{\rm He}}{\rho_b} \approx \frac{4n_{\rm He}}{n_b} = \frac{2 n_n/n_p}{1 + n_n/n_p} \approx \frac{2/7}{1+1/7} = 0.25$$
+in good agreement with the observed $Y_p\approx 0.245$.</li>
+</ul>
+A larger baryon-to-photon ratio $\eta_b$ opens the deuterium bottleneck earlier (more helium) and burns deuterium more efficiently (less deuterium), and extra relativistic species increase $H$ so that neutrons freeze out earlier (more helium). This is how BBN measures $\Omega_b h^2$ and constrains the number of neutrino species.
 </p>
 
 <p>
@@ -325,7 +338,7 @@ For this course we won't go through and do the calculations for BBN (even though
 <hr/>
 
 <p>
-When the temperature of the primordial plasma starts to get lower than the binding energy of hydrogen then we can finally start making hydrogen atoms without them being broken up again imediately by energetic photons. This process in which the Universe goes from being a tightly coupled plasma of electrons and protons to having most of these elements tied up in hydrogen is called <a href="https://en.wikipedia.org/wiki/Recombination_(cosmology)" style="display: inline">recombination</a> (a slight misnomer: in the hot early Universe electrons and protons were never combined in the first place — this is the <i>first</i> combination). After this is completed photons are able to travel freely without constantly scattering off electrons and the cosmic microwave background is released. For the numerical code we are making the most important thing is to learn how to compute the free electron fraction which is the basis for computing the optical depth and the visibility function.
+When the temperature of the primordial plasma starts to get lower than the binding energy of hydrogen then we can finally start making hydrogen atoms without them being broken up again immediately by energetic photons. This process in which the Universe goes from being a tightly coupled plasma of electrons and protons to having most of these elements tied up in hydrogen is called <a href="https://en.wikipedia.org/wiki/Recombination_(cosmology)" style="display: inline">recombination</a> (a slight misnomer: in the hot early Universe electrons and protons were never combined in the first place — this is the <i>first</i> combination). After this is completed photons are able to travel freely without constantly scattering off electrons and the cosmic microwave background is released. For the numerical code we are making the most important thing is to learn how to compute the free electron fraction which is the basis for computing the optical depth and the visibility function.
 </p>
 
 <hr/>
@@ -338,9 +351,9 @@ When the temperature of the primordial plasma starts to get lower than the bindi
 Light that travels through a medium can be absorbed by the medium. If we have a source emiting an intensity $I_0$ then an observer a distance $r$ away from the source will observe an intensity 
 $$I(r) = I_0  e^{-\tau(r)}.$$ 
 The (dimensionless) quantity $\tau$ is called the <a href="https://en.wikipedia.org/wiki/Optical_depth" style="display: inline">optical depth</a>. If $\tau \ll 1$ then the medium does nothing (we say its optically thin) and if $\tau \gg 1$ then we will see nothing (the medium is optically thick). The transition between these two regimes is when $\tau \sim 1$. In cosmology the main 'absorption' is <a href="https://en.wikipedia.org/wiki/Thomson_scattering" style="display: inline">Thomson scattering</a> of photons of free electrons. The optical depth is defined as 
-$$\tau(\eta) = \int_{\eta}^{\eta_0} n_e \sigma_T a c\,d\eta'$$
+$$\tau(\eta) = \int_{\eta}^{\eta_0} n_e \sigma_T a\,d\eta'$$
 and quantifies the probability for scattering a photon between some
-previous time and today (the number of scatterings of photons by electrons per unit time is $cn_e\sigma_T$; the factor of $c$ appears here because we define conformal time $\eta$ in units of length via $d\eta = c\,dt/a$). The components involved in this expression are: $n_e=n_e(\eta)$; the electron density (i.e. the number of free electrons per cubic meter) at time $\eta$, $\sigma_T = \frac{8\pi}{3}\frac{\alpha^2\hbar^2}{m_e^2c^2}$; the <a href="https://scienceworld.wolfram.com/physics/ThomsonCrossSection.html" style="display: inline">Thomson cross-section</a> (dimension ${\rm m}^2$) and the scale factor $a$. The transition between the Universe being optically thick and optically thin happens around recombination when most of the free electrons are captured by free protons to form neutral hydrogen.
+previous time and today (the number of scatterings of a photon by electrons per unit time is $cn_e\sigma_T$, so the number of scatterings from $t$ to today is $\int_t^{t_0} cn_e\sigma_T\,dt'$; with conformal time $\eta$ in units of length, $d\eta = c\,dt/a$, this becomes the expression above). The components involved in this expression are: $n_e=n_e(\eta)$; the electron density (i.e. the number of free electrons per cubic meter) at time $\eta$, $\sigma_T = \frac{8\pi}{3}\frac{\alpha^2\hbar^2}{m_e^2c^2}$; the <a href="https://scienceworld.wolfram.com/physics/ThomsonCrossSection.html" style="display: inline">Thomson cross-section</a> (dimension ${\rm m}^2$) and the scale factor $a$. The transition between the Universe being optically thick and optically thin happens around recombination when most of the free electrons are captured by free protons to form neutral hydrogen.
 </p>
 
 <p>
@@ -361,7 +374,7 @@ $x=-7$, corresponding to redshifts of $z\sim 1100$. The fact that this
 is sharply peaked is the reason why we often refer to the
 recombination period as the <i>surface of last scattering</i>: this
 process happened during a thin shell all around us, at a redshift of
-$z \sim 1100$. The conformal time at which $\tilde{g}$ peaks, $\eta_*$, also defines the <i>sound horizon</i> $r_s = c_s\,\eta_*$: the maximum distance a sound wave could have travelled from the Big Bang to recombination. This scale is imprinted as the characteristic angular scale of the CMB acoustic peaks and we will compute it carefully in a later part of the course.
+$z \sim 1100$. The conformal time at which $\tilde{g}$ peaks, $\eta_*$, also defines the <i>sound horizon</i> $r_s = \int_0^{\eta_*} c_s\,d\eta$ (where $c_s$ is the time-dependent sound speed of the photon-baryon fluid): the maximum distance a sound wave could have travelled from the Big Bang to recombination. This scale is imprinted as the characteristic angular scale of the CMB acoustic peaks and we will compute it carefully in a later part of the course.
 </p>
 
 <p>
@@ -380,20 +393,21 @@ The relevant interaction keeping electrons and protons in equilibrium with photo
 $$e^- + p^+ \rightleftharpoons H + \gamma$$
 
 Let $n_i$ be the number-density of species $i$ then the Saha approximation we derived above tells us that as long as we are close to equilibrium then
-$$\frac{n_en_p}{n_H n_\gamma} = \left(\frac{n_en_p}{n_H n_\gamma}\right)_{\rm eq}$$
+$$\frac{n_en_p}{n_{H^0} n_\gamma} = \left(\frac{n_en_p}{n_{H^0} n_\gamma}\right)_{\rm eq}$$
 Let's massage this into a simpler form starting with the left hand side. The Universe is electrically neutral so we must have $n_e = n_p$. Photons are still in equilibrium with the primordial plasma at these times so $n_\gamma = n_\gamma^{\rm eq}$. If we assume that the only baryons is hydrogen (i.e. no helium and heavier elements) then $n_b \approx \frac{\rho_b}{m_H}$ where $m_H$ is the mass of hydrogen. The baryon density is given as $\rho_b = \rho_{c0}\frac{\Omega_{b0}}{a^3}$ where $\rho_{c0} = \frac{3H_0^2}{8\pi G}$ so given the cosmological parameters we can compute this.
 
 Finally we define the free electron fraction as
 $$X_e = \frac{n_e}{n_b}$$
-where $n_b \approx n_p + n_H = n_e + n_H$ is the total baryon number density. When $X_e = 1$ then there is no hydrogen and when $X_e = 0$ all of the free electrons have been tied up in hydrogen atoms.
+where $n_b \approx n_p + n_{H^0} = n_e + n_{H^0}$ is the total baryon number density and $n_{H^0}$ is the number density of neutral hydrogen atoms (we write $H^0$ here to distinguish it from $n_H$ in the Peebles equation below, which denotes all hydrogen nuclei, free and bound). When $X_e = 1$ then there is no hydrogen and when $X_e = 0$ all of the free electrons have been tied up in hydrogen atoms.
 
 Using all of this the Saha equation gives us
-$$n_b\frac{X_e^2}{(1 - X_e)} = \left(\frac{n_en_p}{n_H}\right)_{\rm eq}$$
-(Since $n_\gamma = n_\gamma^{\rm eq}$ the photon density appears on both sides of the Saha equation $\frac{n_en_p}{n_H n_\gamma} = \left(\frac{n_en_p}{n_H n_\gamma}\right)_{\rm eq}$ and cancels, leaving the $n_\gamma$-free form above.)
+$$n_b\frac{X_e^2}{(1 - X_e)} = \left(\frac{n_en_p}{n_{H^0}}\right)_{\rm eq}$$
+(Since $n_\gamma = n_\gamma^{\rm eq}$ the photon density appears on both sides of the Saha equation $\frac{n_en_p}{n_{H^0} n_\gamma} = \left(\frac{n_en_p}{n_{H^0} n_\gamma}\right)_{\rm eq}$ and cancels, leaving the $n_\gamma$-free form above.)
 Now let's deal with the right hand side. At the relevant temperatures the electrons, protons and hydrogen are non-relativistic so that
-$$n_i^{\rm eq} = \left(\frac{T m_i}{2\pi}\right)^{3/2}e^{-\frac{m_i}{T}}$$
+$$n_i^{\rm eq} = g_i\left(\frac{T m_i}{2\pi}\right)^{3/2}e^{-\frac{m_i}{T}}$$
 which gives us
-$$\left(\frac{n_en_p}{n_H}\right)_{\rm eq} = \left(\frac{T m_em_p}{2\pi m_H}\right)^{3/2} e^{-\frac{m_e + m_p - m_H}{T}} $$
+(the degeneracy factors $g_e = g_p = 2$ and $g_{H^0} = 4$ combine to $g_eg_p/g_{H^0} = 1$)
+$$\left(\frac{n_en_p}{n_{H^0}}\right)_{\rm eq} = \left(\frac{T m_em_p}{2\pi m_H}\right)^{3/2} e^{-\frac{m_e + m_p - m_H}{T}} $$
 The expression in the exponential is nothing but the binding energy of hydrogen $\epsilon_0 =  m_e + m_p - m_H \approx 13.6$ eV and $\frac{m_p}{m_H} \approx 1$ since the electron is much less massive which gives us the final result (with the constants $c,\hbar,k_b$ restored)
 $$\frac{X_e^2}{(1 - X_e)} = \frac{1}{n_b}\left(\frac{k_bT m_e}{2\pi \hbar^2}\right)^{3/2} e^{-\frac{\epsilon_0}{k_bT}}$$
 This is a quadratic equation for $X_e$ that is easily solved (as we shall do numerically).
@@ -413,7 +427,7 @@ See the exercises for doing this calculation.
 
 <p>
 When $X_e$ moves away from $1$ then the Saha approximation fails to be accurate and we must resort to the full Boltzmann equation. This leads to what is known as the Peebles equation. To understand how this equation comes about lets start with the general form for the Boltzmann equation for the number density for a $e^- + p^+ \rightleftharpoons H + \gamma$ process
-$$\frac{1}{a^3}\frac{d(n_e a^3)}{dt} = -\left&lt;\sigma v\right&gt;  \left(n_e n_p - n_H n_\gamma \left(\frac{n_en_p}{n_Hn_\gamma}\right)_{\rm eq}\right)$$
+$$\frac{1}{a^3}\frac{d(n_e a^3)}{dt} = -\left&lt;\sigma v\right&gt;  \left(n_e n_p - n_{H^0} n_\gamma \left(\frac{n_en_p}{n_{H^0}n_\gamma}\right)_{\rm eq}\right)$$
 Recall what we did when deriving the Saha approximation: $n_e = n_p$, $n_\gamma = n_\gamma^{\rm eq}$, introducing $X_e = \frac{n_e}{n_b}$ also noting that $n_ba^3 \approx$ constant. Doing this to the equation above gives us
 $$\frac{dX_e}{dx} = \frac{1}{H}  \left((1 - X_e) \beta - n_b \alpha^{(2)} X_e^2\right)$$
 where $\alpha^{(2)}$ is the effective recombination cross-section to excited states (i.e.\ the specific combination $\langle\sigma v\rangle$ summed over all $n\geq2$ states; see the equation block below for the explicit form) and $\beta = \alpha^{(2)}\left(\frac{k_bT m_em_p}{2\pi m_H}\right)^{3/2} e^{-\frac{m_e + m_p - m_H}{k_bT}}$ is the corresponding photoionisation rate.
@@ -421,7 +435,7 @@ As a check of the calculation we can set the right hand side to $0$ and check th
 </p>
 
 <p>
-The first thing that complicates things is that there is no such thing as <b>the</b> hydrogen atom. The electron in the atom can be in many different energy and spin states (but will over time decay down to the ground state) and depending on the energy of the photon we can end up in any one of these states. For recombination we cannot recombine directly into the ground state of hydrogen. This process will emit a photon that has energy larger than the ground state (quantum number $n=1$) energy of hydrogen, $13.6$ eV, so even though we have created a new hydrogen atom this photon will likely ionize another atom so the net effect will be close to zero. This process is therefore too inefficient to recombine the Universe. Electrons therefore only efficiently recombine to the excited states of hydrogen, from which they decay quickly down to the first excited state with quantum number $n=2$. From this first excited state, electrons can reach the ground state in two ways: 1) decay from the $2p$ state by emitting a photon. This photon will likely hit another hydrogen atom in its ground state. However, cosmological redshifting systematically decreases the photon frequency, so there is a small chance that it escapes reabsorption if it gets redshifted far enough before encountering another hydrogen atom. 2) decay from the $2s$ state by emitting two photons. This process is very slow (for atomic physics), with a rate of $\Lambda_{2s\to 1s} = 8.22 s^{-1}$.
+The first thing that complicates things is that there is no such thing as <b>the</b> hydrogen atom. The electron in the atom can be in many different energy and spin states (but will over time decay down to the ground state) and depending on the energy of the photon we can end up in any one of these states. For recombination we cannot recombine directly into the ground state of hydrogen. This process will emit a photon that has energy larger than the ground state (quantum number $n=1$) energy of hydrogen, $13.6$ eV, so even though we have created a new hydrogen atom this photon will likely ionize another atom so the net effect will be close to zero. This process is therefore too inefficient to recombine the Universe. Electrons therefore only efficiently recombine to the excited states of hydrogen, from which they decay quickly down to the first excited state with quantum number $n=2$. From this first excited state, electrons can reach the ground state in two ways: 1) decay from the $2p$ state by emitting a photon. This photon will likely hit another hydrogen atom in its ground state. However, cosmological redshifting systematically decreases the photon frequency, so there is a small chance that it escapes reabsorption if it gets redshifted far enough before encountering another hydrogen atom. 2) decay from the $2s$ state by emitting two photons. This process is very slow (for atomic physics), with a rate of $\Lambda_{2s\to 1s} = 8.227\,{\rm s}^{-1}$.
 
 What complicates things further is that atoms in the first excited state may also be reionized before they reach the ground state. When this is the case, it is as if the recombination to the excited state did not happen in the first place. To account for this possibility, Peebles defines a factor $C_r$ as the probability that an atom in the first excited state reaches the ground state through either of the two pathways described above before being photoionized. 
 
@@ -454,7 +468,7 @@ atomic physics. For even higher-accuracy many more
 states should be included, and also other atoms, most notably the
 helium atom. But here we will be satisfied with the Peebles'
 equation which is accurate at the $\sim {\rm a few}\%$ level which is more than good enough for us. 
-The Peebles' equation is yet another linear
+The Peebles' equation is a non-linear (because of the $X_e^2$ term)
 first-order differential equation which is easy to solve numerically.
 </p>
 <p>
@@ -463,7 +477,7 @@ In the numerical code we first solve the Saha equation until it is no longer a g
 <p>
 Now that we have derived the relevant equations let's try to understand the solution physically. Let's start with Saha:
 $$\frac{X_e^2}{(1 - X_e)} = \frac{1}{n_b}\left(\frac{k_bT m_e}{2\pi \hbar^2}\right)^{3/2} e^{-\frac{\epsilon_0}{k_bT}}$$
-When the temperature is very large the exponential is $\approx 1$, however the prefactor $\propto T^{3/2}$ is large so the right hand side is very large. Thus we must have $1-X_e \approx 0$ for the left hand side to be equally large (the free electron fraction $X_e$ is atmost $1$ - slightly larger if we include helium as its the number free electrons to protons). Thus $X_e \approx 1$ when the temperature is very large (very early in the Universe).
+When the temperature is very large the exponential is $\approx 1$, however the prefactor $\propto T^{3/2}$ is large so the right hand side is very large. Thus we must have $1-X_e \approx 0$ for the left hand side to be equally large (the free electron fraction $X_e$ is at most $1$ - slightly larger if we include helium as its the number free electrons to protons). Thus $X_e \approx 1$ when the temperature is very large (very early in the Universe).
 
 This also makes sense: if the temperature is large and the density high then we have a lot of energetic photons around so whenever we form a hydrogen atom it will immediately get ionized.
 
@@ -472,8 +486,8 @@ In the opposite limit when the temperature is very small then $\frac{\epsilon_0}
 If the temperature is very low it means there are very few photons around with an energy large enough to ionize a hydrogen atom so the interaction will only go in the direction $e^- + p^+ \to H +  \gamma$ and there will be less and less free electrons (and more and more neutral hydrogen).
 
 So what do we mean by high and low temperature? The critical temperature is the one that corresponds to the binding energy of hydrogen $T \sim \epsilon_0 \approx 13.6$ eV which again corresponds to a redshift $z \sim 60000$. However there is one thing we have ignored for this and that is the large size of the prefactor. The right hand side of the Saha equation can be written (see problem set)
-$$\frac{2\cdot 10^6}{\eta} \left(\frac{\epsilon_0}{T}\right)^{3/2} e^{-\frac{\epsilon_0}{T}}$$
-where $\frac{1}{\eta} = \frac{n_\gamma}{n_b} \sim 10^9$ (there are a billion photons per baryon). For $T \sim 13.6$ eV the prefactor above is $\sim 10^{15}$ so recombination is delayed until the temperature is around $0.3$ eV corresponding to a redshift of about $z \sim 1200$. What is going on physically is that even though the mean energy of the photons are lower than the ionization energy of hydrogen when $T \lt 13.6$ eV there is still (remember that photons have a black-body distribution of energies) plenty of photons with energy larger than $13.6$ eV to ionize hydrogen atoms.
+$$\frac{2\cdot 10^6}{\eta_b} \left(\frac{\epsilon_0}{T}\right)^{3/2} e^{-\frac{\epsilon_0}{T}}$$
+where $\eta_b = \frac{n_b}{n_\gamma} \approx 6\times 10^{-10}$ is the baryon-to-photon ratio (not to be confused with conformal time $\eta$), so $\frac{1}{\eta_b} \sim 10^9$ (there are a billion photons per baryon). For $T \sim 13.6$ eV the prefactor above is $\sim 10^{15}$ so recombination is delayed until the temperature is around $0.3$ eV corresponding to a redshift of about $z \sim 1200$. What is going on physically is that even though the mean energy of the photons are lower than the ionization energy of hydrogen when $T \lt 13.6$ eV there is still (remember that photons have a black-body distribution of energies) plenty of photons with energy larger than $13.6$ eV to ionize hydrogen atoms.
 
 Another feature of the Saha result that is worth noticing is that as the temperature gets lower and lower then the number of free electrons is exponentially suppressed so it predicts that all the electrons ends up in hydrogen atoms. However as we mention at some point the Saha approximation breaks down. When the abundance of free electrons and protons gets really low then the interaction is no longer efficient (its hard for a free electron to find a free proton to bond with). The interaction gets out of equilibrium and electrons eventually decouple from the primordial plasma and freezes out, i.e. $X_e$ does not go to $0$ but stabilizes at something like $X_e \sim 10^{-3}\text{--}10^{-4}$. You can see a sketch of the evolution of $X_e$ below. To accurately capture this evolution we need to solve the Peebles equation numerically which is the task for Milestone 2.
 

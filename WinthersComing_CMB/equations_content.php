@@ -127,14 +127,15 @@ $$\rho_c = \frac{3H^2}{8\pi G}$$
 <b>Density parameters:</b>
 $$\Omega_i \equiv \frac{\rho_i}{\rho_c} = \frac{8\pi G \rho_i}{3H^2} = \frac{\Omega_{i 0}}{a^{3(1+w)} (H/H_0)^2}$$
 and
-$$\Omega_k = -\frac{3k}{8\pi G \rho_c}$$
-Total matter density is sum of all matter $\Omega_M = \Omega_b + \Omega_{\rm CDM}$ (plus additional massive neutrinos if that is included). Total radiation density is sum of all radiation $\Omega_R = \Omega_\gamma + \Omega_\nu$. Physical density parameters is the combination $\Omega_i h^2$.
+$$\Omega_k = -\frac{k}{a^2H^2} = -\frac{3k}{8\pi G \rho_c a^2}$$
+Total matter density is sum of all matter $\Omega_M = \Omega_b + \Omega_{\rm CDM}$ (plus additional massive neutrinos if that is included). Total radiation density is sum of all radiation $\Omega_R = \Omega_\gamma + \Omega_\nu$. Physical density parameters is the combination $\Omega_i h^2$. The radiation density parameters today follow from the CMB temperature:
+$$\Omega_{\gamma 0} = 2\cdot \frac{\pi^2}{30} \frac{(k_bT_{\rm CMB 0})^4}{\hbar^3 c^5} \cdot \frac{8\pi G}{3H_0^2},\,\,\,\Omega_{\nu 0} = N_{\rm eff}\cdot \frac{7}{8}\cdot \left(\frac{4}{11}\right)^{4/3}\Omega_{\gamma 0}$$
 
 The Hubble function in terms of density parameters today:
 $$H = H_0\sqrt{\frac{\Omega_{k0}}{a^2} + \frac{\Omega_{b0}}{a^3} + \frac{\Omega_{\rm CDM 0}}{a^3} + \frac{\Omega_{\gamma 0}}{a^4} + \frac{\Omega_{\nu 0}}{a^4} + \Omega_{\Lambda 0}}$$
 The sum of all density parameters is unity $\sum \Omega_i = 1$ (so $\Omega_k = 1 - \sum_{i\not= k} \Omega_i = 1 - \frac{\rho_{\rm total}}{\rho_c}$).
 
-The scale-factor evolves as $a \propto t^{1/2}$ in the radition era, $a \propto t^{2/3}$ in the matter era and $a\propto e^{Ht}$ in the dark energy dominated era. When dominated by a fluid of equation of state $w$ we have $a\propto t^{\frac{2}{3(1+w)}}$.
+The scale-factor evolves as $a \propto t^{1/2}$ in the radiation era, $a \propto t^{2/3}$ in the matter era and $a\propto e^{Ht}$ in the dark energy dominated era. When dominated by a fluid of equation of state $w$ we have $a\propto t^{\frac{2}{3(1+w)}}$.
 </p>
 
 <p>
@@ -198,6 +199,10 @@ For relativistic ($T \gg m,\mu$) fermions:
 $$n = \frac{3}{4}\frac{\zeta(3)}{\pi^2}gT^3$$
 $$\rho = \frac{7}{8}\frac{\pi^2}{30} gT^4$$
 $$P = \frac{1}{3}\rho$$
+For a mix of relativistic species (with temperatures $T_i$) the total energy density and entropy density are
+$$\rho = \frac{\pi^2}{30}g_*T^4,\quad g_* = \sum_{\rm bosons} g_i\left(\frac{T_i}{T}\right)^4 + \frac{7}{8}\sum_{\rm fermions} g_i\left(\frac{T_i}{T}\right)^4$$
+$$s = \frac{\rho + P}{T} = \frac{2\pi^2}{45}g_{*s}T^3,\quad g_{*s} = \sum_{\rm bosons} g_i\left(\frac{T_i}{T}\right)^3 + \frac{7}{8}\sum_{\rm fermions} g_i\left(\frac{T_i}{T}\right)^3$$
+Entropy conservation, $sa^3 = $ constant, gives $T \propto g_{*s}^{-1/3}a^{-1}$ (this is what gives $T_\nu/T_\gamma = (4/11)^{1/3}$ after electron-positron annihilation).<br>
 Non-relativistic limit ($T \ll m$) for massive particles of mass $m$ (bosons and fermions):
 $$n \approx g\left(\frac{mT}{2\pi}\right)^{3/2}e^{-(m-\mu)/T}$$
 $$\rho \approx m n + \frac{3}{2}nT \approx m n$$
@@ -208,12 +213,12 @@ $$P \approx nT \implies w = \frac{P}{\rho} \ll 1$$
 The collision term in the Boltzmann equation, $\frac{df_1}{d\lambda} = C(f_1,f_2,f_3,f_4)$, for a $1+2\leftrightharpoons 3+4$ process is:
 $$
 \begin{align}
-C &amp;= \int \frac{d^3p_2}{(2\pi)^32E_2}\int \frac{d^3p_3}{(2\pi)^32E_3}\int \frac{d^3p_4}{(2\pi)^32E_4} \times\\
+C &amp;= \frac{1}{2}\int \frac{d^3p_2}{(2\pi)^32E_2}\int \frac{d^3p_3}{(2\pi)^32E_3}\int \frac{d^3p_4}{(2\pi)^32E_4} \times\\
 &amp; \times |\mathcal{M}|^2 (2\pi)\delta(E_1 + E_2 - E_3 - E_4)(2\pi)^3 \delta^{(3)}(\vec{p}_1 + \vec{p}_2 - \vec{p}_3 - \vec{p}_4) \times \\
 &amp; \times[f_3f_4(1\pm f_1)(1\pm f_2) - f_1f_2 (1\pm f_3)(1\pm f_4)]
 \end{align}
 $$
-where $f_i = f_i(p_i)$. We can usually approximate $1 \pm f \approx 1$.
+where $f_i = f_i(p_i)$, the upper sign is for bosons (stimulated emission) and the lower for fermions (Pauli blocking). We can usually approximate $1 \pm f \approx 1$. The factor $\frac{1}{2}$ is there because $\frac{df_1}{d\lambda} = E_1\frac{df_1}{dt}$ and the usual form of the collision term is $\frac{df_1}{dt} = \frac{1}{2E_1}\int\cdots$.
 </p>
 
 <p>
@@ -229,7 +234,7 @@ $$n_1n_2 - n_3 n_4 \left(\frac{n_1n_2}{n_3n_4}\right)_{\rm eq} \approx 0$$
 
 <p>
 <b>Saha equation for hydrogen recombination:</b>
-$$\frac{X_e^2}{(1 - X_e)} = \frac{1}{n_b}\left(\frac{k_bT m_e}{2\pi c^2\hbar^2}\right)^{3/2} e^{-\frac{\epsilon_0}{k_bT}}$$
+$$\frac{X_e^2}{(1 - X_e)} = \frac{1}{n_b}\left(\frac{m_e k_bT}{2\pi\hbar^2}\right)^{3/2} e^{-\frac{\epsilon_0}{k_bT}}$$
 where $X_e = \frac{n_e}{n_b}$ is the free electron fraction, $n_b$ is the total baryon number density. This assumes no helium $Y_p = 0$.
 </p>
 
@@ -238,8 +243,8 @@ where $X_e = \frac{n_e}{n_b}$ is the free electron fraction, $n_b$ is the total 
 $$x_{\rm He+} = \frac{n_{\rm He+}}{n_{\rm He}},\,\,\,
 x_{\rm He++} = \frac{n_{\rm He++}}{n_{\rm He}},\,\,\,
 x_{\rm H+} = \frac{n_{\rm H+}}{n_{\rm H}},\,\,\,$$
-$$n_e\frac{x_{\rm He+}}{1-x_{\rm He+}-x_{\rm He++}} = 2\left(\frac{m_eT_b}{2\pi}\right)^{3/2}e^{-\chi_0/T_b}$$
-$$n_e\frac{x_{\rm He++}}{x_{\rm He+}} = 4\left(\frac{m_eT_b}{2\pi}\right)^{3/2}e^{-\chi_1/T_b}$$
+$$n_e\frac{x_{\rm He+}}{1-x_{\rm He+}-x_{\rm He++}} = 4\left(\frac{m_eT_b}{2\pi}\right)^{3/2}e^{-\chi_0/T_b}$$
+$$n_e\frac{x_{\rm He++}}{x_{\rm He+}} = \left(\frac{m_eT_b}{2\pi}\right)^{3/2}e^{-\chi_1/T_b}$$
 $$n_e\frac{x_{\rm H+}}{1-x_{\rm H+}} = \left(\frac{m_eT_b}{2\pi}\right)^{3/2}e^{-\epsilon_0/T_b}$$
 where $m_e$ is the electron mass, $\chi_0 = 24.5874$eV is the <a href="https://en.wikipedia.org/wiki/Ionization_energies_of_the_elements_(data_page)" style="display: inline">ionization energy</a> of neutral helium and $\chi_1 = 4\epsilon_0 = 54.42279$ eV the ionization energy of $He^+$. The free electron number density is $n_e = 2n_{\rm He++} + n_{\rm He+} + n_{\rm H+}$ or
 $$\frac{n_e}{n_b} = (2x_{\rm He++} + x_{\rm He+})\frac{Y_p}{4} + x_{\rm H+}(1-Y_p) \equiv f_e \implies X_e = \frac{f_e}{1-Y_p}$$
@@ -259,7 +264,7 @@ C_r(T_b) &amp;= \frac{\Lambda_{2s\rightarrow1s} +
 \Lambda_{\alpha} &amp;= H\frac{(3\epsilon_0)^3}{(8\pi)^2 c^3\hbar^3 n_{1s}}, \,\,{\rm (dimension~1/s)}\\
 n_{1s} &amp;= (1-X_e)n_H, \,\,{\rm (dimension~1/m^3)}\\
 n_H &amp;= (1-Y_p)n_b, \,\,{\rm (dimension~1/m^3)}\\
-n_b &amp;= (1-Y_p)\frac{3H_0^2 \Omega_{b0}}{8\pi G m_H a^3}, \,\,{\rm (dimension~1/m^3)}\\
+n_b &amp;= \frac{3H_0^2 \Omega_{b0}}{8\pi G m_H a^3}, \,\,{\rm (dimension~1/m^3)}\\
 \beta^{(2)}(T_b) &amp;= \beta(T_b) e^{\frac{3\epsilon_0}{4k_bT_b}}, \,\,{\rm (dimension~1/s)}\\
 \beta(T_b) &amp;= \alpha^{(2)}(T_b) \left(\frac{m_e k_b
 T_b}{2\pi \hbar^2}\right)^{3/2} e^{-\frac{\epsilon_0}{k_bT_b}}, \,\,{\rm (dimension~1/s)}\\
@@ -273,7 +278,7 @@ $$
 <p>
 <b>Reionization model:</b>
 $$X_e = X_e^{\rm Peebles} + \frac{1+f_{\rm He}}{2}\left(1+\tanh\frac{y_{\rm reion}-y}{\Delta y_{\rm reion}}\right)$$
-where $y = (1+z)^{3/2} = e^{-3x/2}$, $f_{\rm He} = \frac{Y_p}{4(1-Y_p)}$, $y_{\rm reion} = (1+z_{\rm reion})^{3/2}$, $\Delta y_{\rm reion} = \frac{3}{2}\sqrt{1+z_{\rm reion}}\Delta z_{\rm reion}$. In addition to this Helium probably gets doubly reionized at late reshifts which we can model by adding a term (again just using CAMB's model)
+where $y = (1+z)^{3/2} = e^{-3x/2}$, $f_{\rm He} = \frac{Y_p}{4(1-Y_p)}$, $y_{\rm reion} = (1+z_{\rm reion})^{3/2}$, $\Delta y_{\rm reion} = \frac{3}{2}\sqrt{1+z_{\rm reion}}\Delta z_{\rm reion}$. In addition to this Helium probably gets doubly reionized at late redshifts which we can model by adding a term (again just using CAMB's model)
 $$\frac{f_{\rm He}}{2}\left(1 + \tanh \frac{z_{\rm He reion}-z}{\Delta z_{\rm He reion}}\right)$$
 to the equation above. The best-fit values from Planck 2018: $z_{\rm reion} = 8$, $\Delta z_{\rm reion} = 0.5$, $z_{\rm He reion} = 3.5$ and $\Delta z_{\rm He reion} = 0.5$.
 </p>
@@ -289,9 +294,9 @@ to the equation above. The best-fit values from Planck 2018: $z_{\rm reion} = 8$
 $P^\mu$ always satisfy $P^\mu P_\mu = -m^2$ and the magnitude of the 3-momentum is as usual defined as $p^2 \equiv g_{ij}P^iP^j$. This gives $P^0 = \frac{E}{\sqrt{-g_{00}}}$ where $E = \sqrt{p^2+m^2}$. For a diagonal metric $P^i = \frac{p}{\sqrt{g_{ii}}}\hat{p}^i$ where $ \hat{p}^i$ is a unit vector satisfying $\hat{p}^i \hat{p}^j \delta_{ij} \equiv 1$ and with $g_{00} = -(1+2\Psi)$, $g_{ii} = a^2(1+2\Phi)$ (Newtonian gauge with scalar perturbations) we have
 $$P^0 = E(1-\Psi)$$
 $$P^i = \frac{p\hat{p}^i}{a}(1-\Phi)$$
-$$P_0 = E(1+\Psi)$$
+$$P_0 = -E(1+\Psi)$$
 $$P_i = ap\hat{p}_i(1+\Phi)$$
-where indices on the vectors here are lowered and raised with the Kroncker symbol so $\hat{p}^i = \hat{p}_i$. 
+where indices on the vectors here are lowered and raised with the Kronecker symbol so $\hat{p}^i = \hat{p}_i$. 
 </p>
 
 <p>
@@ -312,13 +317,15 @@ $$\Gamma^i_{00} = \frac{1}{a^2}\Psi_{,i}$$
 $$\Gamma^i_{0j} = \delta_{ij}(H + \dot{\Phi})$$
 $$\Gamma^i_{jk} = \delta_{ij}\Phi_{,k} + \delta_{ik}\Phi_{,j} - \delta_{jk}\Phi_{,i}$$
 <b>Ricci tensor:</b>
-$$R_{00} = -3\frac{\ddot{a}}{a} - \frac{k^2}{a^2}\Psi - 3\ddot{\Phi} + 3H(\dot{\Psi} - 2\dot{\Phi})$$
-$$R_{0i} = 0$$
+$$R_{00} = -3\frac{\ddot{a}}{a} + \frac{\nabla^2\Psi}{a^2} - 3\ddot{\Phi} + 3H(\dot{\Psi} - 2\dot{\Phi})$$
+$$R_{0i} = 2\partial_i\left(H\Psi - \dot{\Phi}\right)$$
 $$R_{ij} = \delta_{ij}[(2a^2H^2 + a \ddot{a})(1+2\Phi - 2\Psi) + a^2H(6\dot{\Phi} - \dot{\Psi}) + a^2\ddot{\Phi} - \nabla^2\Phi] - (\Phi + \Psi)_{,ij}$$
 <b>Ricci scalar:</b>
 $$R = g^{\mu\nu} R_{\mu\nu} = 6(H^2 + \frac{\ddot{a}}{a})(1-2\Psi) - 2\frac{\nabla^2\Psi}{a^2} + 6\ddot{\Phi} - 6H(\dot{\Psi} - 4\dot{\Phi}) - 4\frac{\nabla^2\Phi}{a^2}$$
 <b>Einstein tensor:</b>
 $$G^0_0 = -3H^2 -6H\dot{\Phi} + 6\Psi H^2 + \frac{2\nabla^2\Phi}{a^2}$$
+$$G^0_i = 2\partial_i\left(\dot{\Phi} - H\Psi\right)$$
+$$G^i_j = -\delta^i_j\left(2\frac{\ddot{a}}{a} + H^2\right) + \delta^i_j\left[2\Psi\left(2\frac{\ddot{a}}{a} + H^2\right) + 2H\dot{\Psi} - 6H\dot{\Phi} - 2\ddot{\Phi} + \frac{\nabla^2(\Phi + \Psi)}{a^2}\right] - \frac{1}{a^2}\partial_i\partial_j(\Phi+\Psi)$$
 Defining the projection tensor $P^i_j = \frac{k^ik_j}{k^2} - \frac{1}{3}\delta^i_j$ then
 $$P^i_j G^j_i = -\frac{2}{3a^2}\nabla^2(\Phi + \Psi)$$
 <b>Einstein equations:</b><br>
@@ -348,7 +355,10 @@ $$\Delta = \delta - 3(1+w)\frac{\mathcal{H}}{ck}v$$
 For the photon and neutrino temperature perturbations we can expand it in multipoles
 $$\Theta(t,k,\mu) = \sum \frac{2\ell + 1}{i^\ell}\Theta_\ell(t,k) P_\ell(\mu)$$
 $$\Theta_\ell = \frac{i^\ell}{2}\int_{-1}^1 \Theta(t,k,\mu) P_\ell(\mu)d\mu$$
-where $\mu = \frac{\vec{k}\cdot\vec{p}}{kp}$ is the angle between the Fourier mode and the propagation direction and $P_\ell$ is the Legendre polynomials.
+where $\mu = \frac{\vec{k}\cdot\vec{p}}{kp}$ is the angle between the Fourier mode and the propagation direction and $P_\ell$ is the Legendre polynomials. Useful relations:
+$$P_0 = 1,\quad P_1 = \mu,\quad P_2 = \frac{3\mu^2-1}{2},\quad \int_{-1}^1 P_\ell P_{\ell^\prime}d\mu = \frac{2}{2\ell+1}\delta_{\ell\ell^\prime},\quad (2\ell+1)\mu P_\ell = (\ell+1)P_{\ell+1} + \ell P_{\ell-1}$$
+and the plane-wave expansion in spherical Bessel functions
+$$e^{ik\mu\chi} = \sum_{\ell=0}^\infty i^\ell(2\ell+1)j_\ell(k\chi)P_\ell(\mu)$$
 </p>
 
 <p>
@@ -388,11 +398,12 @@ $$\frac{ik_i}{k} T^i_0 = \overline{\rho} \frac{v}{a}$$
 <b>The energy momentum tensor in general:</b><br>
 The perturbation of the energy momentum tensor for a perfect fluid is:
 $$\delta T^\mu_\nu = (\delta\rho + \delta P)\overline{U}^\mu \overline{U}_\nu + (\overline{\rho}+\overline{P})(\delta U^\mu \overline{U}_\nu + \overline{U}^\mu \delta U_\nu) + \delta P\delta^\mu_\nu + \Pi^\mu_\nu$$
-where $g_{\mu\nu}U^\mu U^\nu = -1$, $\overline{U}^\mu = \delta^\mu_0$, $\overline{U}_\mu = -\delta_\mu^0$, $\delta U^0 = -\Psi$, $\delta U^i \equiv \frac{v^i}{a}$ where $v^i = \frac{dx^i}{d\tau}$ is the coordinate velocity so $U^\mu = (1-\Psi,v^i/a)$. Thus
+where $g_{\mu\nu}U^\mu U^\nu = -1$, $\overline{U}^\mu = \delta^\mu_0$, $\overline{U}_\mu = -\delta_\mu^0$, $\delta U^0 = -\Psi$, $\delta U^i \equiv \frac{v^i}{a}$ where $v^i = \frac{dx^i}{d\eta}$ is the coordinate velocity (with respect to conformal time) so $U^\mu = (1-\Psi,v^i/a)$. Thus
 $$\delta T^0_0 = -\delta\rho$$
-$$\delta T^i_0 = (\overline{\rho}+\overline{P})v^i$$
+$$\delta T^i_0 = -(\overline{\rho}+\overline{P})\frac{v^i}{a}$$
+$$\delta T^0_i = (\overline{\rho}+\overline{P})av_i$$
 $$\delta T^i_j = \delta P \delta^i_j + \Pi^i_j$$
-Here $\Pi^\mu_\nu$ is the anisotropic stess satisfying $\Pi^0_0 = \Pi^i_0 = 0$ with $\Pi^i_i = 0$. For scalar perturbations this leads to a scalar potential $\sigma$ defined below.
+Here $\Pi^\mu_\nu$ is the anisotropic stress satisfying $\Pi^0_0 = \Pi^i_0 = 0$ with $\Pi^i_i = 0$. For scalar perturbations this leads to a scalar potential $\sigma$ defined below.
 </p>
 <p>
 We get
@@ -401,24 +412,24 @@ $$\frac{ik_i}{k} T^i_0 = (\overline{\rho}+\overline{P}) \frac{v}{a}$$
 $$P_i^jT^i_j = \left(\frac{k_i k^j}{k^2} - \frac{1}{3}\delta_i^j\right)T^i_j = -(\overline{\rho}+\overline{P})\sigma$$
 where $\delta$ is the overdensity, $v$ is the scalar velocity and $\sigma$ the scalar anisotropic stress (i.e. this is how these quantities are defined). 
 Comparing to this gives us that the photon velocity is therefore $v_\gamma = -3\Theta_1$, the photon overdensity is $\delta_\gamma = 4\Theta_0$ and the anisotropic stress $\sigma_\gamma = 2\Theta_2$. In some texts the velocity divergence $\theta = \nabla\cdot \vec{v}$ is used as a variable. This is related to our $v$ via $\theta = -kv$. In real space the second equation above is
-$$\frac{\partial}{\partial x^i} T^i_0 = (\overline{\rho}+\overline{P}) \frac{\nabla\cdot \vec{v}}{a}$$
+$$\frac{\partial}{\partial x^i} T^i_0 = -(\overline{\rho}+\overline{P}) \frac{\nabla\cdot \vec{v}}{a}$$
 where $\nabla\cdot \vec{v} = \frac{\partial}{\partial x^i} v^i = \theta$ is the velocity divergence (the curl-free part of the velocity).
 </p>
 <p>
 <b>The Einstein equations in general:</b><br>
 $$-\frac{k^2}{a^2}\Phi + 3H(-\dot{\Phi} + H\Psi) = -4\pi G \sum_i\overline{\rho}_i\delta_i$$
-$$\frac{k^2}{a^2}(-\dot{\Phi} + H\Psi) = -4\pi G \sum_i (\overline{\rho}_i + \overline{P}_i) kv_i$$
+$$\frac{k^2}{a^2}(-\dot{\Phi} + H\Psi) = -4\pi G \sum_i (\overline{\rho}_i + \overline{P}_i) \frac{kv_i}{a}$$
 $$\frac{k^2}{a^2}(\Phi + \Psi) = -12\pi G \sum_i (\overline{\rho}_i + \overline{P}_i)\sigma_i$$
 where only two are independent (one follows from the others and the continuity equation). The first and the second above gives
 $$\frac{k^2}{a^2}\Phi = 4\pi G\sum_i \overline{\rho}_i\Delta_i$$
-where $\Delta$ is the gauge invariant density perturbations (thus expressed in terms of $\Delta$ then $\Phi$ is not dynamical). The total matter density contrast is
-$$\overline{\rho}\Delta_M \equiv \sum_i \overline{\rho}_i\Delta_i \to \Delta_M = \frac{2}{3}\frac{c^2k^2\Phi}{\mathcal{H}^2}$$
+where $\Delta$ is the gauge invariant density perturbations (thus expressed in terms of $\Delta$ then $\Phi$ is not dynamical). At late times, when radiation can be neglected, only matter contributes to the sum and the total matter density contrast, $\overline{\rho}_M\Delta_M \equiv \sum_{i = b,{\rm CDM}} \overline{\rho}_i\Delta_i$, is
+$$\Delta_M = \frac{2}{3}\frac{c^2k^2\Phi}{\Omega_M\mathcal{H}^2} = \frac{2}{3}\frac{c^2k^2a\Phi}{\Omega_{M0}H_0^2}$$
 </p>
 <p>
 <b>The conservation equations in general:</b><br>
 $$\nabla^\mu T_{\mu\nu} = 0$$
 gives
-$$\delta^\prime = (1+w)\left(\frac{ck}{\mathcal{H}}v - 3\dot{\Phi}\right) - 3\left(c_s^2 - w\right)\delta$$
+$$\delta^\prime = (1+w)\left(\frac{ck}{\mathcal{H}}v - 3\Phi^\prime\right) - 3\left(c_s^2 - w\right)\delta$$
 $$v^\prime = -(1-3w)v - \frac{w^\prime}{1+w}v - \frac{c_s^2}{1+w}\frac{ck}{\mathcal{H}}\delta + \frac{ck}{\mathcal{H}}\sigma - \frac{ck}{\mathcal{H}}\Psi$$
 where $c_s^2 = \frac{\delta P}{\delta \rho}$ which for adiabatic fluctuations is just $\frac{\overline{P}^\prime}{\overline{\rho}^\prime} = w - \frac{w^\prime}{3(1+w)} = w$ since $w^\prime = 0$ for the cases of interest. For baryons and CDM its a good approximation to use $c_s^2 = 0$.
 </p>
@@ -430,6 +441,10 @@ where $c_s^2 = \frac{\delta P}{\delta \rho}$ which for adiabatic fluctuations is
 <hr/>
 
 <p>
+<b>Boltzmann equations before the multipole expansion:</b>
+$$\Theta^\prime + i\frac{ck}{\mathcal{H}}\mu\Theta = -\Phi^\prime - i\frac{ck}{\mathcal{H}}\mu\Psi - \tau^\prime\left[\Theta_0 - \Theta + i\mu v_b - \frac{1}{2}P_2(\mu)\Pi\right]$$
+$$\Theta_P^\prime + i\frac{ck}{\mathcal{H}}\mu\Theta_P = - \tau^\prime\left[-\Theta_P + \frac{1}{2}\left(1 - P_2(\mu)\right)\Pi\right]$$
+Massless neutrinos obey the photon equation with $\Theta\to\mathcal{N}$ and no collision term ($\tau^\prime \to 0$). Taking moments with the definition of $\Theta_\ell$ above gives the hierarchies below.<br>
 <b>Photon temperature multipoles:</b>
 $$
 \begin{align}
@@ -493,6 +508,15 @@ In the equations above $\Pi = \Theta_2 + \Theta_0^P + \Theta_2^P$ and $R = \frac
 </p>
 
 <p>
+<b>Optical depth and visibility function:</b>
+$$\tau(x) = \int_x^0 \frac{n_e\sigma_T c}{H}dx,\quad\quad \tau^\prime = -\frac{n_e\sigma_T c}{H},\quad\quad \tilde{g}(x) = -\tau^\prime e^{-\tau},\quad\quad \int_{-\infty}^0 \tilde{g}(x)dx = 1$$
+where $n_e = X_e n_H$ and $\sigma_T = \frac{8\pi}{3}\frac{\alpha^2\hbar^2}{m_e^2c^2} \approx 6.652\cdot 10^{-29}$ m$^2$ is the Thomson cross section.<br>
+<b>Sound speed and sound horizon of the photon-baryon fluid:</b>
+$$c_s = c\sqrt{\frac{R}{3(1+R)}},\quad\quad s(x) = \int_0^\eta c_s\frac{d\eta}{c} \implies \frac{ds}{dx} = \frac{c_s}{\mathcal{H}}$$
+with initial condition $s(x_{\rm ini}) = \frac{c_s(x_{\rm ini})}{\mathcal{H}(x_{\rm ini})}$.
+</p>
+
+<p>
 <b>Tight coupling regime:</b><br>
 In the tight coupling regime, the only differences are 1) that one
 should only include $\ell = 0$ and 1 for $\Theta_\ell$ (and none for polarization) - all higher
@@ -529,7 +553,7 @@ the higher-ordered photon moments as given by the initial conditions,
 <b>Initial conditions:</b><br>
 $$
 \begin{align}
-\Psi &= \frac{1}{\frac{3}{2} + \frac{2f_\nu}{5}}\\
+\Psi &= -\frac{1}{\frac{3}{2} + \frac{2f_\nu}{5}}\\
 \Phi &= -(1+\frac{2f_\nu}{5})\Psi \\
 \delta_{\rm CDM} &= \delta_b = -\frac{3}{2} \Psi \\
 v_{\rm CDM} &= v_b = -\frac{ck}{2\mathcal{H}} \Psi\\
@@ -575,12 +599,12 @@ which gives us
 $$C_\ell = 4\pi\int \mathcal{P}_{\mathcal{R}}(k) \Theta_\ell^2(k)\frac{dk}{k}$$
 where
 $$\mathcal{P}_{\mathcal{R}}(k) = A_s \left(\frac{k}{k_{\rm pivot}}\right)^{n_s-1},$$
-This assumes $\Theta_\ell$ is normalized such that the $\mathcal{R} \equiv 1$ initally.
+This assumes $\Theta_\ell$ is normalized such that the $\mathcal{R} \equiv 1$ initially. To compare with data one usually plots $D_\ell = \frac{\ell(\ell+1)}{2\pi}C_\ell\left(10^6T_{\rm CMB 0}\right)^2$ in units of $\mu{\rm K}^2$.
 </p>
 <p>
 <b>Matter power-spectrum:</b><br>  
 $$P(k,x) = |\Delta_M(k,x)|^2 \frac{2\pi^2}{k^3} \mathcal{P}_{\mathcal{R}}(k)$$
-where $\Delta_M(k,x) \equiv \frac{2}{3}\left(\frac{ck}{\mathcal{H}}\right)^2\Phi(k,x)$ and $\Omega_{M 0}$ is the total matter density parameter today. Power-spectrum of individual omponents are defined the same way with $\Delta_i = \delta_i - 3(1+w_i)\frac{\mathcal{H}}{ck}v_i$ being the gauge invariant density contrast.
+where $\Delta_M(k,x) \equiv \frac{2}{3}\left(\frac{ck}{H_0}\right)^2\frac{a\Phi(k,x)}{\Omega_{M 0}}$ (valid once radiation can be neglected) and $\Omega_{M 0}$ is the total matter density parameter today. Power-spectrum of individual components are defined the same way with $\Delta_i = \delta_i - 3(1+w_i)\frac{\mathcal{H}}{ck}v_i$ being the gauge invariant density contrast.
 </p>
 
 <!--

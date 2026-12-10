@@ -34,8 +34,8 @@ Figure 1: The CMB power-spectrum and the physical effects that leaves its imprin
 <p>We will do this step by step and the topic of the first project is the evolution of the uniform background in the Universe. The goal here is to make a class/module that takes in the cosmological parameters and has functions for getting the Hubble parameter, conformal time and distance measures as function of scale factor and the variable $x = \log(a)$ which will be our main time variable in this course.</p>
 
 <p style="border: 5px solid #FF0000;">
-<!-- The deliverables are the following (for the old 2021 version see <a href="https://www.uio.no/studier/emner/matnat/astro/AST5220/v21/forelesningsvideoer/miestone1.pdf" style="display: inline">this PDF</a>). There is 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report: -->
-The deliverables are the following. There is 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report:
+<!-- The deliverables are the following (for the old 2021 version see <a href="https://www.uio.no/studier/emner/matnat/astro/AST5220/v21/forelesningsvideoer/miestone1.pdf" style="display: inline">this PDF</a>). There are 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report: -->
+The deliverables are the following. There are 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report:
 <ul style="border: 5px solid #FF0000;">
   <li>The source code used for the evaluation. This should be possible for us to easily compile and run. A common way students have chosen to do this in previous years is to make a GitHub account, upload your code there and just provide the link. This is no requirement, you can just as easily include this together with your report in Devilry.</li>
   <li>A copy of your paper. This should have a section about this milestone which should contain: introduction (what we do and why this is relevant for the project), a short theory section with all relevant equations, tests showing the code gives expected results, the actual plots/results asked for and any other things you deem relevant and finally a proper description and discussion of the results tying it together with the physics.</li>
@@ -126,7 +126,7 @@ $$
 ds^2 &= -c^2 dt^2 + a^2(t) \left(dr^2 + r^2 (d\theta^2 + \sin^2\theta 
 d\phi^2)\right) \\
 &= a^2(t) (-d\eta^2 + dr^2 + r^2 (d\theta^2 + \sin^2\theta 
-d\phi^2)
+d\phi^2))
 \end{align}
 $$
 or in Cartesian coordinates
@@ -206,7 +206,7 @@ $$\boxed{
 \Omega_{\nu 0} &= N_{\rm eff}\cdot \frac{7}{8}\cdot \left(\frac{4}{11}\right)^{4/3}\Omega_{\gamma 0},
 \end{align}
 }$$
-where $T_{\rm CMB 0} = 2.7255$K is the temperature of the CMB today and  $N_{\rm eff} = 3.046$ is the effective number of massless neutrinos (slightly larger than $3$ due to the fact that neutrinos had not completely decoupled when electrons and positrons annhialate and the $0.046$ accounts for the extra energy pumped into the neutrinos). We define matter-radiation equality as the time when $\Omega_b + \Omega_{\rm CDM} = \Omega_\gamma + \Omega_{\nu}$ and the matter-dark energy transition as the time when $\Omega_b + \Omega_{\rm CDM} = \Omega_{\Lambda}$. The onset of acceleration is the time when $\ddot{a} = 0$.
+where $T_{\rm CMB 0} = 2.7255$K is the temperature of the CMB today and  $N_{\rm eff} = 3.046$ is the effective number of massless neutrinos (slightly larger than $3$ due to the fact that neutrinos had not completely decoupled when electrons and positrons annihilate and the $0.046$ accounts for the extra energy pumped into the neutrinos). We define matter-radiation equality as the time when $\Omega_b + \Omega_{\rm CDM} = \Omega_\gamma + \Omega_{\nu}$ and the matter-dark energy transition as the time when $\Omega_b + \Omega_{\rm CDM} = \Omega_{\Lambda}$. The onset of acceleration is the time when $\ddot{a} = 0$.
 </p>
 
 <p>
@@ -237,7 +237,7 @@ $$
 $$
 This is a differential equation for $\eta$, that can either be solved
 numerically by direct integration, i.e. $\eta(x) = \int_{-\infty}^x \frac{c dx'}{\mathcal{H}(x')}$ , or by plugging the expression into
-a ordinary differential equation solver. The initial condition is $\eta(-\infty) = 0$. We can't integrate from $-\infty$ so in practice we pick some very early time $x_{\rm start}$ and use the analytical approximation $\eta(x_{\rm start}) = \frac{c}{\mathcal{H}(x_{\rm start})}$ (we can solve the ODE analytically in the radiation domianted era).
+an ordinary differential equation solver. The initial condition is $\eta(-\infty) = 0$. We can't integrate from $-\infty$ so in practice we pick some very early time $x_{\rm start}$ and use the analytical approximation $\eta(x_{\rm start}) = \frac{c}{\mathcal{H}(x_{\rm start})}$ (we can solve the ODE analytically in the radiation dominated era).
 </p>
 
 <p>
@@ -258,7 +258,7 @@ $$
 \boxed{
 \begin{align}
 r &= \begin{cases}
-\chi \cdot \frac{\sin \left( \sqrt{|\Omega_{k 0}}| H_0 \chi /c \right)}{\left(\sqrt{|\Omega_{k 0}|}H_0\chi / c\right)} & \Omega_{k 0} &lt; 0\\
+\chi \cdot \frac{\sin \left( \sqrt{|\Omega_{k 0}|} H_0 \chi /c \right)}{\left(\sqrt{|\Omega_{k 0}|}H_0\chi / c\right)} & \Omega_{k 0} &lt; 0\\
 \chi & \Omega_{k 0} =0 \\
 \chi \cdot \frac{\sinh \left( \sqrt{|\Omega_{k 0}|} H_0 \chi / c\right)}{\left(\sqrt{|\Omega_{k 0}|}H_0\chi / c\right) } & \Omega_{k 0} &gt; 0
 \end{cases}
@@ -311,9 +311,9 @@ and splining the result. In the radiation dominated era we have $t(x) = \frac{1}
 After everything is implemented we would like to use our code to get constraints on our cosmological parameters by comparing to data. 
 <br>
 <br>
-The data we will use us a set of supernova with associated redshift $z_i$, luminosity distance $d_L^{\rm obs}(z_i)$ and associated measurement errors $\sigma_i$. Under the assumption that the measurements are Gaussian distributed and uncorrelated between different redshifts the  Likelihood function, telling us how well the data fits the theory, is given by $L \propto e^{-\chi^2/2}$ where the chi-squared function is
+The data we will use is a set of supernovae with associated redshift $z_i$, luminosity distance $d_L^{\rm obs}(z_i)$ and associated measurement errors $\sigma_i$. Under the assumption that the measurements are Gaussian distributed and uncorrelated between different redshifts the  Likelihood function, telling us how well the data fits the theory, is given by $L \propto e^{-\chi^2/2}$ where the chi-squared function is
 $$\chi^2(h,\Omega_{m0}, \Omega_{k0}) = \sum_{i=1}^N \frac{[d_L(z_i,h,\Omega_{m0},\Omega_{k0}) - d_L^{\rm obs}(z_i)]^2 }{\sigma_i^2}$$
-A low value of $\chi^2$ means a good fit (high likelihood for the choice of parameters). What we want to do is to basically check <b>all</b> possible values of the parameters to find the best-fitting model and the range of parameters around it which are in agreement with the observed values. One can do this brute-force, but this step is in practice most commonly done by performing a so-called Monte Carlo Markov Chain to randomly sample from the likelihood (e.g. using the Metropolis algorithm as in the code template). The result from performing this step is a chain of values: parameter-points and likelihood values. The set of parameters with the lowest likelihood is our <b>best-fit</b> model. We can check if this is really a <b>good</b> fit by comparing the $\chi^2$ to the number of datapoints (here $N=31$). A good fit has $\chi^2/N \sim 1$ (a much higher value denotes a bad fit). When you have found the best-fit then you can find the $1\sigma$ ($68.4\%$) confidence region by looking at all values that satisfies $\chi^2 - \chi^2_{\rm min} \lt 3.53$ (see e.g. <a href="http://www.reid.ai/2012/09/chi-squared-distribution-table-with.html" style="display: inline;">here</a>). We can also plot the histogram of all the accepted samples to get the probability distribution (PDF) for a given parameter. (NB: the given data does not really allow for a measurement of the Hubble parameter, but we are going to ignore this here. The result you will get is nevertheless consistent with measurements of $H_0$ from local Universe probes.)
+A low value of $\chi^2$ means a good fit (high likelihood for the choice of parameters). What we want to do is to basically check <b>all</b> possible values of the parameters to find the best-fitting model and the range of parameters around it which are in agreement with the observed values. One can do this brute-force, but this step is in practice most commonly done by performing a so-called Markov Chain Monte Carlo to randomly sample from the likelihood (e.g. using the Metropolis algorithm as in the code template). The result from performing this step is a chain of values: parameter-points and likelihood values. The set of parameters with the lowest $\chi^2$ (highest likelihood) is our <b>best-fit</b> model. We can check if this is really a <b>good</b> fit by comparing the $\chi^2$ to the number of datapoints (here $N=31$). A good fit has $\chi^2/N \sim 1$ (a much higher value denotes a bad fit). When you have found the best-fit then you can find the $1\sigma$ ($68.3\%$) confidence region by looking at all values that satisfies $\chi^2 - \chi^2_{\rm min} \lt 3.53$ (see e.g. <a href="http://www.reid.ai/2012/09/chi-squared-distribution-table-with.html" style="display: inline;">here</a>). We can also plot the histogram of all the accepted samples to get the probability distribution (PDF) for a given parameter. (NB: the given data does not really allow for a measurement of the Hubble parameter, but we are going to ignore this here. The result you will get is nevertheless consistent with measurements of $H_0$ from local Universe probes.)
 </p>
 
 
@@ -413,21 +413,21 @@ These things are optional, but here are some extra things one can compute.
 <b>Massive neutrinos:</b> 
 We treat neutrinos as massless, however <a href="https://en.wikipedia.org/wiki/Neutrino_oscillation" style="display: inline">oscillation experiments</a> have revealed that neutrinos have a small mass $\lesssim 0.1$ eV (experiments are only sensitive to mass differences so we cannot tell exactly their masses - but the growth of structures is very sensitive to the sum of the masses). They are relativistic in the early Universe and non-relativistic close to today ($T_0 \sim 10^{-4}$ eV). Neutrinos decouple when they are still relativistic and consequently they maintain their distribution function $f\propto \frac{1}{e^{\frac{p}{T_\nu}}+1}$ with the temperature decreasing as $T_\nu = T_{\nu 0}/a$ where $T_{\nu 0} = (3.046/3)^{1/4}\cdot (4/11)^{1/3}T_{\rm CMB 0}$ (see problem set). The energy density of a single massive neutrino can be written
 $$\frac{\rho_\nu}{\rho_{c0}} = \frac{\Omega_{\nu 0}}{a^4} \frac{B(y)}{B(0)}$$
-where $\Omega_{\nu 0} = \Omega_{\gamma 0}\left(T_{\nu 0}/T_{\rm CMB 0}\right)^4$ and
+where $\Omega_{\nu 0} = \frac{7}{8}\Omega_{\gamma 0}\left(T_{\nu 0}/T_{\rm CMB 0}\right)^4$ is the density parameter of a single massless neutrino species (neutrino plus antineutrino) and
 $$B(y) \equiv \int_0^\infty \frac{x^2\sqrt{x^2 + y^2}}{e^{x}+1} dx$$
 with $y(a) = \frac{m}{T_\nu(a)}$. If we have $N_\nu = 3$ neutrinos with mass $m_i$ the total energy density is likewise
-$$\frac{\rho_\nu}{\rho_{c0}} = \frac{\Omega_{\nu 0}}{a^4} \frac{\sum_i\frac{B(y_i)}{B(0)}}{N_\nu}$$
-When we have massless neutrinos $y\equiv 0$ and we get the expected result $\frac{\rho_\nu}{\rho_{c0}} = \frac{\Omega_{\nu 0}}{a^4}$ that we use in this project. On the other hand if $y\gg 1$ (the non-relativistic limit) then
+$$\frac{\rho_\nu}{\rho_{c0}} = \frac{\Omega_{\nu 0}}{a^4} \sum_i\frac{B(y_i)}{B(0)}$$
+When we have massless neutrinos $y\equiv 0$ and we get the expected result $\frac{\rho_\nu}{\rho_{c0}} = \frac{N_\nu\Omega_{\nu 0}}{a^4}$, i.e. $N_\nu\Omega_{\nu 0}$ is the total neutrino density parameter that we use in this project. On the other hand if $y\gg 1$ (the non-relativistic limit) then
 $$B \approx y\int_0^\infty \frac{x^2}{e^{x}+1} dx$$
 so $\rho_\nu \propto 1/a^3$. The amount of massive non-relativistic neutrinos (assuming all of them are non-relativistic today) is
 $$\Omega_{m\nu 0} \approx \Omega_{\nu 0}\frac{\sum m_i}{T_{\nu 0}} \frac{\int_0^\infty \frac{x^2}{e^{x}+1}dx}{\int_0^\infty \frac{x^3}{e^{x}+1} dx}$$
 and evaluating the integrals ($\frac{3\zeta(3)}{2}$ and $\frac{7\pi^4}{120}$) we get 
 $$\Omega_{m\nu 0}h^2 = \frac{16\zeta(3)}{11\pi}\left(\frac{(k_bT_{\rm CMB 0})^3G({1 \rm eV})}{\hbar^3 c^5 (H_0/h)^2}\right)\frac{\sum m_i}{{1 \rm eV}}\left(\frac{N_{\rm eff}}{3}\right)^{3/4} = \frac{\sum m_i}{93.05 eV} \left(\frac{T_{\rm CMB 0}}{2.725 K}\right)^3 \left(\frac{N_{\rm eff}}{3.046}\right)^{3/4}$$
-so for $T_{\rm CMB 0} = 2.725$ K, $N_{\rm eff} = 3.046$ and $h=0.674$ we get $\Omega_{m\nu 0} \approx \frac{\sum m_i}{42 {\rm eV}}$. This estimate assumes the distribution function is exactly the Fermi-Dirac one, however there are some tiny distrortions produced when electrons and positrons annihilate after neutrinos have almost (but not fully) decoupled and a much more <a href="https://arxiv.org/abs/hep-ph/0506164" style="display: inline">detailed analysis</a> gives $93.14$ eV instead of $93.05$ eV (and $94.12$ eV if we assumed instantanous decoupling with $N_{\rm eff} = 3$) so the results above is very accurate (to $0.2\%)$.
+so for $T_{\rm CMB 0} = 2.725$ K, $N_{\rm eff} = 3.046$ and $h=0.674$ we get $\Omega_{m\nu 0} \approx \frac{\sum m_i}{42 {\rm eV}}$. This estimate assumes the distribution function is exactly the Fermi-Dirac one, however there are some tiny distortions produced when electrons and positrons annihilate after neutrinos have almost (but not fully) decoupled and a much more <a href="https://arxiv.org/abs/hep-ph/0506164" style="display: inline">detailed analysis</a> gives $93.14$ eV instead of $93.05$ eV (and $94.12$ eV if we assumed instantaneous decoupling with $N_{\rm eff} = 3$) so the result above is very accurate (to $0.1\%$).
 </p>
 
 <p>
-Note that this let's us constrain the mass of the neutrinos directly from what we know about the background. We know that atmost $\sim 0.3$ of the energy budget of our Universe is mass so it follows directly that $\sum m_i \lt 12$ eV. We can of course do much better that this with a more detailed analysis (the best constraints from cosmology today gives us $\sum m_i \lesssim 0.1-0.2$ eV), but it's remarkable that such a simple theoretical calculation like we did above is enough to get a constraint that is of the same order of magnitude as particle physics experiments can currently provide!
+Note that this lets us constrain the mass of the neutrinos directly from what we know about the background. We know that at most $\sim 0.3$ of the energy budget of our Universe is mass so it follows directly that $\sum m_i \lt 12$ eV. We can of course do much better than this with a more detailed analysis (the best constraints from cosmology today gives us $\sum m_i \lesssim 0.1-0.2$ eV), but it's remarkable that such a simple theoretical calculation like we did above is enough to get a constraint that is of the same order of magnitude as particle physics experiments can currently provide!
 
 A common way of including neutrinos in a CMB code is to take $\Omega_{m\nu 0}$ as a free parameter, use this to compute $\sum m_i$ and compute the energy density from the above using $N_\nu$ neutrinos with mass $\sum m_i / N_\nu$. Alternatively take in the three masses directly. Also note that with massive neutrinos the total matter density parameter $\Omega_{M 0} = \Omega_{b 0} + \Omega_{\rm CDM 0} + \Omega_{m\nu 0}$. Why we don't bother to include the mass of the neutrinos will become more clear when we do perturbations - it's significantly harder with massive neutrinos as we are forced to sample the full $p$-dependence of the distribution function and then integrate it to just get things like the number density or energy density perturbations.
 </p>

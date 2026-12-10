@@ -284,7 +284,7 @@ Like with time we also have <a href="https://en.wikipedia.org/wiki/Distance_meas
 <a href="https://en.wikipedia.org/wiki/Comoving_and_proper_distances#Comoving_distance_and_proper_distance" style="display: inline">Comoving distance</a> is the distance between two points measured along a path defined at the present cosmological time. The comoving distance to an object at redshift $z$ is:
 $$\chi = \int_{a}^{1} \frac{c\,da'}{a'^2 H(a')} = \int_{0}^z \frac{c\,dz'}{H(z')} = \eta_0 - \eta$$
 Starting from the line-element for a flat cosmology in spherical coordinates:
-$$ds^2 = -c^2dt^2 + a^2\left(dr^2 + r^2d\theta^2 + \sin^2\theta d\phi^2\right)$$
+$$ds^2 = -c^2dt^2 + a^2\left(dr^2 + r^2\left(d\theta^2 + \sin^2\theta d\phi^2\right)\right)$$
 Photons move on 0-geodesics $ds^2 = 0$ so if we consider a photon moving radially towards us then $\frac{cdt}{a} = dr$ which can be integrated from the coordinate of the source $(t,r)$ to the coordinate of the observer $(t_{\rm today},r=0)$ to get
 $$r = \int_t^{t_{\rm today}} \frac{cdt}{a} \equiv \chi$$
 Thus the co-moving distance in a flat cosmology is the radial coordinate of the source. If we include curvature then

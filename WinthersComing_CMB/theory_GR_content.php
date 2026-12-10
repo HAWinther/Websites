@@ -41,7 +41,7 @@ respectively and where the <a href="https://en.wikipedia.org/wiki/Christoffel_sy
 $$\Gamma^\sigma_{\mu\nu} = \frac{1}{2}g^{\delta\sigma}(g_{\mu\delta,\nu} + g_{\delta\nu,\mu} - g_{\mu\nu,\delta})$$
 $T_{\mu\nu}$ is the (total; sum over all components) <a href="https://en.wikipedia.org/wiki/Stress%E2%80%93energy_tensor#In_general_relativity_2" style="display: inline">energy-momentum tensor</a>. For a <a href="https://en.wikipedia.org/wiki/Stress%E2%80%93energy_tensor#Stress%E2%80%93energy_of_a_fluid_in_equilibrium" style="display: inline">perfect fluid</a> we usually encounter in cosmology we have
 $$T^{\mu\nu} = (\rho + P)U^\mu U^\nu + P g^{\mu\nu}$$
-where $\rho$ is the energy density, $P$ is the pressure and $U^\mu = \frac{dx^\mu}{d\lambda}$ is the 4-velocity of the fluid. In the simplest case of having a fluid comoving with the expansion of the Universe we simply have $U^\mu = (1,0,0,0)$ for which $T^0_0 = -\rho$, $T^i_j = p\delta_{ij}$ and the rest of the components are zero.
+where $\rho$ is the energy density, $P$ is the pressure and $U^\mu = \frac{dx^\mu}{d\tau}$ is the 4-velocity of the fluid ($\tau$ being the proper time). In the simplest case of having a fluid comoving with the expansion of the Universe we simply have $U^\mu = (1,0,0,0)$ for which $T^0_0 = -\rho$, $T^i_j = P\delta^i_j$ and the rest of the components are zero.
 
 The motion of particles are determined by the <a href="https://en.wikipedia.org/wiki/Geodesics_in_general_relativity" style="display: inline">geodesic equation</a>
 $$\frac{d^2x^\mu}{d\lambda^2} + \Gamma^\mu_{\alpha\beta} \frac{dx^\alpha}{d\lambda}\frac{dx^\beta}{d\lambda} = 0$$
@@ -68,7 +68,7 @@ or in true vector form
 $$\vec{F} = -\frac{GmM \vec{r}}{r^3}$$
 where $\vec{r}$ is the vector from $m$ to $M$.
 
-The gravitational force is conservative so it's convenient to introduce what we call the <a href="https://en.wikipedia.org/wiki/Gravitational_potential" style="display: inline">gravitational potential</a> $\Phi$ (the gravitational potential set up by $M$ is simply $\frac{GM}{r}$) for which the force is
+The gravitational force is conservative so it's convenient to introduce what we call the <a href="https://en.wikipedia.org/wiki/Gravitational_potential" style="display: inline">gravitational potential</a> $\Phi$ (the gravitational potential set up by $M$ is simply $-\frac{GM}{r}$) for which the force is
 $$\vec{F} = -m\nabla\Phi$$
 where $\nabla = e_i\frac{\partial}{\partial x_i}$ is the <a href="https://en.wikipedia.org/wiki/Gradient" style="display: inline">gradient operator</a>. Given the force, Newton's second law $m\ddot{x} = \vec{F}$ then tells us how the masses move. 
 
@@ -151,7 +151,7 @@ ensuring that
 $$
 m \overrightarrow{\tilde{a}}=\overrightarrow{\tilde{F}}
 $$
-where by $\vec{x}$ "goes to" $\vec{x}$, we mean that we change coordinates from $\vec{x}$ to $\vec{x}$. $\vec{x}$ is then given as a function of the old coordinates, here just by $\vec{x}$ multiplied by a rotation matrix $\hat{R}$ and translated by $\vec{c}$. The rotation matrix $\hat{R}$ is given by e.g. (for rotations in the $x-y$ plane):
+where by $\vec{x}$ "goes to" $\overrightarrow{\tilde{x}}$, we mean that we change coordinates from $\vec{x}$ to $\overrightarrow{\tilde{x}}$. $\overrightarrow{\tilde{x}}$ is then given as a function of the old coordinates, here just by $\vec{x}$ multiplied by a rotation matrix $\hat{R}$ and translated by $\vec{c}$. The rotation matrix $\hat{R}$ is given by e.g. (for rotations in the $x-y$ plane):
 $$
 \hat{R}=\left(\begin{array}{ccc}
 \cos (\theta) &amp; -\sin (\theta) &amp; 0 \\
@@ -225,7 +225,7 @@ You should already be familiar with some simple coordinate transformations like 
 $$
 v^{\mu} \rightarrow \tilde{v}^{\mu}=\underbrace{\frac{\partial \tilde{x}^{\mu}}{\partial x^{\nu}}}_{\text {Jacobian matrix }} v^{\nu}
 $$
-We simply postulate this as the defining transformation law for a contravariant vector (but you can check yourself that e.g. the transformations in equations 4 and 5 are special cases of this transformation rule). Note that under this definition $x^{\mu}$ does not transform like a vector! This is different from what we usually have under $3 \mathrm{D}$ rotations. There is also another kind of vector, $w_{\mu}$ with the index downstairs. This transforms slightly differently
+We simply postulate this as the defining transformation law for a contravariant vector (but you can check yourself that e.g. the 3D rotations above and the Lorentz transformations of special relativity are special cases of this transformation rule). Note that under this definition $x^{\mu}$ does not transform like a vector! This is different from what we usually have under $3 \mathrm{D}$ rotations. There is also another kind of vector, $w_{\mu}$ with the index downstairs. This transforms slightly differently
 $$
 w_{\mu} \rightarrow \tilde{w}_{\mu}=\underbrace{\frac{\partial x^{\nu}}{\partial \tilde{x}^{\mu}}}_{\text {inverse Jacobian }} w_{\nu}
 $$
@@ -237,7 +237,7 @@ which essentially follows from the <a href="https://en.wikipedia.org/wiki/Chain_
 $$
 v^{\mu} w_{\mu} \rightarrow \tilde{v}^{\mu} \tilde{w}_{\mu}=\frac{\partial \tilde{x}^{\mu}}{\partial x^{\nu}} v^{\nu} \frac{\partial x^{\sigma}}{\partial \tilde{x}^{\mu}} w_{\sigma}=\frac{\partial \tilde{x}^{\mu}}{\partial x^{\nu}} \frac{\partial x^{\sigma}}{\partial \tilde{x}^{\mu}} v^{\nu} w_{\sigma}=\delta_{\nu}^{\sigma} v^{\nu} w_{\sigma}=v^{\sigma} w_{\sigma}=v^{\mu} w_{\mu}
 $$
-1 When we say "vector" here (and later for tensors) we usually mean vector field, $v^{\mu}(x)$. That is, a field with a vector (or tensor) at each point in spacetime. The spacetime equivalents of $3 \mathrm{D}$ vector fields like the electric or magnetic field. "For a comparison of different types of transformations, see <a href="#fig4" style="display: inline">Figure 4</a>.
+1 When we say "vector" here (and later for tensors) we usually mean vector field, $v^{\mu}(x)$. That is, a field with a vector (or tensor) at each point in spacetime. The spacetime equivalents of $3 \mathrm{D}$ vector fields like the electric or magnetic field.<br/>2 For a comparison of different types of transformations, see <a href="#fig4" style="display: inline">Figure 4</a>.
 </p>
 <p>
 We see that the combination $v^{\mu} w_{\mu}$ is invariant under a general coordinate transformation. Such a quantity we call a scalar, in general a scalar, $\phi,$ is something that transforms like
@@ -253,6 +253,20 @@ $$
 T^{\mu \nu \cdots}_{\alpha \beta \cdots} \rightarrow \tilde{T}^{\mu \nu \cdots}_{\alpha \beta \cdots} =\frac{\partial \tilde{x}^{\mu}}{\partial x^{\rho}} \frac{\partial \tilde{x}^{\nu}}{\partial x^{\sigma}} \cdots \frac{\partial x^{\lambda}}{\partial \tilde{x}^{\alpha}} \frac{\partial x^{\delta}}{\partial \tilde{x}^{\beta}} \cdots T^{\rho \sigma \cdots}_{\lambda \delta \cdots}
 $$
 So each upper index transforms with a Jacobian matrix, while each lower index transforms with an inverse Jacobian. So vectors with upper or lower indices are just tensors with one index.
+</p>
+<p>
+<b>Upper vs lower indices in linear algebra.</b> The distinction between upper and lower indices might look like pure bookkeeping, but it has a simple meaning in terms of linear algebra you already know. Think of a vector with an upper index as a <em>column vector</em> and a vector with a lower index as a <em>row vector</em>
+$$
+v^\mu \leftrightarrow \begin{pmatrix} v^0 \\ v^1 \\ v^2 \\ v^3 \end{pmatrix}, \qquad w_\mu \leftrightarrow \begin{pmatrix} w_0 & w_1 & w_2 & w_3 \end{pmatrix}
+$$
+The contraction $w_\mu v^\mu$ is then just a row vector times a column vector, which gives a number. No other structure (like a dot product or a metric) is needed to form it. Writing the Jacobian as a matrix $J^\mu{}_\nu = \partial\tilde{x}^\mu/\partial x^\nu$, the transformation rules above read
+$$
+v \to J v, \qquad w \to w J^{-1} \qquad \implies \qquad w v \to w J^{-1} J v = w v
+$$
+which is the invariance of $v^\mu w_\mu$ we showed above, now in matrix language. More abstractly, a row vector is a <a href="https://en.wikipedia.org/wiki/Linear_form" style="display: inline">linear functional</a>: a linear map that eats a (column) vector and returns a number, $w(v) = w_\mu v^\mu$. The set of all such maps forms the <a href="https://en.wikipedia.org/wiki/Dual_space" style="display: inline">dual space</a> $V^*$ of the vector space $V$. A natural example is the gradient of a scalar, $\partial_\mu\phi$: it eats a small displacement $dx^\mu$ and returns the change in the function, $d\phi = \partial_\mu\phi\, dx^\mu$. This is why the gradient naturally comes with a lower index (as we will verify explicitly in the next section).
+</p>
+<p>
+Why did we never have to worry about this in $\mathbb{R}^n$? With Cartesian coordinates the only transformations we use are rotations, and rotation matrices are orthogonal, $\hat{R}^{-1} = \hat{R}^T$. Row and column vectors then transform in the same way, so we can freely turn one into the other by a transpose, $v_i = \delta_{ij}v^j$, and the components are identical. For a general coordinate transformation $J^{-1} \not= J^T$, so the two types of vectors transform differently and are genuinely different objects. To convert between them we need some additional structure, and this is exactly what the metric (which we will meet soon) provides: $v_\mu = g_{\mu\nu}v^\nu$. Even in special relativity the components differ: with the Minkowski metric $v_\mu = (-v^0, v^1, v^2, v^3)$. Euclidean space with Cartesian coordinates is the one place where you cannot see the difference.
 </p>
 
 <hr/>
@@ -629,7 +643,7 @@ which together with $8\pi G T_{00} = 8\pi G \rho$ in the Einstein equation gives
 $$\nabla^2 \Phi = 4\pi G \rho$$
 and we see that $\Phi$ is determined by the Poisson equation we encountered when talking about the differential formulation of Newtonian gravity. Now let us look at the geodesic equation. Assuming we have small velocities so that $v/c \ll 1$ then can ignore the $\frac{dx^i}{d\tau}$ terms as they are much smaller than $\frac{dx^0}{d\tau} \simeq 1$ and the only term that sizeably contributes is $\Gamma^i_{00} \frac{dx^0}{d\tau}\frac{dx^0}{d\tau} = \Gamma^i_{00}$ so the geodesic equation becomes
 $$\frac{d^2x^i}{d\tau^2}  = - \Gamma^i_{00} = -\nabla^i \Phi$$
-which is exactly Newton's second law where $-\nabla\Phi$ plays the role of the gravitational acceleration. These two equations is therefore exactly the same as in the differential formulation of Newtonian gravity and shows that General Relativity does indeed reduce to Newtonian gravity as long as the sources we add are not too massive (we assumed $\Phi \ll 1$; this breaks down for black holes for example where we would have $\Phi \to 1/2$ at the event horizon), the velocities involved are non-relativistic (we assumed $v/c \ll 1$) and the matter involved is that of 'normal' matter (we assumed the EM tensor only has a sizable density term).
+which is exactly Newton's second law where $-\nabla\Phi$ plays the role of the gravitational acceleration. These two equations is therefore exactly the same as in the differential formulation of Newtonian gravity and shows that General Relativity does indeed reduce to Newtonian gravity as long as the sources we add are not too massive (we assumed $\Phi \ll 1$; this breaks down for black holes for example where we would have $\Phi \to -1/2$ at the event horizon), the velocities involved are non-relativistic (we assumed $v/c \ll 1$) and the matter involved is that of 'normal' matter (we assumed the EM tensor only has a sizable density term).
 
 This derivation also answers another question: why the prefactor $8\pi G$ to $T_{\mu\nu}$ in the Einstein equations and not something else? Because this is the factor needed to get the correct Newtonian limit.
 

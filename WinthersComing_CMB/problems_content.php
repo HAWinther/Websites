@@ -111,7 +111,7 @@ This document contains some selected problems from the stuff we have gone throug
 <hr/>
 
 <p>
-This first problem set is to make you confortable with doing GR calculations. This is some work, but you should atleast do parts of this to get familiar with doing such calculations. The results you derive here will also be useful for the rest of the course. 
+This first problem set is to make you comfortable with doing GR calculations. This is some work, but you should atleast do parts of this to get familiar with doing such calculations. The results you derive here will also be useful for the rest of the course. 
 The aim is to compute all of the following starting from the metric components $g_{\mu\nu}$ for a flat FLRW metric in Cartesian coordinates:
 <ul>
 <li>The inverse metric components $g^{\mu\nu}$</li>
@@ -187,7 +187,7 @@ $$G_{i0} = 0$$
 $$G_{ij} = \left(-2\ddot{a}a - \dot{a}^2\right)\delta_{ij}$$
 Combine this with the energy momentum tensor for a perfect fluid
 $$T_{\mu\nu} = (\rho + p)u_\mu u_\nu + pg_{\mu\nu}$$
-where $u^\mu = (1,0,0,0)$ thus $T_{00} = \rho$ and $T_{jk} = p a^2\delta_{ij}$ and show that all the full set of Einstein equations gives us two indepdent equations (the Friedmann equations):
+where $u^\mu = (1,0,0,0)$ thus $T_{00} = \rho$ and $T_{jk} = p a^2\delta_{ij}$ and show that all the full set of Einstein equations gives us two independent equations (the Friedmann equations):
 $$H^2 = \frac{8\pi G}{3} \rho$$
 $$\frac{\ddot{a}}{a} = -\frac{4\pi G}{3}(\rho + 3p)$$
 </p>
@@ -293,7 +293,7 @@ Assume we have a Universe with a single component with equation of state $w$, i.
 <hr/>
 
 <p>
-Use the Friemann equation to compute $a$ as a function of $t$ for a Universe dominated by a component with equation of state $w$. Its useful to take an ansatz $a(t) \propto t^{n}$ and solve for $n$. Compare this with the known expressions $n = 2/3$ in matter domination ($w=0$) and $n=1/2$ in radiation domination ($w=1/3$). What is $a(t)$ when $w=-1$?
+Use the Friedmann equation to compute $a$ as a function of $t$ for a Universe dominated by a component with equation of state $w$. Its useful to take an ansatz $a(t) \propto t^{n}$ and solve for $n$. Compare this with the known expressions $n = 2/3$ in matter domination ($w=0$) and $n=1/2$ in radiation domination ($w=1/3$). What is $a(t)$ when $w=-1$?
 </p>
 
 <hr/>
@@ -371,7 +371,7 @@ Note that these approximations will not be perfect, but it will give you an indi
 <hr/>
 
 <p>
-Show that in a Universe with curvature, a cosmological constant and normal matter its mathematically possible to have a static Universe. What is the relation between $\rho_k \equiv -\frac{3k}{8\pi G a^2}$, $\rho_M$ and $\rho_\Lambda$ in such a Universe? Hint: use the two Freidman equations and enforce $\dot{a} = \ddot{a} = 0$. You can take $a=1$.
+Show that in a Universe with curvature, a cosmological constant and normal matter its mathematically possible to have a static Universe. What is the relation between $\rho_k \equiv -\frac{3k}{8\pi G a^2}$, $\rho_M$ and $\rho_\Lambda$ in such a Universe? Hint: use the two Friedmann equations and enforce $\dot{a} = \ddot{a} = 0$. You can take $a=1$.
 </p>
 <p>
 If we add a tiny perturbation $\rho_M \to \rho_M + \delta\rho_M$ where $\rho_M$ is the density you found above and $\delta\rho_M$ is a constant what happens to the resulting Universe regardless of how small $\delta\rho_M$ is? If we introduce spatial perturbations, what do you think would happen to regions where we have some over- or under-densitity? Use this to explain what the problem with this "static" Universe model is.
@@ -623,7 +623,7 @@ $${\rm H}^{+} + e^{-} \rightleftharpoons {\rm H}^{0} + \gamma$$
 </p>
 
 <p>
-You are in this problem going to derive a closed system of equations for recombination including both hydrogen and helium in the Saha approximation. You can use without proof that the equilibrium distribution $n_i^{\rm Eq} = g_i\left(\frac{m_i T}{2\pi}\right)^{3/2}e^{-\frac{m_i - \mu_i}{T}}$ for a non-relativistic particle in the low temperature limit and that $g_e = 2$, $\frac{g_{\rm He^{++}}}{g_{\rm He^{+}}} = 2$, $\frac{g_{\rm He^{+}}}{g_{\rm He^{0}}} = 1$ and $\frac{g_{\rm H^{+}}}{g_{\rm H^{0}}} = \frac{1}{2}$.
+You are in this problem going to derive a closed system of equations for recombination including both hydrogen and helium in the Saha approximation. You can use without proof that the equilibrium distribution $n_i^{\rm Eq} = g_i\left(\frac{m_i T}{2\pi}\right)^{3/2}e^{-\frac{m_i - \mu_i}{T}}$ for a non-relativistic particle in the low temperature limit and that $g_e = 2$, $\frac{g_{\rm He^{++}}}{g_{\rm He^{+}}} = \frac{1}{2}$, $\frac{g_{\rm He^{+}}}{g_{\rm He^{0}}} = 2$ and $\frac{g_{\rm H^{+}}}{g_{\rm H^{0}}} = \frac{1}{2}$.
 </p>
 
 <p>
@@ -797,7 +797,7 @@ These PDEs can also easily be solved using Greens functions (which is basically 
 
 <p>
 The Boltzmann equation for dark matter reads
-$$\frac{df}{d\lambda} = \frac{\partial f}{\partial t}P^0 + \frac{\partial f}P^i + \frac{\partial f}{\partial E} \frac{dE}{d\lambda} + \frac{\partial f}{\partial \hat{p}^i} \frac{d\hat{p}^i}{d\lambda} = 0$$
+$$\frac{df}{d\lambda} = \frac{\partial f}{\partial t}P^0 + \frac{\partial f}{\partial x^i}P^i + \frac{\partial f}{\partial E} \frac{dE}{d\lambda} + \frac{\partial f}{\partial \hat{p}^i} \frac{d\hat{p}^i}{d\lambda} = 0$$
 or by dividing by $P^0$
 $$\frac{\partial f}{\partial t} + \frac{\partial f}{\partial x^i}\frac{P^i}{P^0} + \frac{\partial f}{\partial E} \frac{1}{P^0}\frac{dE}{d\lambda} + \frac{\partial f}{\partial \hat{p}^i} \frac{1}{P^0}\frac{d\hat{p}^i}{d\lambda} = 0$$
 where $P^\mu = \frac{dx^\mu}{d\lambda}$ is the 4-momentum of the CDM particles. Argue why we can drop the last term to first order in perturbation theory. 
@@ -868,8 +868,8 @@ Explain why this equation is the same as for cold dark matter (i.e. why none of 
 
 <p>
 The equation for the baryon velocity $v_b$, found from taking the first moment, is (here in Fourier space)
-$$\frac{\partial v_b}{\partial t} + Hv_b + \frac{ik\Psi}{a} = \frac{\partial\tau}{\partial t} \frac{4\rho_\gamma}{3\rho_b}(3i\Theta_1 + v_b)$$
-This has a contribution from Thompson (Compton) scattering, but not from Coulomb scattering. What role does Coulomb scattering play in all of this? Why is the collision term small if the baryon density (e.g. the proton mass) is huge? 
+$$\frac{\partial v_b}{\partial t} + Hv_b + \frac{k\Psi}{a} = \frac{\partial\tau}{\partial t} \frac{4\rho_\gamma}{3\rho_b}(3\Theta_1 + v_b)$$
+This has a contribution from Thomson (Compton) scattering, but not from Coulomb scattering. What role does Coulomb scattering play in all of this? Why is the collision term small if the baryon density (e.g. the proton mass) is huge? 
 </p>
 
 <hr/>
@@ -924,8 +924,8 @@ $$\Gamma^i_{jk} = [\delta_{ij}\Phi_{,k} + \delta_{ik}\Phi_{,j} - \delta_{jk}\Phi
 Use this to compute the $R_{00}$ component of the Ricci tensor
 $$R_{00} = \Gamma^\mu_{00,\mu} - \Gamma^\mu_{0\mu,0} + \Gamma^\mu_{\nu\mu}\Gamma^\nu_{00} - \Gamma^\mu_{\nu 0}\Gamma^\nu_{0\mu}$$
 The other components are
-$$R_{0i} = 0$$
-$$R_{ij} = \delta_{ij}[(2a^2H^2 + a \ddot{a})(1+2\Phi - 2\Psi) + a^2(6\dot{\Phi} - \dot{\Psi}) + a^2\ddot{\Phi} - \nabla^2\Phi] - (\Phi + \Psi)_{,ij}$$
+$$R_{0i} = 2\partial_i\left(H\Psi - \dot{\Phi}\right)$$
+$$R_{ij} = \delta_{ij}[(2a^2H^2 + a \ddot{a})(1+2\Phi - 2\Psi) + a^2H(6\dot{\Phi} - \dot{\Psi}) + a^2\ddot{\Phi} - \nabla^2\Phi] - (\Phi + \Psi)_{,ij}$$
 Evaluate the Ricci scalar and use this to get the $G_{00}$ component and check that if you put the perturbations to zero then you recover the background result $\overline{G}_{00} = 3\frac{\dot{a}^2}{a^2}$.
 <br>
 <br>
@@ -947,9 +947,9 @@ where $P^\mu = \frac{dx^\mu}{d\lambda}$ is the 4-momentum and $g$ is the determi
 </p>
 
 <p>
-The $00$ component for photons is given by the usual expression (using $P_0 = \sqrt{-g_{00}}E$)
+The $00$ component for photons is given by the usual expression (using $P_0 = -\sqrt{-g_{00}}E$)
 $$
-T^0_0 = g_\gamma \int \frac{d^3 p}{(2\pi)^3} E(p) f_i(t,\vec{x},\vec{p})
+T^0_0 = -g_\gamma \int \frac{d^3 p}{(2\pi)^3} E(p) f_i(t,\vec{x},\vec{p})
 $$
 where $E=p$. Evaluate the $00$ component for photons to first order in perturbation theory for which $f = f^{(0)}(t,p) - p\frac{\partial f^{(0)}(t,p)}{dp}\Theta(t,\vec{x},\hat{p})$. To do this note that $\int d^3 p = \int p^2 dp d\Omega$, that $f^{(0)}$ does not depend on $\hat{p}$ and recall the definition of the monopole $\Theta_0 = \frac{1}{4\pi}\int \Theta d\Omega$ and recall that whenever we have an integral of derivatives of the distribution function then integration by parts is the way to go. You can use that $T^0_0 = -\overline{\rho}_\gamma$ when $\Theta = 0$ (i.e. you don't have to evaluate any integrals explicitly). 
 </p>
@@ -973,7 +973,7 @@ To find the second equation for the metric potentials we evaluate $P_i^j (\hat{G
 $$P_i^j \hat{G}^i_j = \frac{2k^2(\Phi + \Psi)}{3a^2}$$
 Evaluate the Einstein equation above to first order in perturbation theory in terms of Legendre multipoles of $\Theta$ using that for photons
 $$T^i_j = g_\gamma\int \frac{d^3 p}{(2\pi)^3}\frac{p\hat{p}^ip\hat{p}_j}{E(p)}f$$
-You only have to consider photons (and massless neutrions, but that is the same calculation). Use that (in Fourier space $\Theta$ only depends on $\mu = \cos\theta$ not the angle $\phi$ so the last integral is trivial) $\int d^3 p = \int_0^\infty p^2 dp \int_{-1}^1d\mu \int_0^{2\pi}d\phi$ where $\mu \equiv \frac{\vec{k}\cdot \hat{p}}{k}$ and the definition of the Legendre multipoles $\Theta_\ell = \frac{1}{(-i)^\ell}\int_{-1}^1 \frac{d\mu}{2}\Theta P_\ell(\mu) d\mu$. Note that $P_2(\mu) = \frac{3\mu^2-1}{2}$ and recall the orthogonality relation $\int_{-1}^1 P_\ell(\mu)P_{\ell'}(\mu)d\mu = \frac{2\delta_{\ell\ell'}}{2\ell+1}$. The expression for $f$ is the same as given above. From the result for photons explain why dark matter and baryons does not contribute any significant amount here.
+You only have to consider photons (and massless neutrions, but that is the same calculation). Use that (in Fourier space $\Theta$ only depends on $\mu = \cos\theta$ not the angle $\phi$ so the last integral is trivial) $\int d^3 p = \int_0^\infty p^2 dp \int_{-1}^1d\mu \int_0^{2\pi}d\phi$ where $\mu \equiv \frac{\vec{k}\cdot \hat{p}}{k}$ and the definition of the Legendre multipoles $\Theta_\ell = \frac{1}{(-i)^\ell}\int_{-1}^1 \frac{d\mu}{2}\Theta P_\ell(\mu)$. Note that $P_2(\mu) = \frac{3\mu^2-1}{2}$ and recall the orthogonality relation $\int_{-1}^1 P_\ell(\mu)P_{\ell'}(\mu)d\mu = \frac{2\delta_{\ell\ell'}}{2\ell+1}$. The expression for $f$ is the same as given above. From the result for photons explain why dark matter and baryons does not contribute any significant amount here.
 </p>
 
 <hr/>
@@ -1054,7 +1054,7 @@ where $\nabla \times \mathbf{v}^\parallel = 0$ and $\nabla \cdot \mathbf{v}^\per
 
 <p>
 We will only work with perturbations to first order in this problem, so you can safely neglect all higher order terms. 
-<ulÃ>
+<ul>
 	<li>
 	a) Consider a general perturbed metric 
 	$$ g_{\mu\nu} = \bar{g}_{\mu\nu} + h_{\mu\nu}, $$
@@ -1194,7 +1194,7 @@ $$
 </li>
 
 <li>
-b) The four-velocity of the CDM fluid is given by Eqs 15 and $16,$ only that $v^{i}$ is then the velocity of the fluid (i.e. the velocity of the particles), which we assume to be small, and not the velocity of any individual particle. Defining the CDM overdensity
+b) The four-velocity of the CDM fluid is given by the expressions in a), only that $v^{i}$ is then the velocity of the fluid (i.e. the velocity of the particles), which we assume to be small, and not the velocity of any individual particle. Defining the CDM overdensity
 $$
 \delta(\vec{x}, t) \equiv \frac{\rho(\vec{x}, t)-\overline{\rho}(t)}{\overline{\rho}(t)}
 $$
@@ -1296,7 +1296,7 @@ The Universe we observe is very close to flat, i.e. $|\Omega_{k0}| \ll 1$. For s
 </p>
 
 <p>
-Why is this considered a problem? Turned around: if $\Omega_k(a_{\rm end})$ has a "reasonable" value (i.e. not super close to $0$), what would the curvature of the Universe be today? Does this conclusion change if the Universe was matter domainated instead? 
+Why is this considered a problem? Turned around: if $\Omega_k(a_{\rm end})$ has a "reasonable" value (i.e. not super close to $0$), what would the curvature of the Universe be today? Does this conclusion change if the Universe was matter dominated instead? 
 </p>
 
 <p>
@@ -1344,7 +1344,7 @@ $$\frac{5}{12}(\Phi + \Psi) \approx f_\nu(\mathcal{N}_0 + \Psi)$$
 where $f_\nu = \frac{\Omega_{\nu 0}}{\Omega_{\gamma 0} + \Omega_{\nu 0}}$. Recall the initial condition we derived for $\mathcal{N}_0 = \frac{-\Psi}{2}$ and show that
 $$\Phi  = -\Psi\left(1 + \frac{2f_\nu}{5}\right)$$
 We want to set the initial such that $\mathcal{R} = 1$. Use this to show that this is that case if
-$$\Psi = \frac{1}{\frac{3}{2} + \frac{2f_\nu}{5}}$$
+$$\Psi = -\frac{1}{\frac{3}{2} + \frac{2f_\nu}{5}}$$
 </p>
 
 <hr/>
@@ -1356,7 +1356,7 @@ $$\Psi = \frac{1}{\frac{3}{2} + \frac{2f_\nu}{5}}$$
 <p>
 Recall that the curvature perturbation 
 $$\mathcal{R} = \Phi + \frac{\mathcal{H}(\Phi' - \mathcal{H}\Psi)}{4\pi G a^2 (\overline{\rho} + \overline{P})}$$
-is frozen outside the horizon. The same is also true for $\Phi$ and $\Psi$ inside the matter and radiation era. However as we transition from the radiation era to the matter era $\Phi$ evolves. Your job is to estimate how much. Use the expression for $\mathcal{R}$ to relate the value, $\Phi_{\rm matter-era}$, of the gravitational potential in the matter era to, $\Phi_{\rm radiation-era}$, the gravitational potential in the radiation era and show that $\Phi_{\rm matter-era} = \frac{9}{10}\Phi_{\rm radiation-era}$. You can assume that $\Phi+\Psi = 0$. This shows that going from a radiation dominated Universe to a matter dominated Universe the gravitational potential on super-horizon scales drops by roughly $10\%$. Repeat the calculation with the result for $\Phi+\Psi$ derived in the previous exercise and show that we get $\frac{9}{10}\cdot \frac{1 + \frac{4f_\nu}{15}}{1 + \frac{6f_\nu}{25}}$ and conclude that the suppression is in $[0.9,0.94]$ no matter what (physical) value $f_\nu$ takes.
+is frozen outside the horizon. The same is also true for $\Phi$ and $\Psi$ inside the matter and radiation era. However as we transition from the radiation era to the matter era $\Phi$ evolves. Your job is to estimate how much. Use the expression for $\mathcal{R}$ to relate the value, $\Phi_{\rm matter-era}$, of the gravitational potential in the matter era to, $\Phi_{\rm radiation-era}$, the gravitational potential in the radiation era and show that $\Phi_{\rm matter-era} = \frac{9}{10}\Phi_{\rm radiation-era}$. You can assume that $\Phi+\Psi = 0$. This shows that going from a radiation dominated Universe to a matter dominated Universe the gravitational potential on super-horizon scales drops by roughly $10\%$. Repeat the calculation with the result for $\Phi+\Psi$ derived in the previous exercise and show that we get $\frac{9}{10}\cdot \frac{1 + \frac{4f_\nu}{15}}{1 + \frac{2f_\nu}{5}}$ (assume that the neutrino anisotropic stress can be neglected in the matter era). For $f_\nu \approx 0.41$ this is $\approx 0.86$, so with neutrinos the potential drops by about $14\%$ instead of $10\%$.
 </p>
 
 <!--

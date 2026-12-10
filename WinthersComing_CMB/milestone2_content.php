@@ -35,7 +35,7 @@ visibility function, $g$, and its derivatives.
 </p>
 
 <p style="border: 5px solid #FF0000;">
-The deliverables are the following. There is 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report:
+The deliverables are the following. There are 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report:
 <ul style="border: 5px solid #FF0000;">
   <li>The source code used for the evaluation. This should be possible for us to easily compile and run. A common way students have chosen to do this in previous years is to make a GitHub account, upload your code there and just provide the link. This is no requirement, you can just as easily include this together with your report in Devilry.</li>
   <li>A copy of your paper. This should have a section about this milestone which should contain: introduction (what we do and why this is relevant for the project), a short theory section with all relevant equations, tests showing the code gives expected results, the actual plots/results asked for and any other things you deem relevant and finally a proper description and discussion of the results tying it together with the physics.</li>
@@ -43,7 +43,7 @@ The deliverables are the following. There is 55 points available for the actual 
   <li>Plot of $X_e(x)$ from the Peebles equation compared with the results of the Saha equation. (15p).</li>
   <li>Plot of $\tau(x)$, $-\tau^{\prime}(x)$ and $\tau^{\prime\prime}(x)$ (10p).</li>
   <li>Plot of $\tilde{g}(x)$, $\tilde{g}^{\prime}(x)$ and $\tilde{g}^{\prime\prime}(x)$ (appropriately scaled so that they fit into the same plot) (10p).</li>
-  <li>Compute the times ($x_{\rm decoupling}$, $z_{\rm decoupling}$, $t_{\rm decoupling}$) for the last scattering surface surface and for when recombination happens. You can use the definition $\tau = 1$ or as the time when visibility function peaks for when last scattering happens. You can use the definition $X_e = 0.1$ for when recombination happens. Compare these numbers with the prediction from the Saha equation. Compute the freeze-out abundance of free electrons today $X_e(x=0)$. If you include reionization compute these numbers with reionization turned off (15p).</li>
+  <li>Compute the times ($x_{\rm decoupling}$, $z_{\rm decoupling}$, $t_{\rm decoupling}$) for the last scattering surface and for when recombination happens. You can use the definition $\tau = 1$ or as the time when visibility function peaks for when last scattering happens. You can use the definition $X_e = 0.1$ for when recombination happens. Compare these numbers with the prediction from the Saha equation. Compute the freeze-out abundance of free electrons today $X_e(x=0)$. If you include reionization compute these numbers with reionization turned off (15p).</li>
   <li>Compute the sound-horizon at decoupling $r_s$ (5p).</li>
 </ul>
 </p>
@@ -87,7 +87,7 @@ presented.
 </p>
 
 <p>
-Light that travels through a medium can be absorbed by the medium. If we have a source emiting an intensity $I_0$ then an observer a distance $x$ away from the source will observe an intensity $I(x) = I_0  e^{-\tau(x)}$. The quantity $\tau$ is called the optical depth. If $\tau \ll 1$ then the medium does nothing (we say it's optically thin) and if $\tau \gg 1$ then we will see nothing (the medium is optically thick). The transition between these two regimes is when $\tau \sim 1$. In cosmology the main 'absorption' is Thomson scattering of photons of free electrons. The optical depth is defined as 
+Light that travels through a medium can be absorbed by the medium. If we have a source emiting an intensity $I_0$ then an observer a distance $x$ away from the source will observe an intensity $I(x) = I_0  e^{-\tau(x)}$. The quantity $\tau$ is called the optical depth. If $\tau \ll 1$ then the medium does nothing (we say it's optically thin) and if $\tau \gg 1$ then we will see nothing (the medium is optically thick). The transition between these two regimes is when $\tau \sim 1$. In cosmology the main 'absorption' is Thomson scattering of photons off free electrons. The optical depth is defined as 
 $$\tau(\eta) = \int_{\eta}^{\eta_0} n_e \sigma_T a d\eta'$$
 and quantifies the probability for scattering a photon between some
 previous time and today (the number of scatterings of photons by electrons per unit time is $cn_e\sigma_T$). The components involved in this expression are: $n_e=n_e(\eta)$; the electron density (ie., the number of free electrons per cubic meter) at time $\eta$, $\sigma_T = \frac{8\pi}{3}\frac{\alpha^2\hbar^2}{m_e^2c^2}$; the Thomson cross-section (Constants.sigma_T) and the scale factor $a$. The transition between the Universe being optically thick and optically thin happens around recombination when most of the free electrons are captured by free protons to form neutral hydrogen.
@@ -111,7 +111,7 @@ $$n_H = n_b \approx \frac{\rho_b}{m_H} = \frac{\Omega_{b0} \rho_{c0}}{m_H a^3}$$
 where $\rho_{c0} \equiv \frac{3H_0^2}{8\pi G}$ is the critical density of
 the universe today. If we do include Helium then only a (mass) fraction $1-Y_p$ of the baryons are hydrogen so
 $$n_H = (1-Y_p)n_b = (1-Y_p) \frac{\Omega_{b0} \rho_{c0}}{m_H a^3}$$
-where $m_H$ is the hydrogen mass and $Y_p$ is the Helium fraction and is a new cosmological parameter (BBN gives us $Y_p \approx 0.24$ and observational constraints are consistent with this -  our fiducial value in this project is $Y_p = 0.245$). If you are a master student then you can take $Y_p = 0$ and ignore Helium alltogether in this project. If you are a PhD student you must include this. Note that this is the first time we actually use
+where $m_H$ is the hydrogen mass and $Y_p$ is the Helium fraction and is a new cosmological parameter (BBN gives us $Y_p \approx 0.24$ and observational constraints are consistent with this -  our fiducial value in this project is $Y_p = 0.245$). If you are a master student then you can take $Y_p = 0$ and ignore Helium altogether in this project. If you are a PhD student you must include this. Note that this is the first time we actually use
 cosmological parameters for computing observables -- from now on, we
 will at least be sensitive to $\Omega_{b 0}$, $H_0$ and $Y_p$.
 </p>
@@ -125,7 +125,7 @@ T_b}{2\pi}\right)^{3/2} e^{-\epsilon_0/T_b},}$$
 <!--
 $$\frac{X_e^2}{(1 - X_e)} = \frac{1}{n_b}\left(\frac{k_bT m_e}{2\pi c^2\hbar^2}\right)^{3/2} e^{-\frac{\epsilon_0}{k_bT}}$$
 -->
-where $T_b$ is the baryon temperature of the universe, and $\epsilon =
+where $T_b$ is the baryon temperature of the universe, and $\epsilon_0 =
 13.6$ eV is the ionization energy of hydrogen (ie., the energy a
 photon needs in order to rip an electron away from a proton). In
 principle, one would have to solve separately for both $T_b$ and the
@@ -166,7 +166,7 @@ rates between the ground-state ($1s$) and the first excited state
 ($2s$) of the hydrogen atom. For even higher-accurate work, many more
 states should be included, and also other atoms, most notably the
 helium atom. But here we will be satisfied with the Peebles'
-equation. Second, the Peebles' equation is simply yet another linear
+equation. Second, the Peebles' equation is simply yet another (non-linear)
 first-order differential equation -- which by now is something we know
 how to solve. The fact that the right-hand side is slightly more
 complicated than previous examples doesn't really make things that
@@ -214,8 +214,8 @@ $\tau$ was.
 </p>
 
 <p>
-The final thing you have to compute is the so-called <i>sound-horizon at decoupling</i> - the total distance a sound-wave in the photon-baryon plasma can propagate from the Big Bang and untill photons decouple. This quantity is not so relevant to theory we have gone through so far, but we will see later in this course that this length scale is imprinted in the CMB and the distribution of dark matter and galaxies in our Universe so it's important to know how big it is. The sound-speed of the coupled photon-baryon plasma is slightly lower than the sound-speed of photons ($c/\sqrt{3}$) and given by $c_s = c \sqrt{\frac{R}{3(1+R)}}$ where $R = \frac{4\Omega_{\gamma 0}}{3\Omega_{b 0} a}$ so the sound-horizon is
-$$\boxed{s(x) = \int_0^{a} \frac{c_s dt}{a} = \int_{-\infty}^{x} \frac{c_s dx}{\mathcal{H}} \to \frac{ds(x)}{dx} = \frac{c_s}{\mathcal{H}}\,\,\,\text{with}\,\,\,s(x_{\rm ini}) = \frac{c_s(x_{\rm ini})}{\mathcal{H}(x_{\rm ini})} }$$
+The final thing you have to compute is the so-called <i>sound-horizon at decoupling</i> - the total distance a sound-wave in the photon-baryon plasma can propagate from the Big Bang and until photons decouple. This quantity is not so relevant to theory we have gone through so far, but we will see later in this course that this length scale is imprinted in the CMB and the distribution of dark matter and galaxies in our Universe so it's important to know how big it is. The sound-speed of the coupled photon-baryon plasma is slightly lower than the sound-speed of photons ($c/\sqrt{3}$) and given by $c_s = c \sqrt{\frac{R}{3(1+R)}}$ where $R = \frac{4\Omega_{\gamma 0}}{3\Omega_{b 0} a}$ so the sound-horizon is
+$$\boxed{s(x) = \int_0^{t} \frac{c_s dt}{a} = \int_{-\infty}^{x} \frac{c_s dx}{\mathcal{H}} \to \frac{ds(x)}{dx} = \frac{c_s}{\mathcal{H}}\,\,\,\text{with}\,\,\,s(x_{\rm ini}) = \frac{c_s(x_{\rm ini})}{\mathcal{H}(x_{\rm ini})} }$$
 This should be computed and splined (it will be useful to have in the next milestone) and evaluating it at $x = x_{\rm decoupling}$ gives us the sound-horizon at decoupling $r_s \equiv s(x_{\rm decoupling})$.
 </p>
 
@@ -247,7 +247,7 @@ Start by solving for the electron density $n_e$ ($X_e$) by solving the Saha and 
 Once you have computed $n_e$ you can integrate the ODE for $\tau$ (again remember units). Remember to fix the integration constant by ensuring $\tau(x=0) = 0$. You can solve it with any initial condition and subtract from $\tau$ the value you get at $x=0$. This however likely leads to truncation errors close to $x=0$ (manifesting as noise). A better solution is to solve it from $x=0$ and going back in time. From $\tau$ compute the visibility function $\tilde{g}$. Spline both of these functions. 
 </p>
 
-<p>One thing to be careful about: at late times $T_b$ becomes small so $\epsilon_0/T_b$ becomes huge and $e^{\epsilon_0/T_b}$ becomes enormous and can overflow (the maximum double is $\sim 10^{300}$). For $e^{-\epsilon_0/T_b}$ this is not an issue as this will underlow to $0$ which is fine, but if you compute it as the equations are given (i.e. first compute $\beta$ and then use this to compute $\beta_2$) then you must be careful to avoid overflow for $\beta_2$. Either write out the full expression for $\beta_2$ and combine the exponentials or check if $\epsilon_0/T_b$ is larger than say $200$ or so and if it is then simply put $\beta_2 = 0$ instead of computing the exponential.
+<p>One thing to be careful about: at late times $T_b$ becomes small so $\epsilon_0/T_b$ becomes huge and $e^{\epsilon_0/T_b}$ becomes enormous and can overflow (the maximum double is $\sim 10^{300}$). For $e^{-\epsilon_0/T_b}$ this is not an issue as this will underflow to $0$ which is fine, but if you compute it as the equations are given (i.e. first compute $\beta$ and then use this to compute $\beta_2$) then you must be careful to avoid overflow for $\beta_2$. Either write out the full expression for $\beta_2$ and combine the exponentials or check if $\epsilon_0/T_b$ is larger than say $200$ or so and if it is then simply put $\beta_2 = 0$ instead of computing the exponential.
 </p>
 
 <p>
@@ -302,17 +302,17 @@ Figure 1: Here are some plots to compare your results to. We show the free elect
 <hr/>
 
 <p>
-Above we introduced the primordial mass fraction of $^4$ Helium, $Y_p$, and noted that this is defined as the ratio between the total mass of helium and the total baryon mass. If we define a baryon as a proton or a neutron with mass $m_b = m_H$ - the mass a of hydrogen atom then since each helium atom has $4$ baryons we have
+Above we introduced the primordial mass fraction of $^4$ Helium, $Y_p$, and noted that this is defined as the ratio between the total mass of helium and the total baryon mass. If we define a baryon as a proton or a neutron with mass $m_b = m_H$ - the mass of a hydrogen atom then since each helium atom has $4$ baryons we have
 $$Y_p = \frac{m_{\rm He}n_{\rm He}}{m_bn_b} = \frac{4n_{\rm He}}{n_b}$$
-This gives us $\frac{n_H}{n_b} = \frac{n_b - 4n_{\rm He}}{n_b} = 1 - Y_p$ which is the relation we quoted in the main text. We can compute the recombination history of helium in the same way of for hydrogen using the Saha equation. Defining
+This gives us $\frac{n_H}{n_b} = \frac{n_b - 4n_{\rm He}}{n_b} = 1 - Y_p$ which is the relation we quoted in the main text. We can compute the recombination history of helium in the same way as for hydrogen using the Saha equation. Defining
 $$x_{\rm He+} = \frac{n_{\rm He+}}{n_{\rm He}},\,\,\,
 x_{\rm He++} = \frac{n_{\rm He++}}{n_{\rm He}},\,\,\,
 x_{\rm H+} = \frac{n_{\rm H+}}{n_{\rm H}},\,\,\,$$
 we can derive three Saha equations
-$$n_e\frac{x_{\rm He+}}{1-x_{\rm He+}-x_{\rm He++}} = 2\left(\frac{m_eT_b}{2\pi}\right)^{3/2}e^{-\chi_0/T_b}$$
-$$n_e\frac{x_{\rm He++}}{x_{\rm He+}} = 4\left(\frac{m_eT_b}{2\pi}\right)^{3/2}e^{-\chi_1/T_b}$$
+$$n_e\frac{x_{\rm He+}}{1-x_{\rm He+}-x_{\rm He++}} = 4\left(\frac{m_eT_b}{2\pi}\right)^{3/2}e^{-\chi_0/T_b}$$
+$$n_e\frac{x_{\rm He++}}{x_{\rm He+}} = \left(\frac{m_eT_b}{2\pi}\right)^{3/2}e^{-\chi_1/T_b}$$
 $$n_e\frac{x_{\rm H+}}{1-x_{\rm H+}} = \left(\frac{m_eT_b}{2\pi}\right)^{3/2}e^{-\epsilon_0/T_b}$$
-where $m_e$ is the electron mass, $\chi_0 = 24.5874$eV is the <a href="https://en.wikipedia.org/wiki/Ionization_energies_of_the_elements_(data_page)" style="display: inline">ionization energy</a> of neutral helium and $\chi_1 = 4\epsilon_0 = 54.42279$ eV the ionization energy of $He^+$ (this latter is given by the same expression as for hydrogen, the one one that follows from Bohrs model $E\propto q^2e^2$ and the helium core has $q = 2e$ instead of $q=e$ for hydrogen so the energy is therefore $4$ times as large). The free electron number density is $n_e = 2n_{\rm He++} + n_{\rm He+} + n_{\rm H+}$ or
+where $m_e$ is the electron mass, $\chi_0 = 24.5874$eV is the <a href="https://en.wikipedia.org/wiki/Ionization_energies_of_the_elements_(data_page)" style="display: inline">ionization energy</a> of neutral helium and $\chi_1 = 4\epsilon_0 = 54.42279$ eV the ionization energy of $He^+$ (this latter is given by the same expression as for hydrogen, the one that follows from Bohr's model $E\propto q^2e^2$ and the helium core has $q = 2e$ instead of $q=e$ for hydrogen so the energy is therefore $4$ times as large). The free electron number density is $n_e = 2n_{\rm He++} + n_{\rm He+} + n_{\rm H+}$ or
 $$\frac{n_e}{n_b} = (2x_{\rm He++} + x_{\rm He+})\frac{Y_p}{4} + x_{\rm H+}(1-Y_p) \equiv f_e \implies X_e = \frac{f_e}{1-Y_p}$$
 This is a bit more complicated to solve than for just hydrogen, but not much. One simple algorithm is to do it iteratively. We pick a value for $f_e \sim 1$ which gives us $n_e = f_e n_b$ and allows us to solve algebraically for $x_{\rm He++},x_{\rm He+},x_{\rm H+}$ using the three Saha equations. Then in the end we compute what value for $f_e$ this corresponds to from the definition of $f_e$ above and use this as the starting value for the next iteration. The solution quickly converges in a few steps (use a stopping criterion like for example $|f_e - f_{e,old}| \lt 10^{-10}$).
 </p>
@@ -328,9 +328,9 @@ Note that the Peebles equation with helium is just as we quoted it in the main t
 <hr/>
 
 <p>
-Around redshift of $z\sim 10$ stars are made in large numbers and high energy radiation from these stars hits hydrogen and helium atoms and kicks loose the electrons. This is a complicated process and we will not get into details about it here. What we are mainly interested in is how this affects the propagation of CMB photons and how that again affects the CMB spectrum. For this purpose we can put up a very simple model that turns out to work pretty very well: what happens is that free electron fraction $X_e$ quickly rises from its Peebles's equation prediction ($X_e \sim 10^{-4}$ at late times) - the one we solved for above - to a value close to $1$. A simple model that described this is (the same as used in CAMB):
+Around redshift of $z\sim 10$ stars are made in large numbers and high energy radiation from these stars hits hydrogen and helium atoms and kicks loose the electrons. This is a complicated process and we will not get into details about it here. What we are mainly interested in is how this affects the propagation of CMB photons and how that again affects the CMB spectrum. For this purpose we can put up a very simple model that turns out to work very well: what happens is that free electron fraction $X_e$ quickly rises from its Peebles's equation prediction ($X_e \sim 10^{-4}$ at late times) - the one we solved for above - to a value close to $1$. A simple model that described this is (the same as used in CAMB):
 $$X_e = X_e^{\rm Peebles} + \frac{1+f_{\rm He}}{2}\left(1+\tanh\frac{y_{\rm reion}-y}{\Delta y_{\rm reion}}\right)$$
-where $y = (1+z)^{3/2} = e^{-3x/2}$, $f_{\rm He} = \frac{Y_p}{4(1-Y_p)}$, $y_{\rm reion} = (1+z_{\rm reion})^{3/2}$, $\Delta y_{\rm reion} = \frac{3}{2}\sqrt{1+z_{\rm reion}}\Delta z_{\rm reion}$ (to be complete we should add another parameter telling us what fraction of the atoms gets reionized, but we will assume that this value is $1$). This then has two free parameters: $z_{\rm reion}$ and $\Delta z_{\rm reion}$ that depends on when and how fast this process happens that we don't know a priori but can be fitted to the CMB data (as we will see later on one clear signal of this is a bump in the polarization $E$ mode spectrum at low $\ell$). In addition to this Helium probably gets doubly reionized at late reshifts which we can model by adding a term (again just using CAMB's model)
+where $y = (1+z)^{3/2} = e^{-3x/2}$, $f_{\rm He} = \frac{Y_p}{4(1-Y_p)}$, $y_{\rm reion} = (1+z_{\rm reion})^{3/2}$, $\Delta y_{\rm reion} = \frac{3}{2}\sqrt{1+z_{\rm reion}}\Delta z_{\rm reion}$ (to be complete we should add another parameter telling us what fraction of the atoms gets reionized, but we will assume that this value is $1$). This then has two free parameters: $z_{\rm reion}$ and $\Delta z_{\rm reion}$ that depends on when and how fast this process happens that we don't know a priori but can be fitted to the CMB data (as we will see later on one clear signal of this is a bump in the polarization $E$ mode spectrum at low $\ell$). In addition to this Helium probably gets doubly reionized at late redshifts which we can model by adding a term (again just using CAMB's model)
 $$\frac{f_{\rm He}}{2}\left(1 + \tanh \frac{z_{\rm He reion}-z}{\Delta z_{\rm He reion}}\right)$$
 to the equation above. The fiducial values we'll use for the free parameters here are (close to) best-fit values from Planck 2018: $z_{\rm reion} = 8$, $\Delta z_{\rm reion} = 0.5$, $z_{\rm He reion} = 3.5$ and $\Delta z_{\rm He reion} = 0.5$.
 </p>
@@ -371,7 +371,7 @@ There are some further simplifications one can do. For example temperature only 
 </p>
 
 <p>
-Note that we cannot apply a (non-linear) function to something with units so whenever you have something like  $e^{-\frac{\epsilon}{T}}$ you know that the argument of the exponential must be dimensionless so $[\epsilon/T] = 1$ and since $\epsilon$ is an energy (and so is $k_bT)$ the expression with units introduced is simply $e^{-\frac{\epsilon}{k_bT}}$.
+Note that we cannot apply a (non-linear) function to something with units so whenever you have something like  $e^{-\frac{\epsilon}{T}}$ you know that the argument of the exponential must be dimensionless so $[\epsilon/T] = 1$ and since $\epsilon$ is an energy (and so is $k_bT$) the expression with units introduced is simply $e^{-\frac{\epsilon}{k_bT}}$.
 </p>
 
 <hr/>
@@ -385,26 +385,26 @@ These things are optional, but here are some extra things one can compute.
 </p>
 
 <p><b>Baryon temperature: </b>We have made the approximation that the baryon temperature is always the same as the photon temperature. This is a very good approximation for recombination, but if you want to do it more properly then we can compute this. In the absence of interactions the temperature of a plasma of non-relativistic particles goes down as $T\propto 1/a^2$ (as non-relativistic kinetic energy is $\frac{p^2}{2m}$ compared to $p$ for photons and $p \propto 1/a$), but in the early Universe interactions with photons keep it having the same temperature as photons. We can compute the temperature from the Boltzmann equation (just as we did for photons as the 0th order solution), but it <a href="https://arxiv.org/pdf/astro-ph/9506072.pdf#page=23" style="display: inline">also follows</a> (see also <a href="https://arxiv.org/pdf/astro-ph/9508126.pdf#page=59" style="display: inline">this</a> plus Eq. A.32-33 on page 211 for exact expressions) from the first law of thermodynamics. The result is
-$$\frac{dT_b}{dx} + 2T_b = +2\frac{\mu}{m_e}R\frac{d\tau}{dx}(T  - T_b)$$
+$$\frac{dT_b}{dx} + 2T_b = -2\frac{\mu}{m_e}R\frac{d\tau}{dx}(T  - T_b)$$
 <!--
 $$\mu \approx m_H(1 - 3Y_p/4 + (1-Y_p)(X_e))^{-1}$$
 -->
-where the last term is energy injection from interactions with the photons and $R = \frac{4\Omega_{\gamma 0}}{3a\Omega_{b 0}}$. When $\tau^\prime \gg 1$ the equation forces $T_b \approx T$. Above $\mu$ is the mean molecular weight of baryons including free electrons and all ions of H and He as function of time (but its fine to just take $\mu = m_H$). This equation has to be solved together with the Peebles equation (which depends on $T_b$) with the initial condition $T_b(x_{\rm ini}) = T(x_{\rm ini}) = T_{\rm CMB 0} e^{-x_{\rm ini}}$. You will find that the baryon temperature only starts to diverge from the photon temperature at $z\lesssim 300$ (when $X_e\sim 10^{-3}$) so it will not be important for the CMB anisotropies. When solving this equation numerically then it might be useful to introduce $y = T_b/T-1$, derive an ODE for $y$, and then solve this. You might also need to adjust the accuracy parameters of the ODE solver to get it to work ($\epsilon_{\rm rel} = \epsilon_{\rm abs} = 10^{-12}$ seems to work fine).
+where the last term is energy injection from interactions with the photons and $R = \frac{4\Omega_{\gamma 0}}{3a\Omega_{b 0}}$. When $|\tau^\prime| \gg 1$ the equation forces $T_b \approx T$. Above $\mu$ is the mean molecular weight of baryons including free electrons and all ions of H and He as function of time (but its fine to just take $\mu = m_H$). This equation has to be solved together with the Peebles equation (which depends on $T_b$) with the initial condition $T_b(x_{\rm ini}) = T(x_{\rm ini}) = T_{\rm CMB 0} e^{-x_{\rm ini}}$. You will find that the baryon temperature only starts to diverge from the photon temperature at $z\lesssim 300$ (when $X_e\sim 10^{-3}$) so it will not be important for the CMB anisotropies. When solving this equation numerically then it might be useful to introduce $y = T_b/T-1$, derive an ODE for $y$, and then solve this. You might also need to adjust the accuracy parameters of the ODE solver to get it to work ($\epsilon_{\rm rel} = \epsilon_{\rm abs} = 10^{-12}$ seems to work fine).
 </p>
 
 <p>
-<b>Improving recombination accuracy: </b>One way to improve the accuracy of the recombination calculation is to include a fudge factor in the Peebles equation (this is what Recfast does). The value of this has been found by comparing to more accurate calculations (which take way too long to be used in a Boltzmann code). This amounts to replacing $\alpha_2$ with $f\alpha_2$ where $f$ is the so-called fudge factor. The best value for this is around $1.14$ for Recfast (and probably a bit higher for us). Including this and the point above you should be able to match the Recfast results for $X_e$ and $T_b$ very well. There will still be some discrepancies though around the time when Helium becomes neutral since our treatment of Helium is done with the approximative Saha equations. If you want to compare with Recfast you can download and run it from <a href="http://www.jb.man.ac.uk/~jchluba/Science/CosmoRec/Recfast++.html" style="display: inline">this page</a>. This output of this code is $X_e$ and $T_b$ which can be directly compared to your results.
+<b>Improving recombination accuracy: </b>One way to improve the accuracy of the recombination calculation is to include a fudge factor in the Peebles equation (this is what Recfast does). The value of this has been found by comparing to more accurate calculations (which take way too long to be used in a Boltzmann code). This amounts to replacing $\alpha_2$ with $f\alpha_2$ where $f$ is the so-called fudge factor. The best value for this is around $1.14$ for Recfast (and probably a bit higher for us). Including this and the point above you should be able to match the Recfast results for $X_e$ and $T_b$ very well. There will still be some discrepancies though around the time when Helium becomes neutral since our treatment of Helium is done with the approximative Saha equations. If you want to compare with Recfast you can download and run it from <a href="http://www.jb.man.ac.uk/~jchluba/Science/CosmoRec/Recfast++.html" style="display: inline">this page</a>. The output of this code is $X_e$ and $T_b$ which can be directly compared to your results.
 </p>
 
 <p>
 <b>Baryon optical depth: </b>In addition to the optical depth for the photons we can likewise compute an optical depth for the baryons:
 $$\frac{d\tau_b}{dx}  = -\frac{cR\sigma_Tn_e}{H} = R\frac{d\tau}{dx}$$
-where $R = \frac{4\Omega_{\gamma 0}}{3\Omega_{b 0} a}$. When $\tau = 1$ the photons decouple and stop noticing the baryons and when $\tau_b = 1$ (we call this time $x_{\rm drag}$) the baryons stop noticing the photons. This happens a bit later since there are so many more photons than baryons the baryons. The time between photon decoupling and baryon decoupling is called the baryon-drag era (baryons gets dragged along even though photons have decoupled - we call this the "drag epoch"). If you include reionization you should compute these with the no-reionization $\tau$ (just compute both at the same time).
+where $R = \frac{4\Omega_{\gamma 0}}{3\Omega_{b 0} a}$. When $\tau = 1$ the photons decouple and stop noticing the baryons and when $\tau_b = 1$ (we call this time $x_{\rm drag}$) the baryons stop noticing the photons. This happens a bit later since there are so many more photons than baryons. The time between photon decoupling and baryon decoupling is called the baryon-drag era (baryons gets dragged along even though photons have decoupled - we call this the "drag epoch"). If you include reionization you should compute these with the no-reionization $\tau$ (just compute both at the same time).
 </p>
 
 <p>
 <b>The sound-horizon:</b>
-$$s(x) = \int_0^a \frac{c_s dt}{a} = \int_{-\infty}^x \frac{c_s dx}{\mathcal{H}}$$
+$$s(x) = \int_0^t \frac{c_s dt}{a} = \int_{-\infty}^x \frac{c_s dx}{\mathcal{H}}$$
 where $c_s = c \sqrt{\frac{R}{3(1+R)}}$ is the sound-speed of the photon-baryon fluid and $R = \frac{4\Omega_{\gamma 0}}{3\Omega_{b 0} a}$. Evaluating this when $x = x_{\rm decoupling}$ ($\tau(x_{\rm decoupling}) = 1$) we get the sound-horizon at the last scattering surface $r_s$ (the scale that is imprinted in the CMB). Likewise we can evaluate this in the baryon-drag epoch ($x_{\rm drag}$) to get the scale that is imprinted in the large scale structure of the Universe (these two numbers are very similar though). 
 </p>
 
