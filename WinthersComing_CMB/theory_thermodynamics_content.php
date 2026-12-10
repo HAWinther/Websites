@@ -495,7 +495,7 @@ Another feature of the Saha result that is worth noticing is that as the tempera
 
 <p align="center">
 <img src="images/recomb.png"><br>
-Figure taken from <a href="pdfs/baumann.pdf" style="display: inline">Baumann</a>. The evolution of the free electron from the early Universe till today.
+Figure: The free electron fraction $X_e$ for the fiducial cosmology from the course code, compared to the Saha equation alone (which recombines too fast). The full solution includes helium; reionization is not shown. See <a href="pdfs/baumann.pdf" style="display: inline">Baumann</a> for a similar figure.
 </p>
 
 <hr/>

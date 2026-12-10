@@ -59,7 +59,7 @@ The goal of an experiment is to accurately measure the $a_{\ell m}$'s. However w
 
 <p align="center">
 <img src="images/sky.png" width="50%"><br>
-Figure: The temperature of the CMB on the sky. The temperature is almost uniform (monopole) with a temperature of $T = 2.7255$ K. Subtracting off the monopole we see a dipole that is due (the Doppler effect) to our motion relative to the CMB rest frame. The dipole is 1000 times smaller than the monopole. Subtracting off the dipole we get the anisotropies (which are 100 times smaller than the dipole) that we are interested in predicting and measuring.
+Figure: The temperature of the CMB on the sky. The temperature is almost uniform (monopole) with a temperature of $T = 2.7255$ K. Subtracting off the monopole we see a dipole that is due (the Doppler effect) to our motion relative to the CMB rest frame. The dipole is 1000 times smaller than the monopole. Subtracting off the dipole we get the anisotropies (which are 100 times smaller than the dipole) that we are interested in predicting and measuring. (The bottom map here is a simulated sky with the statistics of the fiducial model.)
 </p>
 
 <hr/>
@@ -90,7 +90,7 @@ Slides: (<a href="pdfs/cmb_math_2027.pdf" style="display: inline">PDF</a>)
 <p align="center">
 <img src="images/cmbspectrum.png" width="50%"><br>
 <br>
-Figure 1: The CMB angular power-spectrum as measured by Planck.
+Figure 1: The CMB angular power-spectrum as measured by Planck (2018), together with the $\Lambda$CDM prediction for the fiducial cosmology.
 </p>
 
 <p>
@@ -256,10 +256,10 @@ Where does polarization enter the Boltzmann formalism and how do we get the equa
 To completely describe a radiation field we in general needs four numbers - the so-called <a href="https://en.wikipedia.org/wiki/Stokes_parameters" style="display: inline">Stokes parameters</a>. These are the temperature $T$, the linear polarization $Q$ and $U$ along two different directions, and circular polarization $V$. $T$ and $V$ are rotationally invariant and can therefore be expanded in spherical harmonics. $Q$ and $U$, on the other hand, transform under rotations in the plane perpendicular to the direction of the photons. It turns out that the linear combination $Q\pm iU$ transforms in a particularly simple way and we can define rotational invariant quantities $E$ and $B$ - the so-called $E$-mode and $B$-mode polarization patterns. When we are only considering scalar perturbations, we can choose a coordinate system for each Fourier mode where $U=0$ and $Q=\Theta_P$ for which $B = 0$ and $E$ is given by $\Theta_P$. The nice thing about this is that scalar perturbations only produces one particular polarization pattern and the other pattern - the $B$-mode patttern - can be produced by two things 1) tensor perturbations, i.e. gravitational waves and 2) by gravitational lensing of $E$ modes, but this is mainly on small scales. Thus a large scales $B$-mode pattern is considered strong evidence for gravitational waves (and inflation which produces them).
 </p>
 <p align="center">
-<img width="50%" src="images/ebmode.png"><br>
+<img width="60%" src="images/ebmode.png"><br>
 <img width="50%" src="images/bicep2_ebmode.png"><br>
 <br>
-Figure 3: (Above) The polarization pattern around a cold (blue) and hot (red) spot in a CMB map. The $B$-mode pattern is rotated by $45$ degrees relative to the $E$-modes. (Below) The E and B-mode patterns as measured by the BICEP2 experiment.
+Figure 3: (Above) The basic polarization patterns around a point: the $E$-mode patterns are radial or tangential (as around cold and hot spots), and the $B$-mode patterns are rotated by $45$ degrees relative to them and have a handedness. (Below) The E and B-mode patterns as measured by the BICEP2 experiment.
 </p>
 
 <p>
@@ -657,6 +657,7 @@ Remember this picture from the Milestone I text?
 <p align="center">
 <img src="images/physics_cmb.png" width="50%">
 <br>
+Figure: The CMB power-spectrum and the physics that leaves its imprint on the different scales.
 </p>
 
 <p>
@@ -774,8 +775,8 @@ Figure 7.1: The effect of curvature on the CMB. Images taken from <a href="http:
 </p>
 
 <p align="center">
-<img src="images/peak.gif" width="50%"><br>
-Figure 7.2: Effect of changing the curvature and dark energy density parameters on the CMB power-spectrum. $1-\Omega_M$ in the figure is $\Omega_\Lambda$ and $\Omega_K$ respectively. Image taken from <a href="http://background.uchicago.edu/~whu/intermediate/clcurvature.html" style="display: inline">Wayne Hu</a>.
+<img src="images/cl_curvature.png" width="75%"><br>
+Figure 7.2: Effect of changing the curvature (left; $\Omega_{b0}h^2$, $\Omega_{\rm CDM0}h^2$ and $h$ fixed) and the dark energy density (right; flat, with $\Omega_{M0}h^2$ fixed so $h$ changes) on the CMB power-spectrum. Curvature moves the peaks, while dark energy mostly shows up through the late ISW effect at low $\ell$. Computed with CAMB around the fiducial cosmology.
 </p>
 
 <p>
@@ -800,9 +801,8 @@ Why does the third peak require non-baryonic dark matter? In a Universe with onl
 </p>
 
 <p align="center">
-<img src="images/clbaryon.gif" width="30%">
-<img src="images/clmatter.gif" width="30%"><br>
-Figure 7.3: How the first three peaks change as we adjust $\Omega_{M0}h^2$ and $\Omega_{b0}h^2$. Image taken from <a href="http://background.uchicago.edu/~whu/intermediate/baryons3.html" style="display: inline">Wayne Hu</a>.
+<img src="images/cl_peaks_baryon_matter.png" width="75%"><br>
+Figure 7.3: How the first peaks change as we adjust $\Omega_{b0}h^2$ (left) and $\Omega_{\rm CDM0}h^2$ (right). The angular size of the sound horizon is kept fixed (by adjusting $h$) so the peaks stay at the same $\ell$. Computed with CAMB around the fiducial cosmology.
 </p>
 
 <h4><b>Damping tail ($\ell \gtrsim 800$):</b></h4>
@@ -817,13 +817,13 @@ Another parameter that is important for the damping tail is the spectral index. 
 </p>
 
 <p align="center">
-<img src="images/cldamping.gif" width="50%"><br>
-Figure 7.4: How the damping tail change as we adjust $\Omega_{M0}h^2$ and $\Omega_{b0}h^2$. Image taken from <a href="#" style="display: inline">Wayne Hu</a>.
+<img src="images/cl_damping.png" width="75%"><br>
+Figure 7.4: How the damping tail changes as we adjust $\Omega_{b0}h^2$ (left) and $\Omega_{\rm CDM0}h^2$ (right), with the angular size of the sound horizon kept fixed. Computed with CAMB around the fiducial cosmology.
 </p>
 
 <p align="center">
 <img src="images/cellneff.png" width="50%"><br>
-Figure 7.5: How the CMB power-spectrum changes with varying $N_{\rm eff}$ as we keep the location of the first peak fixed by adjusting $h$. Image taken from <a href="https://arxiv.org/pdf/1807.03098.pdf" style="display: inline">Baumann</a>.
+Figure 7.5: How the CMB power-spectrum changes with varying $N_{\rm eff}$ as we keep the angular size of the sound horizon (and so the location of the peaks) fixed by adjusting $h$. More radiation means more damping. Computed with CAMB around the fiducial cosmology (see <a href="https://arxiv.org/pdf/1807.03098.pdf" style="display: inline">Baumann</a> for a similar figure).
 </p>
 
 <p align="center">
@@ -871,7 +871,7 @@ We don't take gravitational lensing into account, but one can include the effect
 <img src="images/cmblensingTT.png" width="30%">
 <img src="images/cmblensingEE.png" width="30%">
 <img src="images/cmblensingpol.png" width="30%"><br>
-Figure 7.8: Above: Illustration of how CMB photons are deflected by the gravitational lensing effect of massive cosmic structures as they travel across the Universe. Copyright: <a href="https://sci.esa.int/web/planck/-/51606-gravitational-lensing-of-the-cosmic-microwave-background" style="display: inline">ESA and the Planck Collaboration</a>. Below: The effect of lensing on the temperature (left), E-mode (middle) and B-mode (right in green; compared to E-mode in red and gravitational wave B-modes in blue) power-spectra. Figure taken from <a href="https://arxiv.org/pdf/astro-ph/9912508.pdf"  style="display: inline">Bartelmann and Schneider 2001</a> and <a href="https://arxiv.org/abs/astro-ph/0601594" style="display: inline">Lewis and Challinor 2006</a>
+Figure 7.8: Above: Illustration of how CMB photons are deflected by the gravitational lensing effect of massive cosmic structures as they travel across the Universe. Copyright: <a href="https://sci.esa.int/web/planck/-/51606-gravitational-lensing-of-the-cosmic-microwave-background" style="display: inline">ESA and the Planck Collaboration</a>. Below: The effect of lensing on the temperature (left) and E-mode (middle) power-spectra, computed with CAMB for the fiducial cosmology, and on the B-modes (right in green; compared to E-mode in red and gravitational wave B-modes in blue; figure from <a href="https://arxiv.org/abs/astro-ph/0601594" style="display: inline">Lewis and Challinor 2006</a>).
 </p>
 
 <h4><b>E-mode polarization spectrum:</b></h4>
@@ -924,9 +924,8 @@ Two parameters are degenerate when their derivatives $\partial C_\ell/\partial p
 </p>
 
 <p align="center">
-<img src="images/cltau.gif" width="50%"><br>
-Figure 7.9: How the CMB power-spectrum changes as we adjust the optical depth at reionization $\tau_{\rm reion}$ (or equivalently the redshift $z_{\rm reion}$ when reionization happened) and the tensor-to-scalar ratio $r = A_t / A_s$. You can see the B-mode caused by gravitational waves pop up in white as $r$ is increased. Image taken from <a href="#" style="display: inline">Wayne Hu</a>. NB: the right plot shows varying $\tau$ <b>and</b> $r$ at the same time, for just $r$ see <a href="https://space.mit.edu/home/tegmark/parmovies/At_movie.html" style="display: inline">see this animation</a> instead (which also allows you to play around with other parameters).
-</p>
+<img src="images/cl_tau_r.png" width="75%"><br>
+Figure 7.9: How the CMB power-spectra change as we adjust the optical depth to reionization $\tau$ (left: TT solid, EE dashed; $A_s$ fixed) and the tensor-to-scalar ratio $r = A_t / A_s$ (right: B-modes from gravitational waves compared to those from lensing). Computed with CAMB around the fiducial cosmology. To play around with the parameters yourself see <a href="https://space.mit.edu/home/tegmark/parmovies/At_movie.html" style="display: inline">this animation</a>.</p>
   
 <hr/>
 <header class="entry-header text-center">

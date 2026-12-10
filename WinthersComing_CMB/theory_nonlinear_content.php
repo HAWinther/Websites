@@ -29,7 +29,7 @@
 
 <p align="center">
 <img src="images/pofknonlinear.png" width="50%"><br>
-Figure: The linear power-spectrum today compared to the result of full non-linear simulations. We see that scales $k\gtrsim 0.1 h/$Mpc have gone non-linear.
+Figure: The linear power-spectrum today compared to a non-linear fit to simulations (HMcode, computed with CAMB for the fiducial cosmology). We see that scales $k\gtrsim 0.1 h/$Mpc have gone non-linear.
 </p>
 
 <p>
