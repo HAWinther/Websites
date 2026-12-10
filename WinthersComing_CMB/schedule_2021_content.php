@@ -52,7 +52,7 @@ This page shows what we did Spring 2021. <a href="https://www.uio.no/studier/emn
 <p>
 <h3>Lectures:</h3>
 <ul>
-<li>[Lecture 1] Lecture notes: <a href="theory_overview.php" style="display: inline">Overview of course</a>. Slides: (<a href="pdfs/lecture1_2021.pdf" style="display: inline">PDF</a>; <a href="pdfs/lecture1_2021.key" style="display: inline">Keynote</a>)</li>
+<li>[Lecture 1] Lecture notes: <a href="theory_overview.php" style="display: inline">Overview of course</a>.</li>
 <li>[Lecture 2] Lecture notes: <a href="theory_GR.php" style="display: inline">Crash Course in General Relativity</a>. Also covered in Dodelson Chapter 2.1</li>
 </ul>
 </p>
@@ -136,7 +136,7 @@ The aim is to know the basics of background cosmology: the cosmological principl
 <p>
 <h3>Lectures:</h3>
 <ul>
-<li>[Lecture 5] Introduction to <a href="milestone1.php" style="display: inline">Milestone I</a>. Slides (2026 version): <a href="pdfs/ast5220_milestone_1_2026.pdf" style="display: inline">PDF</a>. The physics needed to understand the early Universe: Thermodynamics and statistical mechanics in an expanding Universe. Lecture notes: <a href="theory_thermodynamics.php#thermo" style="display: inline">Thermodynamics and statistical mechanics</a>. Also covered in Dodelson Chapter 2.3 and Chapter 2.4 and <a href="pdfs/baumann.pdf#page=46" style="display: inline">Baumann Chapter I.3</a>.</li> 
+<li>[Lecture 5] Introduction to <a href="milestone1.php" style="display: inline">Milestone I</a>. The physics needed to understand the early Universe: Thermodynamics and statistical mechanics in an expanding Universe. Lecture notes: <a href="theory_thermodynamics.php#thermo" style="display: inline">Thermodynamics and statistical mechanics</a>. Also covered in Dodelson Chapter 2.3 and Chapter 2.4 and <a href="pdfs/baumann.pdf#page=46" style="display: inline">Baumann Chapter I.3</a>.</li> 
 <li>[Lecture 6] Thermodynamics and statistical physics in an expanding Universe. Lecture notes: <a href="theory_thermodynamics.php#thermo" style="display: inline">Thermodynamics and statistical mechanics</a>.  Also covered in Dodelson Chapter 2.3 and Chapter 2.4 and <a href="pdfs/baumann.pdf#page=46" style="display: inline">Baumann Chapter I.3</a>.</li>
 </ul>
 </p>
@@ -261,7 +261,7 @@ You should know what scalar-vector-tensor perturbations are and know that we can
 <h3>Lectures:</h3>
 <ul>
 <li>[Lecture 11] Lecture notes: <a href="theory_perturbations.php#beqphoton" style="display: inline">Boltzmann equation for photons</a> and <a href="theory_perturbations.php#beqcdm" style="display: inline">Boltzmann equation for Cold Dark Matter</a>. Also covered in Dodelson 4.3 and 4.5.</li> 
-<li>[Lecture 12] Introduction to <a href="milestone2.php" style="display: inline">Milestone II</a>. Slides (2026 version): <a href="pdfs/ast5220_milestone_2_2026.pdf" style="display: inline">PDF</a>.</li> 
+<li>[Lecture 12] Introduction to <a href="milestone2.php" style="display: inline">Milestone II</a>.</li> 
 </ul>
 </p>
 <p>
@@ -598,8 +598,8 @@ This week we just used the lectures for help with Milestone III. We postponed th
 <p>
 <h3>Lectures:</h3>
 <ul>
-<li>[Lecture 1] Introduction to <a href="milestone4.php" style="display: inline">Milestone IV</a>. Slides (2026 version): <a href="pdfs/ast5220_milestone_4_2026.pdf" style="display: inline">PDF</a>.</li>
-<li>[Lecture 2] <a href="theory_observables_content.php#polgrav" style="display: inline">Polarization and gravitational waves</a> Slides: (<a href="pdfs/polarization.pdf" style="display: inline">PDF</a>; <a href="pdfs/polarization.key" style="display: inline">Keynote</a>)</li>
+<li>[Lecture 1] Introduction to <a href="milestone4.php" style="display: inline">Milestone IV</a>.</li>
+<li>[Lecture 2] <a href="theory_observables_content.php#polgrav" style="display: inline">Polarization and gravitational waves</a></li>
 </ul>
 </p>
 
