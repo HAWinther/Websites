@@ -1088,7 +1088,7 @@ where $r = |\vec{x}|$. The system is initially (and therefore stays) spherically
 </video>
 <br>
 <br>
-Figure 10: Evolution of our peak in real space showing the different quantities evolving.
+Figure 10: Evolution of a single initial peak in real space, from $z = 30\,000$ until today, computed with CAMB for the fiducial cosmology. We show the mass profile $r^2\delta(r)$ of each component, normalised to the highest peak in each frame (the amplitude grows by a factor of about $10^4$). The photon and neutrino perturbations are multiplied by $3/4$ so they are number density perturbations like the others (in the radiation era the photons therefore lie on top of the baryons). The photon-baryon sound wave carries the baryons out to the sound horizon; after the drag epoch the baryon shell stays at $r_d\approx 146$ Mpc and the baryons and dark matter end up with the same profile with a small bump at $r_d$: the BAO peak.
 </p>
 
 <p>
