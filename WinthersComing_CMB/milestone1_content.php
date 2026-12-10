@@ -87,7 +87,7 @@ One note about the $\Omega$'s: often in the literature people use $\Omega_X$ whe
 </p>
 
 <p>
-If you haven't done so already read <a href="https://arxiv.org/pdf/astro-ph/0606683.pdf" style="display: inline">Callin (2006)</a>. It goes through all the things we are going to do in this course, it has all the equations and it has some notes on possible algorithms to use for the different tasks. It also have many plots that are useful to compare to (just remember that it uses a slightly different cosmology than our fiducial one). Another very good paper (though it's written on a much higher level) is <a href="https://arxiv.org/pdf/astro-ph/9506072v1.pdf" style="display: inline">this one</a>. A short introduction to the project can be found in <a href="pdfs/ast5220_milestone_1_2024.pdf" style="display: inline">this PDF</a> (<a href="pdfs/ast5220_milestone_1_2024.key" style="display: inline">keynote</a>) which is displayed below.
+If you haven't done so already read <a href="https://arxiv.org/pdf/astro-ph/0606683.pdf" style="display: inline">Callin (2006)</a>. It goes through all the things we are going to do in this course, it has all the equations and it has some notes on possible algorithms to use for the different tasks. It also have many plots that are useful to compare to (just remember that it uses a slightly different cosmology than our fiducial one). Another very good paper (though it's written on a much higher level) is <a href="https://arxiv.org/pdf/astro-ph/9506072v1.pdf" style="display: inline">this one</a>. A short introduction to the project can be found in <a href="pdfs/ast5220_milestone_1_2026.pdf" style="display: inline">this PDF</a> which is displayed below.
 
 </p>
 
@@ -609,7 +609,7 @@ $\frac{153\zeta(3)}{7\pi^4} \Omega_{\nu 0}h^2\frac{c^2}{k_b T_{\nu 0}} = 1/m_*$
 -->
 
 <script id="script">
-  var url = 'https://cmb.wintherscoming.no/pdfs/ast5220_milestone_1_2024.pdf';
+  var url = 'pdfs/ast5220_milestone_1_2026.pdf';
   var pdfjsLib = window['pdfjs-dist/build/pdf'];
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.worker.min.js';
   var pdfDoc = null,

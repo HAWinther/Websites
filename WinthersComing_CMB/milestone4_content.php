@@ -62,7 +62,7 @@ The deliverables are the following. There are 55 points available for the actual
 </ul>
 </p>
 <p> 
-A short introduction to the milestone can be found in <a href="pdfs/ast5220_milestone_4_2026.pdf" style="display: inline">this PDF</a> (<a href="pdfs/ast5220_milestone_4_2026.key" style="display: inline">keynote</a>) shown below.
+A short introduction to the milestone can be found in <a href="pdfs/ast5220_milestone_4_2026.pdf" style="display: inline">this PDF</a> shown below.
 </p>
 
 <p>

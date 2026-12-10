@@ -54,7 +54,7 @@ The deliverables are the following. There are 55 points available for the actual
 </p>
 
 <p>
-A short introduction to the milestone can be found in <a href="pdfs/ast5220_milestone_2.pdf" style="display: inline">this PDF</a> (<a href="pdfs/ast5220_milestone_2.key" style="display: inline">keynote</a>) and shown below.
+A short introduction to the milestone can be found in <a href="pdfs/ast5220_milestone_2_2026.pdf" style="display: inline">this PDF</a> and shown below.
 </p>
 
 <p>
@@ -536,7 +536,7 @@ where $c_s = c \sqrt{\frac{R}{3(1+R)}}$ is the sound-speed of the photon-baryon 
 </p>
 
 <script id="script">
-  var url = 'pdfs/ast5220_milestone_2.pdf';
+  var url = 'pdfs/ast5220_milestone_2_2026.pdf';
   var pdfjsLib = window['pdfjs-dist/build/pdf'];
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.worker.min.js';
   var pdfDoc = null,
