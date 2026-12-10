@@ -304,13 +304,3 @@ These are the papers behind the data files that come with the code template and 
 </ul>
 For the statistics used in the fits, see <a href="https://arxiv.org/abs/1008.4686" style="display: inline">Data analysis recipes: Fitting a model to data</a> by Hogg, Bovy &amp; Lang (2010) and <a href="https://arxiv.org/abs/1710.06068" style="display: inline">Data analysis recipes: Using Markov Chain Monte Carlo</a> by Hogg &amp; Foreman-Mackey (2018).
 </p>
-
-<h3 class="entry-title">Various slides used in lectures</h3>
-<ul>
-  <li>PDF Slides: <a href="https://github.com/HAWinther/LectureNotes/blob/master/Theoretical_Cosmology_Lecture_1.pdf" style="display: inline">Introduction to theoretical cosmology</a> by Hans A. Winther (2018)</li>
-  <li>PDF Slides: <a href="https://github.com/HAWinther/LectureNotes/blob/master/Theoretical_Cosmology_Lecture_2.pdf" style="display: inline">Theoretical cosmology: Thermal history and the early Universe</a> by Hans A. Winther (2018)</li>
-  <li>PDF Slides: <a href="pdfs/AST5220_recombination_2015.pdf" style="display: inline">Summary of recombination</a> (what to do in Milestone II) by Hans Kristian Eriksen (2015)</li>
-  <li>PDF Slides: <a href="pdfs/AST5220_cmb_spectrum_2015.pdf" style="display: inline">An introduction to the CMB power spectrum</a> by Hans Kristian Eriksen (2015)</li>
-  <li>PDF Slides: <a href="pdfs/CL_peaks.pdf" style="display: inline">Acoustic oscillations and $C_\ell$ peaks</a> Haavard Ihle (2018)</li>
-</ul>
-</p>
