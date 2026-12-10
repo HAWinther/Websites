@@ -441,7 +441,7 @@ For your model, report $\chi^2_{\rm min}$, $\Delta\chi^2 = \chi^2_{\rm min} - \c
 <hr/>
 
 <p>
-Many of you have not done parameter fitting before, so this section goes through everything you need, step by step. The same ideas are used in all the later milestones, so it pays off to understand them well now. A very readable longer introduction is <a href="https://arxiv.org/abs/1008.4686" style="display: inline">Hogg, Bovy &amp; Lang (2010)</a> and, for MCMC in particular, <a href="https://arxiv.org/abs/1909.12313" style="display: inline">Hogg &amp; Foreman-Mackey (2018)</a>.
+Many of you have not done parameter fitting before, so this section goes through everything you need, step by step. The same ideas are used in all the later milestones, so it pays off to understand them well now. A very readable longer introduction is <a href="https://arxiv.org/abs/1008.4686" style="display: inline">Hogg, Bovy &amp; Lang (2010)</a> and, for MCMC in particular, <a href="https://arxiv.org/abs/1710.06068" style="display: inline">Hogg &amp; Foreman-Mackey (2018)</a>.
 </p>
 
 <p>

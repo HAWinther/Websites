@@ -12,8 +12,9 @@
 <a href="#Splines">5. Splines</a><br>
 <a href="#ODE">6. Solving ODEs</a><br>
 <a href="#Utils">7. Utils</a><br>
-<a href="#Coding">8. Good coding practices</a><br>
-<a href="#GSL">9. Installing GSL</a><br>
+<a href="#Fitting">8. Fitting to data: likelihoods, MCMC and analysing chains</a><br>
+<a href="#Coding">9. Good coding practices</a><br>
+<a href="#GSL">10. Installing GSL</a><br>
 </p>
 
 <header class="entry-header text-center">
@@ -109,7 +110,7 @@ int m = scale_by_n(5);</pre>
 </header>
 <hr/>
 
-<p>The code runs from the file Main.cpp. It creates the objects we are to implement and calls the solve routine for each object. There are four milestones corresponding to four classes we need to make:</p>
+<p>The code runs from the file <a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/src/Main.cpp" style="display: inline">Main.cpp</a>, which has one function per milestone: run the code as <b>./cmb 1</b> for Milestone I, <b>./cmb 2</b> for Milestone II and so on (two optional extra arguments set the number of MCMC steps and chains, e.g. <b>./cmb 1 500 1</b> for a quick test). Each of these functions creates the objects we are to implement, calls their solve routines, writes the results to file and then does the fits to data asked for in that milestone. The fits are already set up for you and work as soon as the functions they need in your classes are implemented. The places where you have to add something yourself are marked TODO. There are four milestones corresponding to four classes we need to make:</p>
 
 <p><b>BackgroundCosmology:</b> <a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/src/BackgroundCosmology.h" style="display: inline">This class</a> deals with anything related to the background. It keeps the (background) cosmology parameters, has functions to get the Hubble function, density parameters as function of time and the conformal time. The only real work here is to solve the ODE for the conformal time and spline this up.
 
@@ -118,6 +119,8 @@ int m = scale_by_n(5);</pre>
 <p><b>Perturbations:</b> <a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/src/Perturbations.h" style="display: inline">This class</a> integrates the perturbations in the metric and in each of the energy components from early times till today. This means solving a system of $10-20$ coupled differential equations and use the result to compute source functions that are the input for the line-of-sight integration.</p>
 
 <p><b>PowerSpectrum:</b> <a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/src/PowerSpectrum.h" style="display: inline">This class</a> does the line-of-sight integration of the source-function(s) to compute $\theta_\ell(k)$ (and similar for polarization) which then again is integrated to give the CMB power-spectrum. We also compute the matter power-spectrum here.</p>
+
+<p>For the fits there is <a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/src/Likelihood.h" style="display: inline">Likelihood.h</a> with the likelihoods for all the datasets we use and an MCMC sampler, the data files in the data folder, and a Python script analyse_chains.py to analyse the results (see <a href="#Fitting" style="display: inline">below</a>).</p>
 
 <p>In addition to this we have some useful libraries that will come in handy namely <a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/src/Spline.h" style="display: inline">Spline</a>, <a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/src/ODESolver.h" style="display: inline">ODESolver</a> and <a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/src/Utils.h" style="display: inline">Utils</a>. More information about these can be found below. If you want to read more about what you are to implement read <a href="https://arxiv.org/pdf/astro-ph/0606683.pdf" style="display: inline">this paper</a> (and then read it again). It goes through all the different parts we are going to do and will be our main reference for the numerical part of the course.</p> 
 
@@ -165,7 +168,7 @@ int main(){
 </div>
 </div>
 
-<p><b>Bounds checks:</b> Always have bounds-checks on! The most common mistake with arrays is to try to access them out of bounds (for example if you have an array x that is 5 element long and you try to write or read from x[5] or x[752] then anything can happen). In the <a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/Makefile" style="display: inline">Makefile</a> I have added the define <b>_GLIBCXX_DEBUG</b> This turns on bounds-checking on std::vector. It does not slow the code down much so always keep it on. Only when you are really really sure that things are working and you want to optimize the code to try to get it to run faster can you consider turning this off.</p>
+<p><b>Bounds checks:</b> Always have bounds-checks on! The most common mistake with arrays is to try to access them out of bounds (for example if you have an array x that is 5 element long and you try to write or read from x[5] or x[752] then anything can happen). In the <a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/Makefile" style="display: inline">Makefile</a> I have added the define <b>_GLIBCXX_DEBUG</b>. This turns on bounds-checking on std::vector, so keep it on while you develop and test your code. It does make the code a few times slower, which starts to matter for the MCMC fits and for the last two milestones: when you are sure things work, comment it out (and recompile everything with make clean; make) for the long runs.</p>
 
 <hr/>
 <header class="entry-header text-center">
@@ -365,6 +368,8 @@ int main(){
 </div>
 </div>
 
+<p><b>Stiff equations:</b> The solve method uses an explicit Runge-Kutta method (RK4 with adaptive steps, by default). For a <a href="https://en.wikipedia.org/wiki/Stiff_equation" style="display: inline">stiff</a> system, one where some term drives the solution towards an equilibrium on a time-scale much shorter than the one on which the solution itself changes, an explicit method has to take tiny steps to stay stable and becomes very slow. This happens for the perturbations after tight coupling in Milestone III (see that page). For such systems use <b>ode.solve_stiff(dydx, x_array, y_ini);</b> which takes exactly the same arguments as solve. It uses an implicit method (BDF from GSL) and computes the Jacobian $\partial f_i/\partial y_j$ it needs by finite differences, so you don't have to provide it.</p>
+
 <p>For more info on how to use the ODESolver see <a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/src/Examples.cpp" style="display: inline">Examples.cpp</a> or read the source <a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/src/ODESolver.h" style="display: inline">ODESolver.h</a> </p>
 
 <hr/>
@@ -408,6 +413,35 @@ auto sin_of_x_array = sin(x_array);</pre>
 <p><b>Bessel functions:</b> To evaluate spherical Bessel functions $j_n(x)$ call Utils::j_ell(n, x). The standard is to use GSL's implementation here (which does not work that well for large x and n). If you have problems with GSL errors download the Complex Bessel library and compile with the define <b>_COMPLEX_BESSEL</b> included in the <a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/Makefile" style="display: inline">Makefile</a>).</p>
 
 <p><b>Units:</b> In some of the milestones we (unfortunately) have to deal with physical units. I have added a (global) struct Constants containing all the physical constants needed in this project, see <a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/src/Utils.h" style="display: inline">Utils.h</a></p>
+
+<hr/>
+<header class="entry-header text-center">
+<h2 class="entry-title" id="Fitting">Fitting to data: likelihoods, MCMC and analysing chains</h2>
+</header>
+<hr/>
+
+<p>In every milestone you use your code to fit cosmological parameters to real data. The statistics behind this is explained step by step in <a href="milestone1.php#Fitting" style="display: inline">Fitting a model to data</a> on the Milestone I page; here is what the template gives you to do it.</p>
+
+<p><b>Likelihoods:</b> <a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/src/Likelihood.h" style="display: inline">Likelihood.h</a> contains one struct per dataset. Each reads its data file(s) once and has a function chi2(...) that returns $\chi^2$ for a given cosmology: SupernovaData (Pantheon+, with the absolute magnitude marginalised), BAOData (DESI DR2, you pass $r_d$), ChronometerData ($H(z)$), FSigma8Data ($f\sigma_8(z)$, you pass the model) and PlanckTTData (binned Planck TT, with the lensing correction applied to your model). The data files are in the data folder; see the header of each file for its format.</p>
+
+<p><b>MCMC:</b> run_mcmc(chi2_function, p_start, step_sizes, p_min, p_max, nsteps, outfile) runs a Metropolis sampler on any function that returns $\chi^2$ for a vector of parameters. You make that function as a lambda, for example for supernovae with $\Omega_{M0}$ and $\Omega_{k0}$ free:</p>
+<div style="text-align: center">
+  <div style="width:700px;display: inline-block;text-align: left">
+    <pre class="prettyprint">
+auto chi2_sn = [&amp;](const Vector &amp;p){
+  BackgroundCosmology cosmo(0.7, fb*p[0], (1.0-fb)*p[0], p[1], Neff, TCMB);
+  cosmo.solve();
+  return sn.chi2(cosmo);
+};
+run_mcmc(chi2_sn, {0.3, 0.0}, {0.02, 0.05}, {0.0, -1.0}, {1.0, 1.0}, 10000,
+         "chains/chain_SN_0.txt", 1234, {"OmegaM", "OmegaK"});</pre>
+  </div>
+</div>
+<p>The chain file has a header line with the parameter names and one line per step: $\chi^2$ followed by the parameters. Every step is written, also when the proposal is rejected (then the current point is repeated), and the step sizes are adapted from the chain during the first half. Main.cpp has all the fits asked for on the milestone pages set up like this, with several chains per fit from different starting points.</p>
+
+<p><b>Analysing chains:</b> <b>python3 analyse_chains.py chains/chain_SN_*.txt --plot triangle_SN.png</b> removes the burn-in, prints the best fit, the mean, standard deviation and $68\%$ interval of each parameter, the Gelman-Rubin convergence test and the effective number of samples, and makes a triangle plot (with <a href="https://getdist.readthedocs.io" style="display: inline">GetDist</a> or <a href="https://corner.readthedocs.io" style="display: inline">corner</a> if you have them installed). Add derived parameters (like $\Omega_{\Lambda 0}$ or $t_0$) in the function add_derived in the script.</p>
+
+<p><b>Expensive models:</b> In Milestone IV one run of the full code takes tens of seconds, too slow for MCMC. There we use the Fisher matrix and the Gauss-Newton method instead, which need only a few dozen runs (see the <a href="milestone4.php#Fit" style="display: inline">Milestone IV page</a>). For linear algebra (solving $F\Delta p = g$, inverting $F$) use GSL's <a href="https://www.gnu.org/software/gsl/doc/html/linalg.html" style="display: inline">Cholesky routines</a> (gsl_linalg_cholesky_decomp1, gsl_linalg_cholesky_solve, gsl_linalg_cholesky_invert), as done in Likelihood.h.</p>
 
 <hr/>
 <header class="entry-header text-center">
@@ -503,17 +537,17 @@ cd local
 </li>
 <li>Download the code (if you don't have wget you need to get the file to this dir by other means):<br>
 <b>
-wget ftp://ftp.gnu.org/gnu/gsl/gsl-2.6.tar.gz
+wget https://ftp.gnu.org/gnu/gsl/gsl-2.8.tar.gz
 </b>
 </li>
 <li>Untar the code:<br>
 <b>
-tar -xvf gsl-2.6.tar.gz
+tar -xvf gsl-2.8.tar.gz
 </b>
 </li>
-<li>You should now have the gsl-2.6 folder. Enter it:<br>
+<li>You should now have the gsl-2.8 folder. Enter it:<br>
 <b>
-cd gsl-2.6
+cd gsl-2.8
 </b>
 </li>
 <li>Run the configure script specifying where to install it:<br>

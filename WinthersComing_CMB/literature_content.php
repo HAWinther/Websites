@@ -284,10 +284,25 @@ Some papers from experiments that have measured the CMB and the cosmological par
 <li><a href="https://arxiv.org/abs/1606.01968" style="display: inline">BICEP2 / Keck Array VIII: Measurement of gravitational lensing from large-scale B-mode polarization</a> by Keck array and BICEP collaboration (2016).</li>
 <li><a href="https://arxiv.org/abs/1807.02199" style="display: inline">Measurements of Degree-Scale B-mode Polarization with the BICEP/Keck Experiments at South Pole</a> by Buder et al. (2018). Ground based polarisation measurements from BICEP/Keck.</li>
 <li><a href="https://arxiv.org/abs/1405.5524" style="display: inline">The Atacama cosmology telescope: CMB polarisation at $200 \lt \ell \lt 9000$</a> by Sigurd Naess et al. (2018). Ground based polarisation measurements from ActPol.</li>
+<li><a href="https://arxiv.org/abs/2503.14452" style="display: inline">The Atacama Cosmology Telescope: DR6 Power Spectra, Likelihoods and $\Lambda$CDM Parameters</a> by Louis et al. (2025). Ground based temperature and polarisation spectra to $\ell\sim 8000$; combined with Planck these are now the tightest CMB constraints on $\Lambda$CDM.</li>
 <!--
 <li><a href="" style="display: inline"></a></li>
 -->
 </ul>
+</p>
+
+<h3 class="entry-title">Data used in the project</h3>
+<p>
+These are the papers behind the data files that come with the code template and that you fit in the milestones. Cite them in your report when you use the data.
+<ul>
+<li>Supernovae (Milestones I, II): <a href="https://arxiv.org/abs/2112.03863" style="display: inline">The Pantheon+ Analysis: The Full Data Set and Light-curve Release</a> by Scolnic et al. (2022) and <a href="https://arxiv.org/abs/2202.04077" style="display: inline">The Pantheon+ Analysis: Cosmological Constraints</a> by Brout et al. (2022).</li>
+<li>Baryon acoustic oscillations (Milestones I, II): <a href="https://arxiv.org/abs/2503.14738" style="display: inline">DESI DR2 Results II: Measurements of Baryon Acoustic Oscillations and Cosmological Constraints</a> by the DESI collaboration (2025).</li>
+<li>Cosmic chronometers (Milestone I): <a href="https://arxiv.org/abs/2201.07241" style="display: inline">Unveiling the Universe with Emerging Cosmological Probes</a> by Moresco et al. (2022), section on cosmic chronometers, and references therein.</li>
+<li>Local $H_0$ (Milestones I, II): <a href="https://arxiv.org/abs/2112.04510" style="display: inline">A Comprehensive Measurement of the Local Value of the Hubble Constant</a> by Riess et al. (2022).</li>
+<li>Growth of structure (Milestone III): <a href="https://arxiv.org/abs/2007.08991" style="display: inline">The Completed SDSS-IV extended Baryon Oscillation Spectroscopic Survey: Cosmological Implications from two Decades of Spectroscopic Surveys</a> by the eBOSS collaboration (2021).</li>
+<li>CMB (Milestones II, IV): <a href="https://arxiv.org/abs/1807.06209" style="display: inline">Planck 2018 results. VI. Cosmological parameters</a> and <a href="https://arxiv.org/abs/1907.12875" style="display: inline">Planck 2018 results. V. CMB power spectra and likelihoods</a> by the Planck collaboration. The lensing correction is computed with <a href="https://camb.info" style="display: inline">CAMB</a> (<a href="https://arxiv.org/abs/astro-ph/9911177" style="display: inline">Lewis, Challinor &amp; Lasenby 2000</a>).</li>
+</ul>
+For the statistics used in the fits, see <a href="https://arxiv.org/abs/1008.4686" style="display: inline">Data analysis recipes: Fitting a model to data</a> by Hogg, Bovy &amp; Lang (2010) and <a href="https://arxiv.org/abs/1710.06068" style="display: inline">Data analysis recipes: Using Markov Chain Monte Carlo</a> by Hogg &amp; Foreman-Mackey (2018).
 </p>
 
 <h3 class="entry-title">Various slides used in lectures</h3>

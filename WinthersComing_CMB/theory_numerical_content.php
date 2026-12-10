@@ -9,11 +9,12 @@
 <a href="#odes" class="toc-sub">1.1 Solving coupled ODEs</a><br>
 <a href="#splines" class="toc-sub">1.2 Spline interpolation</a><br>
 <a href="#sphbess" class="toc-sub">1.3 Spherical Bessel Function</a><br>
-<a href="#recfast" class="toc-sub">1.4 External codes: Recombination solvers</a><br>
-<a href="#cambclass" class="toc-sub">1.5 External codes: Einstein-Boltzmann solvers</a><br>
-<a href="#gaussrng" class="toc-sub">1.6 Generating a gaussian random field (not in the curriculum)</a><br>
-<a href="#cmbmap" class="toc-sub">1.7 Generating a CMB map (not in the curriculum)</a><br>
-<a href="#cosmocodes" class="toc-sub">1.8 List of various cosmology codes</a><br>
+<a href="#inference" class="toc-sub">1.4 Fitting models to data</a><br>
+<a href="#recfast" class="toc-sub">1.5 External codes: Recombination solvers</a><br>
+<a href="#cambclass" class="toc-sub">1.6 External codes: Einstein-Boltzmann solvers</a><br>
+<a href="#gaussrng" class="toc-sub">1.7 Generating a gaussian random field (not in the curriculum)</a><br>
+<a href="#cmbmap" class="toc-sub">1.8 Generating a CMB map (not in the curriculum)</a><br>
+<a href="#cosmocodes" class="toc-sub">1.9 List of various cosmology codes</a><br>
 </p>
 
 <hr/>
@@ -23,7 +24,7 @@
 <hr/>
 
 <p>
-We need surprisingly few numerical methods to be able to compute the CMB power-spectrum. A good ODE solver and a way of interpolating functions of one and two variables is basically all we need and we will briefly talk about the theory behind these below. The only special (non-standard) function we need is the spherical Bessel function. This is provided in the standard library of some programming languages like modern C++ and Python, but if it's not provided in the language you use we have some notes on how you can compute it yourself if you cannot find a good library for this.
+We need surprisingly few numerical methods to be able to compute the CMB power-spectrum. A good ODE solver and a way of interpolating functions of one and two variables is basically all we need and we will briefly talk about the theory behind these below. To compare the results with data we also need some basic statistical tools (likelihoods, Markov chain Monte Carlo and the Fisher matrix), which are summarised below and explained in detail on the milestone pages. The only special (non-standard) function we need is the spherical Bessel function. This is provided in the standard library of some programming languages like modern C++ and Python, but if it's not provided in the language you use we have some notes on how you can compute it yourself if you cannot find a good library for this.
 </p>
 
 <hr/>
@@ -43,7 +44,7 @@ Note that any $k$th order differential equations in one variable, i.e. $a_ny^{(k
 </p>
 
 <p>
-There are many methods for solving such equations (<a href="https://en.wikipedia.org/wiki/Euler_method" style="display: inline">Euler's method</a>, <a href="https://en.wikipedia.org/wiki/Backward_Euler_method" style="display: inline">implicit Euler</a>, <a href="https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods" style="display: inline">Runge-Kutta methods</a>, ...). For the biggest systems we will solve in this course we will need to use an <a href="https://en.wikipedia.org/wiki/Explicit_and_implicit_methods" style="display: inline">explicit method</a> as implicit methods are just too slow. For these Euler's method is the simplest to implement
+There are many methods for solving such equations (<a href="https://en.wikipedia.org/wiki/Euler_method" style="display: inline">Euler's method</a>, <a href="https://en.wikipedia.org/wiki/Backward_Euler_method" style="display: inline">implicit Euler</a>, <a href="https://en.wikipedia.org/wiki/Runge%E2%80%93Kutta_methods" style="display: inline">Runge-Kutta methods</a>, ...). Most of the systems we solve in this course are fine with an <a href="https://en.wikipedia.org/wiki/Explicit_and_implicit_methods" style="display: inline">explicit method</a>; the exception is the perturbations after tight coupling, which are stiff (see below). The simplest explicit method is Euler's method
 $$\vec{y}(t_{n+1}) = \vec{y}(t_{n}) + \vec{f}(t_n,\vec{y}_n) \Delta t$$
 where $\Delta t = t_{n+1} - t_n$ is the time-step. The next simplest is Runge-Kutta 2 (RK2) which consists of making the steps
 $$\vec{k}_1 = \vec{f}(t_n,\vec{y}_n)$$
@@ -63,8 +64,7 @@ Having chosen the method we need to select the time-step. This is often best don
 </p>
 
 <p>
-The methods above are just the simplest ones. For cases where the equation system is <a href="https://en.wikipedia.org/wiki/Stiff_equation" style="display: inline">stiff</a> then we often end up with having to pick a very small time-step to guarantee the accuracy of the solution and it becomes super slow. For these cases there are much better methods however they often require us to provide $\frac{\partial\vec{f}}{\partial t}$ and the Jacobian $J_{ij} = \frac{\partial\vec{f}_i}{\partial y_j}$ as additional inputs. If you have $20$ equations this requires you to set a $20\times 20$ matrix so can get messy and is much more work to implement, but can significantly speed up the integration. The <a href="https://arxiv.org/abs/1104.2933" style="display: inline">state of the art CMB codes</a> today often have specialized integrators to make it as efficient as possible (plus they also rely on different approximation schemes for the equations themselves to help speed it up). Anyway I just wanted to mention this and it's not something I would recommend spending time on unless you really want to try it out.
-</p>
+The methods above are just the simplest ones. For cases where the equation system is <a href="https://en.wikipedia.org/wiki/Stiff_equation" style="display: inline">stiff</a> (some term drives the solution towards an equilibrium on a time-scale much shorter than the one on which the solution itself changes) an explicit method has to take tiny time-steps to stay stable, however smooth the solution is, and it becomes very slow. This is exactly what happens for the cosmological perturbations after tight coupling: the equation for $\Phi'$ contains a term $-\frac{1}{3}(ck/\mathcal{H})^2\Phi$, so for an explicit method the cost of a mode grows like $k^2$. Implicit methods such as implicit Euler or the <a href="https://en.wikipedia.org/wiki/Backward_differentiation_formula" style="display: inline">backward differentiation formulas</a> (BDF) do not have this limit. They need the Jacobian $J_{ij} = \frac{\partial f_i}{\partial y_j}$, but this can simply be computed by finite differences. The template's ODESolver has a method solve_stiff that does this (BDF from GSL with a numerical Jacobian), and in our tests it made the calculation of $C_\ell$ about 7 times faster (25 times at $k = 1/$Mpc). The <a href="https://arxiv.org/abs/1104.2933" style="display: inline">state of the art CMB codes</a> go further and use specialized integrators plus different approximation schemes for the equations themselves to speed things up.</p>
 
 <p>
 Note that many of the integrals we encounter in this course like can be rewritten as ODEs (e.g. $f(x) = \int_0^x g(x')dx'$ becomes $f'(x) = g(x)$ with $f(0) = 0$) and solved with our ODE solver. In fact we can also solve improper integrals this way, e.g. for $I = \int_0^\infty g(x)dx$ we can define $f(x) = \int_0^x g(x)dx$ and integrate $f'(x) = g(x)$ with $f(0) = 0$ from $x=0$ till some large value of $x$ (ensuring that it has converged) and take this as the value of the improper integral. Note that there are better (faster / more accurate) methods for evaluating integrals than this, but this is a quick and dirty way of doing it that often gives good results. (Though for some of the oscillatory integrals we will encounter in the end of this course it's better to just do the integration directly).
@@ -139,6 +139,23 @@ Some languages have this function built-in. For example in C++ (17 or larger) yo
 <h3 class="entry-title" id="ultrasphbess">Ultra Spherical Bessel Functions</h3>
 <p>
 If we want to study cosmological models with non-zero curvature then things are a bit more complicated. Instead of getting spherical Bessel function in the line of sight integrals we get a more general class of functions called Ultra/Hyper Spherical Bessel Functions. The CMB literature has several papers on how to compute these efficiently (<a href="https://arxiv.org/pdf/astro-ph/9704265.pdf#page=16" style="display: inline">[1]</a>, <a href="https://arxiv.org/abs/1311.0839" style="display: inline">[2]</a>, <a href="https://arxiv.org/abs/astro-ph/9805173" style="display: inline">[3]</a>), but I won't go into detail about it here as this is beyond the scope of this course.
+</p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h2 class="entry-title" id="inference">Fitting models to data</h2>
+</header>
+<hr/>
+
+<p>
+To learn something from data we compare the prediction of a model with parameters $\vec{p}$ with measurements $d_i$ that have errors described by a covariance matrix $C$. For Gaussian errors the likelihood is $\mathcal{L}\propto e^{-\chi^2/2}$ with
+$$\chi^2(\vec{p}) = \sum_{ij}(d_i - m_i(\vec{p}))(C^{-1})_{ij}(d_j - m_j(\vec{p})),$$
+and Bayes' theorem turns this into the posterior distribution of the parameters, $P(\vec{p}|d)\propto\mathcal{L}(\vec{p})\pi(\vec{p})$, where $\pi$ is the prior. We use two methods to explore it:
+<ul>
+  <li><b>Markov chain Monte Carlo</b> (the <a href="https://en.wikipedia.org/wiki/Metropolis%E2%80%93Hastings_algorithm" style="display: inline">Metropolis algorithm</a>) when the model is cheap, as for distances and recombination. It produces samples from the posterior; histograms of the samples give the marginalised constraints. See <a href="milestone1.php#Fitting" style="display: inline">Fitting a model to data</a> on the Milestone I page for a step-by-step introduction, including convergence tests and model comparison.</li>
+  <li><b>The Fisher matrix</b> $F_{ij} = \sum_{ab}\frac{\partial m_a}{\partial p_i}(C^{-1})_{ab}\frac{\partial m_b}{\partial p_j}$, which describes the curvature of $\chi^2$ around its minimum. $F^{-1}$ is the (forecast) parameter covariance, and the same matrix gives the <a href="https://en.wikipedia.org/wiki/Gauss%E2%80%93Newton_algorithm" style="display: inline">Gauss-Newton</a> step $\Delta\vec{p} = F^{-1}\vec{g}$ towards the best fit. This needs only a few dozen runs of the model, which is what we use for the full Boltzmann code in <a href="milestone4.php#Fisher" style="display: inline">Milestone IV</a>.</li>
+</ul>
+Good introductions are <a href="https://arxiv.org/abs/1008.4686" style="display: inline">Hogg, Bovy &amp; Lang (2010)</a>, <a href="https://arxiv.org/abs/1710.06068" style="display: inline">Hogg &amp; Foreman-Mackey (2018)</a> and, for Fisher matrices in cosmology, <a href="https://arxiv.org/abs/0906.4123" style="display: inline">Coe (2009)</a>. The tools for this in the code template are described <a href="about.php#Fitting" style="display: inline">here</a>.
 </p>
 
 <hr/>
@@ -299,6 +316,8 @@ MCMC and likelihood inference:
 <li><a href="http://baudren.github.io/montepython.html" style="display: inline">Monte Python</a> by Benjamin Audren. The CosmoMC of CLASS. Written in Python.</li>
 <li><a href="https://github.com/seshnadathur/victor" style="display: inline">Victor</a> by Seshadri Nadathur. Modelling and likelihood analysis of void-galaxy cross-correlation data. Written in Python.</li>
 <li><a href="https://github.com/dfm/emcee" style="display: inline">emcee</a> by Dan Foreman-Mackey. Ensemble sampling toolkit for affine-invariant MCMC. Written in Python.</li>
+<li><a href="https://cobaya.readthedocs.io" style="display: inline">Cobaya</a> by Jesus Torrado and Antony Lewis. The modern successor of CosmoMC: MCMC and nested sampling with interfaces to CAMB, CLASS and most current cosmological likelihoods (Planck, ACT, DESI, Pantheon+, ...). Written in Python.</li>
+<li><a href="https://getdist.readthedocs.io" style="display: inline">GetDist</a> by Antony Lewis. Analysis and plotting of MCMC chains (marginalised constraints, contours, triangle plots). Written in Python.</li>
 </ul>
 </p>
 
