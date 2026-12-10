@@ -288,7 +288,7 @@ and the right hand side we know how to compute in terms of the temperature and t
 <hr/>
 
 <p>
-Look through the slides below (or download the <a href="https://github.com/HAWinther/LectureNotes/blob/master/Theoretical_Cosmology_Lecture_2.pdf" style="display: inline">PDF</a> if it doesn't show) to get an overview over the thermal history of the Universe (the new stuff starts at page 14) and some key events like: 
+Look through the slides below (or download the <a href="pdfs/thermal_history_2027.pdf" style="display: inline">PDF</a> if it doesn't show) to get an overview over the thermal history of the Universe and some key events like: 
 <ul>
 <li><a href="https://en.wikipedia.org/wiki/Inflation_(cosmology)" style="display: inline">Inflation and reheating</a> (we'll go through this later in the course)</li>
 <li><a href="https://en.wikipedia.org/wiki/Electroweak_epoch" style="display: inline">Electroweak phase transition</a> <br>$T\sim 100$ GeV, $z\sim 10^{15}$, $x=\log a \sim -35$, $t\sim 10^{-12}$ sec</li>
@@ -505,7 +505,7 @@ Figure taken from <a href="pdfs/baumann.pdf" style="display: inline">Baumann</a>
 <hr/>
 
 <p>
-See the slides below (<a href="pdfs/AST5220_recombination_2015.pdf" style="display: inline">PDF</a>) for a brief summary of what we have gone through above.
+See the slides below (<a href="pdfs/recombination_2027.pdf" style="display: inline">PDF</a>) for a brief summary of what we have gone through above.
 </p>
 
 <p>
@@ -524,7 +524,7 @@ See the slides below (<a href="pdfs/AST5220_recombination_2015.pdf" style="displ
 </p>
 
 <script id="pdf1">
-  var url = 'pdfs/AST5220_recombination_2015.pdf';
+  var url = 'pdfs/recombination_2027.pdf';
   var pdfjsLib = window['pdfjs-dist/build/pdf'];
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.worker.min.js';
   var pdfDoc = null,
@@ -621,11 +621,11 @@ See the slides below (<a href="pdfs/AST5220_recombination_2015.pdf" style="displ
 </script>
 
 <script id="pdf2">
-  var url2 = 'https://raw.githubusercontent.com/HAWinther/LectureNotes/master/Theoretical_Cosmology_Lecture_2.pdf';
+  var url2 = 'pdfs/thermal_history_2027.pdf';
   var pdfjsLib2 = window['pdfjs-dist/build/pdf'];
   pdfjsLib2.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.worker.min.js';
   var pdfDoc2 = null,
-      pageNum2 = 14,
+      pageNum2 = 1,
       pageRendering2 = false,
       pageNumPending2 = null,
       canvas2 = document.getElementById('the-canvas2'),

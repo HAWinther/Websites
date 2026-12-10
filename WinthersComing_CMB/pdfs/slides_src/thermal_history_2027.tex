@@ -1,0 +1,258 @@
+%% The thermal history of the Universe. AST5220 / AST9420, Spring 2027.
+%% Compile with:  pdflatex thermal_history_2027.tex   (or `make` in this folder)
+%% The th_*.png plots are made by make_thermal_plots.py. xe.png comes from make_plots.py.
+\documentclass[8pt,aspectratio=169,t]{beamer}
+\usetheme{AST5220}
+\graphicspath{{images/}}
+\title{The thermal history of the Universe}
+\author{Hans A. Winther}
+\date{Spring 2027}
+\newcommand{\credit}[1]{{\fontsize{5.6}{7}\selectfont\color{astmuted}#1\par}}
+% a dark slide with a snapshot of the plasma, its legend and a short text
+\newcommand{\soupslide}[4]{%
+{\setbeamercolor{background canvas}{bg=astdark}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\vspace*{3mm}
+{\fontsize{6.6}{8}\selectfont\bfseries\color{astkicker}#2\par}\vspace{1mm}
+{\fontsize{16}{18}\selectfont\bfseries\color{astlight}#3\par}\vspace{3mm}
+\begin{columns}[T,onlytextwidth]
+\column{0.42\textwidth}\includegraphics[height=0.7\textheight]{#1}
+\column{0.15\textwidth}\includegraphics[height=0.7\textheight]{th_soup_legend.png}
+\column{0.38\textwidth}{\fontsize{9.5}{13}\selectfont\color{astpale}#4\par}
+\end{columns}
+\end{frame}}}
+\begin{document}
+
+% ---- cover
+\coverslide[history_cone.jpg]{AST5220 / AST9420 \textperiodcentered{} THERMAL HISTORY}%
+  {The thermal history\\of the Universe}%
+  {From a hot soup of particles to atoms and the CMB, in four key events}%
+  {Spring 2027 \textperiodcentered{} Hans A. Winther \textperiodcentered{} Institute of Theoretical Astrophysics, University of Oslo}
+
+% ---- the idea
+\begin{frame}{The Universe as a cooling soup}{THE BIG IDEA}
+\begin{cards}{3}
+\card[1]{It cools as it expands}{The temperature drops as $T \propto 1/a$. Run the film backwards and the Universe gets hotter and denser without limit.}
+\card[2]{Hot means equilibrium}{Early on, particles collide so often that everything is in \textbf{thermal equilibrium}: one temperature describes all of it.}
+\card[3]{The rule of thumb}{A reaction keeps going while its rate beats the expansion, $\Gamma > H$. When $\Gamma$ drops below $H$ it \hl{freezes out}.}
+\end{cards}
+\vspace{3mm}
+\lead{Every key event in this lecture is a reaction that stops when $\Gamma \approx H$, or a particle that disappears when $kT$ drops below its mass.}
+\vspace{2mm}
+\muted{Energies in particle physics units: $1$ eV $\leftrightarrow 11\,600$ K. The CMB today has $kT = 0.23$ meV.}
+\end{frame}
+
+% ---- timeline
+\begin{frame}{The timeline}{FROM 100 GEV TO TODAY}
+\begin{center}\includegraphics[width=\textwidth]{th_timeline.png}\end{center}
+\vspace{2mm}
+\begin{cards}{4}
+\card[1 SECOND]{Neutrinos decouple}{They stop interacting and travel freely ever since.}
+\card[5 SECONDS]{$e^+e^-$ annihilate}{Their energy heats the photons, but not the neutrinos.}
+\card[3 MINUTES]{Nuclei form}{Hydrogen, helium and a little lithium. Nothing heavier.}
+\hcard[380\,000 YEARS]{Atoms form}{The Universe becomes transparent and the CMB is released.}
+\end{cards}
+\end{frame}
+
+% ---- before our story
+\begin{frame}{Before our story begins}{THE FIRST MICROSECONDS}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}
+\item We do not know how it started. Our best guess is \textbf{inflation}: a smooth, flat Universe with tiny ripples (later in the course).
+\item At $kT \gg 100$ GeV everything is relativistic: all quarks, leptons, gluons, $W$, $Z$, Higgs and photons.
+\item \textbf{Electroweak transition} ($\sim 100$ GeV): the Higgs field switches on and gives particles their mass.
+\item \textbf{Quark--hadron transition} ($\sim 150$ MeV): free quarks and gluons are confined into protons and neutrons.
+\end{itemize}
+\vspace{2mm}
+\notebox{\textbf{Side note.} There must have been a tiny excess of matter over antimatter, about 1 part in a billion. Where it comes from (baryogenesis) is an open question.}
+\column{0.46\textwidth}
+\pic[0.58\textheight]{th_gstar.png}{The number of relativistic degrees of freedom $g_*$. Each step is a group of particles that becomes non-relativistic and annihilates.}
+\end{columns}
+\end{frame}
+
+% ---- soup 1
+\soupslide{th_soup_1.png}{AFTER THE QUARK--HADRON TRANSITION, $kT \sim 10$ MEV}{The primordial plasma}{Photons, electrons, positrons and neutrinos, all relativistic and all at the same temperature. A small sprinkle of protons and neutrons: about one baryon for every billion photons.\par\vspace{3mm}Everything collides with everything. This is where our story begins.}
+
+% ---- key event 1: neutrino decoupling
+\begin{frame}{Key event 1: neutrinos decouple}{$kT \approx 1$ MEV, $t \approx 1$ S}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\pic[0.6\textheight]{th_nu_decoupling.png}{Interaction rate per expansion time for neutrinos.}
+\column{0.46\textwidth}
+\begin{itemize}
+\item Neutrinos only feel the \textbf{weak force}. Their rate drops very fast as the Universe cools, $\Gamma \propto T^5$, while $H \propto T^2$.
+\item So $\Gamma/H \approx (T/1.4\,\text{MeV})^3$. Below about $1$ MeV the neutrinos stop interacting.
+\item After that they just fly freely, cooling as $T_\nu \propto 1/a$. They are still around today: $336$ per cm$^3$.
+\end{itemize}
+\vspace{2mm}
+\notebox{They still matter for us: neutrinos are $41\%$ of the radiation and affect the CMB through $N_{\rm eff} = 3.046$.}
+\end{columns}
+\end{frame}
+
+% ---- key event 2: e+e- annihilation
+\begin{frame}{Key event 2: electrons and positrons annihilate}{$kT \approx 0.5$ MEV, $t \approx 5$ S}
+\begin{columns}[T,onlytextwidth]
+\column{0.46\textwidth}
+\begin{itemize}
+\item When $kT$ drops below the electron mass, $0.511$ MeV, photons can no longer make $e^+e^-$ pairs. The pairs annihilate: $e^+ + e^- \to \gamma + \gamma$.
+\item Only the small excess of electrons survives: one for every proton.
+\item The energy goes into the \textbf{photons}. The neutrinos have already decoupled, so they miss out.
+\item Entropy conservation then fixes the ratio for ever:
+\end{itemize}
+\eqbox{\centering $T_\nu = \left(\dfrac{4}{11}\right)^{1/3} T_\gamma$}
+\muted{Today $T_\gamma = 2.7255$ K and $T_\nu = 1.95$ K.}
+\column{0.5\textwidth}
+\pic[0.62\textheight]{th_ee_annihilation.png}{Temperature times scale factor (constant if nothing happens). The photons get $40\%$ hotter than the neutrinos.}
+\end{columns}
+\end{frame}
+
+% ---- soup 2
+\soupslide{th_soup_2.png}{AFTER $e^+e^-$ ANNIHILATION, $t \approx 10$ S}{Neutrinos are now spectators}{Photons, electrons, protons and neutrons stay tightly coupled. The neutrinos stream freely through all of it.\par\vspace{3mm}There are about $6$ protons for every neutron, and the neutrons are slowly decaying. Time for the next event.}
+
+% ---- key event 3: BBN
+\sectionslide[th_soup_3.png]{KEY EVENT 3}{Big Bang nucleosynthesis}{The first three minutes: making the light elements.}
+
+\begin{frame}{Protons and neutrons stop converting}{NEUTRON FREEZE-OUT}
+\begin{columns}[T,onlytextwidth]
+\column{0.54\textwidth}
+\pic[0.6\textheight]{th_neutron_fraction.png}{Neutron fraction from the weak rates (the simple treatment in Dodelson \& Schmidt, ch.\ 3).}
+\column{0.42\textwidth}
+\begin{itemize}
+\item Weak reactions turn neutrons into protons and back: $n + \nu_e \leftrightarrow p + e^-$, $n + e^+ \leftrightarrow p + \bar\nu_e$.
+\item The neutron is $1.3$ MeV heavier, so in equilibrium $n/p = e^{-1.3\,\text{MeV}/kT}$.
+\item At $kT \approx 0.8$ MeV the reactions freeze out with about $1$ neutron per $6$ protons. Then free neutrons decay (half-life $10$ min).
+\item When nuclei finally form, almost every neutron ends up in \textbf{helium-4}.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The deuterium bottleneck}{WHY BBN WAITS}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}
+\item The first step is deuterium: $p + n \to \mathrm{D} + \gamma$. Binding energy $2.2$ MeV.
+\item But there are a billion photons per baryon. Even at $kT \sim 0.1$ MeV, enough photons in the tail of the blackbody break every deuterium apart.
+\item Only at $kT \approx 0.07$ MeV ($t \approx 3$ min) does deuterium survive. Then the chain runs fast:
+\end{itemize}
+\vspace{1mm}
+{\asttablestyle\begin{tabular}{lll}
+\toprule
+\textbf{Step} & \textbf{Reaction} & \textbf{Energy}\\
+\midrule
+Deuterium & $p + n \to \mathrm{D} + \gamma$ & $2.2$ MeV\\
+Helium-3 & $\mathrm{D} + \mathrm{D} \to {}^3\mathrm{He} + n$ & $3.3$ MeV\\
+Helium-4 & ${}^3\mathrm{He} + \mathrm{D} \to {}^4\mathrm{He} + p$ & $18.4$ MeV\\
+\bottomrule
+\end{tabular}}
+\column{0.46\textwidth}
+\pic[0.6\textheight]{bbn_abundances_time.png}{Abundances of the light elements against temperature and time.}
+\credit{Figure from the 2018 lecture slides (after Wagoner; Kolb \& Turner).}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The result: a quarter helium}{PREDICTIONS VS OBSERVATIONS}
+\begin{columns}[T,onlytextwidth]
+\column{0.42\textwidth}
+\pic[0.64\textheight]{bbn_abundances_eta.jpg}{Predicted abundances against the baryon density. Boxes: observations. Blue band: the baryon density that fits.}
+\credit{Burles, Nollett \& Turner (2001).}
+\column{0.54\textwidth}
+\begin{itemize}
+\item With $1$ neutron for $7$ protons at the start, the helium mass fraction is $Y_p = 2(n/p)/(1 + n/p) \approx 0.25$. Observed: $0.245$.
+\item Deuterium is very sensitive to the baryon density. It gives $\Omega_b h^2 = 0.022$, the \hl{same value} the CMB peaks give, from physics 380\,000 years later.
+\item Almost nothing heavier than lithium: there is no stable nucleus with mass 5 or 8. Carbon and everything else is made in stars.
+\item One open issue: predicted lithium is about $3\times$ too high (the lithium problem).
+\end{itemize}
+\vspace{2mm}
+\notebox{In the course we set $Y_p = 0.245$ in Milestone II. Helium changes the number of free electrons.}
+\end{columns}
+\end{frame}
+
+% ---- soup 3
+\soupslide{th_soup_3.png}{AFTER BBN, $t \approx 20$ MIN}{Nuclei, electrons and light}{Free-streaming neutrinos. Photons scattering off free electrons. Protons and helium nuclei.\par\vspace{3mm}Nothing much happens for the next $380\,000$ years, apart from the plasma ringing with sound waves. That is the physics of the CMB peaks.}
+
+% ---- key event 4: recombination
+\sectionslide[th_soup_4.png]{KEY EVENT 4}{Recombination and the CMB}{The Universe becomes transparent.}
+
+\begin{frame}{Why atoms form so late}{THE PHOTON TAIL}
+\begin{columns}[T,onlytextwidth]
+\column{0.54\textwidth}
+\pic[0.62\textheight]{th_ionizing_photons.png}{Photons energetic enough to ionize hydrogen, per baryon, for a blackbody and $\eta = 6\times10^{-10}$ baryons per photon.}
+\column{0.42\textwidth}
+\begin{itemize}
+\item Hydrogen forms when electrons and protons combine: $e^- + p \to \mathrm{H} + \gamma$. Binding energy $13.6$ eV.
+\item Naively this happens at $kT \approx 13.6$ eV. But with $1.6$ billion photons per baryon, the few in the high-energy tail can still ionize every atom.
+\item It only happens at $kT \approx 0.3$ eV, $T \approx 3000$--$4000$ K. The same reason BBN had to wait.
+\item The details: the Saha equation, and the Peebles equation once equilibrium breaks down. That is \textbf{Milestone II}.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The last scattering surface}{PHOTONS DECOUPLE}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\pic[0.6\textheight]{xe.png}{The free electron fraction from the course code. Milestone II computes this curve.}
+\column{0.46\textwidth}
+\begin{itemize}
+\item As free electrons vanish, Thomson scattering, which kept the photons in equilibrium with the matter, stops.
+\item The last scattering happens at $z \approx 1090$, $T \approx 3000$ K, when about $1\%$ of the electrons are still free.
+\item After that the photons travel freely. They keep their blackbody shape and simply cool as $1/a$: $3000$ K then, $2.7$ K today.
+\item Each direction on the sky shows us a different point on this \emph{surface}: a sphere around us, 46 billion light years away today.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The most perfect blackbody in nature}{THE CMB SPECTRUM}
+\begin{columns}[T,onlytextwidth]
+\column{0.54\textwidth}
+\pic[0.6\textheight]{th_blackbody.png}{The CMB spectrum: a blackbody with $T = 2.7255$ K, peaking at $160$ GHz (2 mm).}
+\column{0.42\textwidth}
+\begin{itemize}
+\item Measured by COBE/FIRAS in 1990. Strong evidence that the early Universe really was hot and in equilibrium.
+\item Today: $411$ photons per cm$^3$, more than a billion for each atom.
+\item Anything that heats the photons after decoupling distorts the spectrum. Hot gas in galaxy clusters does this (the \textbf{Sunyaev--Zeldovich effect}), and we use it to find clusters.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---- soup 4
+\soupslide{th_soup_4.png}{AFTER RECOMBINATION, $z \approx 1100$}{The CMB is released}{Neutral hydrogen and helium atoms. Photons and neutrinos both stream freely.\par\vspace{3mm}The photons carry a snapshot of the plasma at this moment, with its tiny temperature ripples, all the way to our telescopes.}
+
+% ---- after
+\begin{frame}{And then?}{AFTER THE CMB}
+\begin{cards}{3}
+\card[THE DARK AGES]{No light yet}{Neutral gas and dark matter. Gravity slowly grows the ripples.}
+\card[$z \approx 20$--$10$]{First stars and galaxies}{Gas collapses in dark matter halos and starts to shine.}
+\hcard[$z \approx 6$--$8$]{Reionization}{Starlight ionizes the gas again. A few percent of CMB photons scatter once more ($\tau \approx 0.05$).}
+\end{cards}
+\vspace{3mm}
+\pic[0.34\textheight]{th_timeline.png}{}
+\end{frame}
+
+% ---- summary
+\begin{frame}{Summary}{THE THERMAL HISTORY}
+\begin{center}
+{\asttablestyle
+\begin{tabular}{llll}
+\toprule
+\textbf{Event} & \textbf{kT} & \textbf{Time} & \textbf{What is left behind}\\
+\midrule
+Neutrino decoupling & 1 MeV & 1 s & a neutrino background, $T_\nu = 1.95$ K\\
+$e^+e^-$ annihilation & 0.5 MeV & 5 s & $T_\nu/T_\gamma = (4/11)^{1/3}$\\
+Nucleosynthesis & 0.07 MeV & 3 min & $Y_p \approx 0.25$, D, $^3$He, $^7$Li\\
+Recombination & 0.3 eV & 380\,000 yr & the CMB, $T = 2.7255$ K\\
+\bottomrule
+\end{tabular}}
+\end{center}
+\vspace{2mm}
+\begin{cards}{4}
+\card[1]{Freeze-out}{Reactions stop when $\Gamma < H$.}
+\card[2]{Annihilation}{Particles vanish when $kT$ drops below their mass.}
+\card[3]{Photons win}{A billion photons per baryon delay BBN and recombination.}
+\card[4]{Tested}{The light elements and the CMB are both predicted and observed.}
+\end{cards}
+\vspace{1mm}
+\muted{Next: the Boltzmann equation, which makes all of this quantitative, and recombination in detail for Milestone II.}
+\end{frame}
+
+\end{document}

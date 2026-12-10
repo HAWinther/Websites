@@ -17,6 +17,7 @@ plots:
 	python3 make_plots.py
 	python3 make_pol_plots.py
 	python3 make_harmonics_plots.py
+	python3 make_thermal_plots.py
 
 clean:
 	rm -f *.aux *.log *.nav *.out *.snm *.toc *.vrb *.listing *.pdf

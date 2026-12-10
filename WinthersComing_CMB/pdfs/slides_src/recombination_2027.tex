@@ -1,0 +1,215 @@
+%% Recombination: summary of the lecture notes, and what to compute in Milestone II. AST5220 / AST9420, Spring 2027.
+%% Based on the 2015 slides by Hans Kristian Eriksen.
+%% Compile with:  pdflatex recombination_2027.tex   (or `make` in this folder)
+%% The rec_*.png plots are made by make_thermal_plots.py from the fiducial run in fiducial/.
+\documentclass[8pt,aspectratio=169,t]{beamer}
+\usetheme{AST5220}
+\graphicspath{{images/}}
+\title{Recombination}
+\author{Hans A. Winther}
+\date{Spring 2027}
+\newcommand{\wpic}[2]{\par\vspace{2mm}\includegraphics[width=\linewidth]{#1}\par\vspace{1mm}{\centering\fontsize{6.8}{8.8}\selectfont\color{astmuted}#2\par}}
+\begin{document}
+
+% ---- cover
+\coverslide[th_soup_4.png]{AST5220 / AST9420 \textperiodcentered{} MILESTONE II}%
+  {Recombination}%
+  {How the Universe became transparent, and how to compute it}%
+  {Spring 2027 \textperiodcentered{} Hans A. Winther \textperiodcentered{} Based on the 2015 slides by Hans Kristian Eriksen}
+
+% ---- the question
+\begin{frame}{From fog to clear sky}{THE QUESTION}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}
+\item Photons scatter off \textbf{free electrons}.
+\item Early on the Universe was too hot for atoms: every hydrogen atom was broken apart by energetic photons. All electrons were free.
+\item So the Universe was \textbf{opaque}, like walking in thick fog: light came at you from every direction, but you could not see anything far away.
+\item Today it is transparent. Something happened in between.
+\end{itemize}
+\vspace{3mm}
+\lead{When and how fast did the Universe become transparent?}
+\column{0.46\textwidth}
+\pic[0.6\textheight]{recombination_cartoon.jpg}{Free electrons and protons (left) combine into neutral atoms (right), and the light is set free.}
+\end{columns}
+\end{frame}
+
+% ---- why it matters
+\begin{frame}{Why we need this for the CMB}{THE GOAL}
+\begin{cards}{3}
+\card[THE GOAL]{Predict the CMB spectrum}{From a set of cosmological parameters, compute $C_\ell$.}
+\card[THE LINK]{CMB photons last scattered here}{The fluctuations we see are those of the plasma at the moment the photons decoupled.}
+\hcard[WHAT WE NEED]{When and how fast}{The redshift of last scattering sets the angle of the peaks. Its width blurs the small scales.}
+\end{cards}
+\vspace{3mm}
+\begin{center}\includegraphics[width=0.85\textwidth]{th_timeline.png}\end{center}
+\end{frame}
+
+% ---- optical depth
+\begin{frame}{The optical depth}{HOW FOGGY?}
+\begin{columns}[T,onlytextwidth]
+\column{0.46\textwidth}
+\begin{itemize}
+\item Look at a light source with intensity $I_0$ through an absorbing medium. You see
+\end{itemize}
+\eqbox{\centering $I = I_0\,e^{-\tau}$}
+\begin{itemize}
+\item $\tau$ is the \textbf{optical depth}. It grows with the amount of stuff in the way.
+\end{itemize}
+\vspace{2mm}
+\begin{cards}{3}
+\card[$\tau \gg 1$]{Opaque}{You see nothing behind.}
+\hcard[$\tau \approx 1$]{The edge}{Where light gets through.}
+\card[$\tau \ll 1$]{Clear}{The medium does nothing.}
+\end{cards}
+\column{0.5\textwidth}
+\wpic{rec_tau.png}{The optical depth from today back to redshift $z$ in the fiducial run. It drops through $1$ at $z \approx 1080$.}
+\end{columns}
+\end{frame}
+
+% ---- cosmological tau
+\begin{frame}{The optical depth of the Universe}{THOMSON SCATTERING}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+\begin{itemize}
+\item In cosmology the ``absorption'' is Thomson scattering off free electrons. Counting the scatterings along the way from time $x$ to today:
+\end{itemize}
+\eqbox{$\displaystyle \frac{d\tau}{dx} = -\frac{c\,n_e\,\sigma_T}{H}, \qquad \tau(x=0) = 0$}
+\begin{itemize}
+\item $\sigma_T = 6.65\times10^{-29}$ m$^2$ comes from particle physics. $H(x)$ we have from Milestone I.
+\item The hard part is the \textbf{electron density} $n_e$.
+\end{itemize}
+\column{0.44\textwidth}
+\cardtag{WRITE IT AS}
+\eqbox{\centering $n_e = X_e\,n_b, \qquad n_b = \dfrac{\Omega_{b0}\,\rho_{c0}}{m_H\,a^3}$}
+\vspace{2mm}
+\muted{$n_b$ is just the number of baryons, diluted by the expansion. All the physics is in the \textbf{free electron fraction} $X_e$: $1$ when everything is ionized, $\approx 0$ when atoms have formed.}
+\vspace{3mm}
+\notebox{Milestone II is really: compute $X_e(x)$.}
+\end{columns}
+\end{frame}
+
+% ---- the players
+\begin{frame}{The players}{A SIMPLE PLASMA}
+\begin{columns}[T,onlytextwidth]
+\column{0.44\textwidth}
+\includegraphics[width=0.74\linewidth]{th_soup_3.png}\hfill\includegraphics[width=0.24\linewidth]{th_soup_legend.png}
+\column{0.52\textwidth}
+\begin{itemize}
+\item Ignore helium for now. Four species: protons $p$, electrons $e$, neutral hydrogen H, photons $\gamma$.
+\item One reaction:
+\end{itemize}
+\eqbox{\centering $e^- + p \;\rightleftharpoons\; \mathrm{H} + \gamma$}
+\begin{itemize}
+\item Forward: an electron and a proton combine and emit a photon. Backward: a photon with $E > 13.6$ eV ionizes an atom.
+\item We know how to treat a reaction like this: the \textbf{Boltzmann equation} for a two-particle process.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---- Saha
+\begin{frame}{In equilibrium: the Saha equation}{EARLY TIMES}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}
+\item As long as the reaction rate is much faster than the expansion, both directions balance. The Boltzmann equation then reduces to
+\end{itemize}
+\eqbox{$\displaystyle \frac{n_e n_p}{n_{\rm H}} = \left(\frac{n_e n_p}{n_{\rm H}}\right)_{\!\rm eq}$}
+\begin{itemize}
+\item Written out, with $n_e = n_p$, this is the \textbf{Saha equation}:
+\end{itemize}
+\eqbox{$\displaystyle \frac{X_e^2}{1-X_e} = \frac{1}{n_b}\left(\frac{m_e k_B T_b}{2\pi\hbar^2}\right)^{3/2} e^{-\epsilon_0/k_B T_b}$}
+\muted{$\epsilon_0 = 13.6$ eV, and $T_b \approx T_\gamma = T_{\rm CMB}/a$. A quadratic equation for $X_e$: easy to solve.}
+\column{0.46\textwidth}
+\cardtag{WHAT IT SAYS}
+\lead{The exponential wants atoms once $k_BT < 13.6$ eV. The tiny $n_b$ (a billion photons per baryon) fights it.}
+\vspace{2mm}
+\pic[0.42\textheight]{th_ionizing_photons.png}{Ionizing photons per baryon. Recombination waits until $k_BT \approx 0.3$ eV.}
+\end{columns}
+\end{frame}
+
+% ---- Saha fails
+\begin{frame}{Out of equilibrium: why Saha fails}{THE ATOMIC PHYSICS}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{steps}
+\item As $X_e$ drops, the reaction slows down and falls out of equilibrium. Saha becomes \textbf{too fast}.
+\item Recombining straight to the ground state does not help: the photon emitted has $13.6$ eV and immediately ionizes another atom.
+\item The way out is through the \textbf{$n = 2$ state}. From there the atom must reach the ground state without making an ionizing photon: by the slow two-photon decay $2s\to1s$ ($8.23$ s$^{-1}$), or by a Lyman-$\alpha$ photon that redshifts out of the line before it is absorbed.
+\end{steps}
+\column{0.46\textwidth}
+\wpic{rec_saha_peebles.png}{Saha alone against the full solution in the fiducial run (which includes helium).}
+\end{columns}
+\end{frame}
+
+% ---- Peebles
+\begin{frame}{The Peebles equation}{LATE TIMES}
+\eqbox{$\displaystyle \frac{dX_e}{dx} = \frac{C_r(T_b)}{H}\Big[\underbrace{\beta(T_b)\,(1-X_e)}_{\text{ionization}} \;-\; \underbrace{n_{\rm H}\,\alpha^{(2)}(T_b)\,X_e^2}_{\text{recombination}}\Big]$}
+\vspace{2mm}
+\begin{cards}{3}
+\card[$\alpha^{(2)}$]{Recombination rate}{Electrons and protons combining into the excited states (not to the ground state).}
+\card[$\beta$]{Ionization rate}{Photons ionizing the atoms, from detailed balance with $\alpha^{(2)}$.}
+\hcard[$C_r$]{The bottleneck}{The probability that an atom in $n = 2$ reaches the ground state before it is ionized again. It uses $\Lambda_{2s\to1s}$ and $\Lambda_\alpha$.}
+\end{cards}
+\vspace{2mm}
+\notebox{All the constants are in the Milestone II description and in Callin (2006). Solve Saha while $X_e > 0.99$, then switch to Peebles and integrate as an ODE.}
+\end{frame}
+
+% ---- the real world
+\begin{frame}{What we leave out (and what codes do)}{PRECISION}
+\begin{cards}{3}
+\card[HELIUM]{Two more recombinations}{He$^{++}\to$He$^+$ at $z \approx 6000$ and He$^+\to$He at $z \approx 2000$. With $Y_p = 0.245$ there are fewer electrons per baryon. Optional in Milestone II.}
+\card[MANY LEVELS]{Hundreds of atomic states}{The three-level atom is accurate to a few \%. Planck needs $0.1\%$.}
+\card[REIONIZATION]{The late Universe}{Starlight ionizes the gas again at $z \approx 8$. Added by hand as a smooth step in $X_e$.}
+\end{cards}
+\vspace{4mm}
+\lead{Real codes use RECFAST, HyRec or CosmoRec, which carry all this atomic physics. For the course, Saha + Peebles is enough.}
+\end{frame}
+
+% ---- visibility
+\begin{frame}{The visibility function}{WHERE THE CMB COMES FROM}
+\begin{columns}[T,onlytextwidth]
+\column{0.54\textwidth}
+\wpic{rec_visibility.png}{The visibility function in the fiducial run.}
+\column{0.42\textwidth}
+\begin{itemize}
+\item With $X_e$ we have $n_e$, and with that $\tau(x)$.
+\item The \textbf{visibility function} is the probability that a CMB photon we see today scattered for the last time at $x$:
+\end{itemize}
+\eqbox{\centering $\tilde g(x) = -\tau'(x)\,e^{-\tau(x)}, \qquad \displaystyle\int \tilde g\,dx = 1$}
+\begin{itemize}
+\item Sharply peaked at $z \approx 1080$: the \hl{last scattering surface}. Its width, $\Delta z \approx 190$ (full width at half maximum), washes out the smallest scales.
+\item In Milestone IV $\tilde g$ weights the sources in the line-of-sight integral.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---- Milestone II
+\begin{frame}{Milestone II in one slide}{WHAT TO DO}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{steps}
+\item Solve for $X_e(x)$: Saha early, Peebles late. Spline it, and $n_e$.
+\item Integrate $\tau' = -c n_e\sigma_T/H$ backwards from $\tau(0) = 0$. Spline $\tau$, $\tau'$, $\tau''$.
+\item Compute $\tilde g$, $\tilde g'$, $\tilde g''$ and spline them.
+\item Find the redshift of last scattering ($\tau = 1$, the peak of $\tilde g$) and where $X_e = 0.5$.
+\item Compute the sound horizon at decoupling, $r_s$.
+\end{steps}
+\column{0.46\textwidth}
+\wpic{xe.png}{What $X_e$ should look like (fiducial run, with helium and reionization).}
+\end{columns}
+\end{frame}
+
+% ---- summary
+\begin{frame}{Summary}{RECOMBINATION}
+\begin{cards}{4}
+\card[1]{Why}{The CMB was released at recombination. We need when and how fast.}
+\card[2]{What}{The optical depth $\tau$ and the visibility function $\tilde g$, both from $n_e = X_e n_b$.}
+\card[3]{How}{Saha in equilibrium; the Peebles equation once equilibrium breaks.}
+\card[4]{Result}{Last scattering at $z \approx 1080$, $T \approx 3000$ K, a thin shell of width $\Delta z \approx 190$.}
+\end{cards}
+\vspace{4mm}
+\lead{Recombination is messy atomic physics, but the CMB only needs a few smooth functions of time. That is what you compute in Milestone II.}
+\end{frame}
+
+\end{document}
