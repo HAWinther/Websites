@@ -465,7 +465,7 @@ We can check that the dark matter perturbations are integrated correctly by comp
 <img src="images/theta0.png" width="30%"><img src="images/theta1.png" width="30%"><br>
 <img src="images/phi.png" width="30%"><br>
 <ul></ul>
-Figure 1: Here are some plots to compare your results to. We show the evolution of the perturbation for a toy-cosmology with parameters $\Omega_{b 0} = 0.05$, $\Omega_{\rm CDM 0} = 0.45$, $\Omega_{\Lambda 0} = 0.5$, $\Omega_{\nu 0} = 0$, $Y_p = 0$ and $h=0.7$. Polarization and neutrinos are not included. You can also run my code online <a href="calc_perturbations.php" style="display: inline">here</a> to get results to compare to (NB: cannot guarantee there are no bugs in that code). For the baryon overdensity and velocity we plot the absolute value above (as it can be negative).
+Figure 1: Here are some plots to compare your results to. We show the evolution of the perturbation for a toy-cosmology with parameters $\Omega_{b 0} = 0.05$, $\Omega_{\rm CDM 0} = 0.45$, $\Omega_{\Lambda 0} = 0.5$, $\Omega_{\nu 0} = 0$, $Y_p = 0$ and $h=0.7$. Polarization and neutrinos are not included. For the baryon overdensity and velocity we plot the absolute value above (as it can be negative).
 </p>
 
 <hr/>

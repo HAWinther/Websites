@@ -409,7 +409,7 @@ Here your variant from the earlier milestones gets its final verdict. Show what 
 <p align="center">
 <img src="images/cell.png" width="30%"><img src="images/pofk.png" width="30%"><br>
 <ul></ul>
-Figure 4: Here are some plots to compare your results to. We show the temperature power-spectrum and the matter power-spectrum for a toy-cosmology with parameters $\Omega_{b 0} = 0.05$, $\Omega_{\rm CDM 0} = 0.45$, $\Omega_{\Lambda 0} = 0.5$, $\Omega_{\nu 0} = 0$, $Y_p = 0$ and $h=0.7$. Polarization and neutrinos are not included. You can also run my code online <a href="calc_powerspectrum.php" style="display: inline">here</a> to get results to compare to (NB: cannot guarantee there are no bugs in that code).
+Figure 4: Here are some plots to compare your results to. We show the temperature power-spectrum and the matter power-spectrum for a toy-cosmology with parameters $\Omega_{b 0} = 0.05$, $\Omega_{\rm CDM 0} = 0.45$, $\Omega_{\Lambda 0} = 0.5$, $\Omega_{\nu 0} = 0$, $Y_p = 0$ and $h=0.7$. Polarization and neutrinos are not included.
 </p>
 
 <hr/>

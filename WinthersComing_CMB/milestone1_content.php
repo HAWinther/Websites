@@ -559,7 +559,7 @@ For testing $\mathcal{H}$ and it derivatives: you can derive an expression for w
 <img src="images/Hp.png" width="30%"><img src="images/eta.png" width="30%"><br>
 <img src="images/etaHp.png" width="30%"><img src="images/densityparam.png" width="30%"><br>
 <ul></ul>
-Figure 2: Here are some plots to compare your results to. We show $\mathcal{H}(x),\eta(x)$ and $\frac{\eta(x)\mathcal{H}(x)}{c}$ and the density parameters for a toy-cosmology with parameters $\Omega_{m 0} = \Omega_{b 0} + \Omega_{\rm CDM 0} = 0.5$, $\Omega_{\Lambda 0} = 0.5$, $\Omega_{\nu 0} = 0$ and $h=0.7$. You can also run my code online <a href="https://cmb.wintherscoming.no/calc_background.php" style="display: inline">here</a> (down for the moment) to get results to compare to (NB: cannot guarantee there are no bugs in that code).
+Figure 2: Here are some plots to compare your results to. We show $\mathcal{H}(x),\eta(x)$ and $\frac{\eta(x)\mathcal{H}(x)}{c}$ and the density parameters for a toy-cosmology with parameters $\Omega_{m 0} = \Omega_{b 0} + \Omega_{\rm CDM 0} = 0.5$, $\Omega_{\Lambda 0} = 0.5$, $\Omega_{\nu 0} = 0$ and $h=0.7$. You can also use the <a href="calc.php" style="display: inline">online calculator</a> to compute the background for any parameters, look at the plots and download the data in the same format as <code>cosmology.txt</code> in the template.
 </p>
 
 <hr/>

@@ -404,7 +404,7 @@ To test that the visibility function is correct remember that this is a PDF so i
 </p>
 
 <p>
-Compare your results to the plots below and those in <a href="https://arxiv.org/pdf/astro-ph/0606683.pdf" style="display: inline">Callin (2006)</a>.  You can also run my code online <a href="calc_recombination.php" style="display: inline">here</a> to get results to compare to (NB: cannot guarantee there are no bugs in that code).
+Compare your results to the plots below and those in <a href="https://arxiv.org/pdf/astro-ph/0606683.pdf" style="display: inline">Callin (2006)</a>.
 </p>
 
 <p align="center">
