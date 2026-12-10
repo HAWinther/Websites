@@ -62,7 +62,7 @@ The deliverables are the following. There are 55 points available for the actual
 </ul>
 </p>
 <p> 
-A short introduction to the milestone can be found in <a href="pdfs/ast5220_milestone_4_2026.pdf" style="display: inline">this PDF</a> shown below.
+A short introduction to the milestone can be found in <a href="pdfs/ast5220_milestone_4_2027.pdf" style="display: inline">this PDF</a> shown below.
 </p>
 
 <p>
@@ -489,7 +489,7 @@ Similar expressions apply for polarization, see Lewis &amp; Challinor.
 </p>
 
 <script id="script">
-  var url = 'pdfs/ast5220_milestone_4_2026.pdf';
+  var url = 'pdfs/ast5220_milestone_4_2027.pdf';
   var pdfjsLib = window['pdfjs-dist/build/pdf'];
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.worker.min.js';
   var pdfDoc = null,

@@ -308,7 +308,7 @@ There is another mechanism for generating B-modes. The treatment of the CMB anis
 </p>
 
 <p align="center">
-Slides: (<a href="pdfs/polarization.pdf" style="display: inline">PDF</a>; <a href="pdfs/polarization.key" style="display: inline">Keynote</a>)
+Slides: (<a href="pdfs/polarization_2027.pdf" style="display: inline">PDF</a>)
 </p>
 
 <hr/>
@@ -1255,7 +1255,7 @@ The matter power-spectrum:
 </script>
 
 <script id="pdf3">
-  var url3 = 'pdfs/polarization.pdf';
+  var url3 = 'pdfs/polarization_2027.pdf';
   var pdfjsLib3 = window['pdfjs-dist/build/pdf'];
   pdfjsLib3.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.worker.min.js';
   var pdfDoc3 = null,

@@ -1,0 +1,350 @@
+%% First lecture AST5220 / AST9420, Spring 2027
+%% Compile with:  pdflatex lecture1_2027.tex   (or `make` in this folder)
+%% Plots made from the course code's output are produced by make_plots.py (see the Makefile).
+\documentclass[8pt,aspectratio=169,t]{beamer}
+\usetheme{AST5220}
+\graphicspath{{images/}}
+\title{Cosmology II: how the Universe got its structure}
+\author{Hans A. Winther}
+\date{Spring 2027}
+%% Speaker notes are in \note{...}; to print them add  \setbeameroption{show notes on second screen=right}
+\begin{document}
+
+% ---- cover
+\coverslide[cmb_to_web_cone.jpg]{AST5220 / AST9420 \textperiodcentered{} COSMOLOGY II}%
+  {How the Universe\\got its structure}%
+  {From quantum ripples to galaxies, and how to compute it yourself}%
+  {Spring 2027 \textperiodcentered{} Hans A. Winther \textperiodcentered{} Institute of Theoretical Astrophysics, University of Oslo}
+
+% ---- hook: the baby picture
+{\setbeamercolor{background canvas}{bg=astdark}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\vspace*{4mm}
+{\fontsize{6.6}{8}\selectfont\bfseries\color{astkicker}380\,000 YEARS AFTER THE BIG BANG\par}\vspace{2mm}
+{\fontsize{18}{20}\selectfont\bfseries\color{astlight}The baby picture of the Universe\par}\vspace{1mm}
+\begin{center}\includegraphics[height=0.54\textheight]{cmb_sky_sim_dark.jpg}\end{center}
+\vspace{-1mm}
+{\fontsize{9}{12}\selectfont\color{astpale}Hot and cold spots differ by about $1$ part in $100\,000$. Every galaxy, including ours, grew out of ripples like these.\par}
+\vspace{1mm}
+{\fontsize{6}{7.5}\selectfont\color{astmuted}A simulated sky with the statistics of the course code's $\Lambda$CDM spectrum. The real Planck map looks the same in a statistical sense.\par}
+\note{Show the real Planck map from ESA here if you like. The point: we cannot predict this map, only its statistics. That is the whole game of this course.}
+\end{frame}}
+
+% ---- the goal
+\begin{frame}{By June you will have computed this curve yourself}{THE GOAL OF THE COURSE}
+\pic[0.58\textheight]{planck_tt.png}{The temperature power spectrum: how much the CMB temperature fluctuates on each angular scale. Points: Planck 2018. Line: a $\Lambda$CDM prediction from the code you will write.}
+\lead{Six numbers describe it all, and you will measure them.}
+\note{The line is the output of the course solver for the fiducial cosmology. The agreement over three orders of magnitude in angular scale is one of the great successes of physics.}
+\end{frame}
+
+% ---- today
+\begin{frame}{Today}{OVERVIEW}
+\begin{cards}{4}
+\card[1]{Practical}{Lectures, books, the website, the exam and the project deadlines.}
+\card[2]{The big picture}{A 13.8-billion-year story in a few slides: inflation, plasma, recombination, gravity.}
+\card[3]{What we observe}{The CMB and the distribution of galaxies, and the statistics we use to describe them.}
+\card[4]{The project}{Build your own Einstein--Boltzmann solver, and use it to measure the Universe.}
+\end{cards}
+\vspace{4mm}
+\muted{Next time: a crash course in General Relativity.}
+\end{frame}
+
+%% ===================== Practical
+% ---- practical
+\begin{frame}{Practical information}{THE COURSE}
+\begin{cards}{2}
+\card[LECTURES]{Two double lectures a week}{Mostly theory, some problem sessions and help with the project. Times and rooms are on the UiO course page. Videos of the 2021 lectures are on the website.}
+\card[GRADE]{50\% project, 50\% exam}{The numerical project and a final exam in June count equally. The exam tests the theory and, above all, the physical understanding.}
+\card[WEBSITE]{cmb.wintherscoming.no}{Lecture notes, problem sets, the project milestones, the code template and an online background calculator.}
+\card[MESSAGES]{The UiO course page}{All official messages and dates are posted there. Check it for any changes.}
+\end{cards}
+\note{Contact: h.a.winther@astro.uio.no}
+\end{frame}
+
+% ---- books
+\begin{frame}{What to read}{CURRICULUM}
+\begin{columns}[T,onlytextwidth]
+\column{0.17\textwidth}
+\includegraphics[width=\linewidth]{book_dodelson.jpg}
+\column{0.17\textwidth}
+\includegraphics[width=\linewidth]{book_baumann.jpg}
+\column{0.6\textwidth}
+\begin{itemize}
+\item \textbf{Dodelson \& Schmidt, \emph{Modern Cosmology}}: covers almost all of the course. Any edition works.
+\item \textbf{Baumann, \emph{Cosmology}} (Part III lecture notes): free PDF on the website.
+\item \textbf{Callin (2006), \emph{How to calculate the CMB spectrum}}: the recipe for the project. astro-ph/0606683
+\item \textbf{The online lecture notes}: every topic, grouped by the milestone it is needed for, with videos and problems.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%% ===================== The big picture
+\sectionslide[history_cone.jpg]{PART 1}{A 13.8-billion-year story}{From a smooth, hot soup to a Universe full of galaxies.}
+
+% ---- timeline
+\begin{frame}{Five chapters in the history of the Universe}{THE BIG PICTURE}
+\begin{center}\includegraphics[width=0.92\textwidth,height=0.3\textheight,keepaspectratio]{history_cone.jpg}\end{center}
+\vspace{-1mm}
+\begin{cards}{5}
+\card[$\sim 10^{-34}$ s]{Inflation}{Quantum ripples stretched to cosmic size.}
+\card[FIRST 380\,000 YR]{Plasma}{Photons, electrons and nuclei. Opaque.}
+\card[$z \approx 1100$]{Atoms}{At $T \approx 3000$ K: the CMB is released.}
+\card[MYR TO GYR]{Structure}{Gravity builds halos, galaxies and the cosmic web.}
+\card[13.8 GYR]{Today}{We map the CMB and galaxies to test it all.}
+\end{cards}
+\end{frame}
+
+% ---- inflation
+\begin{frame}{Inflation sets up the initial conditions}{CHAPTER 1}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{itemize}
+\item The Universe is very close to \textbf{flat}, and looks the same everywhere and in every direction. Why?
+\item Best idea so far: a short period of accelerated expansion, at least $\sim 60$ e-folds (a factor $\sim 10^{26}$) in a tiny fraction of a second.
+\item It leaves a smooth Universe with tiny \textbf{quantum fluctuations} stretched to macroscopic scales.
+\item These are the seeds of all structure. Our job is to evolve them forward to today.
+\end{itemize}
+\column{0.48\textwidth}
+\pic[0.6\textheight]{inflation_fluctuations.jpg}{Gaussian random fluctuations: the initial conditions for everything that follows.}
+\end{columns}
+\end{frame}
+
+% ---- energy budget
+\begin{frame}{Who rules the Universe, and when}{THE BACKGROUND}
+\pic[0.46\textheight]{omegas.png}{Fraction of the energy density in each component for the fiducial $\Lambda$CDM model.}
+\begin{cards}{3}
+\card[EARLY]{Radiation}{Photons and neutrinos, the first $\sim 50\,000$ years.}
+\card[MIDDLE]{Matter}{Mostly dark matter. Gravity can now build structure.}
+\card[NOW]{Dark energy}{Took over recently. The expansion accelerates.}
+\end{cards}
+\note{This plot is the first thing they make in Milestone I.}
+\end{frame}
+
+% ---- sound waves
+\begin{frame}{The plasma rings like a bell}{CHAPTER 2}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}
+\item Photons scatter off free electrons all the time. The plasma is opaque and photons and baryons move as one fluid.
+\item Gravity pulls the fluid into dense regions; photon pressure pushes back. The result: \textbf{sound waves}.
+\item Each overdensity sends out a spherical sound wave at about half the speed of light.
+\item By recombination the waves have travelled about \hl{150 Mpc}. This \emph{sound horizon} is a standard ruler we see in the CMB and in galaxies.
+\end{itemize}
+\column{0.44\textwidth}
+\pic[0.62\textheight]{bao_shells.png}{Many overlapping sound shells: the baryon acoustic oscillations.}
+\end{columns}
+\end{frame}
+
+% ---- recombination
+\begin{frame}{The Universe becomes transparent}{CHAPTER 3: RECOMBINATION}
+\begin{columns}[T,onlytextwidth]
+\column{0.46\textwidth}
+\pic[0.42\textheight]{recombination_cartoon.jpg}{}
+\vspace{-3mm}
+\begin{itemize}
+\item At $T \approx 3000$ K electrons and protons form hydrogen: $e^- + p^+ \rightleftharpoons \mathrm{H} + \gamma$.
+\item With no free electrons to scatter off, photons travel freely towards us. That light is the CMB.
+\end{itemize}
+\column{0.5\textwidth}
+\pic[0.6\textheight]{xe.png}{The free electron fraction from the course code. Milestone II computes this curve.}
+\end{columns}
+\end{frame}
+
+% ---- growth
+\begin{frame}{Gravity amplifies the ripples}{CHAPTER 4: STRUCTURE FORMATION}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\pic[0.62\textheight]{perturbations.png}{Density contrast for three wavelengths. Dark matter grows; photons oscillate.}
+\column{0.44\textwidth}
+\begin{itemize}
+\item Dark matter feels no pressure, so its perturbations grow, from $10^{-5}$ to order one and beyond.
+\item Baryons fall into the dark matter wells after recombination.
+\item Small scales collapse first: halos, galaxies, then clusters.
+\item On large scales the physics stays \textbf{linear}: we can compute it exactly. That is this course.
+\end{itemize}
+\end{columns}
+\note{Milestone III computes these curves.}
+\end{frame}
+
+% ---- cosmic web photo
+\photoslide{cosmic_web_box.jpg}{CHAPTER 5: TODAY}{The cosmic web}{Huge dark matter halos hold galaxy clusters, joined by filaments and separated by empty voids. Large scales still remember the initial ripples.}
+
+%% ===================== Observables
+\sectionslide[cmb_cone.jpg]{PART 2}{What we observe}{Two maps of the Universe: the CMB and the galaxies. And how to compress them into a few curves.}
+
+% ---- the CMB map
+\begin{frame}{A very expensive TV antenna}{THE CMB TEMPERATURE MAP}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+\begin{itemize}
+\item Point the antenna in a direction and measure the intensity. Scan the whole sky.
+\item The result is a blackbody with $T = 2.7255$ K in every direction.
+\item Remove the mean and our motion (the dipole, $\Delta T \sim$ mK). What is left are fluctuations of $\sim 20$ \textmu K.
+\item The full sky is shown in the Mollweide projection.
+\end{itemize}
+\column{0.42\textwidth}
+\pic[0.68\textheight]{cmb_dipole_maps.png}{Uniform sky, dipole, and the fluctuations (COBE).}
+\end{columns}
+\end{frame}
+
+% ---- spherical harmonics
+\begin{frame}{Split the map into scales}{SPHERICAL HARMONICS}
+\begin{center}\includegraphics[width=0.9\textwidth]{map_multipoles.png}\end{center}
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\eqbox{$\displaystyle T(\hat n) = \sum_{\ell=0}^{\ell_{\max}} \sum_{m=-\ell}^{\ell} a_{\ell m} Y_{\ell m}(\hat n)$}
+\vspace{1mm}
+\muted{The sphere's version of a Fourier series. A spot of angular size $\theta$ corresponds to $\ell \approx 180^\circ/\theta$.}
+\column{0.48\textwidth}
+\eqbox{$\displaystyle C_\ell = \frac{1}{2\ell+1} \sum_{m=-\ell}^{\ell} |a_{\ell m}|^2$}
+\vspace{1mm}
+\muted{We cannot predict the map, only its statistics. The power spectrum $C_\ell$ is what we predict.}
+\end{columns}
+\end{frame}
+
+% ---- anatomy
+\begin{frame}{Every feature in the spectrum is physics}{READING THE CMB SPECTRUM}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\pic[0.66\textheight]{cl_physics_sketch.png}{}
+\column{0.46\textwidth}
+\begin{cards}{2}
+\card[LARGE SCALES]{Plateau}{The initial conditions from inflation, untouched.}
+\card[FIRST PEAK]{Geometry}{Its position measures the curvature of space.}
+\card[PEAK HEIGHTS]{Baryons}{Odd and even peaks differ by the baryon density.}
+\card[SMALL SCALES]{Damping}{Photon diffusion erases the smallest ripples.}
+\end{cards}
+\end{columns}
+\end{frame}
+
+% ---- parameters
+\begin{frame}{Turn the knobs}{WHY THE SPECTRUM IS SO POWERFUL}
+\pic[0.68\textheight]{cl_param_dependence.png}{How the spectrum responds to each cosmological parameter. In Milestone IV you make this plot with your own code.}
+\end{frame}
+
+% ---- galaxies
+\begin{frame}{The second map: where the galaxies are}{THE MATTER POWER SPECTRUM}
+\begin{columns}[T,onlytextwidth]
+\column{0.42\textwidth}
+\pic[0.42\textheight]{sdss_wedge.jpg}{A slice through the SDSS galaxy survey.}
+\vspace{-2mm}
+\eqbox{$\displaystyle P(k) = \langle |\delta(\vec k)|^2 \rangle$}
+\vspace{1mm}
+\muted{Fourier transform the density field; $P(k)$ says how clustered matter is on the scale $2\pi/k$.}
+\column{0.54\textwidth}
+\pic[0.66\textheight]{pofk.png}{The turnover marks matter-radiation equality; the wiggles are the same sound waves as in the CMB.}
+\end{columns}
+\end{frame}
+
+% ---- open questions
+\begin{frame}{The model works too well, almost}{OPEN QUESTIONS}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+\begin{itemize}
+\item Six parameters fit the CMB, galaxies and supernovae. But we do not know what 95\% of the Universe is.
+\item \textbf{The Hubble tension}: the CMB predicts $H_0 \approx 67$, the local distance ladder measures $\approx 73$ km/s/Mpc.
+\item \textbf{Dark energy}: is it a constant? Recent BAO data from DESI hint that it may evolve.
+\item \textbf{Neutrino masses}, the growth of structure ($S_8$), and what drove inflation.
+\end{itemize}
+\vspace{2mm}
+\notebox{In this course you test these yourself: you measure $H_0$ in Milestone II and fit an alternative to $\Lambda$CDM in every milestone.}
+\column{0.42\textwidth}
+\pic[0.55\textheight]{h0_tension_simple.png}{The two most precise measurements disagree by about $5\sigma$.}
+\end{columns}
+\end{frame}
+
+% ---- theory needed
+\begin{frame}{What theory do we need?}{THE TOOLBOX}
+\begin{cards}{3}
+\card[THE STAGE]{General Relativity}{The metric, Einstein's equations and their perturbations.}
+\card[THE PLASMA]{Statistical mechanics}{The Boltzmann equation in an expanding Universe, in and out of equilibrium.}
+\card[THE REACTIONS]{Particle physics}{Rates for $e^- + p^+ \rightleftharpoons \mathrm{H} + \gamma$ and Thomson scattering $e^- + \gamma \to e^- + \gamma$.}
+\card[THE RIPPLES]{Perturbation theory}{Small fluctuations: linear equations we can solve exactly.}
+\card[THE STATISTICS]{Random fields}{Fourier series, spherical harmonics and Gaussian random fields.}
+\card[THE DATA]{Inference}{$\chi^2$, MCMC and Fisher matrices to turn data into parameters.}
+\end{cards}
+\vspace{3mm}
+\muted{We cover everything we need. If some of it is new, don't worry.}
+\end{frame}
+
+%% ===================== The project
+\sectionslide[cmb_to_web_cone.jpg]{PART 3}{Build your own Einstein--Boltzmann solver}{From six numbers to the CMB and galaxy spectra, and back again from real data to those six numbers.}
+
+% ---- pipeline
+\begin{frame}{Four milestones, one code}{THE PROJECT}
+\begin{tcbraster}[raster columns=4,raster equal height=rows,raster column skip=3mm]
+\begin{astcard}\cardtag{MILESTONE I}{\fontsize{10.5}{12}\selectfont\bfseries\color{astdark}Background\par}\vspace{1mm}
+\includegraphics[width=\linewidth]{omegas.png}\par\vspace{1mm}
+$H(x)$, $\eta(x)$, ages and distances.\par\vspace{0.5mm}\muted{Fit: supernovae, BAO, cosmic chronometers}\end{astcard}
+\begin{astcard}\cardtag{MILESTONE II}{\fontsize{10.5}{12}\selectfont\bfseries\color{astdark}Recombination\par}\vspace{1mm}
+\includegraphics[width=\linewidth]{xe.png}\par\vspace{1mm}
+$X_e(x)$, optical depth, visibility function, sound horizon.\par\vspace{0.5mm}\muted{Fit: BAO with $r_d$ and $H_0$}\end{astcard}
+\begin{astcard}\cardtag{MILESTONE III}{\fontsize{10.5}{12}\selectfont\bfseries\color{astdark}Perturbations\par}\vspace{1mm}
+\includegraphics[width=\linewidth]{perturbations.png}\par\vspace{1mm}
+$\delta$, $v$, $\Phi$, $\Psi$ and $\Theta_\ell$ for each $k$.\par\vspace{0.5mm}\muted{Fit: the growth rate $f\sigma_8$}\end{astcard}
+\begin{astcard}\cardtag{MILESTONE IV}{\fontsize{10.5}{12}\selectfont\bfseries\color{astdark}Power spectra\par}\vspace{1mm}
+\includegraphics[width=\linewidth]{planck_tt.png}\par\vspace{1mm}
+$C_\ell$ and $P(k)$ by line-of-sight integration.\par\vspace{0.5mm}\muted{Fit: the Planck temperature spectrum}\end{astcard}
+\end{tcbraster}
+\vspace{3mm}
+\lead{Every plot on this slide comes out of the code you will write.}
+\end{frame}
+
+% ---- what is new
+\begin{frame}{Your code is a scientific instrument}{HOW THE PROJECT WORKS}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}
+\item In the lectures we derive the equations; in the project you implement and solve them.
+\item Each milestone ends with a \textbf{fit to real data}. No fitting experience needed: we go through it step by step.
+\item Each of you gets an \textbf{alternative model} to test against $\Lambda$CDM through all four milestones.
+\item Hand in each milestone for feedback. The result is one paper, written with a journal \LaTeX{} template.
+\end{itemize}
+\column{0.46\textwidth}
+\begin{cards}{1}
+\card[LANGUAGE]{C++ template, strongly recommended}{It ships the ODE solver, splines, the data, $\chi^2$ functions and an MCMC sampler. Other languages are fine, but then you are mostly on your own.}
+\card[AST5220 VS AST9420]{PhD students do more}{Master students skip helium and neutrinos. PhD students include them, and also compute the CMB polarization.}
+\end{cards}
+\end{columns}
+\end{frame}
+
+% ---- deadlines
+\begin{frame}{Deadlines for feedback}{SPRING 2027}
+\begin{cards}{4}
+\card[MILESTONE I]{\bignum{$\sim$1 March}}{Background and your first fits.}
+\card[MILESTONE II]{\bignum{$\sim$1 April}}{Recombination and $H_0$.}
+\card[MILESTONE III]{\bignum{$\sim$1 May}}{Perturbations and $f\sigma_8$.}
+\hcard[MILESTONE IV]{\bignum{1 June}}{Spectra, Planck, and the final paper.}
+\end{cards}
+\vspace{3mm}
+\muted{Check the website for the exact dates.}
+\vspace{3mm}
+\begin{itemize}
+\item \textbf{Stuck? Ask early}, not the night before. We sort it out together.
+\item Help each other, discuss, compare plots. But write your own code and your own report.
+\end{itemize}
+\end{frame}
+
+% ---- how to study
+\begin{frame}{How to succeed in this course}{STUDYING}
+\begin{columns}[T,onlytextwidth]
+\column{0.56\textwidth}
+\begin{itemize}
+\item The project is a lot of work, and the best way to learn the material: try to \textbf{understand} every plot you make.
+\item It is still only half the grade. The exam tests the theory and the physical intuition behind the results.
+\item There are weekly problem sets, plus the problems in Dodelson and Baumann. Do some every week.
+\item Tell me if something does not work for you. We can change how we teach.
+\end{itemize}
+\column{0.4\textwidth}
+\pic[0.5\textheight]{vader_lcdm.jpg}{}
+\end{columns}
+\end{frame}
+
+% ---- questions
+\coverslide[cmb_cone.jpg]{QUESTIONS? SUGGESTIONS? THOUGHTS?}%
+  {Next time:\\General Relativity}%
+  {A crash course in the most beautiful theory we have, and how to work with it in three hours.}%
+  {cmb.wintherscoming.no}
+
+\end{document}

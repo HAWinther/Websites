@@ -1,0 +1,455 @@
+% Compile with:  pdflatex ast5220_milestone_1_2027.tex   (or `make` in this folder)
+\documentclass[8pt,aspectratio=169,t]{beamer}
+\usetheme{AST5220}
+\graphicspath{{images/}}
+\title{AST5220 Milestone I intro 2027}
+\author{Hans A. Winther}
+\date{Spring 2027}
+% Speaker notes are in \note{...}; to print them add  \setbeameroption{show notes on second screen=right}
+\begin{document}
+
+%% ===================== The project and Milestone I
+% ---- cover
+\coverslide{AST5220 / AST9420 \textperiodcentered{} NUMERICAL PROJECT}{Milestone I\\ The expansion history and your first fits}{From cosmological parameters to H(x), $\eta(x)$ and distances, and then to real data}{Spring 2027 \textperiodcentered{} Hans Winther}
+% notes: Welcome. This year the project has a new twist: every milestone ends with a fit to real data. Milestone I is the background, and it is also where you learn how to fit.
+
+% ---- aim
+\begin{frame}{From parameters to the CMB, one module at a time}{THE PROJECT}
+\begin{cards}{4}
+\card[MILESTONE I]{Background}{H(x), $\eta(x)$, t(x), distances\par
+
+\muted{Fit: supernovae, BAO, chronometers}}
+\card[MILESTONE II]{Recombination}{$X_e(x)$, $\tau(x)$, visibility $\tilde{g}(x)$, sound horizon\par
+
+\muted{Fit: BAO with $r_d$, $\theta^*$}}
+\card[MILESTONE III]{Perturbations}{$\delta$, v, $\Phi$, $\Psi$, $\Theta _l$ for each k\par
+
+\muted{Fit: growth rate $f\sigma_8$}}
+\card[MILESTONE IV]{Power spectra}{$C_l$ and P(k)\par
+
+\muted{Fit: Planck temperature spectrum}}
+\end{cards}
+\vspace{2.5mm}
+\lead{Each module takes the previous one as input. And each milestone ends by confronting your code with real data.}
+\note{The structure is the same as before: four milestones that build on each other. What is new is the bottom line on each card: every milestone has a fit to real data.}
+\end{frame}
+
+% ---- new this year
+\begin{frame}{Fewer points for “it works”, more for using it}{WHAT IS NEW THIS YEAR}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{itemize}
+\item You still have to show your code is correct, but that is now the smaller part of the grade.
+\item Most points go to \textbf{using} the code: fitting it to data and explaining what the data tell us.
+\item The template ships the data, a $\chi^2$ function for each dataset and an MCMC sampler.
+\item Each of you gets an \textbf{alternative model} to test against $\Lambda \text{CDM}$.
+\end{itemize}
+\column{0.48\textwidth}
+\begin{cards}{1}
+\card[]{Two rules for everything you hand in}{1. Every figure has a caption or paragraph saying what it shows and \textbf{why} it looks the way it does.\par
+
+2. Every number from a fit has an \textbf{uncertainty} and says which data it came from.\par}
+\end{cards}
+\end{columns}
+\note{Many of you have not done parameter fitting before. That is fine: the website has a step by step introduction and we will go through the main ideas today.}
+\end{frame}
+
+% ---- points
+\begin{frame}{What you deliver}{MILESTONE I}
+{\asttablestyle
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.212\linewidth}>{\raggedright\arraybackslash}p{0.552\linewidth}>{\raggedleft\arraybackslash}p{0.120\linewidth}@{}}
+\toprule
+\textbf{Part} & \textbf{What} & \textbf{Points} \\
+\midrule
+Code verification & Plots showing H, $\eta$, t and the $\Omega _i$ behave as expected in each era & 15 \\
+Key times & Equality times, start of acceleration, age $t_0$ and $\eta_0/c$ & 5 \\
+$\Lambda \text{CDM}$ fits & SN, BAO and chronometers alone and combined: contours, triangle plot, $H_0$ & 15 \\
+Your model & Fit it, compare with $\Lambda \text{CDM}$ ($\Delta \chi^2$, AIC, BIC), derived quantities & 12 \\
+Interpretation & Answer two or three of the interpretation questions & 8 \\
+Report & Presentation and discussion in the paper & 45 \\
+\bottomrule
+\end{tabular}}
+\vspace{2.5mm}
+\muted{Full list and details: \texttt{cmb.wintherscoming.no/milestone1.php}}
+\note{55 points for the deliverables, 45 for the report. Note that the fits plus your model are 27 of the 55.}
+\end{frame}
+
+% ---- code
+\begin{frame}[fragile]{Download and run the template}{GETTING STARTED}
+\begin{columns}[T,onlytextwidth]
+\column{0.56\textwidth}
+\begin{codebox}
+git clone https://github.com/HAWinther/AST5220-Cosmology.git
+cd AST5220-Cosmology
+# set the GSL paths in the Makefile, then
+make clean; make
+./cmb 1                 # Milestone I
+./cmb 1 20000 4         # nsteps, nchains
+python3 analyse_chains.py chains/chain_SN_*.txt
+\end{codebox}
+\column{0.40\textwidth}
+\begin{itemize}
+\item \textbf{\texttt{BackgroundCosmology.h/.cpp}}: your work this milestone (look for TODO)
+\item \textbf{\texttt{Main.cpp}}: one function per milestone
+\item \textbf{\texttt{Likelihood.h}}: data readers, $\chi^2$ functions, MCMC
+\item \textbf{\texttt{analyse\_chains.py}}: convergence and triangle plots
+\item \textbf{\texttt{Examples.cpp}}: ODEs and splines (\emph{make examples})
+\end{itemize}
+\end{columns}
+\note{The C++ template is what I assume, but any language is fine. If you do not use the template you need to write the chi2 functions and the sampler yourself; everything is described on the website. Installing GSL is the usual stumbling block: see the README and ask early.}
+\end{frame}
+
+% ---- tools
+\begin{frame}{You will use these in every milestone}{THREE NUMERICAL TOOLS}
+\begin{cards}{3}
+\card[]{ODE solver}{Solves coupled ODEs: $\eta(x)$ and t(x) now, recombination and perturbations later.\par
+
+\muted{ODESolver, see \texttt{Examples.cpp}}}
+\card[]{Spline}{Turns values on a grid into a smooth function you can evaluate and differentiate anywhere.\par
+
+\muted{Spline, see \texttt{Examples.cpp}}}
+\card[]{MCMC sampler}{Maps out which parameter values are compatible with the data, given a $\chi^2$ function.\par
+
+\muted{$\text{run}_{\mathrm{mcmc}}$ in \texttt{Likelihood.h}}}
+\end{cards}
+\vspace{2.5mm}
+\lead{Take the time to understand them now. It pays off four times.}
+\note{New this year is the third tool. You do not have to write it, but you have to understand what it does to use it correctly.}
+\end{frame}
+
+
+%% ===================== Part 1: the background and how to test it
+% ---- implement
+\begin{frame}{What you implement in BackgroundCosmology}{PART 1 \textperiodcentered{} THE BACKGROUND}
+\begin{steps}
+\item \textbf{Constructor:} store h, $\Omega_b$, $\Omega_{\mathrm{CDM}}$, $\Omega _k$, $N_{\mathrm{eff}}$, $T_{\mathrm{CMB}}$; compute $H_0$, $\Omega_\gamma$, $\Omega_\nu$ and $\Omega_\Lambda$ = 1 $- \Sigma$ others.
+\item \textbf{Functions of x = ln a:} H(x), $\mathcal{H}$ = aH and its first two derivatives (analytically), $\Omega _i(x)$ for every component.
+\item \textbf{solve():} integrate $d\eta/dx$ = $c/\mathcal{H}$ and dt/dx = 1/H from a = $10^{-8}$ to today, and spline the results.
+\item \textbf{Distances:} comoving $\chi$ = $\eta_0 - \eta$, transverse r (with curvature), $d_A$ = a\textperiodcentered{}r and $d_L$ = r/a.
+\item \textbf{Key times} and info(): equality, acceleration, $t_0$, $\eta_0/c$. Then output() to a file for plotting.
+\end{steps}
+\vspace{2.5mm}
+\notebox{Implement curvature even though the fiducial model is flat: the fits need it.}
+\note{Initial conditions: deep in the radiation era eta = c/Hp and t = 1/(2H). Use x as the time variable everywhere.}
+\end{frame}
+
+% ---- fiducial
+\begin{frame}{Use these for all the plots in your paper}{THE FIDUCIAL COSMOLOGY}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+{\asttablestyle
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.442\linewidth}>{\raggedright\arraybackslash}p{0.442\linewidth}@{}}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+h & 0.67 \\
+$\Omega_{\mathrm{b0}}$ & 0.05 \\
+$\Omega_{\mathrm{CDM0}}$ & 0.267 \\
+$\Omega _k0$ & 0 \\
+$T_{\mathrm{CMB0}}$ & 2.7255 K \\
+$N_{\mathrm{eff}}$ & 3.046 \\
+\bottomrule
+\end{tabular}}
+\column{0.48\textwidth}
+\lead{Radiation follows from $T_{\mathrm{CMB}}$:}
+\eqbox{$\displaystyle \Omega_\gamma0 = 2 \cdot (\pi^2/30) \cdot (k_B T)^4/(\hbar^3c^5) \cdot 8\pi G/(3H_0^2)$}
+\eqbox{$\displaystyle \Omega_\nu0 = N_{\mathrm{eff}} \cdot (7/8) \cdot (4/11)^{(4/3)} \cdot \Omega_\gamma0$}
+$\Omega_\Lambda0$ then follows from $\Sigma \Omega _i0$ = 1.\par
+\end{columns}
+\note{A common source of confusion: $\text{Omega}_X$ with no argument means the value today. $\text{Omega}_X(x)$ is the function.}
+\end{frame}
+
+% ---- check
+\begin{frame}{Check against what you know analytically}{TESTING YOUR CODE}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+{\asttablestyle
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.304\linewidth}>{\raggedright\arraybackslash}p{0.193\linewidth}>{\raggedright\arraybackslash}p{0.193\linewidth}>{\raggedright\arraybackslash}p{0.193\linewidth}@{}}
+\toprule
+\textbf{Era} & \textbf{$\mathcal{H}'/\mathcal{H}$} & \textbf{$\mathcal{H}''/\mathcal{H}$} & \textbf{$\eta \mathcal{H}/c$} \\
+\midrule
+Radiation & $-1$ & 1 & 1 \\
+Matter & $-1/2$ & 1/4 & 2 \\
+$\Lambda$ & 1 & 1 & grows \\
+\bottomrule
+\end{tabular}}
+\muted{Derive these yourself: for one fluid with equation of state w, $\mathcal{H} \propto a^-(1+3w)/2$.}
+\column{0.48\textwidth}
+\begin{itemize}
+\item Print the parameters in info() and check $\Sigma \Omega _i0$ = 1.
+\item Turn on spline bounds checks while developing.
+\item Compare with the \textbf{online calculator} (cmb.wintherscoming.no/calc.php): same parameters, download its \texttt{cosmology.txt} and plot it on top of yours.
+\end{itemize}
+\end{columns}
+\note{The calculator runs in the browser and writes a file with the same first ten columns as the template output, so a plot of the ratio is a very sharp test.}
+\end{frame}
+
+% ---- checkplot
+\begin{frame}{What a correct result looks like}{TESTING YOUR CODE}
+\pic[0.62\textheight]{hp_derivatives.png}{Fiducial cosmology. Dashed: the analytic plateaus $-1$, $-1/2$, $1/4$ and $1$. Dotted: equality, acceleration, today.}
+\note{This is the fiducial cosmology from the online calculator. Your plot should look exactly like this, with plateaus at the analytic values and smooth transitions between them.}
+\end{frame}
+
+% ---- keytimes
+\begin{frame}{Your table should reproduce these}{KEY TIMES}
+{\asttablestyle
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.350\linewidth}>{\raggedleft\arraybackslash}p{0.129\linewidth}>{\raggedleft\arraybackslash}p{0.129\linewidth}>{\raggedleft\arraybackslash}p{0.267\linewidth}@{}}
+\toprule
+\textbf{Event} & \textbf{x} & \textbf{z} & \textbf{t} \\
+\midrule
+Radiation-matter equality & $-8.13$ & 3400 & 51 000 yr \\
+Acceleration starts & $-0.487$ & 0.627 & 7.75 Gyr \\
+Matter-$\Lambda$ equality & $-0.256$ & 0.292 & 10.4 Gyr \\
+Today: age $t_0$ & 0 & 0 & 13.85 Gyr \\
+Today: $\eta_0/c$ & 0 & 0 & 46.29 Gyr \\
+\bottomrule
+\end{tabular}}
+\vspace{2.5mm}
+Radiation means photons + massless neutrinos; matter means baryons + CDM. Acceleration starts where ä = 0, that is where $\mathcal{H}'$ = 0.\par
+\note{Values for the fiducial cosmology from the online calculator. The equality times you can get analytically; t needs the ODE.}
+\end{frame}
+
+
+%% ===================== Part 2: fitting a model to data
+% ---- fitsec
+\sectionslide{PART 2}{Fitting a model to data}{Which parameter values are compatible with the data, and how well do we know them?}
+% notes: This is the new part. The answer to the question is not one number per parameter but a probability distribution: the posterior.
+
+% ---- data
+\begin{frame}{Three ways of measuring the expansion history}{THE DATA}
+\begin{cards}{3}
+\card[TYPE IA SUPERNOVAE \textperiodcentered{} PANTHEON+]{Luminosity distance}{Standardisable candles: m = M + 5 $\text{log}_{10}(d_L/\text{Mpc})$ + 25\par
+
+\muted{1590 SNe with z > 0.01, full covariance matrix}}
+\card[BAO \textperiodcentered{} DESI DR2]{Ruler of length $r_d$}{$D_M/r_d$ and $D_H/r_d$ = c/(H $r_d$) at 7 redshifts\par
+
+\muted{$r_d$ unknown until Milestone II: fit $h\cdot r_d$}}
+\card[COSMIC CHRONOMETERS]{H(z) directly}{Ages of passive galaxies: H = $-1/(1+z)$ \textperiodcentered{} dz/dt\par
+
+\muted{15 points, 0.18 < z < 2, independent errors}}
+\end{cards}
+\vspace{2.5mm}
+\lead{Each constrains a different combination of h, $\Omega _m0$ and $\Omega _k0$. Together they are much stronger.}
+\note{All files come with the template in the data folder. Free parameters: h, $\text{Omega}_{\mathrm{M0}}$, $\text{Omega}_{\mathrm{k0}}$, plus h $r_d$ when BAO is included.}
+\end{frame}
+
+% ---- chi2
+\begin{frame}{The likelihood is just $\chi^2$}{STEP 1}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+Data $d_i$ with errors $\sigma _i$, model $m_i(p)$:\par
+\eqbox{$\displaystyle \chi^2(p) = \Sigma _i (d_i - m_i(p))^2 / \sigma _i^2$}
+\eqbox{$\displaystyle \mathcal{L}(p) \propto \text{exp}(-\chi^2/2)$}
+Each point $1\sigma$ off adds 1, so a good fit has $\chi^2 \approx$ N.\par
+\column{0.48\textwidth}
+Correlated errors use the covariance matrix C:\par
+\eqbox{$\displaystyle \chi^2 = \Delta ^T C^{-1} \Delta,  \Delta = d - m(p)$}
+Independent datasets: the $\chi^2$ values add.\par
+\eqbox{$\displaystyle \chi^2_{\mathrm{tot}} = \chi^2_{\mathrm{SN}} + \chi^2_{\mathrm{BAO}} + \chi^2_{\mathrm{CC}}$}
+\end{columns}
+\note{Test each chi2 function: the fiducial cosmology should be much better than $\text{Omega}_M$ = 1, $\text{Omega}_{\mathrm{Lambda}}$ = 0. \texttt{Main.cpp} does this test for you.}
+\end{frame}
+
+% ---- nuisance
+\begin{frame}{Nuisance parameters}{STEP 2}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+The supernova absolute magnitude M is unknown and we do not care about it. Integrate it out analytically:\par
+\eqbox{$\displaystyle \chi^2_{\mathrm{SN}} = A - B^2/F$}
+\muted{A = $\Delta ^T C^{-1} \Delta$,  B = $\Sigma _{ij}$ ($C^{-1})_{ij} \Delta _j$,  F = $\Sigma _{ij}$ ($C^{-1})_{ij}$}
+\column{0.48\textwidth}
+\begin{itemize}
+\item $H_0$ enters as a constant shift, exactly like M, so \textbf{h drops out}: supernovae alone cannot measure $H_0$.
+\item For BAO the unknown is $r_d$, and only the product $h\cdot r_d$ enters. Fit it as one extra parameter.
+\item Exercise: derive the formula by completing the square in M.
+\end{itemize}
+\end{columns}
+\note{This is a nice derivation for the report.}
+\end{frame}
+
+% ---- metropolis
+\begin{frame}{The Metropolis algorithm}{STEP 3 \textperiodcentered{} MCMC}
+\begin{steps}
+\item Start at a point p and compute $\chi^2(p)$.
+\item Propose $p'$ = p + $\delta p$, with a random Gaussian step $\delta p$.
+\item Outside the prior: reject. Otherwise accept with probability min(1, $\text{exp}(-[\chi^2(p') - \chi^2(p)]/2)$).
+\item If accepted, p = $p'$. \textbf{Write the current p to the chain either way.}
+\item Repeat $10^4$ to $10^5$ times. The density of points is the posterior.
+\end{steps}
+\vspace{2.5mm}
+\notebox{A rejected step writes the old point again. Only writing accepted points gives the wrong posterior.}
+\note{Always accept if the fit got better, sometimes if it got worse. The repeats are what give high-likelihood regions their weight.}
+\end{frame}
+
+% ---- practical
+\begin{frame}{Making it work in practice}{STEP 3 \textperiodcentered{} MCMC}
+\begin{cards}{2}
+\card[]{Step size}{Aim for 20–40\% acceptance. Start with steps about the size of the expected errors.\par}
+\card[]{Adaptive proposal}{Correlated parameters mix badly. Use the chain’s own covariance $\Sigma$: steps from ($2.38^2/d)\cdot \Sigma$, updated only during burn-in.\par}
+\card[]{Burn-in}{The start of a chain remembers where it began. Throw away the first 10–30\%.\par}
+\card[]{Use $\chi^2$, never $\mathcal{L}$}{$\text{exp}(-1500/2)$ is zero in double precision. Work with $\chi^2$ or ln $\mathcal{L}$.\par}
+\end{cards}
+\note{$\text{run}_{\mathrm{mcmc}}$ in \texttt{Likelihood.h} does the adaptive proposal for you. Know what it does so that you can explain it in the report.}
+\end{frame}
+
+% ---- converge
+\begin{frame}[fragile]{Has the chain converged?}{STEP 4}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+{\bfseries\color{astdark}Run several chains\par}
+Start 4 chains from different points. Converged chains agree.\par
+\eqbox{$\displaystyle \text{Gelman--Rubin: } R - 1 < 0.01$}
+\column{0.48\textwidth}
+{\bfseries\color{astdark}Count independent samples\par}
+Neighbouring points are correlated. With autocorrelation time $\tau$:\par
+\eqbox{$\displaystyle N_{\mathrm{eff}} = N / \tau \gtrsim \text{a few hundred}$}
+\end{columns}
+\vspace{2.5mm}
+\begin{codebox}
+python3 analyse_chains.py chains/chain_SN_BAO_CC_*.txt --burnin 0.3 --plot triangle.png
+\end{codebox}
+\note{\texttt{analyse\_chains.py} prints R-1, tau and $N_{\mathrm{eff}}$ for each parameter and makes the triangle plot. Report these numbers in the paper.}
+\end{frame}
+
+% ---- results
+\begin{frame}{From chain to results}{STEP 5}
+\begin{cards}{3}
+\card[]{Histograms}{\bignum{1D}
+
+The histogram of one parameter is its marginalised posterior. Quote the median and the 16th–84th percentile.\par}
+\card[]{Contours}{\bignum{2D}
+
+68\% and 95\% regions of the sample density. A triangle plot shows them all.\par}
+\card[]{Derived}{\bignum{f(p)}
+
+Compute $\Omega_\Lambda0$, $t_0$, $q_0$ for every point in the chain: you get their posteriors for free.\par}
+\end{cards}
+\vspace{2.5mm}
+\muted{Older years used “all points with $\chi^2 - \chi^2_{\mathrm{min}}$ < 3.53”. That is a joint 3-parameter region, not a 2D contour: use the sample density instead.}
+\note{GetDist or corner make triangle plots in one line.}
+\end{frame}
+
+% ---- expected
+\begin{frame}{$\Lambda \text{CDM}$ with curvature, mean and 68\% interval}{WHAT YOU SHOULD ROUGHLY FIND}
+{\asttablestyle
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.248\linewidth}>{\raggedright\arraybackslash}p{0.156\linewidth}>{\raggedright\arraybackslash}p{0.156\linewidth}>{\raggedright\arraybackslash}p{0.138\linewidth}>{\raggedright\arraybackslash}p{0.175\linewidth}@{}}
+\toprule
+\textbf{Data} & \textbf{$\Omega _m0$} & \textbf{$\Omega _k0$} & \textbf{h} & \textbf{other} \\
+\midrule
+Supernovae & 0.29 $\pm$ 0.06 & 0.10 $\pm$ 0.13 & — & $\chi^2$ = 1402 / 1590 \\
+BAO (uncalibrated) & 0.293 $\pm$ 0.011 & 0.02 $\pm$ 0.04 & — & $h\cdot r_d$ = 101.2 $\pm$ 0.9 Mpc \\
+SN + BAO + CC & $\approx$ 0.29 & 0.05 $\pm$ 0.04 & 0.676 $\pm$ 0.019 &  \\
+\bottomrule
+\end{tabular}}
+\vspace{2.5mm}
+The supernova $\chi^2_{\mathrm{min}}$ is below N. That is a known property of the Pantheon+ covariance, not a bug in your code.\par
+\note{Use this to check your fits. The dashes mean the data do not constrain h.}
+\end{frame}
+
+% ---- goodfit
+\begin{frame}{Is the fit good, and which model wins?}{STEPS 6–7}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+{\bfseries\color{astdark}Goodness of fit\par}
+$\chi^2_{\mathrm{min}}$ follows a $\chi^2$ distribution with $\nu$ = N $-$ k degrees of freedom: mean $\nu$, spread $\sqrt{2\nu}$.\par
+\begin{itemize}
+\item $\chi^2_{\mathrm{min}}/\nu \approx$ 1: good fit
+\item $\gg$ 1: model or errors wrong
+\item $\ll$ 1: errors overestimated
+\end{itemize}
+\column{0.48\textwidth}
+{\bfseries\color{astdark}Comparing models\par}
+More parameters always fit at least as well. Penalise them:\par
+\eqbox{$\displaystyle \text{AIC} = \chi^2_{\mathrm{min}} + 2k$}
+\eqbox{$\displaystyle \text{BIC} = \chi^2_{\mathrm{min}} + k ln N$}
+\muted{Lower wins. $\Delta$ < 2: not significant \textperiodcentered{} 2–6: positive \textperiodcentered{} > 10: very strong}
+\end{columns}
+\note{For nested models with one extra parameter, sqrt(Delta chi2) is roughly how many sigma the simpler model is disfavoured by.}
+\end{frame}
+
+
+%% ===================== Models, questions, report and reading
+% ---- models
+\begin{frame}{Each model only changes H(x)}{YOUR ASSIGNED MODEL}
+\begin{cards}{4}
+\card[]{wCDM}{Constant w. Is w = $-1$ allowed?\par}
+\card[]{CPL $w_0w_a$}{Do you see DESI’s hint of $w_0$ > $-1$, $w_a$ < 0?\par}
+\card[]{Curvature}{Why do SNe alone barely constrain $\Omega _k$?\par}
+\card[]{DGP}{Braneworld, same parameters as flat $\Lambda \text{CDM}$.\par}
+\card[]{Chaplygin gas}{One fluid as dark matter and dark energy.\par}
+\card[]{Quintessence}{A scalar field: an extra ODE. A challenge.\par}
+\card[]{Straw men}{$R_h$ = ct, Milne, Einstein–de Sitter.\par}
+\card[]{Massive $\nu$}{Why are distances blind to $\Sigma m_\nu$?\par}
+\end{cards}
+\vspace{2.5mm}
+Check it reduces to $\Lambda \text{CDM}$, fit the combined data, report $\Delta \chi^2$, AIC, BIC, $t_0$, $q_0$ and $z_{\mathrm{acc}}$. Then: preferred, allowed or ruled out?\par
+\note{The model table with the equations for E(a) is on the Milestone I page.}
+\end{frame}
+
+% ---- speed
+\begin{frame}{An MCMC needs $10^4–10^5$ evaluations of $\chi^2$}{A TIP ON SPEED}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+Solving the $\eta$ ODE from a = $10^{-8}$ for every step is slow.\par
+All data here are at z < 2.5. It is enough to compute\par
+\eqbox{$\displaystyle \chi(z) = \int_0^z c dz' / H(z')$}
+on a few hundred points with Simpson’s rule.\par
+\column{0.48\textwidth}
+\begin{cards}{1}
+\card[]{Check it once}{Compare with your full $\eta(x)$: the difference must be much smaller than the data errors.\par
+
+Then one $\chi^2$ evaluation takes milliseconds and a full set of chains runs in minutes.\par}
+\end{cards}
+\end{columns}
+\note{Students who skip this wait hours for their chains.}
+\end{frame}
+
+% ---- questions
+\begin{frame}{Answer two or three of these}{INTERPRETATION}
+\begin{cards}{2}
+\card[]{Predict, then compute}{Sketch $d_L(z)$ for different $\Omega_\Lambda0$ and h before running the code.\par}
+\card[]{Sensitivity}{$\partial ln d_L/\partial p$ against z explains the shape of each dataset’s contours.\par}
+\card[]{Mock data}{Do your 68\% intervals contain the truth 68\% of the time?\par}
+\card[]{Ages, horizons, $H_0$}{Angular sizes, horizons, $H_0t_0$, SH0ES and $q_0$ from the data.\par}
+\end{cards}
+\vspace{2.5mm}
+\muted{The full list of seven questions is on the Milestone I page.}
+\note{Short answers backed by a plot or a number beat long ones.}
+\end{frame}
+
+% ---- report
+\begin{frame}{Good practice}{THE REPORT AND THE CODE}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+{\bfseries\color{astdark}Report\par}
+\begin{itemize}
+\item LaTeX, AAS journal template (see report page)
+\item Each milestone: intro, theory, tests, results, discussion
+\item Fits: table with uncertainties, $\chi^2_{\mathrm{min}}/\nu$, contours, convergence numbers
+\item Sensible axes and units: Gyr, Mpc, 100 km/s/Mpc
+\end{itemize}
+\column{0.48\textwidth}
+{\bfseries\color{astdark}Code\par}
+\begin{itemize}
+\item Readable names: $\text{eta}_{\mathrm{arr}}$, not a, b, c
+\item Comment what is not obvious
+\item Spline bounds checks on while developing
+\item No raw new: use Vector
+\item Hand in a link to your repository
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---- links
+\begin{frame}{Where to go next}{READING}
+\begin{cards}{2}
+\card[]{Callin (2006)}{How to calculate the CMB spectrum: all the equations of the project. astro-ph/0606683\par}
+\card[]{Hogg, Bovy \& Lang (2010)}{Data analysis recipes: fitting a model to data. arXiv:1008.4686\par}
+\card[]{Hogg \& Foreman-Mackey (2018)}{Data analysis recipes: using MCMC. arXiv:1710.06068\par}
+\card[]{The course website}{cmb.wintherscoming.no: milestone pages, theory, the calculator, report advice.\par}
+\end{cards}
+\vspace{2.5mm}
+\lead{Get stuck? Ask early, on Slack or in person. Good luck!}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,279 @@
+% Compile with:  pdflatex ast5220_milestone_3_2027.tex   (or `make` in this folder)
+\documentclass[8pt,aspectratio=169,t]{beamer}
+\usetheme{AST5220}
+\graphicspath{{images/}}
+\title{AST5220 Milestone III intro 2027}
+\author{Hans A. Winther}
+\date{Spring 2027}
+% Speaker notes are in \note{...}; to print them add  \setbeameroption{show notes on second screen=right}
+\begin{document}
+
+%% ===================== Milestone III and what to deliver
+% ---- cover
+\coverslide{AST5220 / AST9420 \textperiodcentered{} NUMERICAL PROJECT}{Milestone III\\ The growth of structure}{Evolving the perturbations, reading physics off them, and fitting $f\sigma_8$}{Spring 2027 \textperiodcentered{} Hans Winther}
+% notes: Milestone III: the Einstein-Boltzmann equations. The biggest coding job of the project.
+
+% ---- aim
+\begin{frame}{Third module: the perturbations}{WHERE WE ARE}
+\begin{cards}{4}
+\card[MILESTONE I]{Background}{H(x), $\eta(x)$, t(x), distances\par
+
+\muted{Fit: supernovae, BAO, chronometers}}
+\card[MILESTONE II]{Recombination}{$X_e(x)$, $\tau(x)$, visibility $\tilde{g}(x)$, sound horizon\par
+
+\muted{Fit: BAO with $r_d$, $\theta^*$}}
+\hcard[MILESTONE III]{Perturbations}{$\delta$, v, $\Phi$, $\Psi$, $\Theta _l$ for each k\par
+
+\muted{Fit: growth rate $f\sigma_8$}}
+\card[MILESTONE IV]{Power spectra}{$C_l$ and P(k)\par
+
+\muted{Fit: Planck temperature spectrum}}
+\end{cards}
+\vspace{2.5mm}
+\lead{Input: the background and the recombination history. Output: $\Phi$, $\Psi$, $\delta$, v and $\Theta _l$ as 2D functions of x and k.}
+\note{Every coefficient in the perturbation equations is something you computed in Milestones I and II.}
+\end{frame}
+
+% ---- points
+\begin{frame}{What you deliver}{MILESTONE III}
+{\asttablestyle
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.212\linewidth}>{\raggedright\arraybackslash}p{0.552\linewidth}>{\raggedleft\arraybackslash}p{0.120\linewidth}@{}}
+\toprule
+\textbf{Part} & \textbf{What} & \textbf{Points} \\
+\midrule
+Plots & $\delta$, v, $\Theta_2$, $\Phi$ and $\Psi$ for 3–4 values of k, with horizon entry and last scattering marked & 25 \\
+Measurements & Physical numbers read off your solutions, and ($\Theta_0+\Psi$) at last scattering vs the analytic form & 12 \\
+Growth of structure & Fit $f\sigma_8(z)$: $\sigma_8$, $\Omega_{\mathrm{M0}}$, the growth index $\gamma$ and $S_8$ & 10 \\
+Your variant & How it changes the perturbations, and why & 8 \\
+Report & Presentation and discussion, two interpretation questions & 45 \\
+\bottomrule
+\end{tabular}}
+\vspace{2.5mm}
+\muted{PhD students also include neutrinos and polarization. Details: \texttt{cmb.wintherscoming.no/milestone3.php}}
+\end{frame}
+
+
+%% ===================== Solving the Einstein-Boltzmann equations
+% ---- system
+\begin{frame}[fragile]{A closed set of first-order ODEs}{THE EINSTEIN–BOLTZMANN SYSTEM}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{itemize}
+\item Simple physics underneath: pressure and expansion against gravitational collapse, with photons dragging the baryons along.
+\item Every coefficient is a function of x and k you already have: $\mathcal{H}$, $\eta$, $\tau'$, $\tau''$, R.
+\item Write it as dY/dx = A(x, Y) and solve it for each k.
+\end{itemize}
+\column{0.48\textwidth}
+\begin{codebox}
+// one choice of layout (no nu, no pol.)
+Y[0]     = delta_CDM
+Y[1]     = v_CDM
+Y[2]     = delta_b
+Y[3]     = v_b
+Y[4]     = Phi
+Y[5+ell]   = Theta_ell,  ell = 0..ell_max
+\end{codebox}
+\muted{Keep careful track of the indices. The vector differs between the two regimes.}
+\end{columns}
+\note{Psi does not need to be evolved: it follows algebraically from Phi and $\text{Theta}_2$.}
+\end{frame}
+
+% ---- ic
+\begin{frame}{Adiabatic initial conditions}{STEP 1}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\eqbox{$\displaystyle \Psi = -1 / (3/2 + 2f_\nu/5)$}
+\eqbox{$\displaystyle \Phi = -(1 + 2f_\nu/5) \Psi$}
+\eqbox{$\displaystyle \delta_{\mathrm{CDM}} = \delta_b = -(3/2) \Psi$}
+\column{0.48\textwidth}
+\eqbox{$\displaystyle v_{\mathrm{CDM}} = v_b = -(ck/2\mathcal{H}) \Psi$}
+\eqbox{$\displaystyle \Theta_0 = -\Psi/2,  \Theta_1 = (ck/6\mathcal{H}) \Psi$}
+Higher $\Theta _l$ from $\Theta _{l-1}$ (see the page). $f_\nu$ = $\Omega_\nu0/(\Omega_\gamma0$ + $\Omega_\nu0$); without neutrinos $f_\nu$ = 0 and run with $N_{\mathrm{eff}}$ = 0.\par
+\end{columns}
+\note{If you leave neutrinos out of the perturbations but keep them in the background, Phi drops from the start: a missing source.}
+\end{frame}
+
+% ---- tc
+\begin{frame}{Tight coupling}{STEP 2}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+Early on $\tau'$ is huge. Terms like $\tau'(3\Theta_1$ + $v_b$) are “huge $\times$ tiny”: small errors in the velocities blow up.\par
+\begin{itemize}
+\item Evolve only $\Theta_0$ and $\Theta_1$ (no polarization); higher multipoles follow from $\Theta_1$.
+\item Use the more stable expressions for $\Theta_1'$ and $v_b'$ (on the page).
+\item End it when $|\tau'|$ < 10\textperiodcentered{}max(1, $ck/\mathcal{H}$), or when recombination starts (z $\approx$ 2000).
+\end{itemize}
+\column{0.48\textwidth}
+\begin{cards}{1}
+\card[]{You need two of each}{Two initial-condition functions (start and end of tight coupling) and two right-hand-side functions (tight coupling and full system).\par}
+\end{cards}
+\end{columns}
+\note{This is why we needed tau-prime and tau-double-prime in Milestone II.}
+\end{frame}
+
+% ---- stiff
+\begin{frame}[fragile]{After tight coupling: use a stiff solver}{STEP 3}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+For ck $\gg \mathcal{H}$ the $\Phi'$ equation contains $-(1/3)(ck/\mathcal{H})^2\Phi$. It drives $\Phi$ to equilibrium on a time scale $\Delta x \sim (\mathcal{H}/ck)^2$, while the solution itself changes slowly.\par
+An explicit solver (Runge–Kutta) must take steps smaller than that to stay stable: the cost grows like $k^2$.\par
+\column{0.48\textwidth}
+\begin{codebox}
+ODESolver ode;
+// same call as solve(...)
+ode.solve_stiff(dydx, x_array, y_ini);
+\end{codebox}
+\begin{cards}{2}
+\card[]{}{\bignum{$7\times$}
+
+faster overall\par}
+\card[]{}{\bignum{$25\times$}
+
+faster at k = 1/Mpc\par}
+\end{cards}
+\end{columns}
+\note{$\text{solve}_{\mathrm{stiff}}$ is an implicit BDF method from GSL with a numerically computed Jacobian. Numbers from our implementation.}
+\end{frame}
+
+% ---- grids
+\begin{frame}{Grids and which k to plot}{STEP 4}
+\begin{cards}{2}
+\card[]{x-grid}{Resolve recombination: at least a few hundred points in $-8$ < x < $-6$. The source function in Milestone IV is $\tilde{g}$ times the perturbations.\par}
+\card[]{k-grid}{Oscillation period $\approx 2\pi/r_s \approx$ 0.04/Mpc. A few hundred k from $5\cdot10^{-5}$ to 0.3/Mpc: log-spaced at low k, linear at high k.\par}
+\card[]{k for the plots}{3–4 values entering the horizon in different eras: large scales, intermediate (a few oscillations) and small (oscillations and damping).\par}
+\card[]{Mark the times}{Horizon entry ck = $\mathcal{H}(x)$ and last scattering x* in every plot.\par}
+\end{cards}
+\end{frame}
+
+
+%% ===================== Reading physics off the solutions
+% ---- measure
+\begin{frame}{Numbers to read off your solutions}{MEASURE THE PHYSICS}
+{\asttablestyle
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.460\linewidth}>{\raggedright\arraybackslash}p{0.423\linewidth}@{}}
+\toprule
+\textbf{Measurement} & \textbf{Compare with} \\
+\midrule
+Horizon entry; which k enters at equality & $k_{\mathrm{eq}}$ = $\mathcal{H}(x_{\mathrm{eq}})/c \approx$ 0.01/Mpc \\
+Growth of $\delta_{\mathrm{CDM}}$ in each era & $a^2$ outside horizon; ln a inside (radiation); a (matter) \\
+$\Phi$ on large scales, radiation $\to$ matter & $\Phi_m/\Phi_r$ = 9/10 (no $\nu$); about 0.78 today \\
+Growth rate f = dln $\delta_{\mathrm{CDM}}/dx$ & $\approx \Omega_M(x)^0.55$: 0.53 today, 0.87 at z = 1 \\
+$\delta_b/\delta_{\mathrm{CDM}}$ after the drag epoch & $\to$ 1 within a few e-folds; leftover wiggle = BAO \\
+\bottomrule
+\end{tabular}}
+\note{A few lines of analysis each on the splines you already have. Give the numbers in a table with the expected values.}
+\end{frame}
+
+% ---- acsec
+\sectionslide{THE BRIDGE TO MILESTONE IV}{The acoustic oscillations at last scattering}{The CMB is mostly a snapshot of $\Theta_0$ + $\Psi$ at x*}
+
+% ---- acoustic
+\begin{frame}{Compare your solution with the analytic form}{ACOUSTIC OSCILLATIONS}
+\eqbox{$\displaystyle (\Theta_0+\Psi)(k, x^*) \approx [A(1+R^*)^{(-1/4)} \text{cos}(k r_s + \varphi) - R^*\Psi] e^{(-k^2/k_D^2)}$}
+\vspace{2.5mm}
+\begin{cards}{3}
+\card[FROM MILESTONE II]{$r_s$ = s(x*)}{Sets the period of the oscillation in k.\par}
+\card[BARYON LOADING]{R* = $3\rho_b/4\rho_\gamma \approx$ 0.6}{Shifts the zero point by $-R^*\Psi$ and lowers the amplitude.\par}
+\card[DIFFUSION DAMPING]{$k_D \approx$ 0.14/Mpc}{Photon diffusion: an integral over $\tau'$, $\mathcal{H}$ and R up to x*.\par}
+\end{cards}
+\vspace{2.5mm}
+Fit only A and $\varphi$ (a grid is fine). Expect A $\approx -0.8$, $\varphi \approx$ 0.43, good to about 7\% of the first peak.\par
+\note{Note R-star here is the inverse of the R used in the code and in Callin. Discuss where the approximation fails: last scattering is not instantaneous.}
+\end{frame}
+
+
+%% ===================== Fitting the growth of structure
+% ---- growthsec
+\sectionslide{PART 2}{Fitting the growth of structure}{How fast do structures grow, and does General Relativity get it right?}
+
+% ---- fs8
+\begin{frame}{Redshift-space distortions measure $f\sigma_8(z)$}{THE DATA AND THE MODEL}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{itemize}
+\item Galaxies fall towards overdense regions. That changes their redshifts in a way surveys measure statistically.
+\item Six measurements from SDSS (eBOSS DR16): z, $f\sigma_8$ and error. Treat the errors as uncorrelated.
+\end{itemize}
+\column{0.48\textwidth}
+On sub-horizon scales $\delta$ grows the same way for all k: $\delta(x,k) \propto$ D(x).\par
+\eqbox{$\displaystyle f\sigma_8(z) = f(z) \sigma_8 D(z)/D(0)$}
+$\sigma_8$ (today) is a free parameter here; we compute it from first principles in Milestone IV.\par
+\end{columns}
+\end{frame}
+
+% ---- fast
+\begin{frame}{A simpler equation for the fit}{MAKING IT FAST}
+At late times and on sub-horizon scales, $\delta_{\mathrm{CDM}}$ obeys\par
+\vspace{2.5mm}
+\eqbox{$\displaystyle \delta'' + (2 + H'/H) \delta' = (3/2) \Omega_M(x) \delta$}
+\vspace{2.5mm}
+Start deep in the matter era with $\delta$ = $\delta'$ = a.\par
+\vspace{2.5mm}
+\notebox{First check that it reproduces f(z) from your full Einstein–Boltzmann code to better than 1\% for z < 2. Then use it in the fit.}
+\note{Knowing when a simpler approximation is good enough is an important skill.}
+\end{frame}
+
+% ---- fits
+\begin{frame}{Three questions for the growth data}{THE FITS}
+\begin{cards}{3}
+\card[$\Lambda \text{CDM}$]{$\sigma_8$ and $\Omega_{\mathrm{M0}}$}{Flat, h drops out. Expect $\sigma_8 \approx$ 0.84 $\pm$ 0.04 for $\Omega_{\mathrm{M0}}$ = 0.3. Compare $\Omega_{\mathrm{M0}}$ with your distances.\par}
+\card[TEST OF GRAVITY]{Growth index $\gamma$}{f = $\Omega_M(x)^\gamma$. GR gives $\gamma \approx$ 0.55, DGP about 0.68. Use a prior on $\Omega_{\mathrm{M0}}$ from Milestone I.\par}
+\card[THE $S_8$ TENSION]{$S_8$ = $\sigma_8(\Omega_{\mathrm{M0}}/0.3)^0.5$}{Planck: 0.83 $\pm$ 0.01. KiDS-1000, DES Y3: 0.76–0.78 $\pm$ 0.02. Newer analyses: closer to Planck.\par}
+\end{cards}
+\vspace{2.5mm}
+If your Milestone I model is not $\Lambda \text{CDM}$, fit it here too (with the distance data) and say whether distances and growth agree.\par
+\end{frame}
+
+
+%% ===================== Variants, questions, tests and reading
+% ---- variants
+\begin{frame}{One change to the initial conditions, a fluid or the background}{YOUR VARIANT}
+\begin{cards}{4}
+\card[]{Baryon loading}{$\omega_b \times$ 0.5 and $\times$ 2: zero-point shift, odd/even extrema.\par}
+\card[]{$\nu$ free-streaming}{$\Phi \neq -\Psi$ and a phase shift.\par}
+\card[]{CDM isocurvature}{Sine-like instead of cosine-like oscillations.\par}
+\card[]{DM sound speed}{A Jeans scale: oscillation instead of growth.\par}
+\card[]{Late background}{wCDM or $w_0w_a$: late $\Phi$ decay and f(z).\par}
+\card[]{Varying $m_e$}{Oscillations freeze at a different phase.\par}
+\card[]{Multipoles}{$\ell_{\mathrm{max}}$ = 4 to 20: truncation reflections.\par}
+\end{cards}
+\vspace{2.5mm}
+Carry your variant into Milestone IV, where it shows up in $C_l$ and P(k).\par
+\end{frame}
+
+% ---- questions
+\begin{frame}{Answer two of these}{INTERPRETATION}
+\begin{cards}{2}
+\card[]{Gauge}{$\delta_{\mathrm{CDM}}$ grows as $a^2$ outside the horizon. Is that physical?\par}
+\card[]{Potential decay}{Why does $\Phi$ decay after entry in the radiation era but not in the matter era?\par}
+\card[]{Phase}{Why is $v_\gamma$ = $-3\Theta_1$ a quarter period out of phase with $\Theta_0$?\par}
+\card[]{Free streaming}{After decoupling, power moves to higher $\ell$ like $j_l(k(\eta-\eta^*))$.\par}
+\end{cards}
+\vspace{2.5mm}
+\muted{Plus: why baryons lag, and the quadrupole. Full list on the Milestone III page.}
+\end{frame}
+
+% ---- tests
+\begin{frame}{Analytic checks}{TESTING YOUR CODE}
+\begin{cards}{3}
+\card[]{Oscillations}{Before recombination $\Theta_0$ + $\Psi \propto \text{cos}(k\eta/\sqrt{3})$, roughly. Hu \& Sugiyama (1995) is good to 10–20\%.\par}
+\card[]{Potentials}{With only matter and radiation, k $\lesssim$ 0.001/Mpc: $\Phi_{\mathrm{matter}}$ = (9/10) $\Phi_{\mathrm{radiation}}$.\par}
+\card[]{Dark matter}{Sub-horizon: $\delta \propto$ ln a in the radiation era, $\propto$ a in the matter era (Meszaros).\par}
+\end{cards}
+\vspace{2.5mm}
+And compare with the plots on the page and in Callin (2006). Keep the spline bounds checks on.\par
+\end{frame}
+
+% ---- links
+\begin{frame}{Where to go next}{READING}
+\begin{cards}{2}
+\card[]{Callin (2006)}{All the equations, tight coupling and the initial conditions. astro-ph/0606683\par}
+\card[]{Ma \& Bertschinger (1995)}{The full theory in two gauges. astro-ph/9506072\par}
+\card[]{Dodelson / Baumann}{Analytic approximations for $\Phi$ and $\delta$ to test against.\par}
+\card[]{eBOSS DR16}{The $f\sigma_8$ data. arXiv:2007.08991\par}
+\end{cards}
+\vspace{2.5mm}
+\lead{The biggest coding job of the project: start early.}
+\end{frame}
+
+\end{document}

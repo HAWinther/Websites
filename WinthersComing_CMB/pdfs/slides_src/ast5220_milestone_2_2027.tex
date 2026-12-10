@@ -1,0 +1,281 @@
+% Compile with:  pdflatex ast5220_milestone_2_2027.tex   (or `make` in this folder)
+\documentclass[8pt,aspectratio=169,t]{beamer}
+\usetheme{AST5220}
+\graphicspath{{images/}}
+\title{AST5220 Milestone II intro 2027}
+\author{Hans A. Winther}
+\date{Spring 2027}
+% Speaker notes are in \note{...}; to print them add  \setbeameroption{show notes on second screen=right}
+\begin{document}
+
+%% ===================== Milestone II and what to deliver
+% ---- cover
+\coverslide{AST5220 / AST9420 \textperiodcentered{} NUMERICAL PROJECT}{Milestone II\\ Recombination and the sound horizon}{How the Universe became transparent, and how that lets us measure $H_0$}{Spring 2027 \textperiodcentered{} Hans Winther}
+% notes: Milestone II: we compute the recombination history, and then use the sound horizon it gives us as a ruler to measure the Hubble constant.
+
+% ---- aim
+\begin{frame}{Second module: the ionization history}{WHERE WE ARE}
+\begin{cards}{4}
+\card[MILESTONE I]{Background}{H(x), $\eta(x)$, t(x), distances\par
+
+\muted{Fit: supernovae, BAO, chronometers}}
+\hcard[MILESTONE II]{Recombination}{$X_e(x)$, $\tau(x)$, visibility $\tilde{g}(x)$, sound horizon\par
+
+\muted{Fit: BAO with $r_d$, $\theta^*$}}
+\card[MILESTONE III]{Perturbations}{$\delta$, v, $\Phi$, $\Psi$, $\Theta _l$ for each k\par
+
+\muted{Fit: growth rate $f\sigma_8$}}
+\card[MILESTONE IV]{Power spectra}{$C_l$ and P(k)\par
+
+\muted{Fit: Planck temperature spectrum}}
+\end{cards}
+\vspace{2.5mm}
+\lead{Input: your BackgroundCosmology from Milestone I. Output: $X_e$, $\tau$ and $\tilde{g}$, which the perturbations need next.}
+\note{Same pipeline as before. This time the fit uses the sound horizon $r_d$ computed by your own code.}
+\end{frame}
+
+% ---- points
+\begin{frame}{What you deliver}{MILESTONE II}
+{\asttablestyle
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.212\linewidth}>{\raggedright\arraybackslash}p{0.552\linewidth}>{\raggedleft\arraybackslash}p{0.120\linewidth}@{}}
+\toprule
+\textbf{Part} & \textbf{What} & \textbf{Points} \\
+\midrule
+Plots & $X_e$ (Peebles vs Saha), $\tau$ and its derivatives, $\tilde{g}$ and its derivatives & 20 \\
+Derived numbers & z*, $z_d$, $r_s$, $r_d$, $\theta^*$, $X_e$ today, width of last scattering & 5 \\
+Sensitivity study & Change $\omega_b$, $\omega_c$, $N_{\mathrm{eff}}$, $Y_p$ one at a time and explain & 10 \\
+Measuring $H_0$ & Calibrated BAO + BBN, then + $\theta^*$, then + SN. Tension with SH0ES & 12 \\
+Your variant & Its effect on $X_e$ and $\tilde{g}$, and on the $H_0$ fit & 8 \\
+Report & Presentation and discussion, two interpretation questions & 45 \\
+\bottomrule
+\end{tabular}}
+\vspace{2.5mm}
+\muted{Full list and details: \texttt{cmb.wintherscoming.no/milestone2.php}}
+\note{As in Milestone I, fewer points for the plots and more for using the code.}
+\end{frame}
+
+
+%% ===================== Computing the recombination history
+% ---- physics
+\begin{frame}{From an opaque plasma to a transparent Universe}{THE PHYSICS}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{itemize}
+\item Early on, T is too high for neutral hydrogen: electrons are free and photons scatter off them all the time. The Universe is opaque, like fog.
+\item As it cools, electrons and protons combine. Photons stop scattering and stream freely: the CMB.
+\item The CMB we see is a snapshot of that moment, so we need to know \textbf{when} and \textbf{how fast} it happened.
+\end{itemize}
+\column{0.48\textwidth}
+\eqbox{$\displaystyle d\tau/dx = -c n_e \sigma_T a / \mathcal{H}$}
+\eqbox{$\displaystyle \tilde{g}(x) = -\tau' e^{(-\tau)}$}
+$\tau$ is the optical depth from x to today. $\tilde{g}$ is the probability that a CMB photon last scattered at x: the visibility function.\par
+\end{columns}
+\note{tau = 1 roughly marks last scattering. g-tilde integrates to 1 over all x.}
+\end{frame}
+
+% ---- xe
+\begin{frame}{The free electron fraction $X_e$ = $n_e/n_H$}{STEP 1}
+\begin{cards}{2}
+\card[WHILE $X_e$ > 0.99]{Saha equation}{Equilibrium: a quadratic equation for $X_e$. Early on its solution is “huge $-$ huge $\approx$ 1”: use $\sqrt{1+y} \approx$ 1 + y/2 for small y.\par}
+\card[AFTER THAT]{Peebles equation}{An ODE for $X_e(x)$ that includes the Lyman-$\alpha$ and 2s$\to$1s bottlenecks. Start it from the Saha value.\par}
+\end{cards}
+\vspace{2.5mm}
+\notebox{Watch the exponentials: $e^{(\epsilon_0/T_b)}$ overflows at late times. Combine the exponentials in $\beta_2$ analytically, or cap $\epsilon_0/T_b$ at about 200.}
+\vspace{2.5mm}
+Spline $X_e$ and $n_e$: you need them for $\tau$.\par
+\note{Units are the main source of bugs in this milestone. The lecture notes use hbar = c = $k_B$ = 1; restore the constants by dimensional analysis. All constants in \texttt{Utils.h} are SI.}
+\end{frame}
+
+% ---- tau
+\begin{frame}{Optical depth, drag depth and sound horizon}{STEP 2}
+\begin{steps}
+\item \textbf{Integrate $\tau$ backwards from today.} Use u = $-x$ so that $\tau(u=0)$ = 0 is the starting value. Solving forwards and subtracting $\tau(0)$ gives noise near x = 0.
+\item \textbf{The baryon drag depth $\tau_b$}: $d\tau_b/dx$ = $R\cdot d\tau/dx$ with R = $4\Omega_\gamma0/(3\Omega_{\mathrm{b0}}$ a). It sets when the baryons are released.
+\item \textbf{The sound horizon}: ds/dx = $c_s/\mathcal{H}$ with $c_s$ = c $\sqrt{R/(3(1+R))}$ and s = $c_s/\mathcal{H}$ at the start.
+\item \textbf{The visibility function} $\tilde{g}$ = $-\tau'e^{(-\tau)}$, and its first two derivatives (needed in Milestone IV).
+\end{steps}
+\vspace{2.5mm}
+\muted{z* is where $\tau$ = 1 and $z_d$ where $\tau_b$ = 1, both without reionization. $r_s$ = s(z*) and $r_d$ = $s(z_d)$.}
+\note{Note the R convention: in the code R = 4 $\text{Omega}_{\mathrm{gamma}}$ / (3 $\text{Omega}_b$ a). In the lecture notes R* = 3 $\text{rho}_b$ / 4 $\text{rho}_{\mathrm{gamma}}$, the inverse.}
+\end{frame}
+
+% ---- grids
+\begin{frame}{Getting it accurate}{NUMERICAL DETAILS}
+\begin{cards}{2}
+\card[]{Grids}{$\tilde{g}$ has a width of only $\Delta x \approx$ 0.2 and you need $\tilde{g}''$. Put several hundred points in $-8$ < x < $-6$, fewer elsewhere.\par}
+\card[]{No fudge factor}{Recfast multiplies $\alpha^{(2)}$ by 1.14. For our hydrogen-only Peebles equation the result is closer to CAMB without it.\par}
+\card[]{Test: $\int \tilde{g}$ dx = 1}{$\tilde{g}$ is a probability distribution. Its integral over all x must be 1.\par}
+\card[]{Test: limits}{$X_e \to$ 1 early, a few $\times 10^{-4}$ today. Compare with Callin (2006).\par}
+\end{cards}
+\note{One of the variants studies the fudge factor, so keep it as a parameter set to 1.}
+\end{frame}
+
+% ---- derived
+\begin{frame}{You should agree with these to better than 0.1\%}{DERIVED NUMBERS}
+{\asttablestyle
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.267\linewidth}>{\raggedright\arraybackslash}p{0.267\linewidth}>{\raggedright\arraybackslash}p{0.350\linewidth}@{}}
+\toprule
+\textbf{Quantity} & \textbf{Our code} & \textbf{CAMB / Planck 2018} \\
+\midrule
+z* & 1090.0 & 1089.9 \\
+$z_d$ & 1060.1 & 1059.9 \\
+$r_s$ & 144.43 Mpc & 144.43 Mpc \\
+$r_d$ & 147.08 Mpc & 147.09 Mpc \\
+100 $\theta^*$ & 1.0395 & 1.0396 (CAMB, massless $\nu$) \\
+$X_e$ today & a few $\times 10^{-4}$ &  \\
+FWHM of $\tilde{g}$ & $\Delta z \approx$ 200, about 40 Mpc &  \\
+\bottomrule
+\end{tabular}}
+\vspace{2.5mm}
+\muted{For the Planck 2018 best-fit parameters, reionization off. If you are far off: check units and the definitions of z* and $z_d$.}
+\note{These are the reference values from the Milestone II page.}
+\end{frame}
+
+% ---- sensitivity
+\begin{frame}{Change one input at a time}{SENSITIVITY STUDY}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+{\asttablestyle
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.488\linewidth}>{\raggedright\arraybackslash}p{0.396\linewidth}@{}}
+\toprule
+\textbf{Change} & \textbf{Size} \\
+\midrule
+$\omega_b$ & +2\% \\
+$\omega_c$ (h fixed) & +2\% \\
+$N_{\mathrm{eff}}$ & 3.046 $\to$ 4.046 \\
+$Y_p$ & 0.245 $\to$ 0.25 \\
+\bottomrule
+\end{tabular}}
+\column{0.48\textwidth}
+Give the \% change in z*, $z_d$, $r_s$, $r_d$, $\theta^*$ and $X_e$ today, one row per change.\par
+\notebox{Check: +2\% in $\omega_b$ lowers $r_d$ by about 0.3\%.}
+Then explain each row: which changes move \textbf{when} recombination happens, and which change the sound speed or the expansion rate?\par
+\end{columns}
+\note{This is the cheapest way to understand what a calculation depends on.}
+\end{frame}
+
+
+%% ===================== Measuring H0 with the sound horizon
+% ---- h0sec
+\sectionslide{PART 2}{Measuring $H_0$ with the sound horizon}{A ruler calibrated by early-Universe physics}
+% notes: In Milestone I, BAO only measured h $r_d$. Now we can compute $r_d$.
+
+% ---- calib
+\begin{frame}{From $h\cdot r_d$ to $H_0$}{CALIBRATED BAO}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{itemize}
+\item Milestone I: BAO measured only the product $h\cdot r_d$.
+\item Now your code computes $r_d$ from $\omega_b$ and $\omega_c$. Use it in the BAO $\chi^2$, and the data measure $H_0$.
+\item This is independent of the local distance ladder (Cepheids + supernovae) behind SH0ES: $H_0$ = 73.0 $\pm$ 1.0 km/s/Mpc.
+\end{itemize}
+\column{0.48\textwidth}
+\begin{cards}{1}
+\card[FIT 1]{BAO + BBN}{Free: h, $\Omega_{\mathrm{M0}}$, $\omega_b$. Prior $\omega_b$ = 0.02218 $\pm$ 0.00055\par}
+\card[FIT 2]{+ CMB acoustic scale}{100 $\theta^*$ = 1.04110 $\pm$ 0.00031\par}
+\card[FIT 3]{+ Supernovae}{The Pantheon+ likelihood from Milestone I\par}
+\end{cards}
+\end{columns}
+\note{All in flat LCDM, with the MCMC code from Milestone I.}
+\end{frame}
+
+% ---- priors
+\begin{frame}{Adding information is adding to $\chi^2$}{PRIORS ARE JUST $\chi^2$ TERMS}
+\eqbox{$\displaystyle \chi^2_{\mathrm{BBN}} = (\omega_b - 0.02218)^2 / 0.00055^2$}
+\vspace{2.5mm}
+\eqbox{$\displaystyle \chi^2_\theta = (100 \theta^* - 1.04110)^2 / 0.00031^2$}
+\vspace{2.5mm}
+\eqbox{$\displaystyle \chi^2_{\mathrm{tot}} = \chi^2_{\mathrm{BAO}}(r_d) + \chi^2_{\mathrm{BBN}} + \chi^2_\theta + \chi^2_{\mathrm{SN}}$}
+\vspace{2.5mm}
+Tension between two independent measurements a $\pm \sigma_a$ and b $\pm \sigma_b$:\par
+\vspace{2.5mm}
+\eqbox{$\displaystyle T = |a - b| / \sqrt{\sigma_a^2 + \sigma_b^2}$}
+\note{The BBN prior comes from the deuterium abundance. BAO alone cannot pin down $\text{omega}_b$, and $r_d$ depends on it.}
+\end{frame}
+
+% ---- speed
+\begin{frame}{Only solve what you need inside the chain}{A TIP ON SPEED}
+\begin{cards}{3}
+\card[]{One run}{Recombination takes 10–50 ms in C++, so $10^4–10^5$ steps take minutes.\par}
+\card[]{Cut the extras}{No $\tilde{g}''$ in the chain. A coarser grid is fine if $r_d$ moves by less than 0.01\%.\par}
+\card[]{Or tabulate}{Compute $r_d$, $r_s$ and z* on a grid in ($\omega_b$, $\omega_c$) once and spline it.\par}
+\end{cards}
+\vspace{2.5mm}
+\lead{Either way: check that the fast version agrees with the full calculation.}
+\end{frame}
+
+% ---- expected
+\begin{frame}{$H_0$ in km/s/Mpc}{WHAT YOU SHOULD ROUGHLY FIND}
+\begin{cards}{4}
+\card[BAO + BBN]{}{\bignum{68.7}
+
+$\pm$ 0.6\par}
+\card[+ $\theta^*$]{}{\bignum{68.7}
+
+$\pm$ 0.5\par}
+\card[+ SUPERNOVAE]{}{\bignum{68.4}
+
+$\pm$ 0.5\par}
+\card[SH0ES]{}{\bignum{73.0}
+
+$\pm$ 1.0\par}
+\end{cards}
+\vspace{2.5mm}
+\lead{About $4\sigma$ apart: the Hubble tension, measured with your own code.}
+\note{Show the H0 posteriors for the three fits in one plot together with the SH0ES value, and the $\text{Omega}_{\mathrm{M0}}$ vs H0 contours.}
+\end{frame}
+
+% ---- discuss
+\begin{frame}{Two things worth discussing}{IN THE REPORT}
+\begin{cards}{2}
+\card[]{$\theta^*$ alone}{The acoustic scale constrains roughly $\Omega_{\mathrm{M0}} h^3$. It is the combination with BAO that gives $H_0$: show it with the contours.\par}
+\card[]{Massless neutrinos}{Planck’s $\theta^*$ assumes one 0.06 eV neutrino, which changes $D_M(z^*)$ by about 0.15\%. Compare that with the error on $\theta^*$: how would it move $H_0$?\par}
+\end{cards}
+\vspace{2.5mm}
+\muted{PhD students: also find $z_{\mathrm{reion}}$ that gives $\tau_{\mathrm{reion}}$ = 0.054 $\pm$ 0.007, and the fraction of CMB photons that scattered again.}
+\end{frame}
+
+
+%% ===================== Variants, questions and reading
+% ---- variants
+\begin{frame}{One change to the recombination physics}{YOUR VARIANT}
+\begin{cards}{4}
+\card[]{Electron mass}{z* $\propto m_e$. How much would remove the tension?\par}
+\card[]{Fine-structure $\alpha$}{z* $\propto \alpha^2$. Your bound at z $\approx$ 1100.\par}
+\card[]{Baryon clumping}{Earlier recombination, lower $X_e$ today.\par}
+\card[]{Extra radiation}{$r_d$ drops about 3\% per extra species.\par}
+\card[]{CMB temperature}{z* $\propto 1/T_{\mathrm{CMB0}}$, but $r_d$ hardly changes. Why?\par}
+\card[]{No Lyman-$\alpha$ bottleneck}{$C_r$ = 1: how much faster?\par}
+\card[]{Fudge factor}{How accurate must recombination be for Planck?\par}
+\card[]{DM annihilation}{Extra ionisation broadens $\tilde{g}$.\par}
+\end{cards}
+\vspace{2.5mm}
+Make it a parameter, plot $X_e$ and $\tilde{g}$ for both cases, add its row to the sensitivity table, and redo the $H_0$ fit with it free.\par
+\note{PhD students can also get helium in full or a different reionization history. Several of these were proposed as solutions to the Hubble tension.}
+\end{frame}
+
+% ---- questions
+\begin{frame}{Answer two of these}{INTERPRETATION}
+\begin{cards}{2}
+\card[]{Why so late?}{Binding energy 13.6 eV, but recombination at 0.26 eV. Try a photon-to-baryon ratio of 1.\par}
+\card[]{Why does Saha fail?}{Plot $C_r(x)$: the Lyman-$\alpha$ and 2s$\to$1s bottlenecks.\par}
+\card[]{Freeze-out}{Compare $n_e\alpha^{(2)}$ with H and estimate $X_e$ today.\par}
+\card[]{Three redshifts}{$X_e$ = 0.5, the peak of $\tilde{g}$ and $\tau$ = 1 differ. Why is $z_d$ < z*?\par}
+\end{cards}
+\vspace{2.5mm}
+\muted{Plus: the thickness of the last scattering surface, and reionization. Full list on the Milestone II page.}
+\end{frame}
+
+% ---- links
+\begin{frame}{Where to go next}{READING}
+\begin{cards}{2}
+\card[]{Callin (2006)}{Section on recombination: the Saha and Peebles equations. astro-ph/0606683\par}
+\card[]{Lecture notes}{Recombination and the thermal history; dimensional analysis appendix on the website.\par}
+\card[]{Planck 2018 VI}{Cosmological parameters, for $\theta^*$ and the comparison values. arXiv:1807.06209\par}
+\card[]{SH0ES}{Riess et al. (2022), the local $H_0$. arXiv:2112.04510\par}
+\end{cards}
+\vspace{2.5mm}
+\lead{Triple-check your units. Get stuck? Ask early.}
+\end{frame}
+
+\end{document}

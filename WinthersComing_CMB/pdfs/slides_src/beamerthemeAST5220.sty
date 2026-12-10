@@ -1,0 +1,194 @@
+% beamerthemeAST5220.sty  --  shared look for the AST5220 / AST9420 slides
+% Compile the decks with pdflatex (or `make` in this folder).
+%
+% Slide building blocks (see any of the .tex decks for examples):
+%   \coverslide{kicker}{title}{subtitle}{meta}            dark title slide
+%   \coverslide[image]{kicker}{title}{subtitle}{meta}     same, with a full-bleed picture
+%   \sectionslide{kicker}{title}{text}                    dark statement / section slide
+%   \sectionslide[image]{kicker}{title}{text}             same, with a full-bleed picture
+%   \begin{frame}{Title}{EYEBROW} ... \end{frame}         normal slide (eyebrow is optional)
+%   \altslides ... \lightslides                           switch the background for the next frames
+%   \begin{cards}{3} \card[TAG]{Title}{Body} ... \end{cards}
+%   \bignum{42}  \lead{...}  \muted{...}  \eqbox{...}  \note{...}  (speaker notes)
+%   \begin{steps} \item ... \end{steps}                   numbered steps with orange discs
+%   \begin{codebox} ... \end{codebox}                     dark code block (frame needs [fragile])
+%   \notebox{...}                                          pale orange call-out
+%   \pic[height]{file}{caption}                        picture with a small caption
+%   \photoslide{image}{kicker}{title}{text}               full-bleed photo with text on the left
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeAST5220}[2027/01/01 AST5220 slides]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage[sfdefault,lining]{FiraSans}
+\RequirePackage[scaled=0.86]{FiraMono}
+\RequirePackage[italic]{mathastext}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs,tabularx,array}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{listings}
+\RequirePackage{tikz}
+\usetikzlibrary{calc,positioning,arrows.meta,fadings}
+
+% ---------- colours ----------
+\definecolor{astdark}{HTML}{14213D}
+\definecolor{astlight}{HTML}{FBFAF6}
+\definecolor{astalt}{HTML}{EEF1F6}
+\definecolor{astaccent}{HTML}{D9622B}
+\definecolor{astaccenttext}{HTML}{B4491A}
+\definecolor{astblue}{HTML}{2F6FB3}
+\definecolor{astbody}{HTML}{3D4A5C}
+\definecolor{astmuted}{HTML}{5B6778}
+\definecolor{astkicker}{HTML}{F0A070}
+\definecolor{astpale}{HTML}{C9D3E3}
+
+\setbeamercolor{normal text}{fg=astbody,bg=astlight}
+\setbeamercolor{background canvas}{bg=astlight}
+\setbeamercolor{frametitle}{fg=astdark}
+\setbeamercolor{framesubtitle}{fg=astaccenttext}
+\setbeamercolor{structure}{fg=astaccent}
+\setbeamercolor{alerted text}{fg=astaccenttext}
+\setbeamercolor{item}{fg=astaccent}
+\setbeamercolor{caption}{fg=astmuted}
+
+\newcommand{\lightslides}{\setbeamercolor{background canvas}{bg=astlight}\def\ast@cardbg{astalt}}
+\newcommand{\altslides}{\setbeamercolor{background canvas}{bg=astalt}\def\ast@cardbg{astlight}}
+\def\ast@cardbg{astalt}
+
+% ---------- layout ----------
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{%
+  \hfill{\fontsize{5}{6}\selectfont\color{astmuted}\insertframenumber\hspace*{4mm}}\vspace*{2.5mm}}
+\setbeamertemplate{frametitle}{%
+  \vspace*{5mm}%
+  \ifx\insertframesubtitle\@empty\else
+    {\fontsize{6.6}{7.5}\selectfont\bfseries\color{astaccenttext}\MakeUppercase{\insertframesubtitle}\par}\vspace{1.2mm}%
+  \fi
+  {\fontsize{16}{18}\selectfont\bfseries\color{astdark}\insertframetitle\par}%
+  \vspace*{1mm}}
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\color{astaccent}\scriptsize$\bullet$}}
+\setbeamertemplate{itemize subitem}{\color{astaccent}--}
+\setbeamertemplate{enumerate item}{\color{astaccent}\bfseries\insertenumlabel.}
+\setlength{\leftmargini}{1.2em}
+\setbeamertemplate{caption}{\raggedright\insertcaption\par}
+\setbeamerfont{caption}{size=\scriptsize}
+
+% ---------- text helpers ----------
+\newcommand{\lead}[1]{{\fontsize{10.5}{13.5}\selectfont\color{astdark}#1\par}}
+\newcommand{\muted}[1]{{\fontsize{6.8}{8.8}\selectfont\color{astmuted}#1\par}}
+\newcommand{\cardtag}[1]{{\fontsize{6.6}{8}\selectfont\bfseries\color{astaccenttext}#1\par}}
+\newcommand{\bignum}[1]{{\fontsize{17}{18}\selectfont\bfseries\color{astaccent}#1\par}}
+\newcommand{\hl}[1]{{\color{astaccenttext}\bfseries #1}}
+\newcommand{\eqbox}[1]{\par\noindent\eqboxinline{#1}\par}
+\newcommand{\eqboxinline}[1]{%
+  \tcbox[on line,colback=\ast@cardbg,colframe=\ast@cardbg,boxrule=0pt,arc=3pt,
+         left=3mm,right=3mm,top=1.5mm,bottom=1.5mm]{\fontsize{10}{12.5}\selectfont\color{astdark}#1}}
+
+\definecolor{astnote}{HTML}{FBE6DA}
+\newcommand{\notebox}[1]{%
+  \begin{tcolorbox}[colback=astnote,colframe=astnote,boxrule=0pt,arc=3pt,left=3mm,right=3mm,top=1.6mm,bottom=1.6mm,
+     fontupper=\fontsize{7.6}{10}\selectfont\color{astdark}]#1\end{tcolorbox}}
+
+% ---------- cards ----------
+\newenvironment{cards}[1]{%
+  \begin{tcbraster}[raster columns=#1,raster equal height=rows,raster column skip=3mm,raster row skip=3mm]}{%
+  \end{tcbraster}}
+\newtcolorbox{astcard}[1][]{enhanced,colback=\ast@cardbg,colframe=\ast@cardbg,boxrule=0pt,arc=3.5pt,
+  left=2.6mm,right=2.6mm,top=2.4mm,bottom=2.4mm,halign=flush left,fontupper=\fontsize{7.6}{10}\selectfont,#1}
+\newcommand{\card}[3][]{%
+  \begin{astcard}%
+    \ifx\relax#1\relax\else\cardtag{#1}\vspace{0.6mm}\fi
+    \ifx\relax#2\relax\else{\fontsize{10.5}{12}\selectfont\bfseries\color{astdark}#2\par}\vspace{1mm}\fi
+    #3%
+  \end{astcard}}
+% highlighted card (orange outline)
+\newcommand{\hcard}[3][]{%
+  \begin{astcard}[colframe=astaccent,boxrule=0.6pt]%
+    \ifx\relax#1\relax\else\cardtag{#1}\vspace{0.6mm}\fi
+    \ifx\relax#2\relax\else{\fontsize{10.5}{12}\selectfont\bfseries\color{astdark}#2\par}\vspace{1mm}\fi
+    #3%
+  \end{astcard}}
+
+% ---------- numbered steps ----------
+\newcounter{aststep}
+\newenvironment{steps}{%
+  \setcounter{aststep}{0}%
+  \begin{list}{}{\setlength{\leftmargin}{7mm}\setlength{\labelwidth}{5mm}\setlength{\labelsep}{2mm}
+     \setlength{\itemsep}{1.6mm}\setlength{\parsep}{0pt}%
+     \renewcommand{\makelabel}[1]{\stepcounter{aststep}%
+       \tikz[baseline=(n.base)]\node[circle,fill=astaccenttext,text=astlight,inner sep=0pt,minimum size=4.6mm,
+         font=\fontsize{6.8}{7}\selectfont\bfseries](n){\arabic{aststep}};}}%
+  \fontsize{8.4}{11}\selectfont}{\end{list}}
+
+% ---------- code ----------
+\lstset{basicstyle=\ttfamily\fontsize{6.8}{8.6}\selectfont\color{astlight},columns=fullflexible,keepspaces=true,
+  showstringspaces=false,commentstyle=\color{astpale},keywordstyle=\color{astkicker},upquote=true}
+\newtcblisting{codebox}{listing only,colback=astdark,colframe=astdark,boxrule=0pt,arc=3pt,
+  left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,
+  listing options={basicstyle=\ttfamily\fontsize{6.8}{8.6}\selectfont\color{astlight},columns=fullflexible,keepspaces=true,showstringspaces=false}}
+
+% ---------- tables ----------
+\newcommand{\asttablestyle}{\fontsize{7.6}{9.6}\selectfont\renewcommand{\arraystretch}{1.25}}
+
+% ---------- pictures ----------
+\newcommand{\pic}[3][0.62\textheight]{%
+  \begin{center}\includegraphics[height=#1,keepaspectratio]{#2}\\[0.5mm]
+  \ifx\relax#3\relax\else\muted{#3}\fi\end{center}}
+
+% ---------- dark slides ----------
+\newcommand{\ast@darkframe}[2]{% #1 = optional image, #2 = body
+  {\setbeamercolor{background canvas}{bg=astdark}%
+   \ifx\relax#1\relax\else
+     \setbeamertemplate{background}{%
+       \begin{tikzpicture}[remember picture,overlay]
+         \node[anchor=center,inner sep=0] at (current page.center)
+           {\includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio=false]{#1}};
+         \fill[astdark,opacity=0.62] (current page.south west) rectangle (current page.north east);
+       \end{tikzpicture}}%
+   \fi
+   \setbeamertemplate{footline}{}%
+   \begin{frame}[plain]#2\end{frame}}}
+\newcommand{\coverslide}[5][]{%
+  \ast@darkframe{#1}{%
+    \vspace*{\fill}
+    {\fontsize{6.6}{8}\selectfont\bfseries\color{astkicker}#2\par}\vspace{3mm}
+    {\fontsize{26}{27}\selectfont\bfseries\color{astlight}#3\par}\vspace{4mm}
+    {\fontsize{9.5}{12}\selectfont\color{astpale}#4\par}
+    \vspace*{\fill}
+    {\fontsize{6.6}{8}\selectfont\color{astpale}#5\par}\vspace*{4mm}}}
+\newcommand{\sectionslide}[4][]{%
+  \ast@darkframe{#1}{%
+    \vspace*{\fill}
+    {\fontsize{6.6}{8}\selectfont\bfseries\color{astkicker}#2\par}\vspace{3mm}
+    {\fontsize{22}{24}\selectfont\bfseries\color{astlight}#3\par}\vspace{4mm}
+    {\fontsize{9.5}{12.5}\selectfont\color{astpale}#4\par}
+    \vspace*{\fill}}}
+
+% full-bleed photo with the text on a dark fade at the left
+%   \photoslide{image}{kicker}{title}{text}
+\newcommand{\photoslide}[4]{%
+  {\setbeamercolor{background canvas}{bg=astdark}%
+   \setbeamertemplate{background}{%
+     \begin{tikzpicture}[remember picture,overlay]
+       \node[anchor=center,inner sep=0] at (current page.center)
+         {\includegraphics[width=\paperwidth,height=\paperheight,keepaspectratio=false]{#1}};
+       \fill[astdark,opacity=0.85,path fading=east] (current page.south west) rectangle ($(current page.north west)+(0.62\paperwidth,0)$);
+     \end{tikzpicture}}%
+   \setbeamertemplate{footline}{}%
+   \begin{frame}[plain]
+     \vspace*{\fill}
+     \begin{minipage}{0.5\textwidth}
+     {\fontsize{6.6}{8}\selectfont\bfseries\color{astkicker}#2\par}\vspace{2.5mm}
+     {\fontsize{18}{20}\selectfont\bfseries\color{astlight}#3\par}\vspace{3mm}
+     {\fontsize{9}{12}\selectfont\color{astpale}#4\par}
+     \end{minipage}
+     \vspace*{6mm}
+   \end{frame}}}
+
+% default text size inside frames
+\AtBeginDocument{\fontsize{8.4}{11}\selectfont}
+\setbeamerfont{normal text}{size=\fontsize{8.4}{11}}
+\setbeamerfont{itemize/enumerate body}{size=\fontsize{8.4}{11}}
+\setbeamerfont{itemize/enumerate subbody}{size=\fontsize{7.6}{10}}
+\setbeamertemplate{itemize/enumerate body begin}{\raggedright}

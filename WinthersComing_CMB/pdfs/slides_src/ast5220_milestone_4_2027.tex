@@ -1,0 +1,245 @@
+% Compile with:  pdflatex ast5220_milestone_4_2027.tex   (or `make` in this folder)
+\documentclass[8pt,aspectratio=169,t]{beamer}
+\usetheme{AST5220}
+\graphicspath{{images/}}
+\title{AST5220 Milestone IV intro 2027}
+\author{Hans A. Winther}
+\date{Spring 2027}
+% Speaker notes are in \note{...}; to print them add  \setbeameroption{show notes on second screen=right}
+\begin{document}
+
+%% ===================== Milestone IV and what to deliver
+% ---- cover
+\coverslide{AST5220 / AST9420 \textperiodcentered{} NUMERICAL PROJECT}{Milestone IV\\ The CMB and matter power spectra}{Computing $C_l$ and P(k), and fitting your own code to Planck}{Spring 2027 \textperiodcentered{} Hans Winther}
+% notes: Milestone IV: everything comes together. And then your code becomes a scientific instrument.
+
+% ---- aim
+\begin{frame}{Putting it all together}{WHERE WE ARE}
+\begin{cards}{4}
+\card[MILESTONE I]{Background}{H(x), $\eta(x)$, t(x), distances\par
+
+\muted{Fit: supernovae, BAO, chronometers}}
+\card[MILESTONE II]{Recombination}{$X_e(x)$, $\tau(x)$, visibility $\tilde{g}(x)$, sound horizon\par
+
+\muted{Fit: BAO with $r_d$, $\theta^*$}}
+\card[MILESTONE III]{Perturbations}{$\delta$, v, $\Phi$, $\Psi$, $\Theta _l$ for each k\par
+
+\muted{Fit: growth rate $f\sigma_8$}}
+\hcard[MILESTONE IV]{Power spectra}{$C_l$ and P(k)\par
+
+\muted{Fit: Planck temperature spectrum}}
+\end{cards}
+\vspace{2.5mm}
+\lead{Background + recombination + perturbations give the key observables of cosmology: $C_l$ and P(k).}
+\end{frame}
+
+% ---- points
+\begin{frame}{What you deliver}{MILESTONE IV}
+{\asttablestyle
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.212\linewidth}>{\raggedright\arraybackslash}p{0.552\linewidth}>{\raggedleft\arraybackslash}p{0.120\linewidth}@{}}
+\toprule
+\textbf{Part} & \textbf{What} & \textbf{Points} \\
+\midrule
+Transfer functions & $\Theta _l(k)$ for a few $\ell$, and the integrand $|\Theta _l(k)|^2/k$ & 10 \\
+Spectra & $C_l$ split by source term vs Planck (lensed); P(k) with $k_{\mathrm{eq}}$ and galaxy data; $\sigma_8$ & 15 \\
+Parameters and Fisher & The response of $C_l$ to each parameter, a Fisher forecast, degeneracies & 12 \\
+Fit to Planck & Five parameters with Gauss–Newton; compare with Planck and with $\sigma_8$ from III & 10 \\
+Your variant & Its effect on $C_l$ and P(k), and $\Delta \chi^2$ against Planck & 8 \\
+Report & Presentation and discussion, two interpretation questions & 45 \\
+\bottomrule
+\end{tabular}}
+\vspace{2.5mm}
+\muted{Details: \texttt{cmb.wintherscoming.no/milestone4.php}}
+\end{frame}
+
+
+%% ===================== Computing the power spectra
+% ---- theory
+\begin{frame}{Line of sight, then integrate over k}{THEORY IN ONE SLIDE}
+\eqbox{$\displaystyle \Theta _l(k) = \int \tilde{S}(k,x) j_l[k(\eta_0 - \eta(x))] dx$}
+\vspace{2.5mm}
+\eqbox{$\displaystyle C_l = 4\pi \int A_s (k/k_{\mathrm{pivot}})^{(n_s-1)} \Theta _l(k)^2 dk/k$}
+\vspace{2.5mm}
+$\tilde{S}(k,x)$ = $\tilde{g}[\Theta_0$ + $\Psi$ + $\Pi/4]$ + $e^{(-\tau)}[\Psi' - \Phi'] -$ … : Sachs–Wolfe, ISW, Doppler and polarization terms.\par
+\vspace{2.5mm}
+Plot $D_l$ = $\ell(\ell+1)C_l/2\pi \times$ ($10^6 T_{\mathrm{CMB0}})^2$ in $\mu K^2$.\par
+\note{The full source function is on the page. Its first term is the snapshot of Theta0 + Psi from Milestone III.}
+\end{frame}
+
+% ---- source
+\begin{frame}{Source function and Bessel functions}{STEP 1}
+\begin{cards}{2}
+\card[]{Source function}{Go back to Perturbations and make a 2D spline of $\tilde{S}(k,x)$. Compare it with the plots on the page and in Callin before going on.\par}
+\card[]{Bessel functions}{You need millions of $j_l(z)$ look-ups: spline them for each $\ell$. $j_l$ is $\approx$ 0 for z $\ll \ell$, then damped oscillations. About 16 points per oscillation, z up to $k_{\mathrm{max}} \eta_0 \approx$ 3000.\par}
+\end{cards}
+\vspace{2.5mm}
+\muted{$j_{\mathrm{ell}}$ in \texttt{Utils.h} uses GSL, which can be unreliable for large $\ell$. The ComplexBessel library is an alternative (see the GitHub page).}
+\note{Plot $j_{\mathrm{ell}}$ for a few ell first so that you understand how to sample it.}
+\end{frame}
+
+% ---- los
+\begin{frame}{The two integrals}{STEP 2}
+\begin{cards}{2}
+\card[]{Line of sight}{Trapezoidal rule in x with $\Delta x \lesssim$ 0.05. For each $\ell$, a k-array linear in k with $\Delta k$ = $2\pi/(n \eta_0$), n $\gtrsim$ 6. Spline $\Theta _l(k)$.\par}
+\card[]{$C_l$ integral}{Trapezoidal rule in log k with $\Delta \text{log}$ k = $2\pi/(\eta_0 k_{\mathrm{max}}$ N), N $\gtrsim$ 10. Repeat for all $\ell$ and spline $C_l$.\par}
+\card[]{Store $\Theta _l(k)$}{$A_s$ and $n_s$ only enter the last integral. With $\Theta _l(k)$ stored, a new $C_l$ takes a fraction of a second.\par}
+\card[]{$k_{\mathrm{max}}$ for P(k)}{0.3/Mpc is enough for $C_l$ to $\ell$ = 2000, not for $\sigma_8$: run $\Phi$ and $\delta_{\mathrm{CDM}}$ to a few /Mpc.\par}
+\end{cards}
+\note{Experiment with the sampling: smaller steps are more accurate and slower.}
+\end{frame}
+
+% ---- test
+\begin{frame}{Replace the source by the visibility function}{A USEFUL TEST}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+With $\tilde{S}$ = $\tilde{g}$ and $\tilde{g} \approx$ a $\delta-\text{function}$ at x*:\par
+\eqbox{$\displaystyle \Theta _l(k) \approx j_l(k \eta_0)$}
+and with $n_s$ = 1:\par
+\eqbox{$\displaystyle \ell(\ell+1)C_l \approx \text{constant}$}
+\column{0.48\textwidth}
+\begin{cards}{1}
+\card[]{Not perfect, but telling}{$\tilde{g}$ is not a perfect $\delta-\text{function}$, so it won’t be exact. It shows quickly whether the line-of-sight and $C_l$ integrations are roughly right.\par}
+\end{cards}
+\end{columns}
+\end{frame}
+
+% ---- lensing
+\begin{frame}{Lensing and the matter power spectrum}{COMPARING WITH PLANCK}
+\begin{cards}{2}
+\card[]{Lensing}{Structure between us and last scattering smooths the peaks by a few \% above $\ell \sim 1000$. Planck’s data are lensed, our code is not: multiply by the CAMB ratio in \texttt{lensing\_ratio\_planck2018.txt.}\par}
+\card[]{P(k) and $\sigma_8$}{P(k) = $|\Delta_M(k)|^2 P_{\mathrm{primordial}}(k)$. Mark $k_{\mathrm{eq}}$, compare with galaxy data, and compute $\sigma_8$ with a top-hat of 8 Mpc/h. Our code: $\sigma_8$ = 0.821 (CAMB 0.823).\par}
+\end{cards}
+\vspace{2.5mm}
+Don’t hide the differences with Planck: missing helium, neutrinos, polarization and reionization each leave a signature. Explaining them is part of the milestone.\par
+\end{frame}
+
+
+%% ===================== Parameters, Fisher forecast and the fit to Planck
+% ---- instsec
+\sectionslide{PART 2}{Your code as a scientific instrument}{How $C_l$ depends on the parameters, and what Planck says about them}
+
+% ---- deriv
+\begin{frame}{Derivatives of the spectrum}{STEP 1}
+\eqbox{$\displaystyle \partial C_l/\partial p \approx [C_l(p + \Delta p) - C_l(p - \Delta p)] / 2\Delta p$}
+\vspace{2.5mm}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\begin{itemize}
+\item p = $\omega_b$, $\omega_c$, h, $A_s$, $n_s$ (and $N_{\mathrm{eff}}$, $Y_p$ or $\Omega_{\mathrm{k0}}$ if you can)
+\item $\Delta p$ about 1–2\% of p. Check the result doesn’t change when you halve $\Delta p$.
+\end{itemize}
+\column{0.48\textwidth}
+Plot $\partial ln D_l/\partial ln$ p against $\ell$. Which parameters change the peak heights, which move the peaks, which change the damping tail, which tilt the spectrum?\par
+\end{columns}
+\note{$A_s$ and $n_s$ cost nothing extra, since the transfer functions are stored.}
+\end{frame}
+
+% ---- fisher
+\begin{frame}{The Fisher matrix: a forecast}{STEP 2}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+Error on each $C_l$: cosmic variance plus noise.\par
+\eqbox{$\displaystyle \sigma(C_l) = \sqrt{2/((2\ell+1)f_{\mathrm{sky}})} (C_l + N_l)$}
+\eqbox{$\displaystyle F_{\mathrm{ij}} = \Sigma _l \partial _iC_l \partial _jC_l / \sigma(C_l)^2$}
+\muted{Planck-like: 40 $\mu K-\text{arcmin}$, beam 5–7 arcmin, $f_{\mathrm{sky}} \approx$ 0.6. Also do $N_\ell$ = 0.}
+\column{0.48\textwidth}
+\begin{cards}{1}
+\card[]{Marginalised error}{$\sqrt{F^{-1}}_{ii}$: all other parameters free.\par}
+\card[]{Conditional error}{$1/\sqrt{F}_{ii}$: all others known.\par}
+\card[]{The difference}{tells you how degenerate the parameters are.\par}
+\end{cards}
+\end{columns}
+\note{Plot 68\% ellipses for a few pairs; identify $\text{omega}_c$ vs h and why only $A_s e^{(-2}$ tau) is measured.}
+\end{frame}
+
+% ---- gn
+\begin{frame}{Fitting to Planck with Gauss–Newton}{STEP 3}
+An MCMC with a full Boltzmann code is too slow. Linearise the model around $p_0$ instead, and jump to the minimum of $\chi^2$:\par
+\vspace{2.5mm}
+\eqbox{$\displaystyle \Delta p = F^{-1} g,  g_i = \Sigma_b (\partial D_b/\partial p_i)(D_b^{\mathrm{data}} - D_b(p_0)) / \sigma_b^2$}
+\vspace{2.5mm}
+\begin{steps}
+\item Start at the fiducial parameters $p_0$.
+\item Compute $D_b(p_0)$ and the derivatives (2 runs each for h, $\omega_b$, $\omega_c$; $n_s$ and amplitude are free).
+\item Solve for $\Delta p$ and set $p_0 \to p_0$ + $\Delta p$. If $\chi^2$ goes up, take half the step.
+\item Stop when $\Delta p \ll$ the errors (3–5 iterations). The covariance is $F^{-1}$.
+\end{steps}
+\note{F here is exactly the Fisher matrix from before, with the data errors instead of the forecast errors.}
+\end{frame}
+
+% ---- setup
+\begin{frame}{Data, parameters and why this amplitude}{THE PLANCK FIT}
+\begin{cards}{2}
+\card[]{Data}{Binned Planck TT, 30 $\le \ell \le$ 2000, 65 bins, independent errors $\sigma_b$. Evaluate your lensed $D_l$ at each bin’s $\ell$.\par}
+\card[]{Parameters}{h, $\omega_b$, $\omega_c$, $n_s$ and $ln(10^{10} A_s e^{(-2\tau)}$).\par}
+\card[]{Why $A_s e^{(-2\tau)}$?}{For $\ell \gtrsim$ 20, reionization multiplies every $C_l$ by $e^{(-2\tau)}$, so temperature data only measure the combination.\par}
+\card[]{Why the log?}{$\partial C_l/\partial ln$ A = $C_l$: the derivative is free.\par}
+\end{cards}
+\note{Keep tau fixed at the value from your reionization history, or zero.}
+\end{frame}
+
+% ---- expected
+\begin{frame}{Our implementation vs Planck 2018 TT+lowE}{WHAT YOU SHOULD ROUGHLY FIND}
+{\asttablestyle
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.304\linewidth}>{\raggedright\arraybackslash}p{0.267\linewidth}>{\raggedright\arraybackslash}p{0.322\linewidth}@{}}
+\toprule
+\textbf{Parameter} & \textbf{Our code} & \textbf{Planck 2018} \\
+\midrule
+h & 0.666 $\pm$ 0.010 & 0.6688 $\pm$ 0.0092 \\
+$\omega_b$ & 0.0219 $\pm$ 0.0002 & 0.02212 $\pm$ 0.00022 \\
+$\omega_c$ & 0.122 $\pm$ 0.002 & 0.1206 $\pm$ 0.0021 \\
+$n_s$ & 0.942 $\pm$ 0.005 & 0.9626 $\pm$ 0.0057 \\
+$ln(10^{10}A_s e^{(-2\tau)}$) & 2.939 $\pm$ 0.005 & $\approx$ 2.936 ($10^9A_s e^{(-2\tau)}$ = 1.884) \\
+\bottomrule
+\end{tabular}}
+\vspace{2.5mm}
+$\chi^2$ = 70 for 65 bins, 3 iterations (21 runs, about 9 minutes). $n_s$ is about $3\sigma$ low: a bias from the physics we left out, not a measurement error.\par
+\note{Hydrogen-only recombination, no polarization in the source, massless neutrinos. Our spectrum is 2-3\% too high above ell 900 compared with a full code.}
+\end{frame}
+
+
+%% ===================== Variants, questions and reading
+% ---- variants
+\begin{frame}{The final verdict}{YOUR VARIANT}
+{\asttablestyle
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.304\linewidth}>{\raggedright\arraybackslash}p{0.322\linewidth}>{\raggedright\arraybackslash}p{0.267\linewidth}@{}}
+\toprule
+\textbf{Variant (from milestone)} & \textbf{Signature in $C_l$} & \textbf{Signature in P(k)} \\
+\midrule
+wCDM, $w_0w_a$, curvature (I) & Peak positions via $D_M(z^*)$; late ISW & Late growth and $\sigma_8$ \\
+$N_{\mathrm{eff}}$ (II/III) & Damping tail vs peak spacing; phase shift & Turnover moves with $k_{\mathrm{eq}}$ \\
+$m_e$ or $\alpha$ (II) & Peak positions and damping tail & BAO scale \\
+Baryon loading (III) & Odd/even peak heights & BAO amplitude \\
+Isocurvature (III) & Peaks shifted by about half a period & Small \\
+DM sound speed (III) & Little & Cut-off below the Jeans scale \\
+\bottomrule
+\end{tabular}}
+\vspace{2.5mm}
+Show the ratio to the fiducial model and $\Delta \chi^2$ against Planck. “No visible change” is a result too: then say which data could see it.\par
+\end{frame}
+
+% ---- questions
+\begin{frame}{Answer two of these}{INTERPRETATION}
+\begin{cards}{2}
+\card[]{Where is the first peak?}{$\pi D_M(z^*)/r_s \approx$ 300, but the peak is at about 220. Why?\par}
+\card[]{What dominates where}{The SW, Doppler and ISW fractions at $\ell$ = 10, 220 and 500.\par}
+\card[]{Remaining differences}{How much does helium, $\nu$, polarization or reionization explain? What is left?\par}
+\card[]{One ruler, two places}{BAO in P(k) vs peaks in $C_l$: why $r_d$ and $r_s$?\par}
+\end{cards}
+\vspace{2.5mm}
+\muted{Plus: cosmic variance with 100 simulated skies, and projection. Full list on the Milestone IV page.}
+\end{frame}
+
+% ---- links
+\begin{frame}{Where to go next}{READING}
+\begin{cards}{2}
+\card[]{Callin (2006)}{Line-of-sight integration and the numerics. astro-ph/0606683\par}
+\card[]{Planck 2018 VI}{The parameters to compare with. arXiv:1807.06209\par}
+\card[]{Seljak \& Zaldarriaga (1996)}{The line-of-sight method. astro-ph/9603033\par}
+\card[]{The course website}{Theory pages, the report guide and the full milestone page.\par}
+\end{cards}
+\vspace{2.5mm}
+\lead{You have built a CMB code from scratch. Now tell us what it found.}
+\end{frame}
+
+\end{document}

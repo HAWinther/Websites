@@ -1,0 +1,606 @@
+%% CMB polarization, AST5220 / AST9420, Spring 2027. Two lectures of 45 minutes (Part 1 and Part 2).
+%% Compile with:  pdflatex polarization_2027.tex   (or `make` in this folder)
+%% The pol_*.png plots are made by make_pol_plots.py (CAMB + the fiducial run in fiducial/).
+%% Pictures from other people are credited on the slide where they are used.
+\documentclass[8pt,aspectratio=169,t]{beamer}
+\usetheme{AST5220}
+\graphicspath{{images/}}
+\title{The polarized Universe}
+\author{Hans A. Winther}
+\date{Spring 2027}
+\newcommand{\credit}[1]{{\fontsize{5.6}{7}\selectfont\color{astmuted}#1\par}}
+\begin{document}
+
+% ---- cover
+\coverslide[pol_sky_E.png]{AST5220 / AST9420 \textperiodcentered{} CMB POLARIZATION}%
+  {The polarized Universe}%
+  {What the direction of the light tells us about sound waves, the first stars and the first instant}%
+  {Spring 2027 \textperiodcentered{} Hans A. Winther \textperiodcentered{} Institute of Theoretical Astrophysics, University of Oslo}
+
+% ---- hook: the polarized sky
+{\setbeamercolor{background canvas}{bg=astdark}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\vspace*{4mm}
+{\fontsize{6.6}{8}\selectfont\bfseries\color{astkicker}THE SAME LIGHT, A SECOND MAP\par}\vspace{2mm}
+{\fontsize{18}{20}\selectfont\bfseries\color{astlight}The CMB is slightly polarized\par}\vspace{1mm}
+\begin{center}\colorbox{white}{\includegraphics[height=0.5\textheight]{pol_planck_map.jpg}}\end{center}
+\vspace{-1mm}
+{\fontsize{9}{12}\selectfont\color{astpale}Colour: temperature. Sticks: the direction and strength of the polarization. It is about ten times weaker than the temperature signal, a few \textmu K, and it carries information the temperature cannot give us.\par}
+\vspace{1mm}
+{\fontsize{6}{7.5}\selectfont\color{astmuted}Planck, smoothed to large scales. ESA / Planck Collaboration.\par}
+\end{frame}}
+
+% ---- plan
+\begin{frame}{Two lectures}{OVERVIEW}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\cardtag{LECTURE 1}
+\lead{How the CMB got polarized}
+\begin{steps}
+\item What polarized light is.
+\item Thomson scattering, and why it needs a \hl{quadrupole}.
+\item Why polarization is made only at last scattering, and why it follows the \hl{velocity}.
+\item E-modes and B-modes.
+\item Reionization: a second, late burst of polarization.
+\end{steps}
+\column{0.48\textwidth}
+\cardtag{LECTURE 2}
+\lead{Hunting for gravitational waves}
+\begin{steps}
+\item Gravitational waves from inflation.
+\item Why they make B-modes and density waves do not.
+\item What a detection would tell us.
+\item Lensing, dust and the BICEP2 story.
+\item The experiments, now and next.
+\end{steps}
+\end{columns}
+\vspace{3mm}
+\notebox{The focus is the physics: \emph{why} the sky looks the way it does. The equations for $\Theta^P_\ell$ that you add in Milestone III (AST9420) and IV are in the lecture notes.}
+\end{frame}
+
+%% ===================== LECTURE 1
+\sectionslide[pol_planck_map.jpg]{LECTURE 1}{How the CMB got polarized}{Scattering, quadrupoles and the last few thousand years of the plasma.}
+
+% ---- what is polarization
+\begin{frame}{What is polarized light?}{THE BASICS}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}
+\item Light is an electromagnetic wave. The electric field oscillates \textbf{across} the direction of travel.
+\item \textbf{Unpolarized}: the direction of the field jumps around at random. On average no direction is preferred.
+\item \textbf{Linearly polarized}: the field oscillates along one fixed line. We draw it as a \hl{stick}: its direction and length.
+\item The CMB is \emph{partially} linearly polarized: a small fraction of the light has a preferred direction.
+\end{itemize}
+\vspace{2mm}
+\muted{Two numbers per direction on the sky describe the stick: the Stokes parameters $Q$ and $U$. A stick has no arrow, so turning it by $180^\circ$ changes nothing.}
+\column{0.46\textwidth}
+\pic[0.5\textheight]{pol_basics.png}{Left: unpolarized light, all directions. Right: linearly polarized light.}
+\end{columns}
+\end{frame}
+
+% ---- polarizing sunglasses
+\begin{frame}{You already know polarization from everyday life}{SCATTERING POLARIZES}
+\pic[0.32\textheight]{polarizer_photos.jpg}{The same window without (left) and with (right) a polarizing filter. Light reflected or scattered at an angle is polarized, so the filter can block it.}
+\vspace{1mm}
+\begin{cards}{3}
+\card[SKY]{The blue sky}{Sunlight scattered by air molecules is polarized, most strongly $90^\circ$ from the Sun. Bees navigate by it.}
+\card[REFLECTIONS]{Water and glass}{Reflected light is polarized. Polarizing sunglasses remove the glare.}
+\card[THE CMB]{Electrons}{In the early Universe the scatterers are free electrons: \hl{Thomson scattering}.}
+\end{cards}
+\end{frame}
+
+% ---- Thomson single
+\begin{frame}{Thomson scattering of one beam}{THE MECHANISM}
+\begin{columns}[T,onlytextwidth]
+\column{0.42\textwidth}
+\pic[0.6\textheight]{thomson_single.jpg}{}
+\credit{Figures on this and the next slides: Wayne Hu.}
+\column{0.54\textwidth}
+\begin{itemize}
+\item An incoming wave shakes the electron along its electric field. The shaking electron radiates.
+\item An oscillating charge cannot radiate along its direction of motion. So the field component \emph{along} the outgoing direction is lost.
+\item Look at the electron from the side (out of the slide towards you here): only the part of the field \hl{perpendicular to the scattering plane} survives.
+\end{itemize}
+\vspace{2mm}
+\lead{A single beam of unpolarized light scattered by $90^\circ$ becomes fully polarized.}
+\end{columns}
+\end{frame}
+
+% ---- isotropic: no polarization
+\begin{frame}{Light from all directions: polarization cancels}{ISOTROPY}
+\begin{columns}[T,onlytextwidth]
+\column{0.42\textwidth}
+\pic[0.6\textheight]{thomson_isotropic.jpg}{}
+\column{0.54\textwidth}
+\begin{itemize}
+\item An electron in the plasma is hit by photons from all directions.
+\item Light from the left gives polarization in one direction; light from the top gives it in the perpendicular direction.
+\item If the two are equally bright the two polarizations are equal, and the sum is \textbf{unpolarized}.
+\item The same holds for a \textbf{dipole} (hotter on one side than the other): the hot side and the cold side are on the same axis, so they give the same polarization direction, and the result still cancels.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---- quadrupole
+\begin{frame}{A quadrupole makes polarized light}{THE KEY INGREDIENT}
+\begin{columns}[T,onlytextwidth]
+\column{0.42\textwidth}
+\pic[0.6\textheight]{thomson_quadrupole.jpg}{}
+\column{0.54\textwidth}
+\begin{itemize}
+\item Now let the light from the left/right be \hl{hotter} than the light from above/below. That pattern is a \textbf{quadrupole}.
+\item The two polarizations no longer cancel. The scattered light is \textbf{linearly polarized}.
+\end{itemize}
+\vspace{2mm}
+\eqbox{\centering polarization $\;\propto\;$ scattering $\times$ quadrupole}
+\vspace{2mm}
+\lead{So the question is: when did the electrons see a quadrupole?}
+\end{columns}
+\end{frame}
+
+% ---- tight coupling kills quadrupole
+\begin{frame}{When is there a quadrupole?}{TIMING}
+\begin{columns}[T,onlytextwidth]
+\column{0.56\textwidth}
+\pic[0.58\textheight]{pol_quadrupole_timing.png}{One mode ($k = 0.1$/Mpc), fiducial run. The quadrupole grows as photons start to free stream, just as the visibility $\tilde g$ shuts off. Their product, the polarization source, lives in a short window.}
+\column{0.4\textwidth}
+\begin{steps}
+\item \textbf{Early: too much scattering.} Photons never travel far enough to see a different temperature: \emph{no quadrupole}.
+\item \textbf{In between: last scattering.} Photons travel a little, see a quadrupole, and scatter \hl{one last time}.
+\item \textbf{Late: no scattering.} Lots of anisotropy, but \emph{nothing left to polarize it}.
+\end{steps}
+\end{columns}
+\end{frame}
+
+% ---- consequence: small
+\begin{frame}{Two consequences}{WHAT THIS MEANS}
+\begin{cards}{2}
+\hcard[WEAK]{Polarization is a small signal}{The window is short and the quadrupole is still small inside it. The polarized signal is about \hl{10\%} of the temperature fluctuations, a few \textmu K, and B-modes are far weaker still. Measuring it took until 2002 (DASI).}
+\hcard[CLEAN]{It is a snapshot of last scattering}{Temperature fluctuations get extra contributions along the way (the integrated Sachs--Wolfe effect). Polarization is made almost only at recombination (and at reionization). It is a \hl{cleaner} view of the plasma.}
+\end{cards}
+\vspace{4mm}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\lead{The quadrupole at last scattering comes from the \textbf{flow} of the fluid.}
+\column{0.46\textwidth}
+\muted{A photon that comes to an electron from a distance of one mean free path sees the fluid there moving at a different speed. Velocity gradients make the quadrupole.}
+\end{columns}
+\end{frame}
+
+% ---- velocity
+\begin{frame}{Polarization follows the velocity, not the density}{OUT OF PHASE}
+\begin{columns}[T,onlytextwidth]
+\column{0.4\textwidth}
+\begin{itemize}
+\item Remember the sound waves: the fluid compresses and rarefies.
+\item The \textbf{density} is largest at maximum compression; there the fluid is momentarily at rest.
+\item The \textbf{velocity} is largest in between, as the fluid rushes from one extreme to the other.
+\item So EE peaks sit \hl{between} the TT peaks: a quarter of an oscillation out of phase.
+\item Since the velocity peaks are sharp (no Doppler blur) the EE peaks are sharper than the TT ones.
+\end{itemize}
+\column{0.56\textwidth}
+\pic[0.5\textheight]{pol_tt_ee_phase.png}{TT and EE from CAMB for the fiducial cosmology, each scaled to its highest peak. Dotted lines: the TT troughs. The EE peaks sit on them.}
+\end{columns}
+\end{frame}
+
+% ---- spectra
+\begin{frame}{The CMB power spectra}{TT, TE, EE AND BB}
+\begin{columns}[T,onlytextwidth]
+\column{0.56\textwidth}
+\pic[0.6\textheight]{pol_spectra.png}{All spectra for the fiducial cosmology (CAMB). Each step down is a factor of 100.}
+\column{0.4\textwidth}
+\begin{itemize}
+\item \textbf{TT}: temperature, $\sim 10^3$ \textmu K$^2$.
+\item \textbf{TE}: temperature $\times$ polarization. It changes sign: hot spots and polarization are correlated, then anti-correlated (the dips are where it crosses zero).
+\item \textbf{EE}: $\sim 10$ \textmu K$^2$, from density waves.
+\item \textbf{BB}: far below. Gravitational lensing and, maybe, gravitational waves.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---- Planck data
+\begin{frame}{The data agree with the prediction}{PLANCK}
+\begin{columns}[T,onlytextwidth]
+\column{0.38\textwidth}
+\pic[0.62\textheight]{planck_TE_EE_data.jpg}{Planck TT, TE, EE and the $\Lambda$CDM fit (Planck 2018).}
+\column{0.58\textwidth}
+\begin{itemize}
+\item The $\Lambda$CDM model is fitted to the temperature. TE and EE are then a \textbf{prediction}, with no new free parameters. They match.
+\item Polarization independently checks the sound waves, and confirms that the initial perturbations are \emph{adiabatic}: all components start in step.
+\item TE and EE tighten the parameters and break degeneracies, for example with the optical depth $\tau$.
+\end{itemize}
+\vspace{2mm}
+\notebox{In Milestone IV (AST9420) you compute TE and EE with your own code. The line on the left is what you should get.}
+\end{columns}
+\end{frame}
+
+%% ---- E and B
+\sectionslide[pol_sky_B.png]{E AND B}{Two kinds of patterns}{Like electric and magnetic fields: one has no curl, one has no divergence.}
+
+\begin{frame}{E-modes and B-modes}{SPLITTING THE PATTERN}
+\pic[0.34\textheight]{pol_EB_patterns.png}{The four basic patterns around a point. E: radial or tangential. B: rotated by $45^\circ$, with a handedness (left or right).}
+\vspace{1mm}
+\begin{cards}{2}
+\card[E-MODES]{Mirror symmetric}{Look at an E pattern in a mirror and it looks the same. Like the electric field of a charge: lines point out from or wrap around a spot, without twist. (\emph{gradient}-like)}
+\card[B-MODES]{A handedness}{A B pattern swirls clockwise or anticlockwise. In a mirror it turns into the opposite one. Like a magnetic field around a current. (\emph{curl}-like)}
+\end{cards}
+\vspace{1mm}
+\muted{The split is a property of the whole pattern, not of one stick. The names are a nod to $\nabla\cdot\vec E$ and $\nabla\times\vec B$.}
+\end{frame}
+
+\begin{frame}{What the two maps look like}{SIMULATED SKY}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\pic[0.58\textheight]{pol_sky_E.png}{A pure E-mode sky. Colour: the E field. Sticks line up radially around blue spots and tangentially around red ones.}
+\column{0.48\textwidth}
+\pic[0.58\textheight]{pol_sky_B.png}{A pure B-mode sky. The sticks swirl. It has the same statistics as the E map but rotated by $45^\circ$.}
+\end{columns}
+\muted{Flat-sky simulations made for these slides.}
+\end{frame}
+
+% ---- scalars only make E
+\begin{frame}{Density waves only make E-modes}{A SYMMETRY ARGUMENT}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\pic[0.34\textheight]{plane_wave_EB.jpg}{A single plane density wave (Fourier mode) seen on the sky.}
+\credit{Figure: Wayne Hu.}
+\column{0.46\textwidth}
+\begin{itemize}
+\item Take one density wave. It looks the same in a mirror that contains the direction of the wave.
+\item The polarization it makes must then also be mirror symmetric: the sticks are \textbf{parallel or perpendicular} to the wave, never at $45^\circ$.
+\item Parallel or perpendicular is E. At $45^\circ$ is B.
+\end{itemize}
+\end{columns}
+\vspace{3mm}
+\eqbox{\centering\large Scalar (density) perturbations $\;\Longrightarrow\;$ E-modes only}
+\vspace{2mm}
+\lead{So any primordial B-mode would be a \hl{smoking gun} for something else: gravitational waves.}
+\end{frame}
+
+% ---- stacked
+\begin{frame}{Seen in the sky: patterns around hot and cold spots}{STACKING}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+\pic[0.45\textheight]{stacked_E_spots.jpg}{Average polarization around thousands of cold (left) and hot (right) spots in the temperature map.}
+\credit{Figure: from the old course slides; data BICEP/Keck.}
+\column{0.44\textwidth}
+\begin{itemize}
+\item Gas flows \textbf{into} a potential well (a hot spot at last scattering) and \textbf{out of} a hill.
+\item The flow makes a radial pattern close to the spot and a ring around it.
+\item Stack many spots and the pattern appears cleanly: exactly the E-mode prediction.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---- BICEP maps
+\begin{frame}{Real E and B maps}{BICEP/KECK}
+\begin{columns}[T,onlytextwidth]
+\column{0.44\textwidth}
+\pic[0.58\textheight]{bicep2_EB_maps.jpg}{E (top) and B (bottom) maps of one patch of the southern sky from BICEP2. Note the colour scales: \textmu K for E, 0.3 \textmu K for B.}
+\credit{BICEP2 Collaboration (2014).}
+\column{0.52\textwidth}
+\begin{itemize}
+\item The E map shows clear structure, as predicted.
+\item The B map is much weaker. Some of it is real: lensing, and as we will see, dust from our own Galaxy.
+\item This is the map that caused a lot of excitement in 2014. More in Lecture 2.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%% ---- reionization
+\sectionslide[history_cone.jpg]{REIONIZATION}{A second burst of polarization}{The first stars ionize the gas again, and the CMB scatters once more.}
+
+\begin{frame}{Reionization: the first stars light up}{LATE SCATTERING}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\pic[0.42\textheight]{reionization_sim.jpg}{Simulation of the ionized bubbles around the first galaxies merging, from $z \approx 12$ to $7$.}
+\credit{Simulation from the old course slides.}
+\column{0.46\textwidth}
+\begin{itemize}
+\item At $z \approx 6$--$10$ starlight ionizes the hydrogen again. Free electrons return.
+\item About \hl{5\%} of CMB photons ($\tau \approx 0.054$) scatter once more.
+\item By then the CMB has a big quadrupole: the normal temperature anisotropy, seen from that electron.
+\item The electrons are close to us, so the quadrupole is on very large angles on our sky.
+\end{itemize}
+\end{columns}
+\vspace{2mm}
+\notebox{In Milestone II you put reionization into $X_e(z)$. Here is the observable it leads to.}
+\end{frame}
+
+\begin{frame}{The reionization bump}{MEASURING $\tau$}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+\pic[0.62\textheight]{pol_reion_bump.png}{EE on large scales for three values of the optical depth (CAMB, fiducial cosmology otherwise).}
+\column{0.44\textwidth}
+\begin{itemize}
+\item A bump at $\ell \lesssim 10$. Its height grows like $\tau^2$, and its position tells us \emph{when} reionization happened.
+\item Temperature alone only measures the combination $A_s e^{-2\tau}$: scattering dims the primary fluctuations. The bump measures $\tau$ on its own, so we get $A_s$ too.
+\item It needs the full sky: from space (WMAP, Planck, LiteBIRD) or a balloon.
+\end{itemize}
+\vspace{2mm}
+\lead{Planck: $\tau = 0.054 \pm 0.007$, reionization at $z \approx 7.7$.}
+\end{columns}
+\end{frame}
+
+% ---- summary lecture 1
+\begin{frame}{Lecture 1 in one slide}{SUMMARY}
+\begin{cards}{3}
+\card[1]{Scattering + quadrupole}{Thomson scattering polarizes light only if the electron sees a quadrupole.}
+\card[2]{Only at last scattering}{Before, scattering kills the quadrupole. After, there is no one left to scatter. Polarization is a weak, clean snapshot of recombination.}
+\card[3]{Follows the velocity}{EE peaks sit between the TT peaks. TE changes sign.}
+\card[4]{E and B}{Mirror-symmetric E patterns and swirling B patterns.}
+\card[5]{Density makes only E}{By symmetry. A primordial B-mode needs something else.}
+\card[6]{Reionization}{A large-scale bump that measures $\tau$.}
+\end{cards}
+\vspace{3mm}
+\lead{Next: the something else. Gravitational waves from the first $10^{-35}$ seconds.}
+\end{frame}
+
+%% ===================== LECTURE 2
+\sectionslide[inflation_fluctuations.jpg]{LECTURE 2}{Hunting for gravitational waves}{The faintest signal in the CMB, and maybe a window on the first instant.}
+
+% ---- recap
+\begin{frame}{Where we are}{RECAP}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}
+\item The CMB is polarized because of Thomson scattering of a quadrupole at last scattering.
+\item The patterns split into \textbf{E} and \textbf{B}.
+\item Density perturbations make only E.
+\item Today: what makes B, and why the whole field is chasing it.
+\end{itemize}
+\column{0.46\textwidth}
+\vspace{6mm}
+\includegraphics[width=\linewidth]{pol_EB_patterns.png}
+\end{columns}
+\end{frame}
+
+% ---- three kinds of perturbations
+\begin{frame}{Three kinds of perturbations}{SCALARS, VECTORS, TENSORS}
+\begin{cards}{3}
+\card[SCALAR]{Density}{Changes in density and the gravitational potential. They grow into galaxies. Everything we did so far.}
+\card[VECTOR]{Vortices}{Rotational flows. They decay as the Universe expands and inflation does not make them. We ignore them.}
+\hcard[TENSOR]{Gravitational waves}{Ripples in space itself. They do not clump matter, but they stretch and squeeze space as they pass.}
+\end{cards}
+\vspace{3mm}
+\lead{Inflation predicts both scalars and tensors. The scalars have been measured in detail. The tensors have not been found yet.}
+\vspace{2mm}
+\muted{All three evolve separately at linear order, so we can study the tensors on their own.}
+\end{frame}
+
+% ---- GW ring
+\begin{frame}{A gravitational wave stretches space}{WHAT A TENSOR DOES}
+\pic[0.3\textheight]{pol_gw_ring.png}{A ring of free particles as a gravitational wave passes, going into the slide. Top: the $+$ polarization. Bottom: the $\times$ polarization, the same pattern turned by $45^\circ$.}
+\vspace{1mm}
+\begin{cards}{3}
+\card[LIGO]{We have seen them}{LIGO and Virgo have measured gravitational waves from merging black holes since 2015, at frequencies of $\sim 100$ Hz.}
+\card[INFLATION]{A cosmic background}{Inflation stretches quantum fluctuations of space itself. The waves that matter for the CMB are billions of light years long.}
+\card[CMB]{A quadrupole for free}{Stretching in one direction and squeezing in the other: a \hl{quadrupole} in the photon temperature. Exactly what Thomson scattering needs.}
+\end{cards}
+\end{frame}
+
+% ---- why B
+\begin{frame}{Why gravitational waves make B-modes}{BREAKING THE SYMMETRY}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}
+\item A density wave looks the same in a mirror that contains its direction. That forced E-modes only.
+\item A gravitational wave does not: the $\times$ pattern has its axes at $45^\circ$ to the stretching of the $+$ pattern, and a mirror turns a $+$ into a $\times$ shape relative to the wave direction.
+\item So the quadrupole it makes points in directions that a density wave never could, and the polarization has both \textbf{E} and \textbf{B}, in about equal amounts.
+\end{itemize}
+\column{0.46\textwidth}
+\pic[0.56\textheight]{scalar_tensor_spectra.jpg}{Spectra from density waves (left) and from gravitational waves (right). Only the tensors give BB (blue).}
+\credit{Figure: Wayne Hu.}
+\end{columns}
+\end{frame}
+
+% ---- evolution
+\begin{frame}{Gravitational waves fade inside the horizon}{ONLY LARGE SCALES}
+\begin{columns}[T,onlytextwidth]
+\column{0.54\textwidth}
+\pic[0.56\textheight]{pol_tensor_evolution.png}{Amplitude of a gravitational wave against time for three wavelengths. Matter-era solution $3j_1(k\eta)/(k\eta)$.}
+\column{0.42\textwidth}
+\begin{itemize}
+\item Outside the horizon a wave is \hl{frozen}: it keeps the amplitude inflation gave it.
+\item Once it enters it oscillates and its amplitude drops as the Universe expands.
+\item So at last scattering only waves \textbf{larger than the horizon then} are still strong. The horizon at recombination is about $1^\circ$ on the sky.
+\item B-modes from inflation peak at $\ell \approx 80$, and are gone above $\ell \sim 200$.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---- BB vs r
+\begin{frame}{The tensor-to-scalar ratio $r$}{HOW BIG IS THE SIGNAL?}
+\begin{columns}[T,onlytextwidth]
+\column{0.56\textwidth}
+\pic[0.64\textheight]{pol_bb_r.png}{BB from gravitational waves for four values of $r$, and from lensing (green). CAMB, fiducial cosmology.}
+\column{0.4\textwidth}
+\eqbox{\centering $r = \dfrac{\text{tensor power}}{\text{scalar power}}$}
+\vspace{1mm}
+\begin{itemize}
+\item Two bumps: from \textbf{reionization} ($\ell < 10$) and from \textbf{recombination} ($\ell \approx 80$).
+\item The signal scales with $r$. Today's limit, $r < 0.036$, means BB is below $\sim 0.01$ \textmu K$^2$: tens of nK.
+\item That is about $10^{5}$ times weaker in power than the temperature spectrum.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---- what r tells us
+\begin{frame}{What a detection would tell us}{WHY BOTHER}
+\begin{cards}{2}
+\hcard[ENERGY]{The energy scale of inflation}{The amplitude of the gravitational waves depends only on the energy of inflation:
+\vspace{1mm}\par\centering $V^{1/4} \approx 10^{16}\,\text{GeV} \times (r/0.01)^{1/4}$\par\vspace{1mm}
+\raggedright That is near the scale where the forces may unify, $10^{12}$ times above the LHC.}
+\hcard[QUANTUM GRAVITY]{Quantum fluctuations of space}{These waves come from quantum fluctuations of the metric itself. A detection would be the first observation of a quantum effect in gravity.}
+\card[MODELS]{Which inflation?}{Together with the tilt $n_s$, $r$ tells inflation models apart. Many simple models are already ruled out.}
+\card[NO DETECTION]{Still useful}{Each factor of 10 lower in $r$ cuts away more models. Some predict $r \sim 0.003$ (e.g.\ Starobinsky), a target for the next decade.}
+\end{cards}
+\end{frame}
+
+% ---- r-ns
+\begin{frame}{Inflation models on the $r$--$n_s$ plane}{CONFRONTING MODELS}
+\begin{columns}[T,onlytextwidth]
+\column{0.48\textwidth}
+\pic[0.6\textheight]{r_ns_planck.jpg}{Planck (2013) limits with simple potentials $V \propto \phi^\mu$.}
+\credit{Figure from the old course slides, after Planck Collaboration (2013).}
+\column{0.48\textwidth}
+\begin{itemize}
+\item Each inflation model predicts a point (or a line) in this plane.
+\item $n_s < 1$ is measured with high significance: $n_s = 0.965 \pm 0.004$.
+\item Since this plot the upper limit on $r$ has dropped by a factor of $\sim 4$. Simple potentials like $\phi^2$ are now ruled out.
+\item Today's limit: \hl{$r < 0.036$} (BICEP/Keck 2021, 95\%), about $0.03$ with Planck added.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%% ---- the hard part
+\sectionslide[cmb_cone.jpg]{THE HARD PART}{Everything else that makes B-modes}{Lensing, dust and synchrotron: why the hunt is so difficult.}
+
+% ---- lensing
+\begin{frame}{Gravitational lensing turns E into B}{THE FIRST CONTAMINANT}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}
+\item On the way to us the CMB light is bent by all the matter in between, by a few arcminutes.
+\item The bending shifts the E pattern around. A shifted E pattern is not a pure E pattern any more: some of it becomes \textbf{B}.
+\item Lensing B-modes peak at $\ell \sim 1000$ but have power at all scales. Below $r \approx 0.01$ they are larger than the signal everywhere.
+\item First detected in 2013 (SPTpol), now measured well.
+\end{itemize}
+\vspace{2mm}
+\notebox{\textbf{Delensing}: we know the E-modes and can map the lensing mass. So we can predict the lensing B-modes and subtract them.}
+\column{0.46\textwidth}
+\pic[0.62\textheight]{pol_bb_r.png}{The green curve is lensing. Compare it with the tensor signal for small $r$.}
+\end{columns}
+\end{frame}
+
+% ---- foregrounds
+\begin{frame}{Our own Galaxy is polarized}{FOREGROUNDS}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\pic[0.62\textheight]{galactic_foregrounds.jpg}{Synchrotron (green) and thermal dust (red) in the Milky Way.}
+\credit{Planck Collaboration / ESA.}
+\column{0.46\textwidth}
+\begin{itemize}
+\item \textbf{Synchrotron}: electrons spiralling in the Galactic magnetic field. Bright at \hl{low} frequencies.
+\item \textbf{Dust}: elongated grains line up with the magnetic field and glow at \hl{high} frequencies, polarized.
+\item Both make E \emph{and} B. Even in the cleanest patches of sky they are larger than the signal for $r \lesssim 0.1$.
+\item The way out: observe at \textbf{many frequencies}. The CMB has a blackbody spectrum; the foregrounds do not. That lets us separate them.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---- BICEP2 story
+\begin{frame}{The BICEP2 story, 2014}{A LESSON IN SCIENCE}
+\begin{columns}[T,onlytextwidth]
+\column{0.44\textwidth}
+\pic[0.62\textheight]{bicep2_EB_maps.jpg}{The BICEP2 B map was real. The question was where it came from.}
+\column{0.52\textwidth}
+\begin{steps}
+\item \textbf{March 2014}: BICEP2 announces B-modes at $\ell \sim 80$ with $r \approx 0.2$. Worldwide news, talk of a Nobel prize.
+\item The telescope only observed at one frequency, 150 GHz. The dust model for that patch was uncertain.
+\item \textbf{Autumn 2014}: Planck measures the dust at 353 GHz. It is brighter than assumed.
+\item \textbf{2015}: a joint BICEP2/Keck--Planck analysis. The signal is consistent with dust. Only an upper limit on $r$ remains.
+\end{steps}
+\vspace{2mm}
+\lead{Foregrounds must be measured, not modelled. Today every B-mode experiment observes at several frequencies.}
+\end{columns}
+\end{frame}
+
+% ---- the visual: signals vs foregrounds
+{\setbeamercolor{background canvas}{bg=astdark}\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+\vspace*{3mm}
+{\fontsize{6.6}{8}\selectfont\bfseries\color{astkicker}THE SCALE OF THE PROBLEM\par}\vspace{1mm}
+{\fontsize{16}{18}\selectfont\bfseries\color{astlight}From kelvin to nanokelvin\par}\vspace{2mm}
+\begin{center}
+\includegraphics[width=0.19\textwidth]{sky_monopole.jpg}\hfill
+\includegraphics[width=0.19\textwidth]{sky_dipole.jpg}\hfill
+\includegraphics[width=0.19\textwidth]{sky_temperature.jpg}\hfill
+\includegraphics[width=0.19\textwidth]{sky_Emode.jpg}\hfill
+\includegraphics[width=0.19\textwidth]{sky_Bmode.jpg}
+\end{center}
+\vspace{1mm}
+{\fontsize{8.4}{11}\selectfont\color{astpale}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccc}
+2.7 K & 3 mK & 100 \textmu K & 1--10 \textmu K & $< 0.1$ \textmu K\\
+mean & our motion & temperature & E-modes & B-modes
+\end{tabular*}\par}
+\vspace{3mm}
+{\fontsize{9}{12}\selectfont\color{astpale}Each step is a factor of 10 to 1000 fainter. The B-mode search asks for a part in $10^{8}$ of the CMB itself, under a Galaxy that is brighter than the signal.\par}
+\vspace{1mm}
+{\fontsize{6}{7.5}\selectfont\color{astmuted}Maps: Benjamin Racine. The E and B maps are simulations, B with $r = 0.06$.\par}
+\end{frame}}
+
+% ---- experiments
+\begin{frame}{Who is looking}{THE EXPERIMENTS}
+\begin{columns}[T,onlytextwidth]
+\column{0.42\textwidth}
+\pic[0.6\textheight]{bb_experiments.jpg}{BB measurements and limits (around 2015). Black: BICEP/Keck.}
+\credit{BICEP2/Keck Collaboration.}
+\column{0.54\textwidth}
+\begin{cards}{2}
+\card[SOUTH POLE]{BICEP Array / SPT-3G}{Driest sky on Earth. Best limit on $r$.}
+\card[ATACAMA, CHILE]{Simons Observatory}{Observing now. Aim: $\sigma(r) \sim 0.002$.}
+\card[SPACE, 2030s]{LiteBIRD (JAXA)}{Full sky, 15 frequencies, both bumps.}
+\card[CANCELLED]{CMB-S4}{Stopped by DOE and NSF in 2025.}
+\end{cards}
+\end{columns}
+\end{frame}
+
+% ---- other things in polarization
+\begin{frame}{More physics in the polarization}{BEYOND $r$}
+\begin{cards}{3}
+\card[LENSING]{Mapping the dark matter}{The lensing B-modes reconstruct the total matter between us and the CMB. A direct probe of neutrino masses and of growth.}
+\card[REIONIZATION]{When did the first stars form?}{The low-$\ell$ EE bump. Its shape, not only its height, tells us about the history.}
+\card[NEW PHYSICS]{Cosmic birefringence}{If something rotates the polarization on its way to us, EB and TB appear. Hints of a rotation of $\sim 0.3^\circ$ have been reported; it may be a calibration effect.}
+\end{cards}
+\end{frame}
+
+% ---- summary table
+\begin{frame}{The full picture}{SUMMARY}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{center}
+{\asttablestyle
+\begin{tabular}{lcc}
+\toprule
+ & \textbf{Density waves} & \textbf{Gravitational waves}\\
+ & (scalar) & (tensor)\\
+\midrule
+Temperature & yes & yes (small)\\
+E-modes & yes & yes\\
+B-modes & \hl{no} & \hl{yes}\\
+\midrule
+\multicolumn{3}{l}{Also B: lensing of E, Galactic dust and synchrotron}\\
+\bottomrule
+\end{tabular}}
+\end{center}
+\column{0.46\textwidth}
+\begin{steps}
+\item Thomson scattering of a quadrupole polarizes the CMB, only at last scattering and reionization.
+\item The polarization follows the velocity: EE is out of phase with TT.
+\item The reionization bump measures $\tau$.
+\item A primordial B-mode would reveal gravitational waves from inflation and its energy scale.
+\item The hunt is limited by lensing and dust, not by the CMB itself.
+\end{steps}
+\end{columns}
+\end{frame}
+
+% ---- for the project
+\begin{frame}{For the project}{MILESTONES III AND IV}
+\begin{cards}{2}
+\card[MILESTONE III]{Add the polarization multipoles}{Evolve $\Theta^P_\ell$ alongside the temperature. They feed back on the temperature through $\Pi = \Theta_2 + \Theta^P_0 + \Theta^P_2$.}
+\card[MILESTONE IV]{Compute TE and EE}{The source function for polarization is $\propto \tilde g\,\Pi$. Use the same line-of-sight integral as for temperature, with a different Bessel factor.}
+\end{cards}
+\vspace{3mm}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\pic[0.34\textheight]{pol_tt_ee_phase.png}{Check: your EE peaks should sit at the TT troughs.}
+\column{0.46\textwidth}
+\muted{The equations, the source functions and the derivation of the E/B split are in the lecture notes (\emph{The observables} and \emph{Perturbations}). Tensor modes are not part of the project.}
+\vspace{2mm}
+\lead{Questions?}
+\end{columns}
+\end{frame}
+
+\end{document}
