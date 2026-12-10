@@ -232,7 +232,7 @@ In hindsight this is a very obvious solution, however it was not realized until 
 <img src="images/matterpower.jpg" width="50%"><br>
 <img src="images/matterpower2.png" width="50%"><br>
 <br>
-Figure 2: The matter power-spectrum as measured by a variety of probes (above). How the matter power-spectrum changes with the baryon density (below).
+Figure 2: Above: the matter power-spectrum today as measured by a variety of probes, from the CMB and CMB lensing on the largest scales to galaxy clustering, cosmic shear and the Lyman-$\alpha$ forest on small scales. Figure from <a href="https://github.com/marius311/mpk_compilation" style="display: inline">mpk_compilation</a> (Chabanier et al. 2019; Planck 2018 I). Below: how the matter power-spectrum changes with the baryon density $\Omega_{b0}$ when the total matter density $\Omega_{M0}$ is kept fixed (computed with CAMB). More baryons means less growth on small scales, since baryons could not fall into the dark matter wells before recombination, and stronger baryon acoustic oscillations.
 </p>
 
 <p>
@@ -546,7 +546,7 @@ You can see this driving effect in Figure 7: as the potential decays the amplitu
 <p align="center">
 <img width="30%" src="images/diffusion.png"><br>
 <br>
-Figure 6: Photon scattering of electrons and performing a random walk. The distance between scatterings is the mean free path and the radius of the sphere is $D$ - the distance the photon has traveled in a Hubble time.
+Figure 6: A photon scattering off electrons performs a random walk. The distance between scatterings is on average the mean free path $\lambda$, so after $N$ scatterings the photon has only moved a distance $D \approx \sqrt{N}\lambda$ from where it started. With $N$ the number of scatterings in a Hubble time this is the diffusion length.
 </p>
 
 <p>
@@ -586,7 +586,7 @@ Since $\frac{d\tau}{d\eta} = -n_e\sigma_T a \lt 0$ this is a damping: $e^{-i\int
 <p align="center">
 <img src="images/efftemp.png" width="50%"><br>
 <br>
-Figure 7: This Figure shows the evolution of $\Theta_0+\Psi$ as function of $ks/\pi$. We see the effect of radiation driving as $\Psi$ decays pushing up the amplitude from $\Psi_{\rm ini}/2$ to almost $2\Psi_{\rm ini}$ and we also see the effect of diffusion damping for large $ks/\pi$. Figure taken from <a href="https://arxiv.org/pdf/1504.06335.pdf" style="display: inline">Wands et al. 2015</a>. How to read this figure: imagine $ks_{\rm rec}/\pi = N$ for some fixed $N$. The evolution of $\Theta_0+\Psi$ from the big bang till the last scattering surface will then be the curve from $ks/\pi = 0$ to $ks/\pi = N$. Thus a small-scale mode (large $k$) will have more oscillations before the last scattering surface and consequently more damping. Also the peaks (maxima and minima) corresponds to the peaks of the CMB at $\ell_{\rm peak} \sim (ks_{\rm rec} / \pi)\cdot \frac{\pi}{s_{\rm rec}}\eta_0$.
+Figure 7: The evolution of the effective temperature $\Theta_0+\Psi$ (blue) and the potential $\Psi$ (orange) for one small-scale mode, $k = 0.4/$Mpc, in the fiducial cosmology, as function of $ks/\pi$ where $s$ is the sound horizon (so time runs to the right). The mode starts at $\Theta_0+\Psi = \Psi_{\rm ini}/2$. As it enters the horizon $\Psi$ decays and radiation driving pushes the amplitude up, and towards last scattering (dotted line) diffusion damping makes it shrink again. How to read this figure: imagine $ks_{\rm rec}/\pi = N$ for some fixed $N$. The evolution of $\Theta_0+\Psi$ from the big bang till the last scattering surface will then be the curve from $ks/\pi = 0$ to $ks/\pi = N$. Thus a small-scale mode (large $k$) will have more oscillations before the last scattering surface and consequently more damping. Also the peaks (maxima and minima) corresponds to the peaks of the CMB at $\ell_{\rm peak} \sim (ks_{\rm rec} / \pi)\cdot \frac{\pi}{s_{\rm rec}}\eta_0$.
 </p>
 
 <hr/>
@@ -663,10 +663,6 @@ Remember this picture from the Milestone I text?
 We are now finally at a stage where we can understand all of this in detail. We will below go through the various parts of the CMB power-spectrum and talk about how different physical effects and cosmological parameters leaves their imprints on it. Before we do this let's review all the parameters we have:
 </p>
 
-<p align="center">
-<img src="images/cmb_anatomy.png" width="75%"><br>
-Figure 7.0a: Anatomy of the CMB TT power spectrum $\mathcal{D}_\ell^{TT}$. The main physical features &mdash; Sachs-Wolfe plateau, acoustic peaks, and diffusion damping tail &mdash; are highlighted, together with the late-time ISW rise at low $\ell$.
-</p>
 <p>
 <br>
 <b>Inflationary parameters:</b><br>
@@ -718,7 +714,7 @@ The table below summarises how each key parameter affects the major features of 
 
 <p align="center">
 <img src="images/cmb_param_dependence.png" width="85%"><br>
-Figure 7.0b: Effect of varying six key cosmological parameters on the CMB TT power spectrum. In each panel the fiducial spectrum (blue) is compared to a high (red) and low (green) value of the indicated parameter.
+Figure 7.0: Effect of varying six key cosmological parameters on the CMB TT power spectrum. In each panel the fiducial spectrum (blue) is compared to a high (red) and low (green) value of the indicated parameter.
 </p>
 
 <h4><b>Sachs-Wolfe plateau ($\ell \lesssim 20$):</b></h4>
