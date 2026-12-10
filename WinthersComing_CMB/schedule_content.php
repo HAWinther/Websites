@@ -34,7 +34,7 @@ This page will show what we are meant to go through (and what we actually did go
 <p>
 <h3>Lectures:</h3>
 <ul>
-<li>[Lecture 1] Lecture notes: <a href="theory_overview.php" style="display: inline">Overview of course</a>. Slides: (<a href="pdfs/lecture1_2022.pdf" style="display: inline">PDF</a>; <a href="pdfs/lecture1_2022.key" style="display: inline">Keynote</a>)</li>
+<li>[Lecture 1] Lecture notes: <a href="theory_overview.php" style="display: inline">Overview of course</a>.</li>
 <li>[Lecture 2] Lecture notes: <a href="theory_GR.php" style="display: inline">Crash Course in General Relativity</a>. Also covered in Dodelson Chapter 2.1</li>
 </ul>
 </p>
