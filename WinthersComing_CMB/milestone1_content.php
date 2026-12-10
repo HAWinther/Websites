@@ -10,9 +10,13 @@
 <a href="#Overview">1. Overview: Milestone I</a><br>
 <a href="#Theory">2. Theoretical background</a><br>
 <a href="#Implementation">3. What you have to do</a><br>
-<a href="#Testing">4. Testing your code</a><br>
-<a href="#Appendix">5. Appendix</a><br>
-<a href="#More" class="toc-sub">5.1 More things one can compute...</a><br>
+<a href="#Data" class="toc-sub">3.1 The data</a><br>
+<a href="#Models" class="toc-sub">3.2 Your assigned model</a><br>
+<a href="#Questions" class="toc-sub">3.3 Interpretation questions</a><br>
+<a href="#Fitting">4. Fitting a model to data (a practical introduction)</a><br>
+<a href="#Testing">5. Testing your code</a><br>
+<a href="#Appendix">6. Appendix</a><br>
+<a href="#More" class="toc-sub">6.1 More things one can compute...</a><br>
 </p>
 
 <hr/>
@@ -34,20 +38,16 @@ Figure 1: The CMB power-spectrum and the physical effects that leaves its imprin
 <p>We will do this step by step and the topic of the first project is the evolution of the uniform background in the Universe. The goal here is to make a class/module that takes in the cosmological parameters and has functions for getting the Hubble parameter, conformal time and distance measures as function of scale factor and the variable $x = \log(a)$ which will be our main time variable in this course.</p>
 
 <p style="border: 5px solid #FF0000;">
-<!-- The deliverables are the following (for the old 2021 version see <a href="https://www.uio.no/studier/emner/matnat/astro/AST5220/v21/forelesningsvideoer/miestone1.pdf" style="display: inline">this PDF</a>). There are 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report: -->
-The deliverables are the following. There are 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report:
+The deliverables are the following. There are 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report. Compared with earlier years fewer points go to "show that the code works" and more go to <b>using</b> the code: fitting it to real data and explaining what the data tell us. Two rules apply to everything you hand in: every figure needs a caption or paragraph saying what it shows and <i>why</i> it looks the way it does, and every number you quote from a fit needs an uncertainty and the data it came from.
 <ul style="border: 5px solid #FF0000;">
   <li>The source code used for the evaluation. This should be possible for us to easily compile and run. A common way students have chosen to do this in previous years is to make a GitHub account, upload your code there and just provide the link. This is no requirement, you can just as easily include this together with your report in Devilry.</li>
   <li>A copy of your paper. This should have a section about this milestone which should contain: introduction (what we do and why this is relevant for the project), a short theory section with all relevant equations, tests showing the code gives expected results, the actual plots/results asked for and any other things you deem relevant and finally a proper description and discussion of the results tying it together with the physics.</li>
-  <li>Implement all the required functions in the template: $H(x)$, $\mathcal{H}(x)$, $\frac{d\mathcal{H}(x)}{dx}$, $\frac{d^2\mathcal{H}(x)}{dx^2}$, $\eta(x)$, $\Omega_i(x)$ (for b,CDM,$\gamma$,$\nu$,$\Lambda$) and distance functions $d_L$ (luminosity distance), $d_A$ (angular diameter distance) and $\chi$ (conformal distance). Solve ODEs and make splines for $\eta(x)$ and $t(x)$. When you are done with everything run the MCMC fits and produce plots.</li>
-  <li>Plots that demonstrate that your code works properly: $\frac{1}{\mathcal{H}}\frac{d\mathcal{H}(x)}{dx}$, $\frac{1}{\mathcal{H}}\frac{d^2\mathcal{H}(x)}{dx^2}$ and $\frac{\eta(x)\mathcal{H}(x)}{c}$ compared with analytical expectations in different regimes. (10p)</li>
-  <li>Plot of the conformal Hubble factor $\mathcal{H}(x)$. (5p)</li>
-  <li>Plot of cosmic time $t(x)$ and conformal time $\eta(x)/c$. (10p)</li>
-  <li>Plot of density parameters $\Omega_b(x) + \Omega_{\rm CDM}(x)$, $\Omega_\gamma(x) + \Omega_\nu(x)$ and $\Omega_{\Lambda}(x)$ together. (5p)</li>
-  <li>Plot of the luminosity distance versus redshift with <a href="data/supernovadata.txt" style="display: inline">data from supernova observations</a> (taken from <a href="https://arxiv.org/abs/1401.4064" style="display: inline">Betoule et al. 2014</a>) overplotted (see header line for file-format). (5p)</li>
-  <li>Plots from MCMC fits to supernova data. 1) the $1\sigma$ constraints from MCMC fits to supernova data in the $\Omega_\Lambda$ vs $\Omega_M$ plane 2) the posterior PDF (the histogram of accepted samples) of the Hubble parameter $H_0$. (10p)</li>
-  <li>Remember to use sensible units in the plots (e.g. 100km/s/Mpc for $H$, Mpc/Gpc for distances and Gyr for times).</li>
-  <li>Present (e.g. make a table) the times (both $x$, redshift $z$ and $t$) for when we have 1) radiation-matter equality 2) matter-dark energy equality and 3) when the Universe starts to accelerate. Additionally present the age of the Universe today ($t(x=0)$) and the value for conformal time today ($\eta(x=0)/c$). Note that matter means baryons+CDM and radiation means photons+massless neutrinos. You can find the expressions for these times analytically and then use this to compute the numerical values or solve numerically if you prefer this. Mark these as vertical lines in the plots where relevant (if it's relevant for discussing the plot). These values will be useful also in future milestones to understand/explain results. (10p)</li>
+  <li>Implement all the required functions in the template: $H(x)$, $\mathcal{H}(x)$, $\frac{d\mathcal{H}(x)}{dx}$, $\frac{d^2\mathcal{H}(x)}{dx^2}$, $\eta(x)$, $t(x)$, $\Omega_i(x)$ (for b,CDM,$\gamma$,$\nu$,$\Lambda$,$k$) and the distance functions $d_L$ (luminosity distance), $d_A$ (angular diameter distance) and $\chi$ (comoving distance), including curvature. Solve ODEs and make splines for $\eta(x)$ and $t(x)$.</li>
+  <li><b>Code verification (15p).</b> Plots that demonstrate that your code works: $\frac{1}{\mathcal{H}}\frac{d\mathcal{H}(x)}{dx}$, $\frac{1}{\mathcal{H}}\frac{d^2\mathcal{H}(x)}{dx^2}$ and $\frac{\eta(x)\mathcal{H}(x)}{c}$ compared with the analytical expectations in the radiation, matter and dark energy eras; $\mathcal{H}(x)$; $t(x)$ and $\eta(x)/c$; and $\Omega_b(x) + \Omega_{\rm CDM}(x)$, $\Omega_\gamma(x) + \Omega_\nu(x)$ and $\Omega_{\Lambda}(x)$ together. Feel free to combine these into one or two multi-panel figures. Use sensible units (e.g. 100km/s/Mpc for $H$, Mpc/Gpc for distances and Gyr for times).</li>
+  <li><b>Key times (5p).</b> A table with the times (both $x$, redshift $z$ and $t$) of 1) radiation-matter equality 2) matter-dark energy equality and 3) when the Universe starts to accelerate, plus the age of the Universe today ($t(x=0)$) and the conformal time today ($\eta(x=0)/c$). Matter means baryons+CDM and radiation means photons+massless neutrinos. You can find the expressions for these times analytically or solve numerically. Mark them as vertical lines in the plots where it helps the discussion. These values will be useful in the later milestones.</li>
+  <li><b>Fits of $\Lambda$CDM to data (15p).</b> Fit $\Lambda$CDM with curvature to supernovae, BAO and cosmic chronometers (see <a href="#Data" style="display: inline">The data</a> and <a href="#Fitting" style="display: inline">Fitting a model to data</a>): 1) each dataset on its own and 2) all three combined. Show a plot of $d_L(z)$ (or the distance modulus) with the supernova data and your best fit, the constraints from the three datasets and their combination together in one $\Omega_{M0}$ vs $\Omega_{\Lambda 0}$ (or $\Omega_{k0}$) plot, a triangle plot (1D and 2D marginalised posteriors) for the combined fit, and the posterior for $H_0$. Give a table of the mean and $68\%$ interval of each parameter, the best-fit $\chi^2_{\rm min}$ and the number of data points, and the numbers that show your chains have converged.</li>
+  <li><b>Your assigned model (12p).</b> Implement the background model you are assigned (see <a href="#Models" style="display: inline">the model table</a>), fit it to the combined data, and compare it with $\Lambda$CDM: $\Delta\chi^2_{\rm min}$, AIC and BIC. Give the model's derived quantities ($t_0$, $q_0$, the redshift where acceleration starts and $w(z)$ where relevant) with uncertainties, and conclude whether the data prefer it, allow it or rule it out.</li>
+  <li><b>Interpretation (8p).</b> Answer two or three of the <a href="#Questions" style="display: inline">interpretation questions</a> below.</li>
 </ul>
 </p>
 
@@ -308,12 +308,7 @@ $$
 and splining the result. In the radiation dominated era we have $t(x) = \frac{1}{2H(x)}$ so the initial condition is $t(x_{\rm start}) = \frac{1}{2H(x_{\rm start})}$. Evaluating this at $x = 0$ (today) gives us the age of the Universe. 
 </p>
 <p>
-After everything is implemented we would like to use our code to get constraints on our cosmological parameters by comparing to data. 
-<br>
-<br>
-The data we will use is a set of supernovae with associated redshift $z_i$, luminosity distance $d_L^{\rm obs}(z_i)$ and associated measurement errors $\sigma_i$. Under the assumption that the measurements are Gaussian distributed and uncorrelated between different redshifts the  Likelihood function, telling us how well the data fits the theory, is given by $L \propto e^{-\chi^2/2}$ where the chi-squared function is
-$$\chi^2(h,\Omega_{m0}, \Omega_{k0}) = \sum_{i=1}^N \frac{[d_L(z_i,h,\Omega_{m0},\Omega_{k0}) - d_L^{\rm obs}(z_i)]^2 }{\sigma_i^2}$$
-A low value of $\chi^2$ means a good fit (high likelihood for the choice of parameters). What we want to do is to basically check <b>all</b> possible values of the parameters to find the best-fitting model and the range of parameters around it which are in agreement with the observed values. One can do this brute-force, but this step is in practice most commonly done by performing a so-called Markov Chain Monte Carlo to randomly sample from the likelihood (e.g. using the Metropolis algorithm as in the code template). The result from performing this step is a chain of values: parameter-points and likelihood values. The set of parameters with the lowest $\chi^2$ (highest likelihood) is our <b>best-fit</b> model. We can check if this is really a <b>good</b> fit by comparing the $\chi^2$ to the number of datapoints (here $N=31$). A good fit has $\chi^2/N \sim 1$ (a much higher value denotes a bad fit). When you have found the best-fit then you can find the $1\sigma$ ($68.3\%$) confidence region by looking at all values that satisfies $\chi^2 - \chi^2_{\rm min} \lt 3.53$ (see e.g. <a href="http://www.reid.ai/2012/09/chi-squared-distribution-table-with.html" style="display: inline;">here</a>). We can also plot the histogram of all the accepted samples to get the probability distribution (PDF) for a given parameter. (NB: the given data does not really allow for a measurement of the Hubble parameter, but we are going to ignore this here. The result you will get is nevertheless consistent with measurements of $H_0$ from local Universe probes.)
+After everything is implemented we would like to use our code to get constraints on the cosmological parameters by comparing to data. The data we will use are described in <a href="#Data" style="display: inline">The data</a> below and the statistics needed to do the fits are explained step by step in <a href="#Fitting" style="display: inline">Fitting a model to data</a>. If you have not done parameter fitting before, read that section carefully: it is written for you.
 </p>
 
 
@@ -336,28 +331,207 @@ Then finally compute the times asked for: equality times and acceleration time (
 </p>
 
 <p>
-Once the distance measures are working you are ready to do the parameter fits to supernova data. First plot the results of the luminosity distance, using the fiducial cosmological parameters we use in the course, together with the data points from supernova observations (you might want to divide $d_L$ by $z$ when making the plot to better see the comparison; if so then you need to do the same with the data/errorbars!). To do the fitting you simply need to call the fitting routine provided in <a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/src/SupernovaFitting.h" style="display: inline;">SupernovaFitting.h</a>. If you don't use the template then you need to implement this yourself (it's a simple Metropolis MCMC sampler which you might have implemented in other courses before). See the header of this file if you have any problems making it work and for how to analyze the resulting chains to produce the plots asked for.
+Once the distance measures are working you are ready to do the parameter fits. Do it in this order:
+<ol>
+  <li>Plot the luminosity distance of the fiducial cosmology together with the supernova data (plotting $d_L/z$ or the distance modulus $\mu$ makes the comparison much easier to see; if you divide the model by $z$ you must do the same with the data and the error bars).</li>
+  <li>Write one function per dataset that takes the parameters and returns $\chi^2$ (see <a href="#Fitting" style="display: inline">below</a>), and a function that adds them up. Test each of them: evaluate $\chi^2$ at the fiducial cosmology and at a clearly wrong one (e.g. $\Omega_{M0} = 1$, $\Omega_{\Lambda 0} = 0$) and check that the wrong one is much worse.</li>
+  <li>Run the MCMC sampler on each dataset alone, check convergence, and make the plots. Then run it on the combination.</li>
+  <li>Implement your assigned model as a change to $H(x)$ (and nothing else), check that it reduces to $\Lambda$CDM for the right parameter values, and fit it.</li>
+</ol>
+The template ships the data files, a $\chi^2$ function for each dataset and an MCMC sampler (see the header files for how to use them). If you don't use the template you need to implement these yourself; everything you need is described on this page. To analyse the chains (histograms, contours, triangle plots) we recommend the Python packages <a href="https://getdist.readthedocs.io" style="display: inline">GetDist</a> or <a href="https://corner.readthedocs.io" style="display: inline">corner</a>.
+</p>
+
+<p>
+<b>A tip on speed:</b> an MCMC needs $10^4$-$10^5$ evaluations of $\chi^2$. If each one solves the $\eta$ ODE from $a = 10^{-8}$ this is slow. For the late-time data used here (all at $z \lt 2.5$) it is enough to compute $\chi(z) = \int_0^z c\,dz'/H(z')$ on a grid in $z$ up to the highest data redshift (a few hundred points and a simple trapezoidal or Simpson rule). Check once that this agrees with your full $\eta(x)$ to much better than the data errors. With this a $\chi^2$ evaluation takes milliseconds.
 </p>
 
 <p>
 If you choose to work with the C++ template take a look at BackgroundCosmology class. The file <a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/src/BackgroundCosmology.h" style="display: inline">BackgroundCosmology.h</a> contains the definition of this class, the variables (and splines) and functions it contains. See the TODO's in <a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/src/BackgroundCosmology.cpp" style="display: inline">BackgroundCosmology.cpp</a> for hints on what to do in each routine. 
 </p>
 
-<!--
 <hr/>
 <header class="entry-header text-center">
-  <h1 class="entry-title" id="MCMC">Markov-Chain Monte Carlo</h1>
+  <h3 class="entry-title" id="Data">The data</h3>
 </header>
-
 <hr/>
+
 <p>
-In this course we will use the numerical code you create together with observational data to infer constraints on the cosmological parameters. Going from parameters to predictions for the observations is easy: we simply compute it. To do inference we need to sample the parameters and have a measure for how close to the data we are. This latter part is called the likelihood function and in the simplest case of having observed a quantity $f$, with an associated error $\sigma_f$,and  for which the theory-value depends of the parameter(s) $p$ then we can use
-$$\chi^2 = \frac{(f(p) - f_{\rm observation})^2}{\sigma_f^2}$$
-A value of $\chi^2 \lesssim 1$ represents a good fit to the data (difference is less than the error).
+We use three kinds of late-time data. They all measure the expansion history $H(z)$, but in different ways. That is why they constrain different combinations of the parameters, and why combining them is so powerful. All the files come with the template (in the data folder); the links below are to the papers they come from.
 </p>
 
+<p>
+<b>1. Type Ia supernovae: <a href="https://arxiv.org/abs/2202.04077" style="display: inline">Pantheon+</a>.</b> Supernovae of type Ia are "standardisable candles": after a correction for how fast they fade and their colour, they all have (almost) the same absolute magnitude $M$. Their observed (apparent) magnitude $m$ therefore tells us the luminosity distance via
+$$m = M + \mu(z),\qquad \mu(z) = 5\log_{10}\left(\frac{d_L(z)}{10\,{\rm pc}}\right) = 5\log_{10}\left(\frac{d_L(z)}{\rm Mpc}\right) + 25.$$
+The file contains, for each supernova, the redshift <tt>zHD</tt> (corrected for our own motion and used for the distance), the heliocentric redshift <tt>zHEL</tt> and the corrected apparent magnitude <tt>m_b_corr</tt>. The model prediction is $m_i = M + 5\log_{10}[(1+z_{{\rm HEL},i})\,\chi(z_{{\rm HD},i})/{\rm Mpc}] + 25$ (for a flat universe; with curvature replace $\chi$ by $r$, see above). Only use the supernovae with <tt>zHD</tt> $\gt 0.01$ (1590 of them): at lower redshift the peculiar velocities of the host galaxies are as large as the Hubble flow. The errors are correlated (many supernovae share the same calibration), so the data comes with a $1701\times 1701$ covariance matrix; keep the rows and columns of the supernovae you use. The absolute magnitude $M$ is not known from the supernovae themselves. It is exactly degenerate with $H_0$ (multiplying $d_L$ by a constant shifts all $\mu$ by a constant), so <b>supernovae alone cannot measure $H_0$</b>, only the shape of $d_L(z)$. We deal with this by marginalising over $M$, see <a href="#Nuisance" style="display: inline">nuisance parameters</a>.
+</p>
 
--->
+<p>
+<b>2. Baryon acoustic oscillations: <a href="https://arxiv.org/abs/2503.14738" style="display: inline">DESI DR2</a>.</b> The sound waves in the early Universe (Milestone II-IV) left a preferred separation between galaxies, the sound horizon at the drag epoch $r_d \approx 147$ Mpc. Measuring this separation along and across the line of sight at redshift $z$ gives
+$$\frac{D_M(z)}{r_d},\qquad \frac{D_H(z)}{r_d}\quad{\rm with}\quad D_H = \frac{c}{H(z)},$$
+and at low redshift the combination $D_V/r_d$ with $D_V = \left[z D_M^2(z)D_H(z)\right]^{1/3}$,
+where $D_M = r$ is the transverse comoving distance (equal to $\chi$ for a flat universe). The file has 13 numbers at 7 redshifts between $z = 0.3$ and $2.3$, with a covariance matrix. In this milestone we do not yet know $r_d$ (we compute it in Milestone II). Since $D_M$ and $D_H$ are both proportional to $1/H_0$, the data only depend on the product $H_0 r_d$; we therefore fit for the combination $h\,r_d$ as one free parameter. This is called <i>uncalibrated</i> BAO. It still measures $\Omega_{M0}$ (and curvature) very well from the shape of the distances.
+</p>
+
+<p>
+<b>3. Cosmic chronometers: <a href="https://arxiv.org/abs/2201.07241" style="display: inline">Moresco et al.</a></b> If you can measure the age difference $dt$ between two populations of old, passively evolving galaxies at slightly different redshifts, you get $H(z)$ directly from $H = -\frac{1}{1+z}\frac{dz}{dt}$. The file contains 15 measurements of $H(z)$ for $0.18 \lt z \lt 2$ with errors that we treat as uncorrelated. These data measure $H_0$ directly, but with larger errors than the other two datasets.
+</p>
+
+<p>
+<b>Parameters.</b> For the fits in this milestone the free parameters are $h$, $\Omega_{M0} = \Omega_{b0}+\Omega_{\rm CDM 0}$ and $\Omega_{k0}$ (and $h\,r_d$ when BAO is included), with $\Omega_{\Lambda 0}$ following from $\sum_i\Omega_{i0} = 1$. Keep radiation as in the fiducial model and the ratio $\Omega_{b0}/\Omega_{M0}$ fixed (at late times only the sum matters). Use flat priors with generous ranges, e.g. $0.5 \lt h \lt 1$, $0 \lt \Omega_{M0} \lt 1$, $-1 \lt \Omega_{k0} \lt 1$, $80 \lt h r_d/{\rm Mpc} \lt 120$.
+</p>
+
+<p>
+<b>What you should roughly find.</b> To help you check your fits, here is what our own implementation gives for $\Lambda$CDM with curvature (mean and $68\%$ interval):
+<table style="margin-left:auto;margin-right:auto;" border="1" cellpadding="5">
+<tr><th>Data</th><th>$\Omega_{M0}$</th><th>$\Omega_{k0}$</th><th>$h$</th><th>other</th><th>$\chi^2_{\rm min}$ / $N$</th></tr>
+<tr><td>Supernovae</td><td>$0.29\pm 0.06$</td><td>$0.10 \pm 0.13$</td><td>not constrained</td><td></td><td>1402 / 1590</td></tr>
+<tr><td>BAO (uncalibrated)</td><td>$0.293\pm 0.011$</td><td>$0.02 \pm 0.04$</td><td>not constrained</td><td>$h\,r_d = 101.2\pm 0.9$ Mpc</td><td></td></tr>
+<tr><td>SN + BAO + chronometers</td><td></td><td>$0.05 \pm 0.04$</td><td>$0.676\pm 0.019$</td><td></td><td></td></tr>
+</table>
+The supernova $\chi^2_{\rm min}$ is lower than $N$; this is a known property of the Pantheon+ covariance (the errors are slightly conservative), not a problem with your code.
+</p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="Models">Your assigned model</h3>
+</header>
+<hr/>
+
+<p>
+Each of you (or each pair) gets one alternative background model to test against $\Lambda$CDM. Each model only changes $H(x)$, so the rest of your code and the fitting machinery stay the same. Below $E(a) = H/H_0$ is given for late times; always keep radiation, $\Omega_{r0}a^{-4}$, in $E^2$ as in the fiducial model. Remember that you then also need $\mathcal{H}'$ and $\mathcal{H}''$: you can compute these numerically (by finite differences or by splining) if the analytic expressions get messy.
+</p>
+
+<table style="margin-left:auto;margin-right:auto;" border="1" cellpadding="5">
+<tr><th>Model</th><th>$E^2(a) = H^2/H_0^2$ (late times)</th><th>New parameters</th><th>Things to find and explain</th></tr>
+<tr><td>wCDM</td><td>$\Omega_{M0}a^{-3} + \Omega_{k0}a^{-2} + \Omega_{\rm DE 0}a^{-3(1+w)}$</td><td>$w$</td><td>Is $w = -1$ allowed? The $\Omega_{M0}$-$w$ degeneracy in supernovae alone and how BAO breaks it.</td></tr>
+<tr><td>CPL ($w_0w_a$)</td><td>$\Omega_{M0}a^{-3} + \Omega_{\rm DE 0}a^{-3(1+w_0+w_a)}e^{-3w_a(1-a)}$, i.e. $w(a) = w_0 + w_a(1-a)$</td><td>$w_0$, $w_a$</td><td>DESI reports a preference for $w_0 \gt -1$, $w_a \lt 0$. Do you find it, how significant is it, and which dataset drives it?</td></tr>
+<tr><td>Curvature</td><td>Already in your code</td><td>$\Omega_{k0}$</td><td>Why supernovae alone barely constrain $\Omega_{k0}$; how much BAO and the combination help.</td></tr>
+<tr><td>DGP (self-accelerating braneworld)</td><td>$E = \sqrt{\Omega_{rc}} + \sqrt{\Omega_{rc} + \Omega_{M0}a^{-3}}$ with $\Omega_{rc} = \left(\frac{1-\Omega_{M0}}{2}\right)^2$ (flat)</td><td>none beyond $\Omega_{M0}$</td><td>Same number of parameters as flat $\Lambda$CDM. How much worse is the fit, and which data rule it out?</td></tr>
+<tr><td>Generalised Chaplygin gas</td><td>$\Omega_{b0}a^{-3} + (1-\Omega_{b0})\left[A + (1-A)a^{-3(1+\alpha)}\right]^{1/(1+\alpha)}$ (flat)</td><td>$A$, $\alpha$</td><td>One fluid playing the role of both dark matter and dark energy; it is $\Lambda$CDM for $\alpha = 0$. How tightly is $\alpha$ constrained?</td></tr>
+<tr><td>Thawing quintessence</td><td>A scalar field with $V = V_0e^{-\lambda\phi/M_p}$: solve $\phi'' + (3 + H'/H)\phi' + V_{,\phi}/H^2 = 0$ together with $H^2 = (\rho_M + \rho_r + V)/(3M_p^2 - \phi'^2/2)$ (here $' = d/dx$)</td><td>$\lambda$ ($V_0$ set by flatness)</td><td>$w(z)$ from a physical model. The upper limit on $\lambda$, and a comparison with CPL. (Needs an extra ODE and a shooting step for $V_0$: for students who want a challenge.)</td></tr>
+<tr><td>$R_h = ct$, Milne, Einstein-de Sitter</td><td>$E = 1+z$; $\Omega_{k0} = 1$; $\Omega_{M0} = 1$</td><td>none</td><td>"Straw man" models. Quantify how strongly each is excluded and which dataset does the excluding.</td></tr>
+<tr><td>Massive neutrinos</td><td>Use the $B(y)$ integral from the <a href="#More" style="display: inline">appendix</a></td><td>$\sum m_\nu$</td><td>Why late-time distances are almost insensitive to $\sum m_\nu$, and what kind of data would be needed instead.</td></tr>
+</table>
+
+<p>
+For your model, report $\chi^2_{\rm min}$, $\Delta\chi^2 = \chi^2_{\rm min} - \chi^2_{\rm min,\Lambda CDM}$, AIC and BIC (defined in <a href="#ModelComparison" style="display: inline">Comparing models</a>), and the derived quantities $t_0$, $q_0$, the redshift $z_{\rm acc}$ where the expansion starts to accelerate and $w(z)$ where it makes sense. Then answer the question: do the data prefer your model over $\Lambda$CDM, allow it, or rule it out?
+</p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="Questions">Interpretation questions</h3>
+</header>
+<hr/>
+
+<p>Answer two or three of these. Short and clear answers backed by a plot or a number are better than long ones.</p>
+<ol>
+  <li><b>Predict, then compute.</b> Before running your code, sketch $d_L(z)$ for $\Omega_{\Lambda 0} = 0$ and $0.7$, and for $h = 0.67$ and $0.73$. Then compare with what the code gives and explain any surprises.</li>
+  <li><b>Sensitivity.</b> Plot $\partial\ln d_L/\partial p$, $\partial\ln D_M/\partial p$ and $\partial\ln H/\partial p$ against $z$ for each parameter $p$ (finite differences are fine). Use them to explain the orientation of each dataset's contours in the $\Omega_{M0}$-$\Omega_{\Lambda 0}$ plane, and at which redshifts each dataset has most leverage.</li>
+  <li><b>Mock data.</b> Generate 100 fake supernova (or chronometer) datasets from the fiducial cosmology by adding Gaussian noise with the real error bars, fit each, and check that the $68\%$ intervals contain the true value about $68\%$ of the time. Also check that $\chi^2_{\rm min}$ follows a $\chi^2$ distribution with $N - k$ degrees of freedom.</li>
+  <li><b>Angular sizes.</b> $d_A$ has a maximum near $z \approx 1.6$. Explain why objects further away than this look <i>larger</i> again.</li>
+  <li><b>Horizons.</b> Compute the particle horizon, the Hubble radius and the event horizon today. What fraction of the galaxies we can see today could we still reach with a light signal sent now?</li>
+  <li><b>Acceleration from data.</b> Give the posterior of $q_0$ and $z_{\rm acc}$ (not just their values in the fiducial model) and say which dataset drives the result.</li>
+  <li><b>Age and $H_0$.</b> Compute $H_0 t_0$ for your model and for $\Lambda$CDM and confront it with the ages of the oldest stars ($t_0 \gtrsim 13.5$ Gyr) and with the local measurement $H_0 = 73.0\pm 1.0$ km/s/Mpc (<a href="https://arxiv.org/abs/2112.04510" style="display: inline">SH0ES</a>).</li>
+</ol>
+
+<hr/>
+<header class="entry-header text-center">
+  <h1 class="entry-title" id="Fitting">Fitting a model to data (a practical introduction)</h1>
+</header>
+<hr/>
+
+<p>
+Many of you have not done parameter fitting before, so this section goes through everything you need, step by step. The same ideas are used in all the later milestones, so it pays off to understand them well now. A very readable longer introduction is <a href="https://arxiv.org/abs/1008.4686" style="display: inline">Hogg, Bovy &amp; Lang (2010)</a> and, for MCMC in particular, <a href="https://arxiv.org/abs/1909.12313" style="display: inline">Hogg &amp; Foreman-Mackey (2018)</a>.
+</p>
+
+<p>
+<b>The question we ask.</b> We have a model with parameters $\vec{p} = (h, \Omega_{M0}, \Omega_{k0}, \ldots)$ that predicts observable quantities, and we have measurements of these quantities with error bars. We want to know: which parameter values are compatible with the data, and how well do we know them? The answer is not a single number per parameter but a <i>probability distribution</i> over the parameters (the <i>posterior</i>), which we summarise by a best value and an uncertainty.
+</p>
+
+<h4>Step 1: the likelihood and $\chi^2$</h4>
+<p>
+Suppose we have $N$ measurements $d_i$ (e.g. $H(z_i)$ from chronometers) with Gaussian errors $\sigma_i$ that are independent of each other, and our model predicts $m_i(\vec{p})$. The probability of getting the data we got if the model with parameters $\vec{p}$ is true is the <i>likelihood</i>
+$$\mathcal{L}(\vec{p}) \propto \prod_{i=1}^N \exp\left(-\frac{(d_i - m_i(\vec{p}))^2}{2\sigma_i^2}\right) = e^{-\chi^2(\vec{p})/2},\qquad \chi^2(\vec{p}) = \sum_{i=1}^N\frac{(d_i - m_i(\vec{p}))^2}{\sigma_i^2}.$$
+So $\chi^2$ simply counts how many error bars the model is away from the data, squared and summed. A small $\chi^2$ means a good fit. Each point that is $1\sigma$ off contributes $1$, so for a good model we expect $\chi^2 \approx N$.
+</p>
+<p>
+<b>Correlated errors.</b> For supernovae and BAO the errors are correlated: if one supernova is measured too bright, others calibrated the same way probably are too. This is described by a covariance matrix $C_{ij} = \langle \delta d_i\, \delta d_j\rangle$ whose diagonal is $\sigma_i^2$. With $\Delta_i = d_i - m_i(\vec{p})$ the $\chi^2$ becomes
+$$\chi^2 = \Delta^T C^{-1}\Delta = \sum_{i,j}\Delta_i (C^{-1})_{ij}\Delta_j,$$
+which reduces to the sum above when $C$ is diagonal. Compute $C^{-1}$ (or better, a Cholesky decomposition of $C$) <b>once</b> when you read the data, not at every evaluation of $\chi^2$.
+</p>
+<p>
+<b>Independent datasets add.</b> If the datasets are independent the likelihoods multiply, so the $\chi^2$'s add: $\chi^2_{\rm tot} = \chi^2_{\rm SN} + \chi^2_{\rm BAO} + \chi^2_{\rm CC}$. That is all there is to "combining data".
+</p>
+
+<h4 id="Nuisance">Step 2: nuisance parameters</h4>
+<p>
+Sometimes the model contains parameters that we don't care about but don't know, like the supernova absolute magnitude $M$. Such parameters are called <i>nuisance parameters</i>. The honest thing is to treat them as free parameters and integrate (marginalise) over them at the end. For $M$ this integral can be done analytically, because $M$ enters as a constant shift of all the magnitudes. Writing $\Delta_i = m_i^{\rm obs} - \mu_i(\vec{p})$ (i.e. the residual <i>without</i> $M$) and integrating $e^{-\chi^2/2}$ over $M$ with a flat prior gives (up to a constant)
+$$\chi^2_{\rm SN}(\vec{p}) = A - \frac{B^2}{F},\qquad A = \Delta^TC^{-1}\Delta,\quad B = \sum_{ij}(C^{-1})_{ij}\Delta_j,\quad F = \sum_{ij}(C^{-1})_{ij},$$
+where $C$ is the covariance matrix.
+Derive this yourself (complete the square in $M$); it is a nice exercise. Note that $h$ drops out completely: this is the mathematical way of saying that supernovae alone do not measure $H_0$. For BAO we handle the unknown $r_d$ by fitting the product $h\,r_d$ as an extra parameter, which is the same idea.
+</p>
+
+<h4>Step 3: from likelihood to posterior</h4>
+<p>
+What we really want is the probability of the parameters given the data. Bayes' theorem gives
+$$P(\vec{p}\,|\,{\rm data}) \propto \mathcal{L}(\vec{p})\,\pi(\vec{p}),$$
+where $\pi(\vec{p})$ is the <i>prior</i>: what we knew before looking at the data. We use flat priors in generous ranges (the posterior is zero outside them), plus physical requirements such as $E^2(a) \gt 0$ for all $a$ in the range we need. The point with the largest likelihood (smallest $\chi^2$) is the <b>best fit</b>. The posterior tells us how far from it we can go and still be compatible with the data.
+</p>
+<p>
+With one or two parameters you could compute $\chi^2$ on a grid and look at it. With three or more parameters a grid becomes very expensive ($100^d$ evaluations), and this is where Markov chain Monte Carlo comes in.
+</p>
+
+<h4>Step 4: the Metropolis algorithm (MCMC)</h4>
+<p>
+The idea of MCMC is to produce a long list (a <i>chain</i>) of parameter points $\vec{p}_1, \vec{p}_2, \ldots$ such that the density of points in any region is proportional to the posterior there. Once you have such a list, all questions are answered by counting: the histogram of the $h$ values in the chain <i>is</i> the posterior of $h$. The simplest algorithm that does this is the Metropolis algorithm:
+<ol>
+  <li>Start at some point $\vec{p}$ and compute $\chi^2(\vec{p})$.</li>
+  <li>Propose a new point $\vec{p}^{\,\prime} = \vec{p} + \delta\vec{p}$, where $\delta\vec{p}$ is a random Gaussian step (step size $s_i$ in each parameter direction).</li>
+  <li>If $\vec{p}^{\,\prime}$ is outside the prior, reject it. Otherwise compute $\chi^2(\vec{p}^{\,\prime})$ and accept the new point with probability $\min\left(1, e^{-(\chi^2(\vec{p}^{\,\prime}) - \chi^2(\vec{p}))/2}\right)$: always accept if the fit got better, and sometimes accept if it got worse (in practice: draw a uniform random number $u$ in $[0,1]$ and accept if $u \lt e^{-\Delta\chi^2/2}$).</li>
+  <li>If accepted, set $\vec{p} = \vec{p}^{\,\prime}$. <b>Whether accepted or not, write the current point $\vec{p}$ to the chain.</b> A rejected step means the current point is written again. This is essential: points in high-likelihood regions are "sticky" and appear many times, and that is exactly how the chain gets more weight there. If you only write accepted points the posterior comes out wrong (too wide, and shifted towards low-likelihood regions).</li>
+  <li>Go back to 2 and repeat many times ($10^4$-$10^5$ steps).</li>
+</ol>
+Some practical points:
+<ul>
+  <li><b>Step size and acceptance rate.</b> If the steps are too small almost everything is accepted but the chain moves very slowly; if they are too large almost everything is rejected. Aim for an acceptance rate of roughly $20$-$40\%$. A good start is a step size of about the expected error of each parameter.</li>
+  <li><b>Adaptive proposal.</b> Parameters are often strongly correlated (the posterior is a long thin "banana"), and steps along the parameter axes then mix badly. A simple and very effective fix: after a short first run, compute the covariance matrix $\Sigma$ of the points in the chain and from then on draw the steps from a Gaussian with covariance $(2.38^2/d)\,\Sigma$, where $d$ is the number of parameters. (Use a Cholesky decomposition $\Sigma = LL^T$ and take $\delta\vec{p} = (2.38/\sqrt{d})\,L\vec{g}$ with $\vec{g}$ a vector of independent standard normal numbers.) Only update $\Sigma$ during the burn-in; keep the proposal fixed while you collect the samples you use.</li>
+  <li><b>Burn-in.</b> The first part of the chain remembers where you started. Throw away the first part (e.g. $10$-$30\%$, or until $\chi^2$ has dropped to its typical value) before you analyse the chain.</li>
+  <li><b>Work with $\chi^2$ (or $\ln\mathcal{L}$), never $\mathcal{L}$ itself.</b> $e^{-\chi^2/2}$ with $\chi^2 \sim 1500$ is zero in double precision.</li>
+</ul>
+</p>
+
+<h4>Step 5: has the chain converged?</h4>
+<p>
+A chain is only useful if it has explored the whole posterior. Two simple checks:
+<ul>
+  <li><b>Several chains.</b> Run 4 chains from different random starting points. If they have converged they give the same means and widths. The Gelman-Rubin statistic compares the spread <i>between</i> the chain means with the spread <i>within</i> each chain: $R = \sqrt{\hat V/W}$ with $W$ the mean of the chain variances, $B$ the variance of the chain means times the chain length $n$, and $\hat V = \frac{n-1}{n}W + \frac{B}{n}$. A common requirement is $R - 1 \lt 0.01$ for every parameter.</li>
+  <li><b>Effective number of samples.</b> Consecutive points in a chain are strongly correlated, so $10^4$ points are not $10^4$ independent samples. The autocorrelation time $\tau$ (how many steps it takes to "forget") gives the effective number $N_{\rm eff} = N/\tau$. You want at least a few hundred effective samples for good histograms. The Python package <a href="https://emcee.readthedocs.io/en/stable/tutorials/autocorr/" style="display: inline">emcee</a> has a function to estimate $\tau$ from a chain.</li>
+</ul>
+Report these numbers in your paper.
+</p>
+
+<h4>Step 6: from chain to results</h4>
+<p>
+<ul>
+  <li><b>1D results.</b> Make the histogram of each parameter (this is the <i>marginalised</i> posterior: you have automatically integrated over all the other parameters). Quote the mean and standard deviation, or better the median and the $68\%$ interval between the 16th and 84th percentiles of the samples.</li>
+  <li><b>2D results.</b> Plot contours in the plane of two parameters that contain $68\%$ and $95\%$ of the samples. Packages like GetDist or corner make these "triangle plots" (all 1D histograms on the diagonal, all 2D contours below) in one line.</li>
+  <li><b>Derived parameters.</b> For any quantity that depends on the parameters, like $\Omega_{\Lambda 0}$, $t_0$ or $q_0$, compute it for every point in the chain; the histogram of those values is its posterior. This is one of the big advantages of MCMC.</li>
+</ul>
+A remark on a recipe you may see (and that was used on this page in earlier years): taking all points with $\chi^2 - \chi^2_{\rm min} \lt 3.53$ as the "$1\sigma$ region". The number 3.53 is the right threshold for the joint region of all <i>three</i> parameters together, which is not the same as the $68\%$ contour of two of them after marginalising over the third. Use the contours of the sample density instead.
+</p>
+
+<h4>Step 7: is the fit any good?</h4>
+<p>
+The best fit is the point in the chain with the lowest $\chi^2$ (you can refine it with a minimiser, but this is usually not needed). If the model is right and the errors are right, $\chi^2_{\rm min}$ follows a $\chi^2$ distribution with $\nu = N - k$ degrees of freedom ($N$ data points, $k$ fitted parameters), which has mean $\nu$ and standard deviation $\sqrt{2\nu}$. So $\chi^2_{\rm min}/\nu \approx 1$ is a good fit, $\chi^2_{\rm min}/\nu \gg 1$ means the model (or the errors) is wrong, and $\chi^2_{\rm min}/\nu \ll 1$ usually means the errors are overestimated. The <i>p-value</i>, the probability of getting a $\chi^2$ at least this large by chance (e.g. <tt>scipy.stats.chi2.sf(chi2min, nu)</tt>), makes this precise.
+</p>
+
+<h4 id="ModelComparison">Step 8: comparing models</h4>
+<p>
+A model with more parameters always fits at least as well as a simpler model it contains (wCDM with $w = -1$ is $\Lambda$CDM), so a lower $\chi^2_{\rm min}$ alone is not enough. Is the improvement larger than what you would expect from just adding freedom? Simple and widely used measures that penalise extra parameters are the Akaike and Bayesian information criteria
+$${\rm AIC} = \chi^2_{\rm min} + 2k,\qquad {\rm BIC} = \chi^2_{\rm min} + k\ln N.$$
+The model with the lower value is preferred. As a rule of thumb, a difference of less than 2 is not significant, 2-6 is positive evidence, and more than 10 is very strong evidence. For nested models (one extra parameter), $\sqrt{\Delta\chi^2}$ is roughly the number of "sigmas" by which the simpler model is disfavoured.
+</p>
+
 
 <hr/>
 <header class="entry-header text-center">
@@ -386,7 +560,7 @@ For testing $\mathcal{H}$ and it derivatives: you can derive an expression for w
 <img src="images/etaHp.png" width="30%"><img src="images/densityparam.png" width="30%"><br>
 <img src="images/contours_om_ol.png" width="30%"><img src="images/posterior_ol.png" width="30%"><br>
 <ul></ul>
-Figure 2: Here are some plots to compare your results to. We show $\mathcal{H}(x),\eta(x)$ and $\frac{\eta(x)\mathcal{H}(x)}{c}$ and the density parameters for a toy-cosmology with parameters $\Omega_{m 0} = \Omega_{b 0} + \Omega_{\rm CDM 0} = 0.5$, $\Omega_{\Lambda 0} = 0.5$, $\Omega_{\nu 0} = 0$ and $h=0.7$. You can also run my code online <a href="https://cmb.wintherscoming.no/calc_background.php" style="display: inline">here</a> (down for the moment) to get results to compare to (NB: cannot guarantee there are no bugs in that code). Below we show some example results of fits to supernovadata.
+Figure 2: Here are some plots to compare your results to. We show $\mathcal{H}(x),\eta(x)$ and $\frac{\eta(x)\mathcal{H}(x)}{c}$ and the density parameters for a toy-cosmology with parameters $\Omega_{m 0} = \Omega_{b 0} + \Omega_{\rm CDM 0} = 0.5$, $\Omega_{\Lambda 0} = 0.5$, $\Omega_{\nu 0} = 0$ and $h=0.7$. You can also run my code online <a href="https://cmb.wintherscoming.no/calc_background.php" style="display: inline">here</a> (down for the moment) to get results to compare to (NB: cannot guarantee there are no bugs in that code). The last two panels are example results from the old binned supernova sample used in earlier years and only illustrate what the plots look like; your results with the new data will differ.
 </p>
 
 <hr/>

@@ -10,6 +10,12 @@
 <a href="#Overview">1. Overview: Milestone IV</a><br>
 <a href="#Theory">2. Theoretical background</a><br>
 <a href="#Implementation">3. What you have to do</a><br>
+<a href="#Lensing" class="toc-sub">3.1 Comparing with Planck: lensing</a><br>
+<a href="#Fisher" class="toc-sub">3.2 How C<sub>l</sub> depends on the parameters: derivatives and the Fisher matrix</a><br>
+<a href="#Fit" class="toc-sub">3.3 Fitting your code to Planck</a><br>
+<a href="#Sigma8" class="toc-sub">3.4 P(k) and sigma<sub>8</sub></a><br>
+<a href="#Variants" class="toc-sub">3.5 Your variant</a><br>
+<a href="#Questions" class="toc-sub">3.6 Interpretation questions</a><br>
 <a href="#Testing">4. Testing your code</a><br>
 <a href="#Appendix">5. Appendix</a><br>
 <a href="#More" class="toc-sub">5.1 More things one can compute...</a><br>
@@ -33,7 +39,7 @@ pull it all together, and compute the key statistical observables in cosmology: 
 <img src="images/powerspectrumplot_cell_EE.png" width="33%">
 <img src="images/powerspectrumplot_cell_TE.png" width="33%"><br>
 <ul></ul>
-Figure 1: Comparison of the theory results for the CMB power-spectrum ($\ell(\ell+1)C_\ell / 2\pi$) that you are going to compute with actual observations from Planck 2018. This shows how good a match it's <i>possible</i> to get for our fiducial cosmology (if everything is correct and the numerical accuracy is under full control). For PhD students it's possible to get an almost perfect match while for the master students there will be some discrepancies due to not including helium, neutrinos, polarization and reionization (but you can cheat a bit and take $\ell \to \ell^{1.018}$ and $C_\ell \to C_\ell \exp({-0.05(\ell/200)^{1.5}})$ to model the effect of shifts of peaks due to neutrinos and damping due to helium and get a result that should match much better). Below we show the corresponding results for polarization that PhD students are going to compute.
+Figure 1: Comparison of the theory results for the CMB power-spectrum ($\ell(\ell+1)C_\ell / 2\pi$) that you are going to compute with actual observations from Planck 2018. This shows how good a match it's <i>possible</i> to get for our fiducial cosmology (if everything is correct and the numerical accuracy is under full control). For PhD students it's possible to get an almost perfect match, while for the master students there will be some discrepancies due to not including helium, neutrinos, polarization and reionization. Do not try to hide these differences: understanding where each of them comes from is part of the milestone. Note also that the Planck data are <i>lensed</i>, while our code computes the unlensed spectrum (see <a href="#Lensing" style="display: inline">below</a> for how to correct for this). Below we show the corresponding results for polarization that PhD students are going to compute.
 </p>
 <p align="center">
 <img src="images/powerspectrumplot_pofk_z0.0.png" width="50%"><br>
@@ -42,17 +48,17 @@ Figure 2: Comparison of the theory result for the linear matter power-spectrum w
 </p>
 
 <p style="border: 5px solid #FF0000;">
-The deliverables are the following. There are 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report:
+The deliverables are the following. There are 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report. In this last milestone your code becomes a scientific instrument: besides computing the spectra, you will use it to find out how they depend on the parameters, measure the cosmological parameters from Planck data, and give your variant its final verdict.
 <ul style="border: 5px solid #FF0000;">
   <li>The source code used for the evaluation. This should be possible for us to easily compile and run. A common way students have chosen to do this in previous years is to make a GitHub account, upload your code there and just provide the link. This is no requirement, you can just as easily include this together with your report in Devilry.</li>
   <li>A copy of your paper. This should have a section about this milestone which should contain: introduction (what we do and why this is relevant for the project), a short theory section with all relevant equations, tests showing the code gives expected results, the actual plots/results asked for and any other things you deem relevant and finally a proper description and discussion of the results tying it together with the physics.</li>
-  <li>Implement all the required functions in the template to solve for the multipoles and the power-spectra.</li>
-  <li>Plot of the transfer function $\Theta_\ell(k)$ for a few different values of $\ell$. Hint: use an "appropriate" $x$-axis (e.g. $k\eta_0$) (10p).</li>
-  <li>Plot of the integrand of the $C_\ell$ integral $|\Theta_\ell(k)|^2/k$ for a few different values of $\ell$ (10p).</li>
-  <li>Plot of the CMB power-spectrum. Optional (but recommended as it's useful for debugging): include the contribution to $C_\ell$ from each individual components in the source function (SW, ISW, doppler and polarization term; you simply set the other terms to zero in your source function and run the code as usual) (20p).</li>
-  <li>Plot of the matter power-spectrum today with the equality scale $k_{\rm eq}$ marked in (10p).</li>
-  <li>Compare the results you get for the fiducial cosmology to the Planck spectrum (<a href="data/planck_cell_low.txt" style="display: inline">low $\ell$ TT data</a>, <a href="data/COM_PowerSpect_CMB-TT-binned_R3.01.txt" style="display: inline">high $\ell$ TT data</a>, <a href="data/COM_PowerSpect_CMB-EE-binned_R3.02.txt" style="display: inline">high $\ell$ EE data</a> and <a href="data/COM_PowerSpect_CMB-TE-binned_R3.02.txt" style="display: inline">high $\ell$ TE data</a> - see headerline for fileformat, the power-spectrum $D_\ell$ in those files are $\ell(\ell+1)C_\ell/(2\pi)$ in units of $\mu K^2$). Master students only need to compare to the low $\ell$ data (5p).</li>
-  <li>Plot of the EE and TE polarization spectrum if you include polarization.</li>
+  <li>Implement all the required functions in the template to solve for the multipoles and the power-spectra, for $2\leq\ell\leq 2000$. Store the transfer functions $\Theta_\ell(k)$ so that you can recompute $C_\ell$ for a new $A_s$ and $n_s$ without solving anything again.</li>
+  <li><b>Transfer functions (10p).</b> Plot the transfer function $\Theta_\ell(k)$ for a few different values of $\ell$ (hint: use an "appropriate" $x$-axis, e.g. $k\eta_0$) and the integrand of the $C_\ell$ integral, $|\Theta_\ell(k)|^2/k$, for the same $\ell$.</li>
+  <li><b>Spectra (15p).</b> The CMB power-spectrum with the contribution from each term of the source function (Sachs-Wolfe, ISW, Doppler and the polarization term: set the other terms to zero and run as usual), compared with the Planck data (<a href="data/planck_cell_low.txt" style="display: inline">low $\ell$ TT data</a>, <a href="data/COM_PowerSpect_CMB-TT-binned_R3.01.txt" style="display: inline">high $\ell$ TT data</a>; see the header line for the file format; $D_\ell = \ell(\ell+1)C_\ell/(2\pi)$ in $\mu K^2$) after the lensing correction. The matter power-spectrum today with $k_{\rm eq}$ marked and the galaxy data overplotted, and $\sigma_8$. PhD students also plot EE and TE (<a href="data/COM_PowerSpect_CMB-EE-binned_R3.02.txt" style="display: inline">EE data</a>, <a href="data/COM_PowerSpect_CMB-TE-binned_R3.02.txt" style="display: inline">TE data</a>).</li>
+  <li><b>Parameter study and Fisher forecast (12p).</b> The response of $C_\ell$ (and $P(k)$) to each parameter, the Fisher forecast for a Planck-like experiment, and the degeneracies (see <a href="#Fisher" style="display: inline">below</a>).</li>
+  <li><b>Fit to Planck (10p).</b> Fit five parameters to the Planck TT data with the Gauss-Newton method, compare with the Planck results, and compare your $\sigma_8$ with the value you fitted from growth data in Milestone III (see <a href="#Fit" style="display: inline">Fitting your code to Planck</a>).</li>
+  <li><b>Your variant (8p).</b> Show what your variant from Milestones I-III does to $C_\ell$ and $P(k)$, compute the change in $\chi^2$ against the Planck TT data, and say whether the data allow it.</li>
+  <li>In the discussion, answer two of the <a href="#Questions" style="display: inline">interpretation questions</a>.</li>
 </ul>
 </p>
 <p> 
@@ -243,7 +249,7 @@ when plotted in these units (i.e. you multiply $C_\ell$ by $\frac{\ell(\ell+1)}{
 <hr/>
 
 <p>
-  Implement a class/module (<a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/src/PowerSpectrum.h" style="display: inline">PowerSpectrum.h</a> if you use the C++ template) that takes in a BackgroundCosmology, RecombinationHistory and a Perturbations object - the ones you created in the previous three milestones - and use this to compute $\Theta_\ell(k,x=0)$ for $2 &lt;\ell &lt; 1200$ using line-of-sight integration and integrate this again to obtain the power-spectrum.
+  Implement a class/module (<a href="https://github.com/HAWinther/AST5220-Cosmology/blob/master/src/PowerSpectrum.h" style="display: inline">PowerSpectrum.h</a> if you use the C++ template) that takes in a BackgroundCosmology, RecombinationHistory and a Perturbations object - the ones you created in the previous three milestones - and use this to compute $\Theta_\ell(k,x=0)$ for $2 \leq \ell \leq 2000$ using line-of-sight integration and integrate this again to obtain the power-spectrum.
 </p>
 
 <p>
@@ -256,6 +262,143 @@ You will have to go back to what you did in milestone III and add a few more lin
   $$\frac{d\Theta_\ell(k, x)}{dx} = \tilde{S}(k,x) j_\ell[k(\eta_0-\eta)],\,\,\, \Theta_\ell(k, -\infty) = 0$$
   Same goes for the integration of the $C_\ell$'s. I recommend doing it using the trapezoidal rule - it's simplest to code up and easiest to make sure it's accurate enough.
 </p>
+
+<p>
+<b>Store the transfer functions.</b> The expensive part of the calculation is solving the perturbations and doing the line-of-sight integrals; the final $C_\ell$ integral is cheap. The primordial parameters $A_s$ and $n_s$ only enter in that last integral. If you store $\Theta_\ell(k)$ (as splines or on the $k$-grid) you can compute $C_\ell$ for any $A_s$ and $n_s$ in a fraction of a second. You will need this for the fits below.
+</p>
+
+<p>
+<b>$k$-range for $P(k)$.</b> $k_{\rm max} = 0.3/$Mpc is enough for $C_\ell$ up to $\ell = 2000$, but not for the matter power-spectrum and $\sigma_8$, whose integrand extends to $k\sim 1\,h/$Mpc. For $P(k)$ run the perturbations to $k_{\rm max}$ of a few $/$Mpc (you only need $\Phi$ and $\delta_{\rm CDM}$ for this, so this does not have to go through the line-of-sight integration).
+</p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="Lensing">Comparing with Planck: lensing</h3>
+</header>
+<hr/>
+
+<p>
+On its way to us, the CMB light is deflected by the gravitational potential of all the structure in the Universe. This <i>gravitational lensing</i> moves the hot and cold spots around by a few arcminutes and smooths the peaks and troughs of $C_\ell$ by a few percent above $\ell\sim 1000$. The Planck data are lensed, our code is not. Computing lensing yourself is beyond this course, so we provide the ratio of the lensed to the unlensed spectrum computed with CAMB for a Planck-like cosmology, in the file lensing_ratio_planck2018.txt that comes with the template (columns: $\ell$, $C_\ell^{TT,\rm lensed}/C_\ell^{TT,\rm unlensed}$, the same for EE, and $D_\ell^{TE,\rm lensed}-D_\ell^{TE,\rm unlensed}$ in $\mu K^2$). <b>Multiply your model $C_\ell^{TT}$ by this ratio before comparing it with the data</b> (and add the difference for TE). Always correct the model, not the data: the error bars belong to the data as measured. The ratio depends only weakly on the cosmology, so using the same ratio for all parameter values in a fit is a good approximation. Compare your $\chi^2$ against the data with and without the lensing correction.
+</p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="Fisher">How $C_\ell$ depends on the parameters: derivatives and the Fisher matrix</h3>
+</header>
+<hr/>
+
+<p>
+In the lectures we discussed what each parameter does to the CMB spectrum. Now you can show it with your own code and turn it into numbers.
+</p>
+
+<p>
+<b>1. Derivatives.</b> For the parameters $p = \omega_b$, $\omega_c$, $h$, $A_s$, $n_s$ (and one of $N_{\rm eff}$, $Y_p$ or $\Omega_{k0}$ if your code allows it), compute the derivative of the spectrum by a two-sided finite difference:
+$$\frac{\partial C_\ell}{\partial p} \approx \frac{C_\ell(p+\Delta p) - C_\ell(p - \Delta p)}{2\Delta p}$$
+with all other parameters fixed and $\Delta p$ about $1$-$2\%$ of $p$. The step has to be large enough that numerical noise in $C_\ell$ does not dominate, and small enough that $C_\ell$ is close to linear in $p$ over the step: check that the derivatives do not change when you halve $\Delta p$. Plot $\partial\ln D_\ell/\partial\ln p$ against $\ell$ for each parameter (and the same for $P(k)$), and explain each feature: which parameters change the peak heights, which move the peaks, which change the damping tail, and which tilt the spectrum about a pivot. Note that $A_s$ and $n_s$ cost nothing extra since you stored $\Theta_\ell(k)$; the other parameters need 2 runs each.
+</p>
+
+<p>
+<b>2. The Fisher matrix.</b> How well can an experiment measure these parameters? Each $C_\ell$ is estimated from the $2\ell+1$ numbers $a_{\ell m}$ on the sky, so even a perfect experiment has a relative error $\sqrt{2/(2\ell+1)}$ on each $C_\ell$ (this is <i>cosmic variance</i>). If the experiment also has noise $N_\ell$ and observes a fraction $f_{\rm sky}$ of the sky, the error on $C_\ell$ is
+$$\sigma(C_\ell) = \sqrt{\frac{2}{(2\ell+1)f_{\rm sky}}}\left(C_\ell + N_\ell\right).$$
+For small parameter changes, the $\chi^2$ around the true parameters is then approximately quadratic, $\Delta\chi^2 \approx \sum_{ij}\Delta p_i F_{ij}\Delta p_j$, with the <i>Fisher matrix</i>
+$$F_{ij} = \sum_\ell \frac{\partial C_\ell}{\partial p_i}\frac{1}{\sigma(C_\ell)^2}\frac{\partial C_\ell}{\partial p_j} = \sum_\ell\frac{(2\ell+1)f_{\rm sky}}{2}\frac{\partial_i C_\ell\,\partial_j C_\ell}{(C_\ell+N_\ell)^2}.$$
+The inverse of the Fisher matrix is the forecast covariance matrix of the parameters. So $\sigma(p_i) = \sqrt{(F^{-1})_{ii}}$ is the expected error on $p_i$ when all the other parameters are also free (the <i>marginalised</i> error), while $1/\sqrt{F_{ii}}$ is the error if all the others were known (the <i>conditional</i> error). The difference between the two tells you how degenerate the parameters are. The correlation coefficients $r_{ij} = (F^{-1})_{ij}/\sqrt{(F^{-1})_{ii}(F^{-1})_{jj}}$ show which ones.
+</p>
+
+<p>
+For the noise use a white-noise model with a Gaussian beam: $N_\ell = (\sigma_T\theta_b)^2\exp\left(\ell(\ell+1)\theta_b^2/(8\ln 2)\right)$, where $\theta_b$ is the beam width (FWHM) in radians and $\sigma_T\theta_b$ is the noise level in $\mu$K-radians. Planck-like numbers are about $40\,\mu$K-arcmin, $\theta_b \approx 5$-$7$ arcmin and $f_{\rm sky}\approx 0.6$ (remember to convert arcmin to radians and $C_\ell$ to $\mu K^2$). Do the forecast for this experiment and for a cosmic-variance-limited one ($N_\ell = 0$, up to $\ell = 2000$).
+</p>
+
+<p>
+<b>3. Read off the forecast.</b> Give the marginalised errors and the correlation matrix, and plot the $68\%$ ellipses for a few pairs of parameters (for two parameters with covariance $C$ (the $2\times 2$ block of $F^{-1}$) the ellipse is the set of $\Delta p$ with $\Delta p^T C^{-1}\Delta p = 2.30$). Compare the errors with the published Planck TT errors, and identify the main degeneracies (for example between $\omega_c$ and $h$, and why $A_s$ and $\tau$ can only be measured in the combination $A_se^{-2\tau}$ from temperature at $\ell\gtrsim 20$).
+</p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="Fit">Fitting your code to Planck</h3>
+</header>
+<hr/>
+
+<p>
+In Milestone I you used MCMC. With a full Boltzmann code one run takes tens of seconds, and an MCMC would need $10^4$-$10^5$ runs: too slow. Instead we use a method that needs only a few dozen runs and reuses the derivatives you already computed: the <b>Gauss-Newton</b> method. This is also how one would start any fit of an expensive model in practice.
+</p>
+
+<p>
+<b>The data and the likelihood.</b> Use the binned Planck TT spectrum for $30\leq\ell\leq 2000$ (65 bins). Treat the bins as independent with the given errors $\sigma_b$, and evaluate your lensed model $D_\ell$ at the effective $\ell$ of each bin. Then
+$$\chi^2(\vec{p}) = \sum_b\frac{\left(D_b^{\rm data} - D_b(\vec{p})\right)^2}{\sigma_b^2}.$$
+The free parameters are $h$, $\omega_b$, $\omega_c$, $n_s$ and the amplitude $\ln(10^{10}A_se^{-2\tau})$. Why this amplitude? For $\ell\gtrsim 20$ the rescattering of CMB photons after reionization multiplies all $C_\ell$ by $e^{-2\tau}$, so temperature data alone only measure $A_se^{-2\tau}$ (measuring $\tau$ itself needs the large-scale polarization). Keep $\tau$ fixed at the value from your reionization history (or $\tau = 0$ if you don't include reionization) and fit the combination. Using its logarithm makes the derivative trivial: $\partial C_\ell/\partial\ln A = C_\ell$.
+</p>
+
+<p>
+<b>The Gauss-Newton method, step by step.</b> Close to some point $\vec{p}_0$ the model is approximately linear in the parameters:
+$$D_b(\vec{p}_0+\Delta\vec{p}) \approx D_b(\vec{p}_0) + \sum_i\frac{\partial D_b}{\partial p_i}\Delta p_i.$$
+Inserting this in $\chi^2$ gives a quadratic function of $\Delta\vec{p}$, whose minimum we can find exactly by setting the derivative to zero. The result is
+$$\Delta\vec{p} = F^{-1}\vec{g},\qquad F_{ij} = \sum_b\frac{1}{\sigma_b^2}\frac{\partial D_b}{\partial p_i}\frac{\partial D_b}{\partial p_j},\qquad g_i = \sum_b\frac{1}{\sigma_b^2}\frac{\partial D_b}{\partial p_i}\left(D_b^{\rm data}-D_b(\vec{p}_0)\right).$$
+Note that $F$ is exactly the Fisher matrix from before, with the data errors instead of the forecast errors. The algorithm is:
+<ol>
+  <li>Start at the fiducial parameters $\vec{p}_0$.</li>
+  <li>Compute $D_b(\vec{p}_0)$ and the derivatives (two-sided differences: 2 runs for each of $h$, $\omega_b$, $\omega_c$; $n_s$ and the amplitude are free from the stored $\Theta_\ell(k)$).</li>
+  <li>Compute $F$ and $\vec{g}$, solve for $\Delta\vec{p}$ and set $\vec{p}_0\to\vec{p}_0+\Delta\vec{p}$.</li>
+  <li>Repeat until $\Delta\vec{p}$ is much smaller than the errors (typically 3-5 iterations) and $\chi^2$ stops decreasing. If a step makes $\chi^2$ larger, take half the step instead.</li>
+  <li>At the best fit, the parameter covariance is $F^{-1}$: the errors are $\sqrt{(F^{-1})_{ii}}$.</li>
+</ol>
+Report $\chi^2_{\rm min}$ for $65 - 5$ degrees of freedom, the best fit and errors, and compare with the Planck 2018 TT+lowE results (<a href="https://arxiv.org/abs/1807.06209" style="display: inline">Planck 2018 VI</a>, Table 2): $\omega_b = 0.02212\pm 0.00022$, $\omega_c = 0.1206\pm 0.0021$, $H_0 = 66.88\pm 0.92$ km/s/Mpc, $n_s = 0.9626\pm 0.0057$, $10^9A_se^{-2\tau} = 1.884\pm 0.014$. Also compare with your $\theta_*$ from Milestone II and $\sigma_8$ from Milestone III. Plot the data with your best fit and the residuals in units of $\sigma_b$.
+</p>
+
+<p>
+<b>What you should roughly find.</b> Our implementation (hydrogen-only recombination, no polarization in the source, massless neutrinos) needs 3 iterations (21 runs, about 9 minutes on a laptop) and gives $\chi^2 = 70$ for 65 bins, $h = 0.666\pm 0.010$, $\omega_b = 0.0219\pm 0.0002$, $\omega_c = 0.122\pm 0.002$, $\ln(10^{10}A_se^{-2\tau}) = 2.939\pm 0.005$ and $n_s = 0.942\pm 0.005$. Most parameters agree with Planck within about $1\sigma$, but $n_s$ is about $3\sigma$ low. This is not a measurement error: it is a <i>bias</i> from the physics we left out. Our spectrum is 2-3% too high above $\ell\approx 900$ compared with a full code (the physics we leave out, such as helium and the polarization term in the source, changes the damping tail), and the fit compensates by tilting the spectrum. Running CAMB through exactly the same likelihood gives $n_s = 0.954$ and $\omega_b = 0.0221$; the remaining difference to Planck comes from our simplified likelihood (only $\ell\geq 30$, independent bins). Explain in your report which of your parameters you trust and why: this is a central lesson in using a model to interpret data.
+</p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="Sigma8">$P(k)$ and $\sigma_8$</h3>
+</header>
+<hr/>
+
+<p>
+Compute $\sigma_8$, the root-mean-square fluctuation of the matter density in spheres of radius $R = 8\,{\rm Mpc}/h$:
+$$\sigma_R^2 = \int_0^\infty\frac{k^3P(k)}{2\pi^2}W^2(kR)\frac{dk}{k},\qquad W(y) = \frac{3}{y^3}(\sin y - y\cos y).$$
+For the fiducial cosmology our code gives $\sigma_8 = 0.821$ (CAMB: $0.823$). Compare your value with the one you fitted from growth data in Milestone III, and the $S_8$ from your best-fit parameters with the weak-lensing values. Optional: fit a constant bias $b$ (with $P_{\rm gal} = b^2P$) to the galaxy data for $k \lt 0.1\,h/$Mpc and see whether the shape of $P(k)$ prefers your Planck best fit or the fiducial model.
+</p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="Variants">Your variant</h3>
+</header>
+<hr/>
+
+<p>
+Here your variant from the earlier milestones gets its final verdict. Show what it does to $C_\ell$ and $P(k)$ (as the ratio to the fiducial model), compute $\Delta\chi^2$ against the Planck TT data at the fiducial parameters, and, if time allows, include its parameter in the Gauss-Newton fit. A variant that changes nothing visible in $C_\ell$ is a good result too: then explain which data could see it instead.
+</p>
+
+<table style="margin-left:auto;margin-right:auto;" border="1" cellpadding="5">
+<tr><th>Variant (from milestone)</th><th>Signature in $C_\ell$</th><th>Signature in $P(k)$</th></tr>
+<tr><td>wCDM, $w_0w_a$ (I)</td><td>Shift of all peaks through $D_M(z_*)$; late ISW at $\ell \lt 30$</td><td>Late growth and $\sigma_8$</td></tr>
+<tr><td>Curvature (I)</td><td>Peak positions (geometric degeneracy with $h$)</td><td>Little</td></tr>
+<tr><td>DGP, Chaplygin, quintessence (I)</td><td>Late ISW and $D_M(z_*)$</td><td>Growth, $\sigma_8$ and the turnover</td></tr>
+<tr><td>$N_{\rm eff}$ (II/III)</td><td>Damping tail relative to the peak spacing; phase shift of the peaks</td><td>Turnover moves with $k_{\rm eq}$</td></tr>
+<tr><td>Varying $m_e$ or $\alpha$ (II)</td><td>Peak positions and damping tail through $z_*$ and $r_s$</td><td>BAO scale</td></tr>
+<tr><td>Clumping, DM annihilation (II)</td><td>Damping tail; extra polarization at low $\ell$ for annihilation</td><td>Little</td></tr>
+<tr><td>Baryon loading (III)</td><td>Odd/even peak heights</td><td>BAO amplitude and small-scale suppression</td></tr>
+<tr><td>Isocurvature (III)</td><td>Peaks shifted by about half a period; excess on large scales</td><td>Small</td></tr>
+<tr><td>DM sound speed (III)</td><td>Little</td><td>Cut-off below the Jeans scale</td></tr>
+</table>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="Questions">Interpretation questions</h3>
+</header>
+<hr/>
+
+<p>Answer two of these in your discussion.</p>
+<ol>
+  <li><b>Cosmic variance.</b> Generate 100 skies from your $C_\ell$ (see the map appendix), estimate $\hat{C}_\ell$ from each, and compare the scatter with $\sqrt{2/(2\ell+1)}$. Is the low quadrupole measured by Planck surprising?</li>
+  <li><b>Where is the first peak?</b> The naive estimate $\ell \approx \pi D_M(z_*)/r_s$ gives about 300, but the peak is at about 220. Use the integrand plots and the source decomposition to explain the difference.</li>
+  <li><b>Projection.</b> Show that $|\Theta_\ell(k)|^2/k$ peaks near $k\approx\ell/(\eta_0-\eta_*)$ and explain the long tail to high $k$.</li>
+  <li><b>What dominates where.</b> Give the fraction of $D_\ell$ from the SW, Doppler and ISW terms at $\ell = 10$, $220$ and $500$, and explain the numbers.</li>
+  <li><b>Remaining differences with Planck.</b> Switch helium, neutrinos, polarization and reionization on and off (whatever your code has) and quantify how much of the difference with the data each one explains. What is left?</li>
+  <li><b>One ruler, two places.</b> Compare the BAO wiggles in $P(k)$ with the peak spacing in $C_\ell$. Why do they measure $r_d$ and $r_s$, and why are those not the same?</li>
+</ol>
 
 <hr/>
 <header class="entry-header text-center">

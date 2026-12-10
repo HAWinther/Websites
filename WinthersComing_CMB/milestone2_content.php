@@ -10,6 +10,10 @@
 <a href="#Overview">1. Overview: Milestone II</a><br>
 <a href="#Theory">2. Theoretical background</a><br>
 <a href="#Implementation">3. What you have to do</a><br>
+<a href="#Derived" class="toc-sub">3.1 Derived numbers and sensitivity study</a><br>
+<a href="#FitsH0" class="toc-sub">3.2 Measuring H<sub>0</sub> with the sound horizon</a><br>
+<a href="#Variants" class="toc-sub">3.3 Your recombination variant</a><br>
+<a href="#Questions" class="toc-sub">3.4 Interpretation questions</a><br>
 <a href="#Testing">4. Testing your code</a><br>
 <a href="#Appendix">5. Appendix</a><br>
 <a href="#SahaHelium" class="toc-sub">5.1 Saha equation with helium</a><br>
@@ -35,16 +39,17 @@ visibility function, $g$, and its derivatives.
 </p>
 
 <p style="border: 5px solid #FF0000;">
-The deliverables are the following. There are 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report:
+The deliverables are the following. There are 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report. As in Milestone I, fewer points go to the plots that show the code works and more go to using it: the numbers that come out of recombination, how they depend on the parameters, and a measurement of $H_0$ with the fitting code you wrote in Milestone I. Every figure needs a caption or paragraph saying what it shows and why, and every number from a fit needs an uncertainty.
 <ul style="border: 5px solid #FF0000;">
   <li>The source code used for the evaluation. This should be possible for us to easily compile and run. A common way students have chosen to do this in previous years is to make a GitHub account, upload your code there and just provide the link. This is no requirement, you can just as easily include this together with your report in Devilry.</li>
   <li>A copy of your paper. This should have a section about this milestone which should contain: introduction (what we do and why this is relevant for the project), a short theory section with all relevant equations, tests showing the code gives expected results, the actual plots/results asked for and any other things you deem relevant and finally a proper description and discussion of the results tying it together with the physics.</li>
-  <li>Implement the Saha equation, the RHS of the Peebles equation and solve the ODE to get $X_e$. Solve the ODE for $\tau$ and compute the visibility function $g$ from this.</li>
-  <li>Plot of $X_e(x)$ from the Peebles equation compared with the results of the Saha equation. (15p).</li>
-  <li>Plot of $\tau(x)$, $-\tau^{\prime}(x)$ and $\tau^{\prime\prime}(x)$ (10p).</li>
-  <li>Plot of $\tilde{g}(x)$, $\tilde{g}^{\prime}(x)$ and $\tilde{g}^{\prime\prime}(x)$ (appropriately scaled so that they fit into the same plot) (10p).</li>
-  <li>Compute the times ($x_{\rm decoupling}$, $z_{\rm decoupling}$, $t_{\rm decoupling}$) for the last scattering surface and for when recombination happens. You can use the definition $\tau = 1$ or as the time when visibility function peaks for when last scattering happens. You can use the definition $X_e = 0.1$ for when recombination happens. Compare these numbers with the prediction from the Saha equation. Compute the freeze-out abundance of free electrons today $X_e(x=0)$. If you include reionization compute these numbers with reionization turned off (15p).</li>
-  <li>Compute the sound-horizon at decoupling $r_s$ (5p).</li>
+  <li>Implement the Saha equation, the RHS of the Peebles equation and solve the ODE to get $X_e$. Solve the ODEs for $\tau$, $\tau_b$ and the sound horizon $s$, and compute the visibility function $\tilde{g}$.</li>
+  <li><b>Plots (20p).</b> $X_e(x)$ from the Peebles equation compared with the Saha equation; $\tau(x)$, $-\tau^{\prime}(x)$ and $\tau^{\prime\prime}(x)$; $\tilde{g}(x)$, $\tilde{g}^{\prime}(x)$ and $\tilde{g}^{\prime\prime}(x)$ (scaled so that they fit into the same plot).</li>
+  <li><b>Derived numbers (5p).</b> A table (see <a href="#Derived" style="display: inline">below</a>) with $z_*$, $z_d$, the redshift where $X_e = 0.5$ (and where Saha alone gives $X_e = 0.5$), $X_e$ today, the width of the last scattering surface, $r_s = s(z_*)$, $r_d = s(z_d)$ and $\theta_* = r_s/D_M(z_*)$, all for the fiducial cosmology with reionization turned off, and compared with the reference values.</li>
+  <li><b>Sensitivity study (10p).</b> How $z_*$, $z_d$, $r_s$, $r_d$, $\theta_*$ and $X_e$ today change when you change $\omega_b$, $\omega_c$, $N_{\rm eff}$ and $Y_p$ one at a time, with an explanation of the sign and size of each change.</li>
+  <li><b>Measuring $H_0$ (12p).</b> Use the sound horizon from your code to calibrate the BAO data from Milestone I and fit for $H_0$ (BAO + a BBN prior on $\omega_b$), then add the CMB acoustic scale $\theta_*$ and the supernovae. Compare the result with the local value from SH0ES and quote the tension in $\sigma$ (see <a href="#FitsH0" style="display: inline">Measuring $H_0$</a>).</li>
+  <li><b>Your recombination variant (8p).</b> Implement the variant you are assigned (see <a href="#Variants" style="display: inline">the variant table</a>), show what it does to $X_e$ and $\tilde{g}$, give its row in the sensitivity table, and redo the $H_0$ fit with the variant parameter free: how far does $H_0$ move, and at what cost in $\chi^2$?</li>
+  <li>In the discussion, answer two of the <a href="#Questions" style="display: inline">interpretation questions</a>.</li>
 </ul>
 </p>
 
@@ -217,6 +222,19 @@ $\tau$ was.
 The final thing you have to compute is the so-called <i>sound-horizon at decoupling</i> - the total distance a sound-wave in the photon-baryon plasma can propagate from the Big Bang and until photons decouple. This quantity is not so relevant to theory we have gone through so far, but we will see later in this course that this length scale is imprinted in the CMB and the distribution of dark matter and galaxies in our Universe so it's important to know how big it is. The sound-speed of the coupled photon-baryon plasma is slightly lower than the sound-speed of photons ($c/\sqrt{3}$) and given by $c_s = c \sqrt{\frac{R}{3(1+R)}}$ where $R = \frac{4\Omega_{\gamma 0}}{3\Omega_{b 0} a}$ so the sound-horizon is
 $$\boxed{s(x) = \int_0^{t} \frac{c_s dt}{a} = \int_{-\infty}^{x} \frac{c_s dx}{\mathcal{H}} \to \frac{ds(x)}{dx} = \frac{c_s}{\mathcal{H}}\,\,\,\text{with}\,\,\,s(x_{\rm ini}) = \frac{c_s(x_{\rm ini})}{\mathcal{H}(x_{\rm ini})} }$$
 This should be computed and splined (it will be useful to have in the next milestone) and evaluating it at $x = x_{\rm decoupling}$ gives us the sound-horizon at decoupling $r_s \equiv s(x_{\rm decoupling})$.
+We define the time of photon decoupling (last scattering), $x_*$ or $z_*$, by $\tau = 1$, and the sound horizon there is the scale we will see in the CMB, $r_s \equiv s(x_*)$.
+</p>
+
+<p>
+The baryons feel the photons for a bit longer than the photons feel the baryons, since there are about $10^9$ photons per baryon. The corresponding <i>baryon optical depth</i> is
+$$\frac{d\tau_b}{dx} = R\frac{d\tau}{dx},\qquad R = \frac{4\Omega_{\gamma 0}}{3\Omega_{b 0} a},$$
+and the <i>drag epoch</i>, $x_d$ or $z_d$, is when $\tau_b = 1$. The sound horizon at the drag epoch, $r_d \equiv s(x_d)$, is the scale imprinted in the distribution of galaxies: this is the $r_d$ in the BAO data you fitted in Milestone I. Finally the angle the sound horizon subtends on the sky today is
+$$\theta_* = \frac{r_s}{D_M(z_*)}$$
+where $D_M$ is the transverse comoving distance from Milestone I (equal to $\chi$ for a flat universe). Planck measures this angle to $0.03\%$; it sets the positions of the CMB peaks.
+</p>
+
+<p>
+<b>Important: define $z_*$ and $z_d$ without reionization.</b> If you include reionization (PhD students), the optical depth from the reionized Universe, $\tau_{\rm reion} \approx 0.05$, is added to $\tau$ at all times before $z\sim 8$. If you then look for $\tau = 1$ you find $z_* \approx 1085$ instead of $1090$, which shifts $r_s$ and $\theta_*$ by $0.3\%$, ten times Planck's error bar. The standard convention (used by Planck, CAMB and CLASS) is to use only the optical depth from recombination: either solve for a separate $\tau_{\rm noreion}$ (and $\tau_b$) using $X_e$ without the reionization term, or use $\tau(x) - \tau(z = 50) = 1$. Do the same for $\tau_b$ and $z_d$.
 </p>
 
 <hr/>
@@ -244,7 +262,15 @@ Start by solving for the electron density $n_e$ ($X_e$) by solving the Saha and 
 </p>
 
 <p>
-Once you have computed $n_e$ you can integrate the ODE for $\tau$ (again remember units). Remember to fix the integration constant by ensuring $\tau(x=0) = 0$. You can solve it with any initial condition and subtract from $\tau$ the value you get at $x=0$. This however likely leads to truncation errors close to $x=0$ (manifesting as noise). A better solution is to solve it from $x=0$ and going back in time. From $\tau$ compute the visibility function $\tilde{g}$. Spline both of these functions. 
+Once you have computed $n_e$ you can integrate the ODE for $\tau$ (again remember units). Remember to fix the integration constant by ensuring $\tau(x=0) = 0$. You can solve it with any initial condition and subtract from $\tau$ the value you get at $x=0$. This however likely leads to truncation errors close to $x=0$ (manifesting as noise). A better solution is to solve it from $x=0$ and going back in time. The easiest way to do this with a standard ODE solver is to change variable to $u = -x$, so that $d\tau/du = -d\tau/dx$ and you integrate forward in $u$ from $u=0$ (today) with $\tau = 0$. Solve for $\tau_b$ in the same way and at the same time. From $\tau$ compute the visibility function $\tilde{g}$. Spline all of these functions. Then find $x_*$ and $x_d$ (e.g. by bisection on the splines), solve the ODE for $s(x)$, and compute $r_s$, $r_d$ and $\theta_*$.
+</p>
+
+<p>
+<b>Grids.</b> The visibility function has a width of only $\Delta x\approx 0.2$, and its second derivative is needed in Milestone IV. Use a non-uniform $x$-grid with many points (several hundred) in $-8 \lt x \lt -6$ and fewer elsewhere, or a uniform grid with enough points that $\tilde{g}''$ is smooth.
+</p>
+
+<p>
+<b>No fudge factor.</b> Recfast multiplies the recombination rate $\alpha^{(2)}$ by a "fudge factor" of $1.14$ to mimic physics left out of the simple three-level atom. This was calibrated for a code that includes helium and a few other effects; for our hydrogen-only Peebles equation we find that the result is closer to the full calculation (CAMB) <i>without</i> it. Use no fudge factor (or keep it as a parameter set to $1$; one of the variants studies it).
 </p>
 
 <p>One thing to be careful about: at late times $T_b$ becomes small so $\epsilon_0/T_b$ becomes huge and $e^{\epsilon_0/T_b}$ becomes enormous and can overflow (the maximum double is $\sim 10^{300}$). For $e^{-\epsilon_0/T_b}$ this is not an issue as this will underflow to $0$ which is fine, but if you compute it as the equations are given (i.e. first compute $\beta$ and then use this to compute $\beta_2$) then you must be careful to avoid overflow for $\beta_2$. Either write out the full expression for $\beta_2$ and combine the exponentials or check if $\epsilon_0/T_b$ is larger than say $200$ or so and if it is then simply put $\beta_2 = 0$ instead of computing the exponential.
@@ -253,6 +279,107 @@ Once you have computed $n_e$ you can integrate the ODE for $\tau$ (again remembe
 <p>
 If you are a PhD student you will have to include helium and reionization. The only difference for the latter is that you must correct the result for $X_e$ that you get from the Peebles equation before solving for $\tau$. It is important to have enough points in your $x$-arrays used to store $\tau$ and $g$ before splining them as to be able to capture the reionization process ($X_e$ goes from $\sim 0$ up to $\sim 1$ in a very narrow $z$-range).
 </p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="Derived">Derived numbers and sensitivity study</h3>
+</header>
+<hr/>
+
+<p>
+<b>Derived numbers.</b> Give a table with the following numbers for the fiducial cosmology, with reionization turned off: $z_*$ ($\tau = 1$) and the redshift where $\tilde{g}$ peaks; $z_d$ ($\tau_b = 1$); the redshift where $X_e = 0.5$ from the Peebles equation and from the Saha equation alone; $X_e$ today; the width of the last scattering surface (the full width at half maximum of $\tilde{g}$, in redshift and in comoving Mpc); $r_s$; $r_d$; and $100\,\theta_*$. Also give the times $t$ (in years) of last scattering and recombination. To check your code, run it also for the Planck 2018 best fit ($h = 0.6736$, $\omega_b \equiv \Omega_{b0}h^2 = 0.02237$, $\omega_c \equiv \Omega_{\rm CDM 0}h^2 = 0.1200$, $T_{\rm CMB 0} = 2.7255$ K, $N_{\rm eff} = 3.046$ massless, no fudge factor, no helium in $X_e$) where our own implementation gives
+<table style="margin-left:auto;margin-right:auto;" border="1" cellpadding="5">
+<tr><th>Quantity</th><th>Our code</th><th>CAMB / Planck 2018</th></tr>
+<tr><td>$z_*$</td><td>1090.0</td><td>1089.9</td></tr>
+<tr><td>$z_d$</td><td>1060.1</td><td>1059.9</td></tr>
+<tr><td>$r_s$</td><td>144.43 Mpc</td><td>144.43 Mpc</td></tr>
+<tr><td>$r_d$</td><td>147.08 Mpc</td><td>147.09 Mpc</td></tr>
+<tr><td>$100\,\theta_*$</td><td>1.0395</td><td>1.0396 (CAMB, massless $\nu$); 1.04110 (Planck, with one $0.06$ eV neutrino)</td></tr>
+<tr><td>$X_e$ today</td><td>a few $\times 10^{-4}$</td><td></td></tr>
+<tr><td>FWHM of $\tilde{g}$</td><td>$\Delta z\approx 200$, about 40 comoving Mpc</td><td></td></tr>
+</table>
+You should be able to reach this level of agreement (better than $0.1\%$ for $z_*$ and the sound horizons). If you are far off, check the units and the definitions of $z_*$ and $z_d$ above.
+</p>
+
+<p>
+<b>Sensitivity study.</b> A good way to understand what a calculation depends on is to change one input at a time and see what happens to the outputs. Change $\omega_b$ by $+2\%$, $\omega_c$ by $+2\%$ (keeping $h$ fixed), $N_{\rm eff}$ from $3.046$ to $4.046$ and $Y_p$ from $0.245$ to $0.25$, one at a time, and give the percentage change in $z_*$, $z_d$, $r_s$, $r_d$, $\theta_*$ and $X_e$ today in a table (one row per change). As a check: increasing $\omega_b$ by $2\%$ should decrease $r_d$ by about $0.3\%$. Then explain each row: which changes affect <i>when</i> recombination happens, and which affect <i>how far sound travels</i> before it? You should find that $z_*$ is set almost entirely by atomic physics and the photon temperature, while $r_s$ and $r_d$ are set by the expansion rate and sound speed before recombination. This is the key to the next section: only changes that move $r_d$ can change the $H_0$ we infer from BAO.
+</p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="FitsH0">Measuring $H_0$ with the sound horizon</h3>
+</header>
+<hr/>
+
+<p>
+In Milestone I the BAO data only measured the combination $h\,r_d$, because we did not know $r_d$. Now we can compute it. This turns BAO into a measurement of $H_0$ that uses a ruler calibrated by early-Universe physics, completely independent of the local distance ladder (Cepheids and supernovae) behind the SH0ES value $H_0 = 73.0\pm 1.0$ km/s/Mpc. The difference between these two kinds of measurements is the famous "Hubble tension".
+</p>
+
+<p>
+Use the fitting code (likelihoods and MCMC sampler) from Milestone I and do these fits, all in flat $\Lambda$CDM:
+<ol>
+  <li><b>BAO + BBN.</b> Free parameters $h$, $\Omega_{M0}$ (or $\omega_c$) and $\omega_b$. For each step in the chain compute $r_d$ with your recombination code and use it in the BAO $\chi^2$ (instead of fitting $h\,r_d$). The sound horizon depends on $\omega_b$, which BAO alone cannot pin down, so add a prior from Big Bang nucleosynthesis (the deuterium abundance): $\omega_b = 0.02218\pm 0.00055$. A prior like this is just one more term in the $\chi^2$: $\chi^2_{\rm BBN} = (\omega_b - 0.02218)^2/0.00055^2$.</li>
+  <li><b>+ CMB acoustic scale.</b> Add the Planck measurement $100\,\theta_* = 1.04110\pm 0.00031$ as one more data point, $\chi^2_{\theta} = (100\theta_* - 1.04110)^2/0.00031^2$, with $\theta_*$ computed by your code.</li>
+  <li><b>+ Supernovae.</b> Add the Pantheon+ likelihood from Milestone I.</li>
+</ol>
+For each fit show the posterior of $H_0$ (all in one plot, together with the SH0ES value), and the $\Omega_{M0}$-$H_0$ contours. Give the tension with SH0ES in units of $\sigma$: for two independent Gaussian measurements $a\pm\sigma_a$ and $b\pm\sigma_b$ this is $|a-b|/\sqrt{\sigma_a^2+\sigma_b^2}$.
+</p>
+
+<p>
+<b>Speed.</b> One run of your recombination code takes of order $10$-$50$ ms in C++, so a chain of $10^4$-$10^5$ steps takes minutes. Make sure you only solve what you need (you don't need $\tilde{g}''$ in the chain, and you can use a coarser grid as long as $r_d$ does not change by more than $\sim 0.01\%$). An elegant alternative is to compute $r_d$ and $r_s$, $z_*$ on a grid in $(\omega_b, \omega_c)$ once, and interpolate (spline) in the chain. Either way, check that the fast version agrees with the full calculation.
+</p>
+
+<p>
+<b>What you should roughly find.</b> Our implementation gives $H_0 = 68.7\pm 0.6$ km/s/Mpc from BAO + BBN, $68.7\pm 0.5$ when adding $\theta_*$ and $68.4\pm 0.5$ when also adding supernovae. That is about $4\sigma$ below SH0ES.
+</p>
+
+<p>
+Two things worth discussing in the report: (1) $\theta_*$ on its own constrains roughly the combination $\Omega_{M0}h^3$, so it is the <i>combination</i> with BAO that gives $H_0$; show this with the contours. (2) Our code has massless neutrinos, while the Planck value of $\theta_*$ assumes one neutrino with mass $0.06$ eV, which changes $D_M(z_*)$ by about $0.15\%$. How large is that compared with the error bar on $\theta_*$, and how would it affect your $H_0$?
+</p>
+
+<p>
+<b>PhD students (reionization):</b> also find the value of $z_{\rm reion}$ that gives the Planck optical depth to reionization, $\tau_{\rm reion} = 0.054\pm 0.007$ (a one-parameter fit, a grid or bisection is enough), and give the fraction of CMB photons that scattered again after reionization.
+</p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="Variants">Your recombination variant</h3>
+</header>
+<hr/>
+
+<p>
+Each of you (or each pair) gets one change to the recombination physics. Each one is a few lines in your Saha or Peebles functions, or one parameter of the background. Several of them have been proposed as solutions of the Hubble tension. Make the change a parameter of your class (so you can run the standard and the modified case with the same code), plot $X_e$ and $\tilde{g}$ for both, add the row for your parameter to the sensitivity table, and redo the "all data" $H_0$ fit with your parameter free.
+</p>
+
+<table style="margin-left:auto;margin-right:auto;" border="1" cellpadding="5">
+<tr><th>Variant</th><th>What changes in the code</th><th>Things to find and explain</th></tr>
+<tr><td>Varying electron mass $m_e$</td><td>$\epsilon_0 \propto m_e$; $\sigma_T\propto m_e^{-2}$; $\alpha^{(2)}\propto m_e^{-2}$; $\Lambda_{2s\to 1s}\propto m_e$; the $(m_eT)^{3/2}$ in Saha and $\beta$</td><td>$z_*\propto m_e$; $r_d$ shrinks so BAO gives a higher $H_0$. How large a change in $m_e$ would remove the tension, and what else would it break?</td></tr>
+<tr><td>Varying fine-structure constant $\alpha$</td><td>$\epsilon_0 \propto \alpha^2$; $\sigma_T\propto\alpha^2$; $\alpha^{(2)}\propto\alpha^2$; $\Lambda_{2s\to 1s}\propto\alpha^8$</td><td>$z_*\propto\alpha^2$. Your bound on $\alpha$ at $z\approx 1100$ compared with laboratory and quasar bounds.</td></tr>
+<tr><td>Baryon clumping</td><td>Multiply the recombination term in the Peebles equation by $(1+b)$</td><td>Earlier recombination and much lower $X_e$ today. Why was this proposed for the Hubble tension?</td></tr>
+<tr><td>Extra radiation</td><td>$N_{\rm eff}$ (background only)</td><td>$r_s$ and $r_d$ drop by about $3\%$ per extra species while $z_*$ barely moves. How much $N_{\rm eff}$ would the SH0ES value need?</td></tr>
+<tr><td>A different CMB temperature</td><td>$T_{\rm CMB 0}$</td><td>Recombination happens at a fixed temperature (about $0.26$ eV), so $z_*\propto 1/T_{\rm CMB 0}$, while $r_d$ hardly changes. Why?</td></tr>
+<tr><td>No Lyman-$\alpha$ bottleneck</td><td>Set $C_r = 1$</td><td>How much faster recombination proceeds without the bottlenecks, and what this does to $z_*$ and $X_e$ today.</td></tr>
+<tr><td>Fudge factor and accuracy</td><td>Multiply $\alpha^{(2)}$ by $f$ from $1.0$ to $1.2$</td><td>The shift in $\theta_*$ relative to the Planck error bar. How accurate does recombination need to be for Planck?</td></tr>
+<tr><td>Dark-matter annihilation</td><td>Extra ionisation from energy injection (<a href="https://arxiv.org/abs/astro-ph/0503486" style="display: inline">Padmanabhan &amp; Finkbeiner 2005</a>) with a parameter $p_{\rm ann}$</td><td>Higher $X_e$ after recombination and a broader visibility function. Why does the CMB bound this?</td></tr>
+<tr><td>Helium in full (PhD)</td><td>Three Saha equations plus helium in $n_e$ and $\tau$ (see appendix)</td><td>The helium steps in $X_e$; small effect on $z_*$ but important for the damping of the CMB later.</td></tr>
+<tr><td>Reionization history (PhD)</td><td>The tanh shape versus another shape with the same $\tau_{\rm reion}$</td><td>The CMB measures mainly $\tau_{\rm reion}$, not the shape of the history.</td></tr>
+</table>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="Questions">Interpretation questions</h3>
+</header>
+<hr/>
+
+<p>Answer two of these in your discussion.</p>
+<ol>
+  <li><b>Why so late?</b> Hydrogen has a binding energy of $13.6$ eV, but recombination happens at $T\approx 0.26$ eV. Rerun the Saha equation with a photon-to-baryon ratio of $1$ instead of about $1.6\cdot 10^9$ and explain the difference.</li>
+  <li><b>Why does Saha fail?</b> Plot $C_r(x)$ and explain the Lyman-$\alpha$ and $2s\to 1s$ bottlenecks. Where does $X_e$ from Peebles differ from Saha by $10\%$?</li>
+  <li><b>Freeze-out.</b> Compare the recombination rate $n_e\alpha^{(2)}$ with $H$. Estimate $X_e$ today analytically from where their ratio is $1$ and compare with your code.</li>
+  <li><b>Thickness of the last scattering surface.</b> The width is $\Delta z\approx 200$, about 40 comoving Mpc, compared with $r_s\approx 144$ Mpc. What does this imply for CMB anisotropies on small scales? (We will come back to this as "damping" in Milestones III and IV.)</li>
+  <li><b>Three "recombination redshifts".</b> Explain why $z(X_e = 0.5)$, the peak of $\tilde{g}$ and $\tau = 1$ differ, and why the baryons decouple later than the photons ($z_d \lt z_*$).</li>
+  <li><b>Reionization.</b> What fraction of CMB photons scattered again after reionization, and on which angular scales does this affect the CMB?</li>
+</ol>
 
 <hr/>
 <header class="entry-header text-center">
@@ -393,13 +520,13 @@ where the last term is energy injection from interactions with the photons and $
 </p>
 
 <p>
-<b>Improving recombination accuracy: </b>One way to improve the accuracy of the recombination calculation is to include a fudge factor in the Peebles equation (this is what Recfast does). The value of this has been found by comparing to more accurate calculations (which take way too long to be used in a Boltzmann code). This amounts to replacing $\alpha_2$ with $f\alpha_2$ where $f$ is the so-called fudge factor. The best value for this is around $1.14$ for Recfast (and probably a bit higher for us). Including this and the point above you should be able to match the Recfast results for $X_e$ and $T_b$ very well. There will still be some discrepancies though around the time when Helium becomes neutral since our treatment of Helium is done with the approximative Saha equations. If you want to compare with Recfast you can download and run it from <a href="http://www.jb.man.ac.uk/~jchluba/Science/CosmoRec/Recfast++.html" style="display: inline">this page</a>. The output of this code is $X_e$ and $T_b$ which can be directly compared to your results.
+<b>Improving recombination accuracy: </b>One way to improve the accuracy of the recombination calculation is to include a fudge factor in the Peebles equation (this is what Recfast does). The value of this has been found by comparing to more accurate calculations (which take way too long to be used in a Boltzmann code). This amounts to replacing $\alpha_2$ with $f\alpha_2$ where $f$ is the so-called fudge factor. The best value for this is around $1.14$ for Recfast. Note that this value assumes the rest of the Recfast physics (helium, the baryon temperature, ...); with only the hydrogen Peebles equation we find that $f = 1$ gives $z_*$ and $r_s$ closer to CAMB, which is why we use $f = 1$ as the default. Including this and the point above you should be able to match the Recfast results for $X_e$ and $T_b$ very well. There will still be some discrepancies though around the time when Helium becomes neutral since our treatment of Helium is done with the approximative Saha equations. If you want to compare with Recfast you can download and run it from <a href="http://www.jb.man.ac.uk/~jchluba/Science/CosmoRec/Recfast++.html" style="display: inline">this page</a>. The output of this code is $X_e$ and $T_b$ which can be directly compared to your results.
 </p>
 
 <p>
-<b>Baryon optical depth: </b>In addition to the optical depth for the photons we can likewise compute an optical depth for the baryons:
+<b>Baryon optical depth (now part of the main milestone, repeated here for reference): </b>In addition to the optical depth for the photons we can likewise compute an optical depth for the baryons:
 $$\frac{d\tau_b}{dx}  = -\frac{cR\sigma_Tn_e}{H} = R\frac{d\tau}{dx}$$
-where $R = \frac{4\Omega_{\gamma 0}}{3\Omega_{b 0} a}$. When $\tau = 1$ the photons decouple and stop noticing the baryons and when $\tau_b = 1$ (we call this time $x_{\rm drag}$) the baryons stop noticing the photons. This happens a bit later since there are so many more photons than baryons. The time between photon decoupling and baryon decoupling is called the baryon-drag era (baryons gets dragged along even though photons have decoupled - we call this the "drag epoch"). If you include reionization you should compute these with the no-reionization $\tau$ (just compute both at the same time).
+where $R = \frac{4\Omega_{\gamma 0}}{3\Omega_{b 0} a}$. When $\tau = 1$ the photons decouple and stop noticing the baryons and when $\tau_b = 1$ (we call this time $x_{\rm drag}$) the baryons stop noticing the photons. This happens a bit later since there are so many more photons than baryons. The time between photon decoupling and baryon decoupling is called the baryon-drag era (baryons gets dragged along even though photons have decoupled - we call this the "drag epoch"). If you include reionization you must compute these with the no-reionization $\tau$ (just compute both at the same time).
 </p>
 
 <p>

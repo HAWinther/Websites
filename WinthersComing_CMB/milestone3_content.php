@@ -10,6 +10,11 @@
 <a href="#Overview">1. Overview: Milestone III</a><br>
 <a href="#Theory">2. Theoretical background</a><br>
 <a href="#Implementation">3. What you have to do</a><br>
+<a href="#Measure" class="toc-sub">3.1 Measuring the physics in your solutions</a><br>
+<a href="#Oscillations" class="toc-sub">3.2 The acoustic oscillations at last scattering</a><br>
+<a href="#Growth" class="toc-sub">3.3 Fitting the growth of structure</a><br>
+<a href="#Variants" class="toc-sub">3.4 Your variant</a><br>
+<a href="#Questions" class="toc-sub">3.5 Interpretation questions</a><br>
 <a href="#Testing">4. Testing your code</a><br>
 <a href="#Appendix">5. Appendix</a><br>
 <a href="#TightCouplingTime" class="toc-sub">5.1 Tight coupling time</a><br>
@@ -34,19 +39,17 @@ $\delta_{\rm CDM}(x,k)$, $\delta_b(x,k)$, $v_{\rm CDM}(x,k)$, $v_b(x,k)$, $\Thet
 </p>
 
 <p style="border: 5px solid #FF0000;">
-The deliverables are the following. There are 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report:
+The deliverables are the following. There are 55 points available for the actual deliverables and 45 points for how this is presented/discussed in the report. Fewer points than before go to the plots themselves and more to using the solutions: reading physical numbers off them, comparing with analytical results and with Milestones I and II, and fitting the growth of structure to data.
 <ul style="border: 5px solid #FF0000;">
   <li>The source code used for the evaluation. This should be possible for us to easily compile and run. A common way students have chosen to do this in previous years is to make a GitHub account, upload your code there and just provide the link. This is no requirement, you can just as easily include this together with your report in Devilry.</li>
   <li>A copy of your paper. This should have a section about this milestone which should contain: introduction (what we do and why this is relevant for the project), a short theory section with all relevant equations, tests showing the code gives expected results, the actual plots/results asked for and any other things you deem relevant and finally a proper description and discussion of the results tying it together with the physics.</li>
   <li>Implement all the required functions in the template to solve the ODE system for the perturbations.</li>
-  <li>For the plots below choose 3-4 values of the wavenumber $k$ that shows modes that enter the horizon in different eras. We want to see the three main regimes: large-scales (i.e., unaffected by causal physics), small-scales (i.e., early oscillations with subsequent damping), and intermediate scales (i.e., scales that have just undergone a few oscillations).</li>
-  <li>Plot of the density perturbations $\delta_\gamma = 4\Theta_0$, $\delta_{\rm CDM}$ and $\delta_b$ (and $\delta_\nu = 4\mathcal{N}_0$ if you include neutrinos) (20p).</li>
-  <li>Plot of the velocity perturbations $v_\gamma=-3\Theta_1$, $v_{\rm CDM}$ and $v_b$ (and $v_\nu=-3\mathcal{N}_1$ if you include neutrinos) (20p).</li>
-  <li>Plot of the photon quadrupole $\Theta_2$ (and $\mathcal{N}_2$ if you include neutrinos) (5p).</li>
-  <li>Plot of the gravitational potential $\Phi$ and the sum $\Phi+\Psi$ (10p).</li>
-  <li>Plot of the polarization multipoles $\Theta_{P0}$, $\Theta_{P1}$ and $\Theta_{P2}$ if you include polarization.</li>
+  <li><b>Plots (25p).</b> Choose 3-4 values of the wavenumber $k$ that enter the horizon in different eras: large scales (unaffected by causal physics), small scales (early oscillations with subsequent damping) and intermediate scales (a few oscillations). Mark the time of horizon entry, $ck = \mathcal{H}(x)$, and of last scattering in the plots. Plot 1) the density perturbations $\delta_\gamma = 4\Theta_0$, $\delta_{\rm CDM}$ and $\delta_b$ (and $\delta_\nu = 4\mathcal{N}_0$ if you include neutrinos); 2) the velocities $v_\gamma=-3\Theta_1$, $v_{\rm CDM}$ and $v_b$ (and $v_\nu=-3\mathcal{N}_1$); 3) the photon quadrupole $\Theta_2$ (and $\mathcal{N}_2$, and $\Theta_{P0}$, $\Theta_{P1}$, $\Theta_{P2}$ if you include polarization); 4) $\Phi$ and $\Phi+\Psi$.</li>
+  <li><b>Measurements (12p).</b> The measurements in <a href="#Measure" style="display: inline">the table below</a>, each compared with its expected value and explained, and the plot of $(\Theta_0+\Psi)$ at last scattering against $k$ with the analytical approximation on top (see <a href="#Oscillations" style="display: inline">the acoustic oscillations</a>).</li>
+  <li><b>Growth of structure (10p).</b> Fit $f\sigma_8(z)$ to redshift-space distortion data: $\sigma_8$ and $\Omega_{M0}$ in $\Lambda$CDM, the growth index $\gamma$, and $S_8$ (see <a href="#Growth" style="display: inline">Fitting the growth of structure</a>).</li>
+  <li><b>Your variant (8p).</b> Run the variant you are assigned (see <a href="#Variants" style="display: inline">the variant table</a>), show how it changes the perturbations and which of the measurements change, and explain why.</li>
+  <li>In the discussion, answer two of the <a href="#Questions" style="display: inline">interpretation questions</a>.</li>
 </ul>
-<!-- Change for 2026: plot all the density perturbations together, all velocity perturbations together. plot Theta0+Psi and plot theta2 (if polarization plot theta2 and Pi together). Plot Theta0 and ThetaP0 together. Maybe some plots of g*Theta0 as in LOS? -->
 </p>
 
 <p>
@@ -318,6 +321,123 @@ Implement a class/module (<a href="https://github.com/HAWinther/AST5220-Cosmolog
 The vector of the perturbations that we integrate will have between $10$ and $30$ or so elements depending on how many multipoles we include (and this vector will be different in the two regimes). This means it's very important to keep track over which index in the vector corresponds to which quantity. For example if we don't have polarization or neutrinos then one possible way to do this is to place (for the full system): $\delta_{\rm CDM}$ is $[0]$, $v_{\rm CDM}$ is $[1]$, $\delta_b$ is $[2]$, $v_b$ is $[3]$, $\Phi$, is $[4]$ and $\Theta_\ell$ is $[5+\ell]$ for $\ell = 0,1,\ldots,\ell_{\rm max}$ for a total of $6+\ell_{\rm max}$ components. And in the tight coupling regime we just have $7$. You can choose to do this "by hand", however it's easy to make a mistake. A much better way, less prone to making index mistakes (plus it would make it much easier to add new components if you needed to do that), is to precompute indices for the different components (in both regimes) and have variables that tells us what is the index of each component. Thus to access $\Phi$ we write something like $y[$index_Phi$]$. In the code template I have added such a system with examples for how to use it, but do what you think is best (and understand!).
 </p>
 
+<p>
+<b>Use a stiff solver after tight coupling.</b> After tight coupling ends the system is "stiff": it contains processes on very different time scales. For a mode with $ck \gg \mathcal{H}$ the equation for $\Phi'$ contains a term $-\frac{1}{3}\left(\frac{ck}{\mathcal{H}}\right)^2\Phi$, which drives $\Phi$ to its equilibrium value on a time scale $\Delta x \sim (\mathcal{H}/ck)^2$, while the solution itself changes slowly. An explicit solver like Runge-Kutta must take steps smaller than this time scale to stay stable, however smooth the solution is, so the cost grows like $k^2$ and the high-$k$ modes become very slow. Implicit methods do not have this limit. The template's ODESolver has a method <b>solve_stiff</b> (an implicit BDF method from GSL with a numerically computed Jacobian) that is called exactly like <b>solve</b>. Use it for the full system after tight coupling. In our implementation this made the whole calculation 7 times faster, and 25 times faster at $k = 1/$Mpc. (If you write your own solver, look up "stiff ODE" and the implicit Euler or BDF methods.)
+</p>
+
+<p>
+<b>Grids.</b> Store the solution on an $x$-grid that resolves recombination well: the visibility function has a width of about $0.2$ in $x$, and the source function needed in Milestone IV is a product of $\tilde{g}$ with the perturbations. Use a non-uniform grid with at least a few hundred points in $-8 \lt x \lt -6$ (and fewer elsewhere). In $k$, the solutions oscillate with a period of about $2\pi/r_s\approx 0.04/$Mpc, so you need several points per period: e.g. a few hundred $k$ values between $k_{\rm min} = 5\cdot 10^{-5}/$Mpc and $k_{\rm max} = 0.3/$Mpc, spaced logarithmically at low $k$ and linearly (or quadratically) at high $k$. Check that your results do not change when you double the number of points.
+</p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="Measure">Measuring the physics in your solutions</h3>
+</header>
+<hr/>
+
+<p>
+Instead of only comparing your plots with ours "by eye", use your solutions to measure things that have a known value. Each of these needs only a few lines of analysis on the splines you already have. Give the numbers in a table together with the expected value, and explain any difference. Use the fiducial cosmology.
+</p>
+
+<table style="margin-left:auto;margin-right:auto;" border="1" cellpadding="5">
+<tr><th>Measurement</th><th>How</th><th>Compare with</th></tr>
+<tr><td>Horizon entry and $k_{\rm eq}$</td><td>Solve $ck = \mathcal{H}(x)$ for each of your $k$ and mark it in the plots. Which $k$ enters at matter-radiation equality?</td><td>$k_{\rm eq} = \mathcal{H}(x_{\rm eq})/c \approx 0.01/$Mpc, with $x_{\rm eq}$ from Milestone I</td></tr>
+<tr><td>Growth laws of $\delta_{\rm CDM}$</td><td>The local slope $d\ln\delta_{\rm CDM}/dx$ in each era, for $k \ll k_{\rm eq}$ and $k \gg k_{\rm eq}$</td><td>$\delta\propto a^2$ outside the horizon in the radiation era; $\propto \ln a$ inside the horizon in the radiation era; $\propto a$ in the matter era</td></tr>
+<tr><td>Potentials</td><td>$\Phi$ on super-horizon scales in the radiation and matter eras; the ratio $\Phi/\Psi$ early on; $\Phi$ today relative to its matter-era value for a large-scale mode</td><td>$\Phi_{\rm matter}/\Phi_{\rm radiation} = 9/10$ (without neutrinos); $\Phi = -(1+2f_\nu/5)\Psi$; about $0.78$ today for $\Omega_{M0}\approx 0.31$ (the decay caused by $\Lambda$, which gives the late ISW effect in Milestone IV)</td></tr>
+<tr><td>Growth rate</td><td>$f(x) = d\ln\delta_{\rm CDM}/dx$ at large $k$ and late times</td><td>$f\approx\Omega_M(x)^{0.55}$: about $0.53$ today and $0.87$ at $z = 1$</td></tr>
+<tr><td>Baryons catching up</td><td>$\delta_b/\delta_{\rm CDM}$ after the drag epoch $x_d$ (Milestone II)</td><td>Approaches 1 within a few e-folds of $x_d$; the small leftover oscillation is the BAO feature</td></tr>
+</table>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="Oscillations">The acoustic oscillations at last scattering</h3>
+</header>
+<hr/>
+
+<p>
+The CMB we see is (mostly) a snapshot of $\Theta_0 + \Psi$ at the time of last scattering, $x_*$ from Milestone II. Plot $(\Theta_0+\Psi)(x_*, k)$ against $k$ for $0 \lt k \lt 0.35/$Mpc (use many $k$ values; your splines make this cheap). You should see damped oscillations: the photon-baryon sound waves frozen at the moment the photons decouple. On top of this, plot the analytical approximation from the lecture notes (Board 7.5b in the CMB observables notes),
+$$(\Theta_0+\Psi)(k,x_*) \approx \left[A\,(1+R_*)^{-1/4}\cos\left(k r_s + \varphi\right) - R_*\Psi(k, x_*)\right] e^{-k^2/k_D^2},$$
+where everything except $A$ and $\varphi$ comes from your own code:
+<ul>
+  <li>$r_s = s(x_*)$ is the sound horizon at last scattering from Milestone II. It sets the period of the oscillation in $k$.</li>
+  <li>$R_* = \frac{3\rho_b}{4\rho_\gamma} = \frac{3\Omega_{b0}a_*}{4\Omega_{\gamma 0}}\approx 0.6$ is the baryon loading at last scattering (note that this is $1/R$ with the $R$ used in the code and in Callin). Baryons make the plasma heavier: they shift the zero point of the oscillation by $-R_*\Psi$ and reduce the amplitude by $(1+R_*)^{-1/4}$.</li>
+  <li>$k_D$ is the damping scale from photon diffusion,
+  $$k_D^{-2} = \int_{-\infty}^{x_*}\frac{c^2\,dx}{6(1+R)\,\mathcal{H}^2\,(-\tau')}\left[\frac{R^2}{1+R}+\frac{8}{9}\right],$$
+  with $R = 3\rho_b/4\rho_\gamma$ (replace $8/9$ by $16/15$ if you include polarization). You should get $k_D\approx 0.14/$Mpc.</li>
+  <li>$A$ and $\varphi$ are an amplitude and a phase that the simple derivation does not get right (the potentials are still decaying at recombination, and neutrinos shift the phase). Fit only these two, for example by minimising the squared difference between the curves over $0.02 \lt k \lt 0.3/$Mpc (a simple grid in $A$ and $\varphi$ is fine).</li>
+</ul>
+Our implementation gives $A\approx -0.8$ and $\varphi\approx 0.43$, and the approximation is good to about $7\%$ of the first peak. Discuss what each factor does to the curve, why $|A|$ is smaller than the "radiation driving" value $\frac{3}{2}|\Psi_{\rm ini}|$, and where the approximation fails (hint: last scattering is not instantaneous). This plot is the bridge to Milestone IV: the peaks you see here become the peaks of the CMB power spectrum.
+</p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="Growth">Fitting the growth of structure</h3>
+</header>
+<hr/>
+
+<p>
+Galaxy surveys measure how fast structures grow. Galaxies fall towards overdense regions, and this changes their redshifts in a way that can be measured statistically ("redshift-space distortions"). The quantity measured is $f\sigma_8(z)$: the growth rate $f = d\ln\delta/dx$ times $\sigma_8(z)$, the amplitude of matter fluctuations on scales of $8\,{\rm Mpc}/h$. We use the six measurements from SDSS (<a href="https://arxiv.org/abs/2007.08991" style="display: inline">eBOSS DR16 consensus</a>) in the file fsigma8_sdss_dr16.txt that comes with the template (redshift, $f\sigma_8$, error; treat the errors as uncorrelated).
+</p>
+
+<p>
+<b>The model.</b> On sub-horizon scales the CDM density contrast grows in the same way for all $k$: $\delta(x,k) = D(x)\,\delta(0,k)/D(0)$, where $D$ is the <i>growth factor</i>. Therefore $\sigma_8(z) = \sigma_8\,D(z)/D(0)$, where $\sigma_8$ is today's value, and
+$$f\sigma_8(z) = f(z)\,\sigma_8\,\frac{D(z)}{D(0)}.$$
+You get $D$ and $f$ from $\delta_{\rm CDM}$ at a large $k$ (say $k = 0.1/$Mpc) in your solution. We will compute $\sigma_8$ from first principles in Milestone IV; here we treat it as a free parameter.
+</p>
+
+<p>
+<b>Making it fast.</b> In a fit we need $f(z)$ and $D(z)$ for many values of $\Omega_{M0}$, and running the full Einstein-Boltzmann code for each would be far too slow. Instead, at late times and on sub-horizon scales, $\delta_{\rm CDM}$ obeys a simple equation:
+$$\delta'' + \left(2 + \frac{H'}{H}\right)\delta' = \frac{3}{2}\Omega_M(x)\,\delta,\qquad ' = \frac{d}{dx}.$$
+Solve it from deep in the matter era (where $\delta\propto a$, so take $\delta = \delta' = a$ as the initial condition). First check that it reproduces $f(z)$ from your full code to better than about $1\%$ for $z \lt 2$, then use it in the fit. Knowing when a simpler approximation is good enough is an important skill.
+</p>
+
+<p>
+<b>Fits.</b> Use the MCMC code from Milestone I.
+<ol>
+  <li><b>$\Lambda$CDM.</b> Fit $\Omega_{M0}$ and $\sigma_8$ (flat, $h$ fixed; it drops out). Compare $\Omega_{M0}$ from growth alone with the value from distances in Milestone I. You should find $\sigma_8\approx 0.84\pm 0.04$ for $\Omega_{M0} = 0.3$.</li>
+  <li><b>Growth index.</b> Replace your $f$ by $f = \Omega_M(x)^\gamma$ (with $D$ from integrating $f$: $\ln D = \int f\,dx$), and fit $\Omega_{M0}$, $\sigma_8$ and $\gamma$. In General Relativity $\gamma\approx 0.55$; in the DGP model from Milestone I it is about $0.68$. This is a test of gravity on cosmological scales: what do you find? (Add a prior on $\Omega_{M0}$ from your Milestone I distance fit, since growth alone constrains it weakly.)</li>
+  <li><b>$S_8$.</b> From the chains compute $S_8 = \sigma_8(\Omega_{M0}/0.3)^{0.5}$, the combination that weak-lensing surveys measure best. Compare with Planck ($S_8 = 0.83\pm 0.01$) and with weak lensing (KiDS-1000 and DES Y3 found $0.76$-$0.78\pm 0.02$, while the most recent analyses find values closer to Planck). This is the "$S_8$ tension".</li>
+</ol>
+If your Milestone I model is not $\Lambda$CDM, also fit it here (with the distance data from Milestone I included) and say whether distances and growth agree within that model.
+</p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="Variants">Your variant</h3>
+</header>
+<hr/>
+
+<p>
+Each of you (or each pair) gets one change to the initial conditions, to one fluid or to the background. Make it a parameter of your code so you can run the standard and the modified case with the same code, show the effect on the plots, give the measurements that change, and explain why. You will carry the variant into Milestone IV, where it shows up in $C_\ell$ and $P(k)$.
+</p>
+
+<table style="margin-left:auto;margin-right:auto;" border="1" cellpadding="5">
+<tr><th>Variant</th><th>What changes</th><th>Things to find and explain</th></tr>
+<tr><td>Baryon loading</td><td>$\omega_b\times 0.5$ and $\times 2$</td><td>The shift of the zero point of $\Theta_0+\Psi$ by $-R\Psi$, the lower sound speed, more damping; odd and even extrema with different heights (this becomes the odd/even peak asymmetry of $C_\ell$).</td></tr>
+<tr><td>Neutrino free-streaming</td><td>Neutrinos on or off at fixed $N_{\rm eff}$, or $N_{\rm eff} = 2$ and $4$</td><td>$\Phi\neq -\Psi$ from the anisotropic stress; a phase shift of the oscillations; how the 9/10 factor depends on neutrinos.</td></tr>
+<tr><td>CDM isocurvature</td><td>Initial $\delta_{\rm CDM}\neq\frac{3}{4}\delta_\gamma$: start with $\delta_{\rm CDM}$ nonzero and the adiabatic quantities zero, then derive the consistent $\Phi$ (for a strong student)</td><td>Sine-like instead of cosine-like oscillations, extrema shifted by about half a period. Why Planck limits isocurvature to a few percent.</td></tr>
+<tr><td>Dark matter with a sound speed</td><td>Add a pressure force $-\frac{ck}{\mathcal{H}}\frac{c_s^2}{c^2}\delta_{\rm CDM}$ to the right hand side of the $v_{\rm CDM}'$ equation, with a constant $c_s^2$</td><td>A Jeans scale below which $\delta_{\rm CDM}$ oscillates instead of growing; a model for warm or "fuzzy" dark matter and its small-scale suppression.</td></tr>
+<tr><td>Late-time background from Milestone I</td><td>wCDM, $w_0w_a$ or another background model, with dark energy treated as smooth</td><td>A different late decay of $\Phi$ (the ISW source) and a different growth rate $f(z)$; use it in the growth fit. State the smooth-dark-energy approximation.</td></tr>
+<tr><td>Varying $m_e$ from Milestone II</td><td>Recombination at a different $z_*$</td><td>The oscillations freeze at a different phase; the change of $r_s$ seen in the $(\Theta_0+\Psi)(x_*, k)$ plot.</td></tr>
+<tr><td>Number of multipoles</td><td>$\ell_{\rm max} = 4, 6, 8, 20$</td><td>Artificial reflections from the truncation; which quantities are robust, and why the line-of-sight integration in Milestone IV only needs a few multipoles.</td></tr>
+</table>
+
+<hr/>
+<header class="entry-header text-center">
+  <h3 class="entry-title" id="Questions">Interpretation questions</h3>
+</header>
+<hr/>
+
+<p>Answer two of these in your discussion.</p>
+<ol>
+  <li><b>Gauge.</b> $\delta_{\rm CDM}$ grows as $a^2$ outside the horizon. Is that growth physical? What would a comoving observer see?</li>
+  <li><b>Why baryons lag.</b> Explain why $\delta_b$ oscillates while $\delta_{\rm CDM}$ grows before the drag epoch, and how fast $\delta_b$ catches up afterwards.</li>
+  <li><b>Potential decay.</b> Why does $\Phi$ decay after horizon entry in the radiation era but stay constant in the matter era? What makes it decay again today?</li>
+  <li><b>Velocity and density phase.</b> Why is $v_\gamma = -3\Theta_1$ a quarter period out of phase with $\Theta_0$, and what does that mean for the Doppler term in Milestone IV?</li>
+  <li><b>The quadrupole.</b> Why is $\Theta_2$ tiny during tight coupling and growing at decoupling? Why does that matter for polarization?</li>
+  <li><b>Free streaming.</b> After decoupling, power moves from $\Theta_0$ to higher $\ell$ like $j_\ell(k(\eta-\eta_*))$. Show this with $\ell_{\rm max} = 20$, and explain why the line-of-sight integration lets us stop at a few multipoles.</li>
+</ol>
+
 <hr/>
 <header class="entry-header text-center">
   <h1 class="entry-title" id="Testing">Testing your code</h1>
@@ -329,7 +449,7 @@ The most useful thing for you is probably going to be comparing to plots shown b
 </p>
 
 <p>
-We can check that the temperature multipoles are integrated correctly by comparing it with the analytical approximation we derived in the lectures. In its very simplest form we have (before recombination) $\Theta_0 + \Psi \propto \cos(k\eta/\sqrt{3})$. This is not perfect, but you should find similar looking oscillations. A full analytical approximation is derived in <a href="https://arxiv.org/abs/astro-ph/9510117" style="display: inline">Hu &amp; Sugiyama (1995)</a> which is good to $\sim 10-20\%$.
+We can check that the temperature multipoles are integrated correctly by comparing it with the analytical approximation we derived in the lectures. In its very simplest form we have (before recombination) $\Theta_0 + \Psi \propto \cos(k\eta/\sqrt{3})$. This is not perfect, but you should find similar looking oscillations. A full analytical approximation is derived in <a href="https://arxiv.org/abs/astro-ph/9510117" style="display: inline">Hu &amp; Sugiyama (1995)</a> which is good to $\sim 10-20\%$. A simpler version that includes baryon loading and damping is the one you compare with in <a href="#Oscillations" style="display: inline">the acoustic oscillations</a> deliverable.
 </p>
 
 <p>
