@@ -1073,7 +1073,7 @@ Our discussion have so far been in Fourier space, but let's look at how the pert
 <p align="center">
 <img src="images/realpeak.png" width="50%"><br>
 <br>
-Figure 9: A Universe with just one sharp peak of perturbations in dark matter, photons, baryons and massless neutrinos.
+Figure 9: A Universe with a single sharp peak in the density at early times. The peak is adiabatic: it is the same in dark matter, baryons, photons and massless neutrinos.
 </p>
 
 <p>
