@@ -30,12 +30,12 @@
 One problem set for each part of the course. The problems follow the lectures (the label on each problem says which lecture it belongs to) and are marked with one to three stars for difficulty. Most of them ask you to redo a derivation from the lectures or to put in numbers, and several connect directly to what you implement in the milestones.
 </p>
 <p>
-<br><a href="pdfs/problems/01_gr_problems.pdf" style="display: inline">1. General relativity</a>
-<br><a href="pdfs/problems/02_background_problems.pdf" style="display: inline">2. Background cosmology (Milestone I)</a>
-<br><a href="pdfs/problems/03_thermal_history_problems.pdf" style="display: inline">3. Thermal history and recombination (Milestone II)</a>
-<br><a href="pdfs/problems/04_perturbations_problems.pdf" style="display: inline">4. Perturbations and initial conditions (Milestone III)</a>
-<br><a href="pdfs/problems/05_observables_problems.pdf" style="display: inline">5. CMB and matter observables (Milestone IV)</a>
-<br><a href="pdfs/problems/06_parameters_problems.pdf" style="display: inline">6. Parameter dependence of the CMB and P(k)</a>
+<br><a href="pdfs/problems/01_gr_problems.pdf" style="display: inline">1. General relativity</a>, <a href="pdfs/problems/01_gr_problems_with_solutions.pdf" style="display: inline">(with solutions)</a>
+<br><a href="pdfs/problems/02_background_problems.pdf" style="display: inline">2. Background cosmology (Milestone I)</a>, <a href="pdfs/problems/02_background_problems_with_solutions.pdf" style="display: inline">(with solutions)</a>
+<br><a href="pdfs/problems/03_thermal_history_problems.pdf" style="display: inline">3. Thermal history and recombination (Milestone II)</a>, <a href="pdfs/problems/03_thermal_history_problems_with_solutions.pdf" style="display: inline">(with solutions)</a>
+<br><a href="pdfs/problems/04_perturbations_problems.pdf" style="display: inline">4. Perturbations and initial conditions (Milestone III)</a>, <a href="pdfs/problems/04_perturbations_problems_with_solutions.pdf" style="display: inline">(with solutions)</a>
+<br><a href="pdfs/problems/05_observables_problems.pdf" style="display: inline">5. CMB and matter observables (Milestone IV)</a>, <a href="pdfs/problems/05_observables_problems_with_solutions.pdf" style="display: inline">(with solutions)</a>
+<br><a href="pdfs/problems/06_parameters_problems.pdf" style="display: inline">6. Parameter dependence of the CMB and P(k)</a>, <a href="pdfs/problems/06_parameters_problems_with_solutions.pdf" style="display: inline">(with solutions)</a>
 </p>
 
 <hr/>
