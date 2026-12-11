@@ -30,7 +30,7 @@
 </figure>  
 
 <p>
-This page is about Lagrangian displacement fields on a grid, for initial conditions, COLA and reconstruction. Analytic one-loop LPT predictions for power spectra (Zel'dovich, CLEFT and redshift-space LPT) are on the <a href="perturbationtheory.php#HybridBias" style="display: inline">perturbation-theory page</a>.
+This page is about Lagrangian displacement fields on a grid, for initial conditions, COLA and reconstruction. Analytic one-loop LPT predictions for power spectra (Zel'dovich, CLEFT and redshift-space LPT) are on the <a href="perturbationtheory.php#HybridBias" style="display: inline">perturbation-theory page</a>. For an introduction to Lagrangian (and Eulerian) perturbation theory see the review by <a href="https://arxiv.org/abs/astro-ph/9603013" style="display: inline">Bouchet (1996), Introductory overview of Eulerian and Lagrangian perturbation theories</a>.
 </p>
 
 <p>
@@ -60,7 +60,7 @@ $$\frac{d\vec{x}}{d\tau} = BH\left[\frac{d\log D_1}{d\tau}\frac{D_1}{D_1^{\rm in
 where $B$ is the physical size of the box ($BH$ has units of velocity). Note that $D_1=D_2=1$ at the initial time by definition, however in Einstein-de Sitter (matter dominated $\Lambda$CDM) the physically relevant solution has $D_2 = -\frac{3}{7} D_1^2$ so we need to add an additional factor of $-\frac{3}{7}$ in front of the 2LPT terms when assigning positions and velocities. We include this factor by default.
 </p>
 <p>
-It's only in simple models that the growth factor is scale-independent. In general the displacement field does not factor in time-space, but rather in time-Fourier-mode and the growth factor will depend on $k$. The methods here can handle this case. For LPT with scale-dependent growth, as with massive neutrinos, see <a href="https://arxiv.org/abs/2007.06508" style="display: inline">Aviles &amp; Banerjee (2020)</a>. For scale-independent growth we only need to compute the displacement field once and then automatically have it for all times. For the case where we have scale-dependent growth we need to provide the function(s) $D_i(k,t)/D_i(k,t_{\rm ini})$ and then evaluate it from
+It's only in simple models that the growth factor is scale-independent. In general the displacement field does not factor in time-space, but rather in time-Fourier-mode and the growth factor will depend on $k$. The methods here can handle this case. For scale-independent growth we only need to compute the displacement field once and then automatically have it for all times. For the case where we have scale-dependent growth we need to provide the function(s) $D_i(k,t)/D_i(k,t_{\rm ini})$ and then evaluate it from
 $$\phi^{\rm iLPT}(k,t) = \frac{D_i(k,t)}{D_i(k,t_{\rm ini})} \phi^{\rm iLPT}(k,t_{\rm ini})$$
 The velocity in this case can similarly be computed from
 $$\vec{v} = HB \cdot F^{-1}\left[ \frac{d\log D_1(k,t)}{d\tau} \frac{D_1(k,t)}{D_1(k,t_{\rm ini})}F[\nabla\phi^{\rm 1LPT}] + \frac{d\log D_2(k,t)}{d\tau} \frac{D_2(k,t)}{D_2(k,t_{\rm ini})}F[\nabla\phi^{\rm 2LPT}]\right]$$
