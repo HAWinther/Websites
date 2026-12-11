@@ -104,7 +104,7 @@
 <section class="fp-about-card fp-wide" id="about">
   <h2>About me</h2>
   <p>
-  I'm currently an associate professor at the Institute of Theoretical Astrophysics at the University of Oslo. I took my <a href="files/master_thesis_winther.pdf" style="display:inline">master (2010)</a> and my <a href="files/phd_thesis_winther.pdf" style="display:inline">PhD (2013)</a> at the University of Oslo and I had a postdoc at the University of Oxford and at the Universty of Portsmouth before going back home.
+  I'm currently an associate professor at the Institute of Theoretical Astrophysics at the <a href="https://www.mn.uio.no/astro/personer/vit/hansw/" style="display:inline">University of Oslo</a>. I took my <a href="files/master_thesis_winther.pdf" style="display:inline">master (2010)</a> and my <a href="files/phd_thesis_winther.pdf" style="display:inline">PhD (2013)</a> at the University of Oslo and I had a postdoc at the University of Oxford and at the Universty of Portsmouth before going back home.
   </p>
 </section>
 
