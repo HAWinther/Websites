@@ -1,34 +1,102 @@
-<hr/>
-<header class="entry-header text-center">
-  <h1 class="entry-title">Table of contents</h1>
-</header>
-<hr/>
-<p class="page-toc">
-<a href="index.php">Back to the main page</a><br>
-<a href="#Overview">1. Overview</a><br>
-<a href="#C++">2. What you need to know about C++</a><br>
-<a href="#Structure">3. Structure of the C++ template code</a><br>
-<a href="#Arrays">4. Arrays</a><br>
-<a href="#Splines">5. Splines</a><br>
-<a href="#ODE">6. Solving ODEs</a><br>
-<a href="#Utils">7. Utils</a><br>
-<a href="#Fitting">8. Fitting to data: likelihoods, MCMC and analysing chains</a><br>
-<a href="#Coding">9. Good coding practices</a><br>
-<a href="#GSL">10. Installing GSL</a><br>
-</p>
+<!-- ===== Start page for the numerical project ===== -->
+<style>
+.ap-wrap{margin:8px 0 10px;}
+.body-text-markup p.ap-kicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#2563eb;font-weight:600;margin:0 0 6px;}
+.ap-wrap h1.ap-title{font-size:clamp(28px,3vw,38px);font-weight:700;line-height:1.15;margin:0 0 14px;color:#0f172a;letter-spacing:-.01em;}
+.ap-wrap h2.ap-h2{font-size:24px;font-weight:700;margin:42px 0 8px;color:#0f172a;}
+.body-text-markup p.ap-lead{font-size:18px;line-height:1.65;color:#334155;}
+.ap-note{background:#f1f5f9;border-left:4px solid #2563eb;border-radius:6px;padding:14px 18px;margin:18px 0;font-size:15.5px;color:#334155;}
+.body-text-markup .ap-note p{margin:0;font-size:15.5px;}
+/* the four steps of each milestone */
+.ap-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 6px;counter-reset:ap;}
+.ap-step{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px 16px 14px;position:relative;}
+.ap-step:before{counter-increment:ap;content:counter(ap);position:absolute;top:-12px;left:14px;width:26px;height:26px;border-radius:50%;background:#0f172a;color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;}
+.ap-step h4{margin:6px 0 4px;font-size:16px;font-weight:700;color:#0f172a;}
+.body-text-markup .ap-step p{margin:0;font-size:14.5px;line-height:1.55;color:#475569;}
+/* milestone map */
+.ap-map{width:100%;border-collapse:separate;border-spacing:0;margin:16px 0 8px;font-size:15px;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;}
+.ap-map th{background:#0f172a;color:#e2e8f0;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:10px 14px;text-align:left;}
+.ap-map td{padding:12px 14px;border-top:1px solid #e2e8f0;vertical-align:top;line-height:1.5;}
+.ap-map tr:nth-child(even) td{background:#f8fafc;}
+.ap-map td:first-child{font-weight:700;color:#0f172a;white-space:nowrap;}
+.ap-map td a{display:inline !important;}
+.ap-map .ap-opt{font-weight:400;color:#64748b;font-size:13px;}
+/* tools contents */
+.ap-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;}
+.body-text-markup .ap-chips a{display:inline-block;padding:6px 14px;border:1px solid #cbd5e1;border-radius:999px;font-size:14px;font-weight:500;color:#0f172a;text-decoration:none;background:#fff;}
+.body-text-markup .ap-chips a:hover{background:#f1f5f9;border-color:#94a3b8;}
+.ap-cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px;}
+.body-text-markup .ap-cta a{display:inline-block;padding:9px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;}
+.body-text-markup .ap-cta .primary{background:#0f172a;color:#fff;}
+.body-text-markup .ap-cta .primary:hover{background:#1e293b;}
+.body-text-markup .ap-cta .ghost{border:1px solid #cbd5e1;color:#0f172a;}
+.body-text-markup .ap-cta .ghost:hover{background:#f1f5f9;}
+pre.ap-cmd{background:#0f172a;color:#e2e8f0;border:none;border-radius:8px;padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.6;max-width:640px;}
+@media (max-width:860px){.ap-steps{grid-template-columns:1fr 1fr;row-gap:22px;}.ap-map td:first-child{white-space:normal;}}
+@media (max-width:520px){.ap-steps{grid-template-columns:1fr;}.ap-map{font-size:14px;}.ap-map th:nth-child(4),.ap-map td:nth-child(4){display:none;}.ap-map td,.ap-map th{padding:10px 8px;}.ap-map .ap-opt{display:block;}.body-text-markup pre.ap-cmd{font-size:12px;overflow-x:auto;}}
+</style>
 
-<header class="entry-header text-center">
-  <h1 class="entry-title" id="Overview">Overview</h1>
-</header>
-<hr/>  
+<div class="ap-wrap">
 
-<p>This project is given as the course AST5220 Cosmology II at ITA at the University of Oslo. It was first given, and designed, by Hans Kristian Eriksen (who, due to his old age, of course wrote the templates in Fortran). Today we provide a template in C++. You can do the coding in whatever language you want, but we only offer a template in C++. For each module there are plots you can compare your results to check that you are doing it correctly.</p>
+<p class="ap-kicker">The numerical project</p>
+<h1 class="ap-title">Welcome! Let's build a Universe</h1>
 
-<p>Can I do it in Python? You can, but I strongly suggest you don't. Python is great, but it is very useful to not just use that and get some experience with a more low-level (and strongly typed) language. This will make you a better programmer. Many important codes you might encounter in cosmology are written in such languages like C or Fortran so it's very useful to know such a language. Python is not known for speed and doing this project in Python will very likely lead to a very slow code (which means it will be hard to debug) unless you really know what you are doing. That said, if you are good, then it is very possible to write this code in Python and have the whole thing running in a few seconds (though for this you will need to use Cython or similar to speed up the slow parts).</p>
+<p class="ap-lead">Over the semester you will write your own Einstein&ndash;Boltzmann solver: a code that starts from a handful of cosmological parameters and ends with the CMB and matter power spectra, the same thing codes like CAMB and CLASS do. You won't do it in one go. The project is split into four milestones that each build on the previous one, and at every step you get the theory, a detailed description of what to code, reference plots to compare with and a template that already takes care of the boring parts.</p>
 
-<p>
-You can download the code template from <a href="https://github.com/HAWinther/AST5220-Cosmology" style="display:inline">Github</a>. Once you feel like you are ready to start coding then go to <a href="milestone1.php" style="display:inline">Milestone I</a>.
-</p>
+<p>Don't worry if you have never written a code this big, or never fitted a model to data. Most students haven't when they start. Take it one milestone at a time, test as you go, and ask on <a href="https://join.slack.com/t/ast5220/shared_invite/zt-4kbkwrf10-JZU0dPgB6CBFzVWxHOebHQ">Slack</a> whenever you get stuck. That is what it's there for.</p>
+
+<h2 class="ap-h2">How each milestone works</h2>
+<p>Every milestone follows the same four steps:</p>
+<div class="ap-steps">
+  <div class="ap-step"><h4>Learn the physics</h4><p>Read the theory page for the milestone (under <b>Theory</b> in the menu) and follow the lectures.</p></div>
+  <div class="ap-step"><h4>Read the milestone</h4><p>The milestone page (under <b>Milestones</b>) says exactly what to compute, which plots to make and which data to fit.</p></div>
+  <div class="ap-step"><h4>Code and test</h4><p>Fill in the TODOs in the template, then compare with the reference plots and the <a href="calc.php">online calculator</a>.</p></div>
+  <div class="ap-step"><h4>Write it up</h4><p>Add a section to your report: theory, implementation, results and what they mean. See <a href="report.php">writing the report</a>.</p></div>
+</div>
+
+<h2 class="ap-h2">Where to find everything</h2>
+<p>Here is how the theory pages, the milestone descriptions and the code fit together:</p>
+<table class="ap-map">
+  <tr><th>#</th><th>Theory</th><th>What to do</th><th>In the code</th></tr>
+  <tr><td>I</td><td><a href="theory_GR.php">General relativity</a>, <a href="theory_background.php">Background cosmology</a></td><td><a href="milestone1.php">Background cosmology</a>: expansion history, times and distances. Fit to supernovae and BAO.</td><td>BackgroundCosmology</td></tr>
+  <tr><td>II</td><td><a href="theory_thermodynamics.php">Recombination history</a></td><td><a href="milestone2.php">Recombination history</a>: free electron fraction, optical depth and the visibility function.</td><td>RecombinationHistory</td></tr>
+  <tr><td>III</td><td><a href="theory_perturbations.php">Perturbations</a></td><td><a href="milestone3.php">Evolution of structure</a>: solve for the perturbations in matter, radiation and the metric.</td><td>Perturbations</td></tr>
+  <tr><td>IV</td><td><a href="theory_observables.php">Observables</a></td><td><a href="milestone4.php">CMB &amp; matter power spectra</a>: line-of-sight integration, $C_\ell$ and $P(k)$. Fit to Planck.</td><td>PowerSpectrum</td></tr>
+  <tr><td>V <span class="ap-opt">optional</span></td><td><a href="theory_nonlinear.php">Non-linear structure</a></td><td><a href="milestone5.php">Non-linear structure</a>: N-body simulations and the halo mass function.</td><td>NBody, HaloMassFunction</td></tr>
+</table>
+<p>General background that is useful in all milestones is collected in <a href="theory_overview.php">the course overview</a>, <a href="theory_math.php">mathematical tools</a>, <a href="theory_units.php">units &amp; conventions</a> and <a href="theory_numerical.php">numerical methods</a>. All the theory is also available as <a href="pdfs/ast5220_lecture_notes.pdf">one PDF book</a>, and there are <a href="problems.php">problem sets</a> to practise on.</p>
+
+<h2 class="ap-h2">Getting started</h2>
+<p>Download the template from <a href="https://github.com/HAWinther/AST5220-Cosmology">GitHub</a>. You need a C++ compiler and the <a href="#GSL">GSL library</a>. Then compile and run the first milestone:</p>
+<pre class="ap-cmd">git clone https://github.com/HAWinther/AST5220-Cosmology.git
+cd AST5220-Cosmology
+make
+./cmb 1          # Milestone I  (./cmb 1 500 1 for a quick test run)</pre>
+<p>Before you have implemented anything it stops with "Error: Spline eta has not been created". That's expected: making that spline is your first task.</p>
+
+<div class="ap-note"><p><b>Which language?</b> The template is in C++ and that is what we recommend: you will get much more help, and it is very useful to know a compiled, strongly typed language. Templates in Fortran and Python are in the repository too. If you choose Python, be aware that Milestones III and IV will be slow unless you know how to speed up the heavy parts (for example with Cython or Numba).</p></div>
+
+<p>This project was first designed by Hans Kristian Eriksen (who, due to his old age, of course wrote the templates in Fortran). The rest of this page is an introduction to the numerical tools in the template: read it before you start coding and come back to it when you need it.</p>
+
+<div class="ap-cta">
+  <a class="primary" href="milestone1.php">Go to Milestone I &rarr;</a>
+  <a class="ghost" href="https://github.com/HAWinther/AST5220-Cosmology">Code template on GitHub</a>
+</div>
+
+<h2 class="ap-h2" id="Tools">Introduction to the numerical tools</h2>
+<div class="ap-chips">
+  <a href="#C++">What you need to know about C++</a>
+  <a href="#Structure">Structure of the template</a>
+  <a href="#Arrays">Arrays</a>
+  <a href="#Splines">Splines</a>
+  <a href="#ODE">Solving ODEs</a>
+  <a href="#Utils">Utils</a>
+  <a href="#Fitting">Fitting to data and MCMC</a>
+  <a href="#Coding">Good coding practices</a>
+  <a href="#GSL">Installing GSL</a>
+</div>
+
+</div>
 
 <hr/>
 <header class="entry-header text-center">
