@@ -52,7 +52,7 @@ From this the perturbations in the energy density and pressure follows by using 
 <p align="center">
 <img src="images/interplay.png">
 <br>
-Figure: Interplay between different species and geometry that we need to take into account. Figure taken from Daniel <a href="pdfs/baumann.pdf" style="display: inline">Baumann</a>'s lecture notes.
+Figure: Interplay between different species and geometry that we need to take into account. Gravity (through the metric) couples every component, while photons and electrons are coupled by Thomson scattering and electrons and protons by Coulomb scattering.
 </p>
 
 <p>
@@ -622,7 +622,7 @@ In several theoretical extensions of the standard model (like <a href="https://e
 <p align="center">
 <img src="images/causal.png" width="50%"><br>
 <ul></ul>
-Figure 1: Inflationary  solution  to  the  horizon  problem.   The  comoving  Hubble  sphere with radius $\frac{1}{\mathcal{H}}$  shrinks  during inflation and expands during the conventional Big Bang evolution (at least until dark energy takes over at late times).  Conformal time during inflation is negative.  The spacelike singularity of the standard Big Bang is replaced by the reheating surface, i.e. rather than marking the beginning of time it now corresponds simply to the transition from inflation to the standard Big Bang evolution.  All points in the CMB have overlapping past light cones and therefore originated from a causally connected region of space. Figure taken from  <a href="pdfs/baumann.pdf#page=33" style="display: inline">Baumann's lecture notes</a>.
+Figure 1: Inflationary  solution  to  the  horizon  problem.   The  comoving  Hubble  sphere with radius $\frac{1}{\mathcal{H}}$  shrinks  during inflation and expands during the conventional Big Bang evolution (at least until dark energy takes over at late times).  Conformal time during inflation is negative.  The spacelike singularity of the standard Big Bang is replaced by the reheating surface, i.e. rather than marking the beginning of time it now corresponds simply to the transition from inflation to the standard Big Bang evolution.  All points in the CMB have overlapping past light cones and therefore originated from a causally connected region of space. Adapted from a figure in <a href="pdfs/baumann.pdf#page=33" style="display: inline">Baumann's lecture notes</a>.
 </p>
 
 <h3 class="entry-title" id="">How do we get an inflation period?</h3>
@@ -636,7 +636,7 @@ Our presentation here has been very brief and schematic and we will not get into
 <p align="center">
 <img src="images/scalarfield.png" width="50%"><br>
 <ul></ul>
-Figure 2: Scalar-field rolling down its potential. In the shaded region we have (slow-roll) inflation. The field eventually ends up at the bottom of the potential where reheating happens (the energy in the scalar field gets converted to standard model particles). Figure taken from  <a href="pdfs/baumann.pdf#page=33" style="display: inline">Baumann's lecture notes</a>.
+Figure 2: Scalar-field rolling down its potential. In the shaded region we have (slow-roll) inflation. The field eventually ends up at the bottom of the potential where reheating happens (the energy in the scalar field gets converted to standard model particles).
 </p>
 
 <hr/>
@@ -660,7 +660,7 @@ that is (for the simplest single field inflation models) on the form $P(k) = \fr
 <p align="center">
 <img src="images/horizon.png" width="50%"><br>
 <ul></ul>
-Figure 3: The Curvature  perturbations  during  and  after  inflation:   The  comoving  horizon $\frac{1}{\mathcal{H}}$ shrinks during inflation and grows in the subsequent evolution.  This implies that comoving scales exit the horizon at early times and re-enter the horizon at late times.  While the curvature perturbations are outside of the horizon they don't evolve, so the primordial power-spectrum we can predict from inflation (and which are computed at horizon exit during inflation) can be related directly to observables at late times and for our purposes. Figure taken from  <a href="pdfs/baumann.pdf#page=33" style="display: inline">Baumann's lecture notes</a>.
+Figure 3: The Curvature  perturbations  during  and  after  inflation:   The  comoving  horizon $\frac{1}{\mathcal{H}}$ shrinks during inflation and grows in the subsequent evolution.  This implies that comoving scales exit the horizon at early times and re-enter the horizon at late times.  While the curvature perturbations are outside of the horizon they don't evolve, so the primordial power-spectrum we can predict from inflation (and which are computed at horizon exit during inflation) can be related directly to observables at late times and for our purposes. Adapted from a figure in <a href="pdfs/baumann.pdf#page=33" style="display: inline">Baumann's lecture notes</a>.
 </p>
 
 <p>

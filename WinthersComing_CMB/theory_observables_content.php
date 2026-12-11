@@ -805,7 +805,7 @@ corresponding to a $0.05\%$ measurement. This again places strong constraints on
 <p align="center">
 <img src="images/curv2.png" width="50%"><br>
 <img src="images/curv.jpg" width="50%"><br>
-Figure 7.1: The effect of curvature on the CMB. Images taken from <a href="http://spud.spa.umn.edu/~pryke/teaching/natsci102/spring-2005/cmbmaplab/" style="display: inline">CMB Map Lab</a>.
+Figure 7.1: The effect of curvature on the CMB. Top: on a positively curved surface a ruler of fixed length $\lambda$ at distance $D$ subtends a larger angle $\alpha$ than it would in flat space. Bottom: the same physical scale at last scattering therefore shows up as larger spots on the sky (peaks at lower $\ell$) in a closed Universe and smaller spots (peaks at higher $\ell$) in an open Universe.
 </p>
 
 <p align="center">
@@ -890,7 +890,7 @@ We can break this degeneracy with large scale polarization data (which call tell
 
 <p align="center">
 <img src="images/reion.jpg" width="50%"><br>
-Figure 7.7: Around redshift $z\sim 6-12$ the Universe gets reionized which forces photons to scatter a bit on their way to us washing away some of the CMB anisotropies and generating more large scale polarization. Image taken from <a href="https://arxiv.org/pdf/2003.10533.pdf">Haemmerle et al. 2020</a>.
+Figure 7.7: Around redshift $z\sim 6-12$ the Universe gets reionized which forces photons to scatter a bit on their way to us washing away some of the CMB anisotropies and generating more large scale polarization.
 </p>
 
 <h4><b>Gravitational lensing:</b></h4>
@@ -1061,7 +1061,7 @@ $$P(k,t) = |\Delta_M(k,t)|^2 \cdot \frac{2\pi^2}{k^3}A_s \left(\frac{k}{k_{\rm p
 <p align="center">
 <img src="images/meszaros.png" width="50%"><br>
 <br>
-Figure 8: This Figure shows (schematically) the time evolution of an over-density with wavenumber $k$ that  enters  the  horizon  at $a_{\rm enter} \ll a_{\rm eq}$.   The time evolution goes through the different phases mentioned in the table above. The stalling of the growth of the perturbation that enter the horizon in the radiation era is known as the Meszaros effect. Figure made by M. Dijkstra.
+Figure 8: This Figure shows (schematically) the time evolution of an over-density with wavenumber $k$ that  enters  the  horizon  at $a_{\rm enter} \ll a_{\rm eq}$.   The time evolution goes through the different phases mentioned in the table above. The stalling of the growth of the perturbation that enter the horizon in the radiation era is known as the Meszaros effect.
 </p>
 
 <p>

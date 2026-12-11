@@ -25,7 +25,7 @@
 <hr/>
 
 <p>
-Here are some slides (or download the <a href="https://github.com/HAWinther/LectureNotes/blob/master/Theoretical_Cosmology_Lecture_1.pdf" style="display: inline">PDF</a> if you can't see it below).
+Here are some slides (or download the <a href="pdfs/intro_cosmology_2027.pdf" style="display: inline">PDF</a> if you can't see it below).
 <div align="center" id="the-container">
   <span>Page: <span id="page_num"></span> / <span id="page_count"></span></span>
   <br>
@@ -325,7 +325,7 @@ See <a href="pdfs/baumann.pdf#page=18" style="display: inline">Section 1.2.3 in 
 <hr/>
 
 <p>
-For a quick summary look through the slides <a href="https://github.com/HAWinther/LectureNotes/blob/master/Theoretical_Cosmology_Lecture_1.pdf" style="display: inline">Introduction to theoretical cosmology</a> (shown at the top of this page). The standard model of cosmology is built on the following assumptions:
+For a quick summary look through the slides <a href="pdfs/intro_cosmology_2027.pdf" style="display: inline">Introduction to theoretical cosmology</a> (shown at the top of this page). The standard model of cosmology is built on the following assumptions:
 <ul>
 <li>Space and time is a 4D manifold equipped with a metric. Particles and light travel on geodesics of this metric. The evolution of this metric is described by General Relativity</li>
 <li>The cosmological principle applies: the universe is statistically isotropic and homogeneous on large enough scales. This again implies the geometry of the Universe is described by the <a href="https://en.wikipedia.org/wiki/Friedmann%E2%80%93Lema%C3%AEtre%E2%80%93Robertson%E2%80%93Walker_metric" style="display: inline">Friedmann–Lemaître–Robertson–Walker metric</a> (here for a flat Universe):
@@ -344,7 +344,7 @@ with $N_{\rm eff} = 3.046$. In addition to this we have two parameters related t
 </p>
 
 <script id="pdf1">
-  var url = 'https://raw.githubusercontent.com/HAWinther/LectureNotes/master/Theoretical_Cosmology_Lecture_1.pdf';
+  var url = 'pdfs/intro_cosmology_2027.pdf';
   var pdfjsLib = window['pdfjs-dist/build/pdf'];
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.worker.min.js';
   var pdfDoc = null,

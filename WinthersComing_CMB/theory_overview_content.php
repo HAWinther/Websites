@@ -55,7 +55,7 @@ Below you can find the slides (<a href="pdfs/lecture1_2027.pdf" style="display: 
 <p>
 <ul>
 <li><a href="theory_GR.php" style="display: inline">Crash course in General Relativity</a></li>
-<li><a href="https://github.com/HAWinther/LectureNotes/blob/master/Theoretical_Cosmology_Lecture_1.pdf" style="display: inline">Introduction to theoretical cosmology</a></li>
+<li><a href="pdfs/intro_cosmology_2027.pdf" style="display: inline">Introduction to theoretical cosmology</a> (slides)</li>
 <li><a href="theory_background.php" style="display: inline">Background cosmology and the Friedmann equations</a></li>
 </ul>
 </p>

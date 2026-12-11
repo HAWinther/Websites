@@ -1,0 +1,630 @@
+%% Introduction to theoretical cosmology: from GR to the Friedmann equations and LCDM. AST5220 / AST9420, Spring 2027.
+%% Rebuilt from the Keynote slides "Theoretical_Cosmology_Lecture_1.pdf" (PhD lecture, ICG Portsmouth, December 2018),
+%% with corrections and updated numbers. Compile with:  pdflatex intro_cosmology_2027.tex   (or `make` in this folder)
+%% The intro_*.png plots are made by make_intro_plots.py. omegas.png and h0_tension_simple.png come from make_plots.py.
+%% Speaker notes are in \note{...}; to print them add  \setbeameroption{show notes on second screen=right}
+\documentclass[8pt,aspectratio=169,t]{beamer}
+\usetheme{AST5220}
+\graphicspath{{images/}}
+\title{Introduction to theoretical cosmology}
+\author{Hans A. Winther}
+\date{Spring 2027}
+\newcommand{\credit}[1]{{\fontsize{5.6}{7}\selectfont\color{astmuted}#1\par}}
+\newcommand{\dd}{\mathrm{d}}
+\begin{document}
+
+% ---- cover
+\coverslide[cosmic_web_box.jpg]{AST5220 / AST9420 \textperiodcentered{} BACKGROUND COSMOLOGY}%
+  {Introduction to\\theoretical cosmology}%
+  {From Einstein's equations to the Friedmann equations and the $\Lambda$CDM model}%
+  {Spring 2027 \textperiodcentered{} Hans A. Winther \textperiodcentered{} Institute of Theoretical Astrophysics, University of Oslo}
+
+% ---- outline
+\begin{frame}{What we will do}{OVERVIEW}
+\begin{cards}{3}
+\card[1]{Model the Universe}{How do we describe the Universe and the matter in it with mathematics? Which assumptions go in, and what is the evidence for them?}
+\card[2]{Derive the equations}{A full derivation of the \textbf{Friedmann equations} from the metric, the matter content and general relativity.}
+\card[3]{Light and distances}{How light travels in an expanding Universe: redshift, cosmic time and the different ways to measure distances.}
+\card[4]{A short history}{Static, steady-state, Einstein--de Sitter: the models we tried and why they were thrown out.}
+\card[5]{Confront the data}{How supernovae, the CMB and BAO fix the free parameters of a model.}
+\hcard[6]{Our standard model}{What $\Lambda$CDM is today, and where it is starting to creak.}
+\end{cards}
+\vspace{2mm}
+\muted{Units: $c = 1$ unless stated otherwise. Metric signature $(-,+,+,+)$, Greek indices $0..3$, Latin indices $1..3$.}
+\end{frame}
+
+% ---- intro
+\begin{frame}{Cosmology as a quantitative science}{INTRODUCTION}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\lead{Cosmology: the study of the large-scale properties of the Universe as a whole.}
+\vspace{3mm}
+\begin{itemize}
+\item As philosophy it is ancient. As a quantitative science it is about a hundred years old.
+\item The key insight came from Einstein's general relativity (1915):
+\end{itemize}
+\vspace{1mm}
+\eqbox{\centering\textbf{gravity} $=$ \textbf{curvature of spacetime}}
+\vspace{1mm}
+\begin{itemize}
+\item That turned ``the Universe'' into something with equations: a spacetime whose evolution is set by its content.
+\item Then observations caught up: Hubble's law (1929), the CMB (1965), and today percent-level maps of the sky.
+\end{itemize}
+\column{0.46\textwidth}
+\pic[0.62\textheight]{sdss_wedge.jpg}{Galaxies in the SDSS survey. Lumpy on small scales, smooth on the largest ones.}
+\end{columns}
+\end{frame}
+
+% ---- metric
+\begin{frame}{A mathematical model for the Universe}{SPACETIME}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}
+\item Spacetime is a four-dimensional \textbf{manifold}.
+\item The fundamental quantity is the \textbf{metric} $g_{\mu\nu}$. It tells us how to measure distances and times. We usually write it as a line element:
+\end{itemize}
+\eqbox{\centering $\dd s^2 = g_{\mu\nu}\,\dd x^\mu \dd x^\nu$}
+\begin{itemize}
+\item Flat spacetime (special relativity): $\dd s^2 = -\dd t^2 + \dd x^2 + \dd y^2 + \dd z^2$.
+\item A \textbf{theory of gravity} gives the equations of motion (PDEs) for $g_{\mu\nu}$ in terms of the matter and energy content.
+\end{itemize}
+\column{0.46\textwidth}
+\begin{cards}{1}
+\card[THE RECIPE OF THIS LECTURE]{}{%
+\textbf{Geometry} (a metric with the right symmetry)\\
+$+$ \textbf{matter} (a set of perfect fluids)\\
+$+$ \textbf{gravity} (general relativity)\\[1mm]
+$=$ equations for how the Universe expands.}
+\end{cards}
+\end{columns}
+\end{frame}
+
+% ---- theory of gravity
+\begin{frame}{Specifying the theory of gravity}{FIELD EQUATIONS OR AN ACTION}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\cardtag{EITHER: THE FIELD EQUATIONS}
+\eqbox{\centering $G_{\mu\nu}\equiv R_{\mu\nu} - \tfrac12 g_{\mu\nu}R = 8\pi G\,T_{\mu\nu}$}
+\vspace{2mm}
+\cardtag{OR: AN ACTION}
+\eqbox{$S = \displaystyle\int \frac{R}{16\pi G}\sqrt{-g}\,\dd^4x + \int \mathcal{L}_{\rm matter}\sqrt{-g}\,\dd^4x$}
+\muted{The field equations follow from $\delta S/\delta g^{\mu\nu} = 0$. $\mathcal{L}_{\rm matter}$ contains photons, electrons, dark matter, \dots}
+\column{0.46\textwidth}
+\begin{itemize}
+\item For practical cosmology the field equations are all we need.
+\item For theory work (modifying gravity, adding new fields) the action is the natural starting point.
+\item The two are linked by the definition of the energy--momentum tensor:
+\end{itemize}
+\eqbox{\centering $T_{\mu\nu} \equiv -\dfrac{2}{\sqrt{-g}}\dfrac{\delta(\sqrt{-g}\,\mathcal{L}_{\rm matter})}{\delta g^{\mu\nu}}$}
+\end{columns}
+\end{frame}
+
+% ===================================================== symmetry
+\sectionslide{PART 1}{The cosmological principle}{Einstein's equations are hard. Symmetry makes them easy.}
+
+\begin{frame}{The cosmological principle}{HOMOGENEITY AND ISOTROPY}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+\begin{itemize}
+\item Einstein's equations are ten coupled, non-linear PDEs. Exact solutions exist only for problems with a lot of symmetry.
+\item The main assumption behind our model is the \textbf{cosmological principle}. On large scales the Universe is:
+\end{itemize}
+\vspace{1mm}
+\begin{cards}{2}
+\card[HOMOGENEOUS]{}{Statistically the same no matter where you are.}
+\card[ISOTROPIC]{}{Statistically the same in whichever direction you look.}
+\end{cards}
+\vspace{1mm}
+\notebox{Less a principle than a very convenient assumption, and one we can test.}
+\column{0.44\textwidth}
+\cardtag{THE EVIDENCE}
+\begin{itemize}
+\item \textbf{Isotropy}: the CMB has the same temperature in every direction to $1$ part in $10^5$ (after removing our own motion, the dipole).
+\item \textbf{Homogeneity}: galaxy surveys become smooth when averaged over $\gtrsim 100$ Mpc.
+\item Isotropy around \emph{every} point implies homogeneity. We cannot check that directly, so we assume we are not in a special place (the Copernican principle).
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Testing homogeneity: void models}{BEYOND HOMOGENEITY}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+\begin{itemize}
+\item Inhomogeneous models have been taken seriously. A popular example around 2010 was the \textbf{Lemaître--Tolman--Bondi (LTB)} void: a spherically symmetric, but not homogeneous, Universe.
+\item If we live near the centre of a giant void (Gpc size), the local expansion is faster than the distant one. That can mimic acceleration and fit supernova data \emph{without} dark energy.
+\item Combined with the CMB, these models need a low local $H_0$, in conflict with direct measurements.
+\item The final blow came from the \textbf{kinetic Sunyaev--Zel'dovich effect}: off-centre clusters would move relative to the CMB, and we would see that in the scattered CMB photons. We do not (Zhang \& Stebbins 2011; Bull, Clifton \& Ferreira 2012).
+\end{itemize}
+\column{0.44\textwidth}
+\notebox{This rules out \emph{this} idea, not inhomogeneity in general. Small departures from homogeneity are exactly what the rest of the course is about.}
+\note{Good example of how a model is killed: it can fit one data set perfectly, but fails when several independent observables are combined.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Testing isotropy: Bianchi models}{BEYOND ISOTROPY}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+\begin{itemize}
+\item \textbf{Bianchi models} are homogeneous but anisotropic Universes.
+\item The simplest one (Bianchi I) expands at different rates in the three directions:
+\end{itemize}
+\eqbox{\centering $\dd s^2 = -\dd t^2 + a^2(t)\,\dd x^2 + b^2(t)\,\dd y^2 + c^2(t)\,\dd z^2$}
+\begin{itemize}
+\item Different expansion rates stretch the CMB differently in different directions and create a large \textbf{quadrupole} (and specific patterns) in the CMB.
+\item The observed CMB anisotropies are only $\sim 10^{-5}$, and Planck data limit the anisotropic expansion today to $\sigma/H \lesssim 10^{-10}$.
+\end{itemize}
+\column{0.44\textwidth}
+\pic[0.5\textheight]{cmb_dipole_maps.png}{The CMB is isotropic to $1$ part in $10^5$ once our own motion (the dipole) is removed.}
+\end{columns}
+\end{frame}
+
+% ---- FLRW
+\begin{frame}{The Friedmann--Lemaître--Robertson--Walker metric}{THE FLRW METRIC}
+\begin{columns}[T,onlytextwidth]
+\column{0.54\textwidth}
+\begin{itemize}
+\item Homogeneity and isotropy force the metric into the FLRW form:
+\end{itemize}
+\eqbox{\centering $\dd s^2 = -\dd t^2 + a^2(t)\left[\dfrac{\dd r^2}{1-Kr^2} + r^2\left(\dd\theta^2 + \sin^2\theta\,\dd\phi^2\right)\right]$}
+\vspace{1mm}
+\muted{In Cartesian comoving coordinates: $\dd s^2 = -\dd t^2 + a^2(t)\left[\dd\vec{x}^2 + \dfrac{K(\vec{x}\cdot\dd\vec{x})^2}{1-Kx^2}\right]$.}
+\vspace{2mm}
+\begin{itemize}
+\item $a(t)$: the \textbf{scale factor}. Distances between galaxies at rest in these coordinates grow as $a(t)$. We set $a(t_0) = 1$ today.
+\item $K$: the spatial \textbf{curvature}, a constant.
+\item One free function, $a(t)$, and one number, $K$. That is all the geometry there is.
+\end{itemize}
+\column{0.42\textwidth}
+\cardtag{THE NAMES}
+\begin{itemize}
+\item \textbf{Friedmann} (1922, 1924): Russian physicist. First expanding solutions of Einstein's equations.
+\item \textbf{Lemaître} (1927, 1931): Belgian priest and physicist. Expanding Universe, the redshift--distance relation, and the ``primeval atom'', the idea that became the Big Bang.
+\item \textbf{Robertson} (1935) and \textbf{Walker} (1937): American and British mathematical physicists. Proved this is the \emph{only} metric with these symmetries.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% ---- geometries
+\begin{frame}{Three possible geometries}{THE SIGN OF $K$}
+\begin{cards}{3}
+\card[$K > 0$]{Closed (spherical)}{%
+\begin{center}\begin{tikzpicture}[scale=0.9]
+\fill[astpale!60] (0,0) circle (0.9);
+\draw[astaccent,thick,fill=astaccent!15] (-0.55,-0.35) .. controls (-0.4,0.3) .. (0,0.65) .. controls (0.4,0.3) .. (0.55,-0.35) .. controls (0,-0.55) .. cycle;
+\end{tikzpicture}\end{center}
+Angles in a triangle add up to \textbf{more} than $180^\circ$. Space is finite.}
+\card[$K = 0$]{Flat (Euclidean)}{%
+\begin{center}\begin{tikzpicture}[scale=0.9]
+\fill[astpale!60] (-1,-0.75) -- (0.7,-0.75) -- (1,0.75) -- (-0.7,0.75) -- cycle;
+\draw[astaccent,thick,fill=astaccent!15] (-0.55,-0.4) -- (0,0.5) -- (0.55,-0.4) -- cycle;
+\end{tikzpicture}\end{center}
+Angles add up to exactly $180^\circ$. School geometry.}
+\card[$K < 0$]{Open (hyperbolic)}{%
+\begin{center}\begin{tikzpicture}[scale=0.9]
+\fill[astpale!60] (-1,-0.75) .. controls (0,-0.4) .. (1,-0.75) .. controls (0.8,0) .. (1,0.75) .. controls (0,0.4) .. (-1,0.75) .. controls (-0.8,0) .. cycle;
+\draw[astaccent,thick,fill=astaccent!15] (-0.6,-0.4) .. controls (-0.1,-0.1) .. (0,0.55) .. controls (0.1,-0.1) .. (0.6,-0.4) .. controls (0,-0.2) .. cycle;
+\end{tikzpicture}\end{center}
+Angles add up to \textbf{less} than $180^\circ$.}
+\end{cards}
+\vspace{2mm}
+\begin{itemize}
+\item The sign of $K$ sets the type of geometry. Its size sets how curved space is: the curvature radius is $1/\sqrt{|K|}$.
+\item ``Infinite'' for $K \le 0$ assumes the simplest topology. Flat or open spaces can also be finite (a 3-torus, for example); the metric only fixes the \emph{local} geometry.
+\item In the Friedmann equation, curvature behaves just like a fluid with $\rho_K \propto a^{-2}$ (see later). Observations: $|\Omega_K| \lesssim 0.002$.
+\end{itemize}
+\end{frame}
+
+% ===================================================== matter
+\sectionslide{PART 2}{Modelling the matter}{Perfect fluids, a cosmological constant, and how each component dilutes.}
+
+\begin{frame}{Matter as a perfect fluid}{THE ENERGY--MOMENTUM TENSOR}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}
+\item We average the matter over large regions and treat each component as a \textbf{perfect fluid}: no viscosity, no heat flow.
+\item It is described by an energy density $\rho(t)$ and a pressure $p(t)$:
+\end{itemize}
+\eqbox{\centering $T_{\mu\nu} = (\rho + p)\,u_\mu u_\nu + p\,g_{\mu\nu}$}
+\muted{In the rest frame of the fluid, $u^\mu = (1,0,0,0)$:}
+\eqbox{\centering $T^\mu{}_\nu = \mathrm{diag}(-\rho,\,p,\,p,\,p)$}
+\column{0.46\textwidth}
+\begin{itemize}
+\item Isotropy forbids anything else: no preferred direction means no momentum flux and no anisotropic stress.
+\item The key property of each fluid is its \textbf{equation of state}:
+\end{itemize}
+\eqbox{\centering $w \equiv p/\rho$}
+\vspace{1mm}
+{\asttablestyle\begin{tabular}{ll}
+\toprule
+Component & $w$ \\
+\midrule
+Cold matter (baryons, dark matter) & $0$ \\
+Radiation (photons, light $\nu$) & $1/3$ \\
+Cosmological constant & $-1$ \\
+\bottomrule
+\end{tabular}}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The cosmological constant}{$\Lambda$}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+\begin{itemize}
+\item The Einstein tensor obeys the Bianchi identity $\nabla^\mu G_{\mu\nu} \equiv 0$. So the field equations force local energy--momentum conservation:
+\end{itemize}
+\eqbox{\centering $\nabla^\mu T_{\mu\nu} = 0$}
+\begin{itemize}
+\item Since $\nabla^\mu g_{\mu\nu} = 0$, we can add a constant times the metric and keep this property:
+\end{itemize}
+\eqbox{\centering $G_{\mu\nu} + \Lambda\, g_{\mu\nu} = 8\pi G\,T_{\mu\nu}$}
+\begin{itemize}
+\item This is the most general modification that keeps second-order equations and the same Newtonian limit on small scales.
+\item The main effect is on cosmological scales, but $\Lambda$ also changes the Schwarzschild solution: planetary orbits give a (weak) bound.
+\end{itemize}
+\column{0.44\textwidth}
+\cardtag{VACUUM ENERGY LOOKS THE SAME}
+\begin{itemize}
+\item Vacuum energy has $T_{\mu\nu} = -\rho_{\rm vac}\,g_{\mu\nu}$: a fluid with $p = -\rho$.
+\item It enters exactly like $\Lambda$, so only the sum is measurable:
+\end{itemize}
+\eqbox{\centering $\Lambda_{\rm eff} = \Lambda + 8\pi G\rho_{\rm vac}$}
+\vspace{1mm}
+\notebox{\textbf{The cosmological constant problem.} Naive estimates of $\rho_{\rm vac}$ from particle physics are up to $10^{120}$ times larger than the observed value. Why the two terms (almost) cancel is not understood.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{How each component dilutes}{ENERGY CONSERVATION IN FLRW}
+\begin{columns}[T,onlytextwidth]
+\column{0.47\textwidth}
+\begin{itemize}
+\item The $\nu = 0$ component of $\nabla_\mu T^{\mu}{}_{\nu} = 0$ in the FLRW metric gives the \textbf{continuity equation}:
+\end{itemize}
+\eqbox{\centering $\dot\rho + 3H(\rho + p) = 0 \;\Rightarrow\; \rho \propto a^{-3(1+w)}$}
+\muted{$H \equiv \dot a/a$ is the Hubble rate. The solution assumes constant $w$.}
+\vspace{1mm}
+\begin{itemize}
+\item \textbf{Matter}, $w = 0$: $\rho \propto a^{-3}$. Volume dilution.
+\item \textbf{Radiation}, $w = 1/3$: $\rho \propto a^{-4} = a^{-3}\cdot a^{-1}$. Volume dilution, and each photon is redshifted.
+\item \textbf{$\Lambda$}, $w = -1$: $\rho = $ constant.
+\item \textbf{Curvature} acts like $w = -1/3$: $\rho_K \propto a^{-2}$.
+\end{itemize}
+\column{0.5\textwidth}
+\pic[0.62\textheight]{intro_densities.png}{Energy densities in units of today's critical density, for the Planck 2018 $\Lambda$CDM model. Each component rules in turn.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The averaging problem}{A SUBTLETY WE SWEEP UNDER THE RUG}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+\begin{itemize}
+\item Treating matter as a smooth perfect fluid means we have \textbf{averaged} the right-hand side of Einstein's equations. What the real, lumpy Universe obeys on average is
+\end{itemize}
+\eqbox{\centering $\langle G_{\mu\nu}[g]\rangle = 8\pi G\,\langle T_{\mu\nu}\rangle$}
+\begin{itemize}
+\item The FLRW metric is meant to be the averaged metric $\langle g\rangle$. But when we derive the Friedmann equations we compute the \textbf{left-hand side} from $\langle g\rangle$, and since the equations are non-linear,
+\end{itemize}
+\eqbox{\centering $\langle G_{\mu\nu}[g]\rangle \neq G_{\mu\nu}[\langle g\rangle]$}
+\column{0.44\textwidth}
+\begin{itemize}
+\item The difference (``backreaction'') acts like an extra fluid in the Friedmann equations. There is also the hard question of what it even means to average a tensor.
+\item It was proposed as an explanation of dark energy. Estimates based on perturbation theory and simulations say the effect is small, of order $10^{-5}$.
+\end{itemize}
+\vspace{2mm}
+\notebox{Most likely not a big problem for cosmology, but not fully settled either.}
+\end{columns}
+\end{frame}
+
+% ===================================================== Friedmann
+\sectionslide{PART 3}{The Friedmann equations}{Geometry $+$ matter $+$ gravity $=$ the expansion history.}
+
+\begin{frame}{The recipe}{DERIVING THE FRIEDMANN EQUATIONS}
+\begin{columns}[T,onlytextwidth]
+\column{0.58\textwidth}
+\begin{steps}
+\item Compute the Christoffel symbols\\ $\Gamma^\mu_{\alpha\beta} = \tfrac12 g^{\mu\nu}\left(\partial_\alpha g_{\nu\beta} + \partial_\beta g_{\nu\alpha} - \partial_\nu g_{\alpha\beta}\right)$
+\item Compute the Riemann tensor\\ $R^\alpha{}_{\beta\mu\nu} = \partial_\mu\Gamma^\alpha_{\beta\nu} - \partial_\nu\Gamma^\alpha_{\beta\mu} + \Gamma^\alpha_{\mu\lambda}\Gamma^\lambda_{\nu\beta} - \Gamma^\alpha_{\nu\lambda}\Gamma^\lambda_{\mu\beta}$
+\item Contract to get the Ricci tensor and scalar\\ $R_{\mu\nu} = R^\alpha{}_{\mu\alpha\nu}, \quad R = g^{\mu\nu}R_{\mu\nu}$
+\item Insert in Einstein's equations\\ $R_{\mu\nu} - \tfrac12 g_{\mu\nu}R = 8\pi G\,T_{\mu\nu}$
+\end{steps}
+\column{0.36\textwidth}
+\notebox{Do this once by hand. It is the best way to make the machinery of GR feel concrete. The full calculation, with curvature, is in the board notes and the problem set.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The flat case in Cartesian coordinates}{CURVATURE OF THE FLRW METRIC}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\muted{Take $K = 0$: $g_{00} = -1$, $g_{ij} = a^2\delta_{ij}$. Only time derivatives survive.}
+\vspace{2mm}
+\cardtag{NON-ZERO CHRISTOFFEL SYMBOLS}
+\eqbox{\centering $\Gamma^0_{ij} = a^2 H\,\delta_{ij}, \qquad \Gamma^i_{0j} = \Gamma^i_{j0} = H\,\delta^i_j$}
+\vspace{2mm}
+\cardtag{RICCI TENSOR}
+\eqbox{\centering $R_{00} = -3\dot H - 3H^2 = -3\dfrac{\ddot a}{a}, \qquad R_{ij} = a^2\left(\dot H + 3H^2\right)\delta_{ij}$}
+\vspace{2mm}
+\cardtag{RICCI SCALAR}
+\eqbox{\centering $R = 6\dot H + 12H^2$}
+\column{0.44\textwidth}
+\begin{itemize}
+\item A useful check: for de Sitter space ($H$ constant) $R = 12H^2$, a constant, as it should be for a maximally symmetric spacetime.
+\item With curvature, $R_{ij}$ gets an extra term $2K\delta_{ij}$ (in suitable coordinates), which is where the $K/a^2$ in the Friedmann equation comes from.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The Friedmann equations}{TWO INDEPENDENT EQUATIONS}
+\begin{columns}[T,onlytextwidth]
+\column{0.54\textwidth}
+\cardtag{THE $00$ COMPONENT}
+\eqbox{\centering $G_{00} = 8\pi G\,T_{00} \;\Rightarrow\; H^2 = \dfrac{8\pi G}{3}\displaystyle\sum_i\rho_i - \dfrac{K}{a^2}$}
+\vspace{2mm}
+\cardtag{THE TRACE-REVERSED FORM, $R_{\mu\nu} = 8\pi G\left(T_{\mu\nu} - \tfrac12 g_{\mu\nu}T\right)$}
+\eqbox{\centering $R_{00}$ component: $\;\dfrac{\ddot a}{a} = -\dfrac{4\pi G}{3}\displaystyle\sum_i\left(\rho_i + 3p_i\right)$}
+\vspace{2mm}
+\begin{itemize}
+\item The continuity equation $\dot\rho + 3H(\rho+p) = 0$ follows from these two, as it must (Bianchi identity).
+\item A $\Lambda$ term can be put on either side: as $\rho_\Lambda = \Lambda/8\pi G$ with $p_\Lambda = -\rho_\Lambda$.
+\end{itemize}
+\column{0.42\textwidth}
+\cardtag{ACCELERATION}
+\begin{itemize}
+\item The Universe accelerates, $\ddot a > 0$, only if $\sum(\rho + 3p) < 0$. For a single dominant fluid:
+\end{itemize}
+\eqbox{\centering $w < -\tfrac13$}
+\begin{itemize}
+\item Ordinary matter and radiation always decelerate the expansion. Acceleration needs something with large negative pressure: $\Lambda$, dark energy, or modified gravity.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Density parameters}{THE FRIEDMANN EQUATION IN PRACTICE}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}
+\item Measure each density relative to the \textbf{critical density}, the density of a flat Universe with the same $H$:
+\end{itemize}
+\eqbox{\centering $\Omega_i \equiv \dfrac{8\pi G\rho_i}{3H^2} = \dfrac{\rho_i}{\rho_c}, \qquad \Omega_K \equiv -\dfrac{K}{a^2H^2}$}
+\begin{itemize}
+\item The first Friedmann equation then says simply $\sum_i \Omega_i + \Omega_K = 1$ at all times.
+\item Using how each component dilutes:
+\end{itemize}
+\eqbox{\centering $\dfrac{H^2(a)}{H_0^2} = \dfrac{\Omega_{r0}}{a^4} + \dfrac{\Omega_{m0}}{a^3} + \dfrac{\Omega_{K0}}{a^2} + \Omega_{\Lambda 0}$}
+\vspace{1mm}
+\notebox{The free parameters, $H_0$ and the $\Omega_{i0}$, are to be fitted to observations.}
+\column{0.46\textwidth}
+\pic[0.6\textheight]{omegas.png}{$\Omega_i(a)$ for the fiducial model of the course code (Milestone I).}
+\end{columns}
+\end{frame}
+
+% ===================================================== light
+\sectionslide{PART 4}{Light in an expanding Universe}{Redshift, cosmic time and the many ways to measure a distance.}
+
+\begin{frame}{How things move}{GEODESICS}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}
+\item So far: how the Universe itself evolves. Now: how matter and light move through it.
+\item Free particles follow \textbf{geodesics}:
+\end{itemize}
+\eqbox{\centering $\dfrac{\dd^2x^\mu}{\dd\lambda^2} + \Gamma^\mu_{\alpha\beta}\dfrac{\dd x^\alpha}{\dd\lambda}\dfrac{\dd x^\beta}{\dd\lambda} = 0$}
+\begin{itemize}
+\item Light travels on \textbf{null} geodesics: $\dd s^2 = 0$.
+\end{itemize}
+\column{0.46\textwidth}
+\cardtag{TWO RESULTS FROM THE GEODESIC EQUATION}
+\begin{itemize}
+\item The physical momentum of any free particle decays as $p \propto 1/a$. For photons that is the redshift, $E \propto 1/a$.
+\item Massive particles therefore slow down relative to the comoving grid: peculiar velocities decay as $v \propto 1/a$ (when gravity is ignored).
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Cosmological redshift}{LIGHT PROPAGATION}
+\begin{columns}[T,onlytextwidth]
+\column{0.54\textwidth}
+\begin{itemize}
+\item A radial light ray, $\dd s^2 = 0$, from a source at comoving radius $r_0$, emitted at $t_e$ and received at $t_r$:
+\end{itemize}
+\eqbox{\centering $\displaystyle\int_{t_e}^{t_r}\frac{\dd t}{a(t)} = \int_0^{r_0}\frac{\dd r}{\sqrt{1-Kr^2}}$}
+\begin{itemize}
+\item The next wave crest leaves at $t_e + \delta t_e$ and arrives at $t_r + \delta t_r$. The right-hand side is the same, so
+\end{itemize}
+\eqbox{\centering $\dfrac{\delta t_e}{a(t_e)} = \dfrac{\delta t_r}{a(t_r)} \;\Rightarrow\; \dfrac{\lambda_r}{\lambda_e} = \dfrac{a(t_r)}{a(t_e)} \equiv 1 + z$}
+\column{0.42\textwidth}
+\begin{center}\begin{tikzpicture}[xscale=1.0,yscale=0.5]
+\draw[astblue,thick,domain=0:4,samples=200] plot (\x,{0.5*sin(360*\x/0.8)});
+\node[font=\fontsize{6.8}{8}\selectfont,color=astmuted,anchor=west] at (4.1,0) {emitted};
+\draw[astaccent,thick,domain=0:4,samples=200] plot (\x,{-2.2+0.5*sin(360*\x/1.4)});
+\node[font=\fontsize{6.8}{8}\selectfont,color=astmuted,anchor=west] at (4.1,-2.2) {received};
+\end{tikzpicture}\end{center}
+\vspace{2mm}
+\notebox{Redshift is the fractional stretching of the wavelength by the expansion while the light travels. With $a(t_0) = 1$ today, $1 + z = 1/a(t_e)$.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Three clocks: $t$, $a$ and $z$}{REDSHIFT AND SCALE FACTOR AS TIME}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}
+\item In an always-expanding Universe there is a one-to-one map between cosmic time, scale factor and redshift. Any of them can label a moment:
+\end{itemize}
+\eqbox{\centering $t(a) = \displaystyle\int_0^a\frac{\dd a'}{a'H(a')}, \qquad z = \frac{1}{a} - 1$}
+\begin{itemize}
+\item For $\Lambda$CDM this gives an age of $t_0 = 13.8$ Gyr.
+\item Two other useful clocks: the \textbf{conformal time} $\eta = \int \dd t/a$ (the comoving distance light can have travelled, the horizon), and $x = \ln a$, which the course code uses.
+\end{itemize}
+\column{0.46\textwidth}
+\pic[0.58\textheight]{intro_models.png}{$a(t)$ for models with the same $H_0$ today. More matter means a younger Universe; $\Lambda$ makes it older.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Distances in an expanding Universe}{DISTANCE MEASURES}
+\begin{columns}[T,onlytextwidth]
+\column{0.53\textwidth}
+\cardtag{COMOVING DISTANCE: MEASURED ALONG $t = t_0$}
+\eqbox{\centering $d_C = \displaystyle\int_t^{t_0}\frac{\dd t'}{a(t')} = \int_a^1\frac{\dd a'}{a'^2H(a')} = \int_0^z\frac{\dd z'}{H(z')}$}
+\muted{With curvature the transverse comoving distance is $d_M = \sin(\sqrt{K}d_C)/\sqrt{K}$ for $K>0$ and $\sinh(\sqrt{-K}d_C)/\sqrt{-K}$ for $K<0$. For $K = 0$, $d_M = d_C$.}
+\vspace{1.5mm}
+\cardtag{LUMINOSITY DISTANCE: FROM A FLUX}
+\eqbox{\centering $F \equiv \dfrac{L}{4\pi d_L^2} = \dfrac{L}{4\pi d_M^2(1+z)^2} \;\Rightarrow\; d_L = (1+z)\,d_M$}
+\muted{One factor $(1+z)$ because each photon loses energy, one because they arrive less often.}
+\vspace{1.5mm}
+\cardtag{ANGULAR DIAMETER DISTANCE: FROM AN ANGLE}
+\eqbox{\centering $d_A \equiv \dfrac{D}{\Delta\theta} = \dfrac{a\,d_M\,\Delta\theta}{\Delta\theta} = \dfrac{d_M}{1+z}$}
+\column{0.43\textwidth}
+\pic[0.62\textheight]{intro_distances.png}{The three distances for Planck 2018 $\Lambda$CDM. They agree only at $z \ll 1$.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Small redshifts: Hubble's law}{THE LOCAL UNIVERSE}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+\begin{itemize}
+\item For $z \ll 1$, $H(z) \approx H_0$ and all the distances agree:
+\end{itemize}
+\eqbox{\centering $d \approx \dfrac{cz}{H_0} \quad\Leftrightarrow\quad v = H_0\,d, \quad v \equiv cz$}
+\begin{itemize}
+\item That is Hubble's (and Lemaître's) law. $H_0 \approx 70$ km/s/Mpc, so $1/H_0 \approx 14$ Gyr and $c/H_0 \approx 4300$ Mpc.
+\item The next order in $z$ depends on the deceleration parameter $q_0 = -\ddot a\,a/\dot a^2$. This is how acceleration was first measured.
+\end{itemize}
+\column{0.44\textwidth}
+\notebox{\textbf{It is not a Doppler shift.} For $z \ll 1$ the redshift looks like the Doppler effect with $v = cz$, and locally the two are equivalent. But the cosmological redshift is the stretching of light by $a(t)$ while it travels. At larger $z$ ``$v = cz$'' is wrong, and the recession velocity $\dot a\,d_C$ of distant galaxies exceeds $c$ without breaking relativity.}
+\end{columns}
+\end{frame}
+
+% ===================================================== history
+\sectionslide{PART 5}{A short history of cosmological models}{A model is fixed by its energy content. Many were tried.}
+
+\begin{frame}{Einstein's static Universe (1917)}{HISTORY 1}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+\begin{itemize}
+\item The first model. At the time the Universe was believed to be static, so Einstein looked for $H = 0$ and $\ddot a = 0$.
+\item With only matter this is impossible: gravity always pulls. Einstein introduced $\Lambda$ to balance it. With matter, positive curvature and $\Lambda$:
+\end{itemize}
+\eqbox{\centering $\ddot a = 0:\; 4\pi G\rho_m = \Lambda, \qquad H = 0:\; \dfrac{K}{a^2} = \Lambda$}
+\begin{itemize}
+\item But the balance is \textbf{unstable} (Eddington 1930): squeeze it slightly and it collapses, stretch it and it runs away.
+\end{itemize}
+\column{0.44\textwidth}
+\begin{itemize}
+\item After Hubble's observations (1929) Einstein dropped $\Lambda$.
+\item The famous quote that he called it his ``biggest blunder'' comes from George Gamow's memoirs. There is no written record of Einstein saying it.
+\item The same year (1917) de Sitter found an empty Universe with only $\Lambda$: exponential expansion, $a \propto e^{Ht}$.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{The steady-state Universe (1948)}{HISTORY 2}
+\begin{columns}[T,onlytextwidth]
+\column{0.52\textwidth}
+\begin{itemize}
+\item A static Universe was appealing: no beginning that needs explaining.
+\item \textbf{Bondi \& Gold} and \textbf{Hoyle} (1948): the Universe expands, but matter is created continuously to keep the density constant. It expands and looks the same at all times: the ``perfect cosmological principle''.
+\item The geometry is de Sitter, $a \propto e^{Ht}$. The creation rate needed is tiny: about one hydrogen atom per m$^3$ every few billion years. No lab could see it.
+\end{itemize}
+\column{0.44\textwidth}
+\cardtag{WHAT KILLED IT}
+\begin{itemize}
+\item \textbf{Radio source counts} (Ryle and others, 1950s--60s): there were more radio sources in the past. The Universe evolves.
+\item \textbf{Quasars} are only found at high redshift.
+\item \textbf{The CMB} (Penzias \& Wilson, 1965): a perfect blackbody at $2.7$ K, the afterglow of a hot, dense early phase. The Universe had a beginning.
+\end{itemize}
+\muted{Hoyle coined the term ``Big Bang'' in 1949, as a dismissive name for the rival theory.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{From matter only to $\Lambda$CDM}{HISTORY 3}
+\begin{columns}[T,onlytextwidth]
+\column{0.54\textwidth}
+\begin{itemize}
+\item For decades the standard model was the \textbf{Einstein--de Sitter} Universe: flat and filled with matter, $a \propto t^{2/3}$.
+\item Evidence piled up that most matter is invisible and non-baryonic: galaxy clusters (Zwicky 1933), rotation curves of galaxies (Rubin, Ford and others, 1970s), and BBN, which allows only $\sim 5\%$ baryons.
+\item Early 1990s: galaxy clustering and the age of the oldest stars suggested $\Omega_m \approx 0.3$ and a flat Universe. Something like $\Lambda$ was needed to fill the gap.
+\item \textbf{1998}: two supernova teams (Riess et al.\ 1998, Perlmutter et al.\ 1999) found that the expansion is \textbf{accelerating}. Nobel Prize 2011.
+\end{itemize}
+\column{0.42\textwidth}
+\notebox{\textbf{The biggest open question in cosmology:} is the acceleration due to a pure cosmological constant, a new form of matter (dark energy), a modification of gravity, or something else?}
+\end{columns}
+\end{frame}
+
+% ===================================================== data
+\sectionslide{PART 6}{Confronting the data}{Observations fix the free parameters, and can rule a model out.}
+
+\begin{frame}{Determining the cosmological model}{THE MAIN BACKGROUND PROBES}
+\begin{cards}{3}
+\card[STANDARD CANDLES]{Supernovae Type Ia}{Their peak luminosity can be \textbf{standardised} (brighter ones fade more slowly). Measure the flux $\Rightarrow$ $d_L(z)$. This is how acceleration was found, and the top rung of the local $H_0$ distance ladder.}
+\card[STANDARD RULER]{The CMB}{The angular size of the sound horizon at recombination, $\theta_* = r_s/d_M(z_*)$, is measured to $0.03\%$. The relative peak heights give $\Omega_bh^2$ and $\Omega_ch^2$. Together they pin down flatness.}
+\card[STANDARD RULER]{Baryon acoustic oscillations}{The same sound horizon, $r_d \approx 147$ Mpc, imprinted in the galaxy distribution. Measures $d_M(z)/r_d$ and $H(z)\,r_d$ at many redshifts: the expansion history.}
+\end{cards}
+\vspace{2mm}
+\begin{itemize}
+\item The best fit gives the parameters of the model. If different observables want different parameters, the model is in trouble.
+\item To compare models we weigh the goodness of fit against the number of free parameters (Occam's razor, Bayesian evidence) and, more subjectively, how natural they are. \muted{``Seek simplicity and distrust it'' (A.\,N.\ Whitehead).}
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The standard model of cosmology}{$\Lambda$CDM TODAY}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}
+\item Gravity is described by \textbf{general relativity}.
+\item The geometry is a \textbf{flat} FLRW metric.
+\item \textbf{Matter}: about $31\%$ of the energy today. Only $5\%$ is baryons (stars, gas); the rest is \textbf{cold dark matter}, plus a little in massive neutrinos.
+\item \textbf{Dark energy} as a cosmological constant: about $69\%$. It overtook matter at $z \approx 0.3$; the expansion started accelerating at $z \approx 0.6$.
+\item \textbf{Radiation} (photons and neutrinos): $\Omega_r \approx 9\times10^{-5}$ today, $T_{\rm CMB} = 2.7255$ K. It dominated before matter--radiation equality at $z \approx 3400$.
+\item It predicts that the Universe started in a hot, dense state: the \textbf{hot Big Bang}.
+\end{itemize}
+\column{0.46\textwidth}
+\cardtag{PLANCK 2018 BEST FIT}
+{\asttablestyle\begin{tabular}{lr}
+\toprule
+Hubble constant $H_0$ & $67.4 \pm 0.5$ km/s/Mpc \\
+Matter $\Omega_m$ & $0.315 \pm 0.007$ \\
+Baryons $\Omega_bh^2$ & $0.0224 \pm 0.0001$ \\
+Cold dark matter $\Omega_ch^2$ & $0.120 \pm 0.001$ \\
+Curvature $\Omega_K$ & $0.001 \pm 0.002$ \\
+Age $t_0$ & $13.80 \pm 0.02$ Gyr \\
+\bottomrule
+\end{tabular}}
+\vspace{2mm}
+\notebox{Six parameters fit the CMB, BAO, supernovae, BBN and galaxy clustering remarkably well.}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Where $\Lambda$CDM creaks}{OPEN QUESTIONS}
+\begin{columns}[T,onlytextwidth]
+\column{0.5\textwidth}
+\begin{itemize}
+\item \textbf{The Hubble tension.} The local distance ladder (SH0ES: $73.0 \pm 1.0$) and the CMB within $\Lambda$CDM ($67.4 \pm 0.5$) disagree at about $5\sigma$.
+\item \textbf{Is dark energy evolving?} DESI's 2025 BAO data (DR2), combined with the CMB and supernovae, prefer $w(a) = w_0 + w_a(1-a)$ with $w_0 > -1$ over a pure $\Lambda$ at $2.8$--$4.2\sigma$, depending on the supernova sample.
+\item \textbf{Clustering} ($S_8$): weak lensing has tended to find slightly less clustering than the CMB predicts. The tension has eased with recent data.
+\item \textbf{What are dark matter and dark energy?} $95\%$ of the Universe is described by two parameters we do not understand.
+\end{itemize}
+\column{0.46\textwidth}
+\pic[0.55\textheight]{h0_tension_simple.png}{The two most precise measurements of $H_0$.}
+\end{columns}
+\end{frame}
+
+% ---- beyond FLRW
+\begin{frame}{Going beyond the smooth Universe}{WHAT COMES NEXT}
+\begin{cards}{2}
+\card[THE THERMAL HISTORY]{Particles that interact}{So far the components do not interact. To understand the early Universe we combine particle physics and statistical mechanics in an expanding background: nucleosynthesis, recombination and the release of the CMB (Milestone II).}
+\card[STRUCTURE]{A Universe that is not smooth}{The Friedmann equations describe only the average evolution. Our Universe has structure. We study it with perturbation theory and simulations; the seeds are thought to come from inflation (Milestones III and IV).}
+\end{cards}
+\vspace{3mm}
+\lead{The background you derive today, $H(a)$, $\eta(a)$ and the distances, is the stage on which everything else in the course plays out. Milestone I is to compute it.}
+\end{frame}
+
+% ---- summary
+\begin{frame}{Summary}{TAKE-HOME MESSAGES}
+\begin{steps}
+\item Homogeneity and isotropy reduce the geometry to the FLRW metric: one function $a(t)$ and one number $K$.
+\item Matter is a set of perfect fluids. Each dilutes as $\rho \propto a^{-3(1+w)}$; $\Lambda$ has $w = -1$.
+\item General relativity then gives the Friedmann equations: $H^2 = \tfrac{8\pi G}{3}\sum\rho_i - K/a^2$ and $\ddot a/a = -\tfrac{4\pi G}{3}\sum(\rho_i + 3p_i)$. Acceleration needs $w < -1/3$.
+\item Light is redshifted by the expansion, $1 + z = 1/a$. Distances depend on how you measure them: $d_L = (1+z)d_M$, $d_A = d_M/(1+z)$.
+\item Supernovae, the CMB and BAO fix the parameters. The result is a flat $\Lambda$CDM Universe, $13.8$ Gyr old, with $5\%$ baryons, $26\%$ dark matter and $69\%$ dark energy, plus a few tensions to keep us busy.
+\end{steps}
+\end{frame}
+
+\end{document}

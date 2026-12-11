@@ -9,10 +9,9 @@
 <a href="#Theory">2. Theoretical background</a><br>
 <a href="#EOM" class="toc-sub">2.1 Equations of motion</a><br>
 <a href="#ICs" class="toc-sub">2.2 Initial conditions: the Zel'dovich approximation</a><br>
-<a href="#Collapse" class="toc-sub">2.3 Spherical collapse</a><br>
-<a href="#HMF" class="toc-sub">2.4 The halo mass function: Press-Schechter and Sheth-Tormen</a><br>
-<a href="#Halofit" class="toc-sub">2.5 The non-linear power spectrum: halofit</a><br>
-<a href="#Mdef" class="toc-sub">2.6 Halo masses and cluster masses</a><br>
+<a href="#HMF" class="toc-sub">2.3 The halo mass function: Press-Schechter and Sheth-Tormen</a><br>
+<a href="#Halofit" class="toc-sub">2.4 The non-linear power spectrum: halofit</a><br>
+<a href="#Mdef" class="toc-sub">2.5 Halo masses and cluster masses</a><br>
 <a href="#Implementation">3. What you have to do</a><br>
 <a href="#Linear" class="toc-sub">3.1 The mass function from linear theory</a><br>
 <a href="#NBody" class="toc-sub">3.2 The particle-mesh N-body code</a><br>
@@ -86,22 +85,15 @@ $${\bf x} = {\bf q} + D(a)\,{\bf \Psi}({\bf q}),\qquad {\bf \Psi}({\bf k}) = \fr
 so that $\delta = -\nabla\cdot{\bf \Psi}$ to first order. Differentiating, the momentum is ${\bf p} = a^2H f D\,{\bf \Psi}$, with $f = d\ln D/d\ln a$ the growth rate from Milestone III. We generate $\delta({\bf k})$ by multiplying the Fourier transform of a white-noise field with $\sqrt{P(k)}$ (see <a href="theory_numerical.php#gaussrng" style="display: inline">Generating a gaussian random field</a>), and start at $z = 49$, where the rms displacement is about $0.15\,{\rm Mpc}/h$, much smaller than the particle spacing.
 </p>
 
-<h2 class="entry-title" id="Collapse">Spherical collapse</h2>
-<p>
-A spherical top-hat overdensity in an Einstein-de Sitter universe behaves like a closed universe of its own: it expands more slowly than the background, turns around and collapses. When it collapses, its density contrast <i>extrapolated with linear theory</i> is
-$$\delta_c = \frac{3}{20}(12\pi)^{2/3} \approx 1.686.$$
-In reality it does not collapse to a point but virialises, at a density about $18\pi^2 \approx 178$ times the mean. In $\Lambda$CDM these numbers depend weakly on $\Omega_M$ ($\delta_c$ by less than 1%). Spherical collapse gives a simple rule: a region becomes a halo when its linear density contrast reaches $\delta_c$.
-</p>
-
 <h2 class="entry-title" id="HMF">The halo mass function: Press-Schechter and Sheth-Tormen</h2>
 <p>
-Smooth the linear density field with a top-hat of radius $R$, which contains the mass $M = \tfrac{4\pi}{3}\bar\rho_M R^3$. Its variance is the $\sigma_R$ you computed in Milestone IV,
+The full theory, from spherical collapse through the excursion set to ellipsoidal collapse, is on the <a href="theory_nonlinear.php#hmf" style="display: inline">non-linear structure theory page</a>. In short: spherical collapse shows that a region becomes a halo when its <i>linearly extrapolated</i> density contrast reaches $\delta_c = \tfrac{3}{20}(12\pi)^{2/3} \approx 1.686$. Smoothing the linear field with a top-hat that contains the mass $M = \tfrac{4\pi}{3}\bar\rho_M R^3$ gives the variance you computed in Milestone IV,
 $$\sigma^2(M) = \int_0^\infty\frac{k^3P(k)}{2\pi^2}W^2(kR)\,\frac{dk}{k},\qquad W(y) = \frac{3}{y^3}(\sin y - y\cos y),$$
-and it grows with time as $\sigma(M, z) = D(z)\sigma(M)$. Press and Schechter (1974) argued that the fraction of mass in halos more massive than $M$ is the fraction of space where the smoothed field exceeds $\delta_c$. With the factor 2 that the excursion-set derivation of Bond et al. (1991) explains, this gives
-$$\frac{dn}{d\ln M} = \frac{\bar\rho_M}{M}\,f(\nu)\,\left|\frac{d\ln\sigma}{d\ln M}\right|,\qquad \nu = \frac{\delta_c}{D(z)\sigma(M)},\qquad f_{\rm PS}(\nu) = \sqrt{\frac{2}{\pi}}\,\nu\,e^{-\nu^2/2}.$$
-Halos with $\nu \gg 1$ are rare peaks of the field: their abundance is exponentially sensitive to $\sigma_8$, which is what makes cluster counts a powerful probe. Sheth and Tormen (1999) took into account that real collapse is ellipsoidal, not spherical, and calibrated the result on simulations:
-$$f_{\rm ST}(\nu) = A\sqrt{\frac{2a}{\pi}}\left[1 + (a\nu^2)^{-p}\right]\nu\,e^{-a\nu^2/2},\qquad A = 0.3222,\ a = 0.707,\ p = 0.3.$$
-Compared with Press-Schechter it predicts about 30% fewer halos around $M_*$ (where $\nu = 1$, about $5\times10^{12}\,M_\odot/h$ today) and more very massive ones: about 1.8 times as many at $10^{15}\,M_\odot/h$ today.
+and the mass function is
+$$\frac{dn}{d\ln M} = \frac{\bar\rho_M}{M}\,f(\nu)\,\left|\frac{d\ln\sigma}{d\ln M}\right|,\qquad \nu = \frac{\delta_c}{D(z)\sigma(M)},$$
+with the Press-Schechter (1974) and Sheth-Tormen (1999) multiplicity functions
+$$f_{\rm PS}(\nu) = \sqrt{\frac{2}{\pi}}\,\nu\,e^{-\nu^2/2},\qquad f_{\rm ST}(\nu) = A\sqrt{\frac{2a}{\pi}}\left[1 + (a\nu^2)^{-p}\right]\nu\,e^{-a\nu^2/2},\quad A = 0.3222,\ a = 0.707,\ p = 0.3.$$
+Sheth-Tormen predicts about 30% fewer halos around $M_* \approx 5\times10^{12}\,M_\odot/h$ (where $\nu = 1$) and about 1.8 times as many $10^{15}\,M_\odot/h$ clusters today. Since the abundance of massive halos goes as $e^{-a\nu^2/2}$, it is exponentially sensitive to $\sigma_8$, which is what makes cluster counts a powerful probe.
 </p>
 
 <h2 class="entry-title" id="Halofit">The non-linear power spectrum: halofit</h2>

@@ -13,6 +13,7 @@
 <a href="#timestep" class="toc-sub">1.5 Algorithms for time-integration</a><br>
 <a href="#powerest" class="toc-sub">1.6 Algorithms for power-spectrum estimation</a><br>
 <a href="#halo" class="toc-sub">1.7 Algorithms for halo-finding</a><br>
+<a href="#hmf" class="toc-sub">1.8 The halo mass function: Press-Schechter and Sheth-Tormen</a><br>
 <a href="#other">2. Other things</a><br>
 <a href="#rel-gauge" class="toc-sub">2.1 Gauge issues at large scales</a><br>
 <a href="#rel-nmg" class="toc-sub">2.2 The Newtonian motion gauge</a><br>
@@ -786,14 +787,96 @@ $$\sqrt{\frac{|\vec{x}_i - \vec{x}_j|^2}{\ell_x^2} + \frac{|\vec{v}_i - \vec{v}_
 where $\ell_x$ and $\ell_v$ are the position and velocity linking lengths. Filament particles, which have coherent bulk velocities very different from the halo's internal velocity dispersion, are no longer linked to the halo. The most widely used implementation of this idea is <b>ROCKSTAR</b> (Robust Overdensity Calculation using K-Space Topologically Adaptive Refinement), which also naturally identifies <b>subhalos</b> (halos within halos) and tracks them robustly through merger events. ROCKSTAR first groups particles in 3D, then refines each group by recursively applying 6D FoF at decreasing linking lengths to resolve the substructure.
 </p>
 
-<h3>The halo mass function:</h3>
+
+
+<hr/>
+<header class="entry-header text-center">
+  <h2 class="entry-title" id="hmf">The halo mass function: Press-Schechter and Sheth-Tormen</h2>
+</header>
+<hr/>
+
 <p>
-Once halos are identified, the most basic statistic is the <b>halo mass function</b> $dn/dM$: the comoving number density of halos per unit mass interval. This is a powerful cosmological probe because it is exponentially sensitive to the amplitude of density fluctuations. The analytic Press-Schechter (PS) prediction is
-$$\frac{dn}{dM} = -\frac{\bar\rho_m}{M}\frac{d\ln\sigma}{dM}\,f(\nu), \qquad \nu = \frac{\delta_c}{\sigma(M)}$$
-where $\sigma(M)$ is the RMS density fluctuation smoothed on the scale enclosing mass $M$, $\delta_c \approx 1.686$ is the linear collapse threshold, and $f(\nu) = \sqrt{2/\pi}\,\nu\,e^{-\nu^2/2}$ for the original PS model. Improved fits calibrated against simulations (Sheth-Tormen, Tinker et al.) replace $f(\nu)$ with a function that better matches the high-mass exponential tail and the low-mass slope. Because $\sigma(M)$ depends on $\sigma_8$ and the shape of the power spectrum, the observed abundance of galaxy clusters directly constrains $\sigma_8$ and $\Omega_m$; this is the basis of the $S_8 = \sigma_8(\Omega_m/0.3)^{0.5}$ tension discussed in the background section.
+Once halos are identified, the most basic statistic is the <b>halo mass function</b>: the comoving number density of halos per unit (logarithmic) mass, $dn/d\ln M$. It is one of the most powerful cosmological probes we have, because the abundance of the most massive objects, galaxy clusters, is exponentially sensitive to the amplitude of the density fluctuations. Remarkably, it can be predicted to 10&ndash;20% accuracy from the <em>linear</em> power spectrum alone, combined with a simple model for how an overdense region collapses. This section goes through that model: spherical collapse, the Press-Schechter argument, its excursion-set justification, and the Sheth-Tormen improvement based on ellipsoidal collapse. These are the formulas you implement in <a href="milestone5.php" style="display: inline">Milestone V</a>.
 </p>
+
+<h3>Spherical collapse:</h3>
+<p>
+Consider a spherical region with a small initial overdensity in an Einstein-de Sitter universe. By Birkhoff's theorem the shell enclosing mass $M$ evolves like a closed Friedmann universe, independently of what is outside it, and its radius follows the parametric cycloid solution
+$$R(\theta) = A\,(1-\cos\theta), \qquad t(\theta) = B\,(\theta - \sin\theta), \qquad A^3 = GMB^2.$$
+The shell expands, reaches a maximum radius at $\theta = \pi$ (<b>turnaround</b>) and collapses to a point at $\theta = 2\pi$. The true (non-linear) density contrast inside the shell is
+$$1 + \delta = \frac{9}{2}\frac{(\theta - \sin\theta)^2}{(1-\cos\theta)^3},$$
+which is $\delta = 9\pi^2/16 - 1 \approx 4.55$ at turnaround and infinite at collapse. Expanding the same solution to lowest order in $\theta$ gives the density contrast that <em>linear</em> theory would have predicted,
+$$\delta_{\rm lin} = \frac{3}{20}\left(6(\theta - \sin\theta)\right)^{2/3},$$
+which is $1.062$ at turnaround and
+$$\delta_c = \frac{3}{20}(12\pi)^{2/3} \approx 1.686$$
+at collapse. This is the key number: <b>a region collapses at the time when its linearly extrapolated overdensity reaches $\delta_c \approx 1.686$</b>. In reality the collapse does not end at a point: the particles' random motions make the halo virialize at half the turnaround radius, and the mean density of the virialized halo is then $\Delta_{\rm vir} = 18\pi^2 \approx 178$ times the background density. For $\Lambda$CDM, $\delta_c$ depends only very weakly on $\Omega_M$ (it changes by less than 1%) and we use 1.686 throughout, while $\Delta_{\rm vir}$ changes more ($\approx 100$ relative to the critical density today).
+</p>
+
+<h3>The smoothed density field and $\sigma(M)$:</h3>
+<p>
+To ask whether the region around a point will form a halo of mass $M$, we smooth the linear density field with a spherical top-hat of the radius that encloses this mass in the mean, $M = \frac{4\pi}{3}\bar\rho_M R^3$. The variance of the smoothed field is
+$$\sigma^2(R) = \int_0^\infty \frac{k^2\,dk}{2\pi^2}\,P(k)\,W^2(kR), \qquad W(x) = \frac{3(\sin x - x\cos x)}{x^3},$$
+exactly the integral that defines $\sigma_8 = \sigma(8\,{\rm Mpc}/h)$ in <a href="theory_observables.php" style="display: inline">the observables section</a>. We write $\sigma(M)$ for $\sigma(R(M))$. It decreases with mass (small regions fluctuate more), and since linear perturbations grow uniformly, $\sigma(M, z) = D(z)\,\sigma(M, 0)$ with $D$ the growth factor normalised to 1 today. Collapse is then most naturally described by the <b>peak height</b>
+$$\nu(M, z) = \frac{\delta_c}{\sigma(M, z)},$$
+which says how many standard deviations a fluctuation must have to collapse. Halos with $\nu \lesssim 1$ are common; halos with $\nu \gg 1$ are rare, and their abundance is exponentially suppressed. Today $\nu = 1$ corresponds to $M_* \approx 5\times 10^{12}\,M_\odot/h$ (group-size halos), while a $10^{15}\,M_\odot/h$ cluster has $\nu \approx 3$.
+</p>
+
+<h3>The Press-Schechter argument:</h3>
+<p>
+Press and Schechter (1974) assumed that the linear density field is Gaussian and that every region whose smoothed linear overdensity exceeds $\delta_c$ has collapsed into a halo of mass $M$ or larger. The fraction of mass in such regions is then
+$$F(\gt M) = \int_{\delta_c}^\infty \frac{d\delta}{\sqrt{2\pi}\sigma}\,e^{-\delta^2/2\sigma^2} = \frac{1}{2}\,{\rm erfc}\left(\frac{\nu}{\sqrt 2}\right).$$
+This has a problem: as $M \to 0$, $\sigma\to\infty$ and $F \to 1/2$, so only half of the mass ends up in halos. The underdense regions can also be part of larger collapsed regions (this is called the <b>cloud-in-cloud problem</b>), and Press and Schechter simply multiplied by a factor of 2. Differentiating $2F$ with respect to mass, the mass in halos between $M$ and $M + dM$ is $\bar\rho_M\,|dF|$, so the number density is
+$$\frac{dn}{d\ln M} = \frac{\bar\rho_M}{M}\,f(\nu)\left|\frac{d\ln\sigma}{d\ln M}\right|, \qquad f_{\rm PS}(\nu) = \sqrt{\frac{2}{\pi}}\,\nu\,e^{-\nu^2/2}.$$
+The structure of this formula holds for all the mass functions we will discuss: $\bar\rho_M/M$ converts mass into a number of halos, $|d\ln\sigma/d\ln M|$ converts an interval in $\nu$ into an interval in $M$, and all the physics is in the <b>multiplicity function</b> $f(\nu)$, which gives the fraction of mass in halos per unit $\ln\nu$, normalised so that $\int_0^\infty f(\nu)\,d\ln\nu = 1$ (all mass is in halos of some mass).
+</p>
+<p>
+Two properties follow directly. First, at high mass $dn/d\ln M \propto e^{-\nu^2/2}$, so the number of clusters is exponentially sensitive to $\sigma_8$ and to the growth factor: changing $\sigma_8$ by 10% changes the number of $10^{15}\,M_\odot/h$ clusters by a factor of $\sim 2$. Second, in the past ($D \lt 1$) every $\nu$ corresponds to a smaller mass, so the cut-off moves to lower masses and the most massive halos form last. This is <b>hierarchical structure formation</b>.
+</p>
+
 <img src="images/nbody_mass_function.png" width="70%" style="display:block;margin:1em auto;"><br>
 <p style="text-align:center;font-style:italic;font-size:0.92em;">Press&ndash;Schechter halo mass function $dn/d\ln M$ at four redshifts. The exponential high-mass cutoff shifts to lower masses as structure grows.</p>
+
+<h3>The excursion set derivation:</h3>
+<p>
+The factor of 2 was put on a firm footing by Bond, Cole, Efstathiou and Kaiser (1991). Fix a point in space and look at the smoothed overdensity $\delta(S)$ as a function of the variance $S = \sigma^2(M)$, starting from $S = 0$ (infinitely large smoothing scale) and moving to smaller scales. If the filter is a sharp cut-off in $k$-space, each step in $S$ adds new independent Fourier modes, so $\delta(S)$ performs a <b>random walk</b>. The mass element at that point belongs to a halo of mass $M$ if the walk first crosses the barrier $\delta = \delta_c$ at $S = \sigma^2(M)$: the first crossing, and not any crossing, which is exactly what solves the cloud-in-cloud problem. For a constant barrier the first-crossing distribution follows from the method of images, and gives exactly the Press-Schechter $f(\nu)$, including the factor of 2. The excursion set picture also predicts merger rates, halo formation times and the <b>halo bias</b> (how strongly halos cluster compared to the matter), $b(\nu) = 1 + (\nu^2 - 1)/\delta_c$, which shows that massive halos are much more strongly clustered than the matter.
+</p>
+
+<h3>Ellipsoidal collapse and Sheth-Tormen:</h3>
+<p>
+When compared to simulations, Press-Schechter predicts too many halos around and below $M_*$ (where $\nu = 1$) and far too few massive ones: for $\Lambda$CDM it underestimates the number of $10^{15}\,M_\odot/h$ clusters today by a factor of about 2 (more with today's simulations), and by a much larger factor at high redshift. The main reason is that real collapse is not spherical. Gravitational tides make perturbations collapse as ellipsoids, first along their shortest axis, and the tidal shear slows down the collapse of small, less peaked perturbations more than that of large ones. Sheth, Mo and Tormen (2001) showed that this can be included in the excursion set as a <b>moving barrier</b>
+$$\delta_{\rm ec}(\sigma) = \sqrt{a}\,\delta_c\left[1 + \beta\left(a\nu^2\right)^{-\alpha}\right], \qquad \beta \approx 0.47,\quad \alpha \approx 0.615,$$
+which is higher for small masses (large $\sigma$) and approaches $\sqrt a\,\delta_c$ for massive halos. The first-crossing distribution for this barrier is well approximated by the <b>Sheth-Tormen</b> (1999) multiplicity function,
+$$f_{\rm ST}(\nu) = A\sqrt{\frac{2a}{\pi}}\left[1 + \left(a\nu^2\right)^{-p}\right]\nu\,e^{-a\nu^2/2}, \qquad A = 0.3222,\quad a = 0.707,\quad p = 0.3,$$
+where $a$ and $p$ were fitted to simulations and $A$ follows from the normalisation $\int f\,d\ln\nu = 1$. It reduces to Press-Schechter for $A = 1/2$, $a = 1$ and $p = 0$. The two parameters have a clear meaning:
+</p>
+<ul>
+  <li>$a \lt 1$ lowers the effective collapse threshold of massive halos to $\sqrt a\,\delta_c \approx 1.42$. Since the tail goes as $e^{-a\nu^2/2}$, this gives many more rare, massive halos.</li>
+  <li>$p \gt 0$ adds halos at small $\nu$, and because all mass has to be in some halo, the normalisation $A$ then takes halos away around $\nu \sim 1$.</li>
+</ul>
+<p>
+Sheth-Tormen also gives an improved bias, $b(\nu) = 1 + (a\nu^2 - 1)/\delta_c + 2p/\left(\delta_c\left[1 + (a\nu^2)^p\right]\right)$.
+</p>
+<p align="center">
+<img src="images/massfunction_ps_st.png" width="100%"><br>
+Figure: Left: the multiplicity functions $f(\nu)$ of Press-Schechter and Sheth-Tormen. Middle: the resulting mass functions for the fiducial $\Lambda$CDM cosmology at $z = 0$, 0.5 and 1. Right: the ratio of the two. Sheth-Tormen predicts about 30% fewer halos at low masses, about 1.8 times as many $10^{15}\,M_\odot/h$ clusters today, and about 20 times as many at $z = 1$.
+</p>
+
+<h3>Mass definitions and universality:</h3>
+<p>
+A mass function is only meaningful together with a definition of halo mass (see the <a href="#halo" style="display: inline">halo-finding section</a> above). Sheth-Tormen was calibrated on halos found with friends-of-friends with $b = 0.2$, whose masses are close to $M_{200m}$, the mass within the radius where the mean density is 200 times the mean matter density. Observations of clusters use other definitions, for example $M_{500c}$ for X-ray clusters, so the theory has to be converted, normally by assuming an NFW density profile with a concentration-mass relation. This conversion is not a small correction: for a typical cluster $M_{500c}$ is about half of $M_{200m}$, and since the mass function is steep, this changes the predicted number of clusters above a fixed mass by a factor of several.
+</p>
+<p>
+In the excursion-set picture $f(\nu)$ is <b>universal</b>: the same function for every cosmology and redshift, with all dependence on cosmology entering through $\sigma(M, z)$ and $\bar\rho_M$. This is true to about 10&ndash;20% for FoF halos. Modern fits for spherical-overdensity masses, such as Tinker et al. (2008), give 5% accuracy but need parameters that depend on redshift and on $\Delta$. For precision cosmology with clusters, the mass function is now calibrated directly with large suites of simulations (emulators), and the dominant uncertainty is the relation between the observed quantity (X-ray luminosity or temperature, the SZ signal, the number of member galaxies, the lensing signal) and the halo mass.
+</p>
+
+<h3>Computing the mass function in practice:</h3>
+<ol>
+  <li>Take the linear $P(k)$ today from your Boltzmann code, in $h$-units, and tabulate $\sigma(R)$ on a grid of $\ln R$. The integrand oscillates, so integrate in $\ln k$ with many points (or use Simpson's rule) up to $kR \sim 100$. This needs $P(k)$ to $k \sim 10$&ndash;$100\,h/{\rm Mpc}$ for small halos.</li>
+  <li>Convert to mass with $M = \frac{4\pi}{3}\bar\rho_M R^3$, where $\bar\rho_M = \Omega_M\rho_{c,0} = 2.775\times 10^{11}\,\Omega_M\,h^2 M_\odot/{\rm Mpc}^3$, which is $2.775\times 10^{11}\,\Omega_M\,M_\odot h^{-1}/({\rm Mpc}/h)^3$ in $h$-units. A $10^{14}\,M_\odot/h$ halo today corresponds to $R \approx 6.6\,{\rm Mpc}/h$ for $\Omega_M \approx 0.31$.</li>
+  <li>Spline $\ln\sigma$ as a function of $\ln M$ and take $d\ln\sigma/d\ln M$ from the spline.</li>
+  <li>At redshift $z$, use $\nu = \delta_c/(D(z)\sigma(M))$ and evaluate $dn/d\ln M = (\bar\rho_M/M)\,f(\nu)\,|d\ln\sigma/d\ln M|$. Note that $\bar\rho_M$ is the comoving density, the same at all redshifts.</li>
+  <li>Check that $\int f(\nu)\,d\ln\nu = 1$ numerically for both multiplicity functions, and that $\sigma(8\,{\rm Mpc}/h)$ reproduces your $\sigma_8$. For reference, $f_{\rm PS}(1) = 0.4839$ and $f_{\rm ST}(1) = 0.3202$.</li>
+</ol>
 
 <hr/>
 <header class="entry-header text-center">

@@ -8,6 +8,7 @@
 <a href="#3dint">1. 3D Integrals</a><br>
 <a href="#int">2. Boltzmann Integrals</a><br>
 <a href="#fourier">3. Fourier transforms</a><br>
+<a href="#fourierintuition" class="toc-sub">3.1 Building intuition for Fourier space</a><br>
 <a href="#legendre">4. Legendre Multipoles</a><br>
 <a href="#gaussianfield">5. Gaussian random fields</a><br>
 <a href="#power">6. Power-Spectrum</a><br>
@@ -159,6 +160,143 @@ This also illustrates a very important property about the Fourier components: th
 
 <hr/>
 <header class="entry-header text-center">
+  <h2 class="entry-title" id="fourierintuition">Building intuition for Fourier space</h2>
+</header>
+<hr/>
+
+<p>
+Almost everything in this course is done in Fourier space: we solve the Einstein-Boltzmann equations for one wavenumber $k$ at a time, and the observables ($P(k)$, $C_\ell$) are statistics of the Fourier modes. It is therefore worth training your eye so that you can look at a plot of $\delta(k,t)$ and immediately picture what the field looks like in real space, and the other way around. This section collects a few examples. The figures were made with a short Python script (numpy and matplotlib) and you are encouraged to play with it yourself: change a width, a power spectrum or a rule for how the modes evolve, and predict what you will see before you run it.
+</p>
+
+<header class="entry-header">
+  <h3 class="entry-title" id="fourierbasics">The first transforms to know</h3>
+</header>
+
+<p>
+If you have not worked much with Fourier transforms before, start here. With the convention used in this course, $\hat{f}(k) = \frac{1}{2\pi}\int_{-\infty}^\infty f(x)e^{-ikx}dx$, the most important pairs are
+<table class="table table-bordered table-sm">
+<thead class="thead-light"><tr><th>$f(x)$</th><th>$\hat{f}(k)$</th><th>In words</th></tr></thead>
+<tbody>
+<tr><td>$1$</td><td>$\delta(k)$</td><td>A constant only contains the $k=0$ mode (the mean)</td></tr>
+<tr><td>$\delta(x)$</td><td>$\frac{1}{2\pi}$</td><td>A single point needs every wavenumber, all with the same weight</td></tr>
+<tr><td>$\cos(k_0x)$</td><td>$\frac{1}{2}[\delta(k-k_0)+\delta(k+k_0)]$</td><td>One wave is one wavenumber (and its mirror image $-k_0$)</td></tr>
+<tr><td>$\sin(k_0x)$</td><td>$\frac{1}{2i}[\delta(k-k_0)-\delta(k+k_0)]$</td><td>The same wavenumber as the cosine, only the phase differs</td></tr>
+<tr><td>$e^{ik_0x}$</td><td>$\delta(k-k_0)$</td><td>The building block: every function is a sum of these</td></tr>
+<tr><td>$e^{-x^2/2\sigma^2}$</td><td>$\frac{\sigma}{\sqrt{2\pi}}e^{-\sigma^2k^2/2}$</td><td>A Gaussian of width $\sigma$ becomes a Gaussian of width $1/\sigma$</td></tr>
+<tr><td>$e^{-|x|/a}$</td><td>$\frac{a}{\pi(1+a^2k^2)}$</td><td>The kink at $x=0$ gives a slowly decaying (power-law) tail</td></tr>
+</tbody>
+</table>
+All of them follow directly from the definition (try to derive them; for the delta functions use $\int_{-\infty}^\infty e^{-i(k-k_0)x}dx = 2\pi\delta(k-k_0)$). In cosmology the first line is more important than it looks: the background density $\bar{\rho}$ is the $k=0$ mode and the perturbation $\delta = \rho/\bar{\rho}-1$ has no $k=0$ part at all, which is why we never have to worry about $k=0$ in the perturbation equations.
+</p>
+
+<p align="center">
+<img src="images/fourier_basics.png" width="80%"><br>
+Figure: The basic Fourier pairs. Left: the function in real space. Right: its Fourier transform. The arrows are Dirac delta functions, i.e. infinitely narrow spikes, and the number next to an arrow is its weight. The transform of a sine is purely imaginary, so for it we plot the imaginary part.
+</p>
+
+<p>
+<b>The uncertainty principle.</b> Notice the pattern in the table: the constant (infinitely wide) is a spike in $k$, the spike is a constant in $k$, and a Gaussian of width $\sigma_x$ becomes a Gaussian of width $\sigma_k = 1/\sigma_x$. In general a function that is localised within a region $\Delta x$ needs a spread of wavenumbers $\Delta k \gtrsim 1/\Delta x$: you cannot be narrow in both $x$ and $k$. If we measure the widths as the standard deviations of $|f|^2$ and $|\hat{f}|^2$ the precise statement is $\Delta x\,\Delta k \geq \frac{1}{2}$, with equality only for a Gaussian. In quantum mechanics a particle's wavefunction is a sum of waves $e^{ikx}$ with momentum $p = \hbar k$, and this inequality becomes Heisenberg's uncertainty principle $\Delta x\,\Delta p \geq \hbar/2$. It is not special to quantum mechanics: it is a property of the Fourier transform, and you will meet it again whenever you go between real space and Fourier space (for example, a small survey volume cannot measure $P(k)$ with a fine resolution in $k$).
+</p>
+
+<p align="center">
+<img src="images/fourier_uncertainty.png" width="85%"><br>
+Figure: Gaussians of three widths in real space (left) and their transforms (right, rescaled so all peaks are at 1). The narrowest function in $x$ is the widest in $k$.
+</p>
+
+<header class="entry-header">
+  <h3 class="entry-title" id="fourierdictionary">A small dictionary between real space and Fourier space</h3>
+</header>
+
+<p>
+<ul>
+<li><b>Large scales are small $k$.</b> A mode $e^{ikx}$ has wavelength $\lambda = 2\pi/k$. In cosmology $k$ is usually given in units of $h/{\rm Mpc}$, so $k = 0.01\,h/{\rm Mpc}$ is a wave of length $\sim 600\,{\rm Mpc}/h$ and $k=1\,h/{\rm Mpc}$ one of $\sim 6\,{\rm Mpc}/h$.</li>
+<li><b>One mode fills all of space.</b> A single Fourier mode is a plane wave with the same amplitude everywhere. A localised object (a galaxy, a cluster, a single hot spot) needs many modes whose phases line up at that position and cancel everywhere else.</li>
+<li><b>Narrow in $x$ means wide in $k$, and vice versa.</b> A Gaussian of width $\sigma$ transforms into a Gaussian of width $1/\sigma$: $\Delta x\,\Delta k \gtrsim 1$. This is the same mathematics as the uncertainty principle in quantum mechanics.</li>
+<li><b>Sharp features give long tails.</b> A smooth function has a transform that falls off very fast at large $k$. A function with a kink or a jump (like a top-hat) has a transform with ripples that decay only slowly, as a power law.</li>
+<li><b>A shift is just a phase.</b> $f(x-a)$ has the transform $e^{-ika}\hat{f}(k)$: moving something around changes the phases of the modes but not their amplitudes $|\hat{f}(k)|$. This is why the power spectrum, which only cares about $|\hat{f}|^2$, does not care about where things are, only about their sizes and shapes.</li>
+<li><b>Real fields have symmetric transforms.</b> If $f(x)$ is real then $\hat{f}(-k) = \hat{f}(k)^*$, so $|\hat{f}|$ is symmetric and we only ever need to plot $k \geq 0$ (or $|\vec{k}|$ in 3D).</li>
+<li><b>Derivatives bring down factors of $k$.</b> $\mathcal{F}(df/dx) = ik\hat{f}$ so small scales are where gradients (pressure forces, diffusion, free streaming) matter. $\nabla^2 \to -k^2$ is why Poisson's equation becomes $\Phi = -4\pi G a^2\bar{\rho}\delta/k^2$: the potential is dominated by large scales even when the density is not.</li>
+</ul>
+</p>
+
+<p align="center">
+<img src="images/fourier_pairs.png" width="80%"><br>
+Figure: Some common Fourier pairs. Left: the function in real space. Right: the magnitude of its Fourier transform, $|\hat{f}(k)|$. A single wave is two spikes at $\pm k_0$; adding waves adds spikes; a narrow Gaussian has a wide transform and vice versa; the sharp edges of the top-hat give slowly decaying ripples (a sinc function); a wave packet, which is a wave of wavenumber $k_0$ that only lives in a region of size $\sigma$, is a blob of width $\sim 1/\sigma$ centred on $\pm k_0$.
+</p>
+
+<header class="entry-header">
+  <h3 class="entry-title" id="fourierfields">Random fields: the power spectrum decides which scales you see</h3>
+</header>
+
+<p>
+The density field of the Universe is a random field: the phases of the Fourier modes are random and the only thing that is fixed by the theory is the variance of the amplitudes as a function of scale, the power spectrum $P(k)$ (see the sections on <a href="#gaussianfield" style="display: inline">Gaussian random fields</a> and the <a href="#power" style="display: inline">power-spectrum</a> below). In the figure below we have used exactly the same random numbers for the three maps, only the power spectrum differs. With most of the power at small $k$ the map is dominated by large blobs; white noise ($P$ constant) looks like static; a spectrum with a peak picks out a characteristic size, $\sim 2\pi/k_{\rm peak}$. The matter power spectrum of our Universe is a mix of these: it rises as $P\propto k$ on the largest scales, turns over at the scale that entered the horizon at matter-radiation equality and falls roughly as $k^{-3}$ on small scales.
+</p>
+
+<p align="center">
+<img src="images/fourier_fields.png" width="85%"><br>
+Figure: Three Gaussian random fields made from the same random phases but with different power spectra (top), and the power spectrum measured back from each map (bottom).
+</p>
+
+<header class="entry-header">
+  <h3 class="entry-title" id="fourierfilter">Filtering: keeping some modes and throwing away others</h3>
+</header>
+
+<p>
+Because the transform is linear, a field is literally the sum of its large-scale part (the modes with small $k$) and its small-scale part (the modes with large $k$). Multiplying $\hat{f}(k)$ by a window $W(k)$ in Fourier space is the same as smoothing (convolving) the field in real space, which is how we define quantities like $\sigma_8$: the root-mean-square of the density field after it has been smoothed with a sphere of radius $8\,{\rm Mpc}/h$, i.e. $\sigma_8^2 = \int \frac{k^3P(k)}{2\pi^2}W^2(kR)\,\frac{dk}{k}$ with $W$ the Fourier transform of the top-hat.
+</p>
+
+<p align="center">
+<img src="images/fourier_filtering.png" width="85%"><br>
+Figure: A random field split into its modes with $k$ below and above a cut. The colour scale is set separately in each panel. The low-$k$ part is the smooth large-scale pattern you see by squinting at the full field, the high-$k$ part is the fine detail.
+</p>
+
+<header class="entry-header">
+  <h3 class="entry-title" id="fouriermodes">Modes that grow, decay and oscillate</h3>
+</header>
+
+<p>
+The linear equations we solve in Milestone III never mix different $k$ (see above), so the solution always has the form
+$$\delta(\vec{k},t) = T(k,t)\,\delta(\vec{k},t_{\rm ini})$$
+where all the physics is in the "transfer function" $T(k,t)$, which only depends on the magnitude $k$. When you plot your solutions for a few values of $k$ you are plotting $T(k,t)$. The figure below shows what four different kinds of $T$ do to the same initial field. Learn to recognise them, because they are all in the course:
+<ul>
+<li><b>Growth that is the same for every $k$</b>, $T = D(t)$: the pattern keeps its shape and just gets more pronounced. This is cold dark matter in the matter era on scales well inside the horizon (the linear growth factor $D\propto a$), and it is why $P(k)$ simply moves up with time at late times.</li>
+<li><b>Damping that is stronger at high $k$</b>, $T = e^{-k^2/k_D^2}$: the small-scale structure is wiped out while the large scales survive, so the field gets smoother. This is <i>diffusion (Silk) damping</i> of the photon-baryon fluid, which gives the damping tail of the CMB spectrum, and also what free-streaming neutrinos (and warm dark matter) do to the matter power spectrum.</li>
+<li><b>Oscillation</b>, $T = \cos(c_s k t)$: every mode rings with its own frequency $\omega = c_s k$, so the pattern changes shape all the time without growing. This is the tightly coupled photon-baryon fluid before recombination, where $\Theta_0 \propto \cos(k r_s)$ with $r_s$ the sound horizon. Freezing these oscillations at recombination is what produces the acoustic peaks: the modes that happened to be at an extremum then are the peaks.</li>
+<li><b>Growth on large scales, oscillation on small scales</b>: the <a href="https://en.wikipedia.org/wiki/Jeans_instability" style="display: inline">Jeans instability</a>. Gravity wins for $k \lt k_J$ and pressure wins for $k \gt k_J$. This is why baryons cannot cluster on small scales until after recombination, and it is what happens to dark matter with a sound speed (one of the Milestone III variants).</li>
+</ul>
+Other cases you will meet are growth that is slower than in the matter era (the <a href="https://en.wikipedia.org/wiki/Meszaros_effect" style="display: inline">Mészáros effect</a>, $\delta_{\rm CDM}\propto \ln a$ inside the horizon during radiation domination, which gives the turnover of $P(k)$) and modes that are constant (the potential $\Phi$ outside the horizon, or a decaying mode that is simply forgotten). A useful habit when you look at your Milestone III plots: first ask which of these behaviours each curve shows, and only then what that means for the field in real space.
+</p>
+
+<p align="center">
+<img src="images/fourier_mode_evolution.png" width="85%"><br>
+Figure: The same 1D initial field (grey) evolved with four different rules for its Fourier modes. Left: the field in real space at three times. Right: the factor $T(k,t) = \delta_k(t)/\delta_k(0)$ that each mode has been multiplied by at the same times.
+</p>
+
+<header class="entry-header">
+  <h3 class="entry-title" id="fouriershell">From oscillating modes to a sound shell</h3>
+</header>
+
+<p>
+What does it look like in real space if every mode oscillates as $\cos(c_skt)$? Start with a single small overdensity at the origin. It contains all wavenumbers up to $\sim 1/R$ (where $R$ is its size) with the same phase, which is what makes it localised. As time goes on, each mode oscillates with its own frequency, the phases stop lining up at the origin and instead they line up on a sphere of radius $r = c_st$: the overdensity turns into an expanding spherical sound wave. This is just the solution of the wave equation from the beginning of this section, computed with Fourier modes. In the early Universe the sound speed is $c_s\approx c/\sqrt{3(1+R)}$, the wave stops when the photons decouple and leaves a shell of baryons at the sound horizon $r_s \approx 150$ Mpc. Since the real density field is a superposition of many such initial overdensities, the result is a bump in the correlation function at $r_s$ and, in Fourier space, wiggles in $P(k)$ with period $\Delta k \approx 2\pi/r_s$: the <a href="theory_observables.php" style="display: inline">baryon acoustic oscillations</a>. Adding damping (the right panel) widens the shell, which is why the BAO bump is broad and the wiggles in $P(k)$ fade away at high $k$.
+</p>
+
+<p align="center">
+<img src="images/fourier_sound_shell.png" width="85%"><br>
+Figure: A Gaussian overdensity whose Fourier modes all oscillate as $\cos(c_skt)$. Top: a slice through the 3D field at four times. Bottom: the radial profile (multiplied by $r^2$ to compensate for the shell spreading its mass over a larger area) without and with damping of the high-$k$ modes.
+</p>
+
+<p>
+<b>Try it yourself.</b> Before you run anything, predict the answer, and then check it with a few lines of code (an FFT of a sampled function is all you need):
+<ul>
+<li>What does the Fourier transform of a pair of Gaussian blobs a distance $d$ apart look like? (Hint: it is a Gaussian times something that oscillates with period $2\pi/d$.)</li>
+<li>Take a 2D random field and multiply every mode by $e^{-k^2R^2/2}$ for increasing $R$. How does the map change? How does $\sigma^2 = \langle\delta^2\rangle$ change?</li>
+<li>Let every mode evolve as $\cos(c_skt)\,e^{-k^2t/k_D^2}$ and plot $\delta(k, t_*)$ against $k$ at a fixed time $t_*$. Where are the extrema? Compare with your $\Theta_0+\Psi$ at recombination in Milestone III and the peaks of $C_\ell$ in Milestone IV.</li>
+</ul>
+</p>
+
+
+<hr/>
+<header class="entry-header text-center">
   <h2 class="entry-title" id="legendre">Legendre Multipoles</h2>
 </header>
 <hr/>
@@ -178,14 +316,13 @@ where ${\bf d} = {\bf r_+} - {\bf r_-}$ is the separation between the two charge
 </p>
 
 <p align="center">
-<img src="images/dipole.png" width="30%">
-<img src="images/quadrupole.png" width="30%"><br>
+<img src="images/dipole_quadrupole.png" width="60%"><br>
 <!--
 <img src="images/octopole.png" width="30%">
 <a href="https://commons.wikimedia.org/wiki/File:VFPt_charged-wires_octopole_absE.svg" style="display: inline">1</a>
 -->
 <br>
-Figure 1: A dipole ($\ell=1$) and quadrupole ($\ell=2$) pattern. Image taken from Wikipedia (<a href="https://commons.wikimedia.org/wiki/File:Quadrupole-potential-contour-xy.svg" style="display: inline">1</a>, <a href="https://en.wikipedia.org/wiki/Dipole#/media/File:DipoleContourPoint.svg" style="display: inline">2</a>).
+Figure 1: A dipole ($\ell=1$) and quadrupole ($\ell=2$) pattern.
 </p>
 
 <p>

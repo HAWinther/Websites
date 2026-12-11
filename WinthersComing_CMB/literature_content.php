@@ -20,7 +20,7 @@ The theory needed in this course is covered in <a href="https://www.google.com/s
 </p>
 
 <p>
-<b>All the lecture notes as one book:</b> the theory pages, the project description with Milestones I&ndash;V, the report guidelines and the problem sets are collected in a single <a href="pdfs/ast5220_lecture_notes.pdf" style="display: inline">PDF book</a> (about 320 pages, 20 MB) for reading offline or printing. The <a href="pdfs/ast5220_lecture_notes_source.tar.gz" style="display: inline">LaTeX source</a> is also available.
+<b>All the lecture notes as one book:</b> the theory pages, the project description with Milestones I&ndash;V, the report guidelines and the problem sets are collected in a single <a href="pdfs/ast5220_lecture_notes.pdf" style="display: inline">PDF book</a> (about 330 pages, 23 MB) for reading offline or printing. The <a href="pdfs/ast5220_lecture_notes_source.tar.gz" style="display: inline">LaTeX source</a> is also available.
 </p>
 
 <p>
@@ -190,6 +190,7 @@ The theory needed in this course is covered in <a href="https://www.google.com/s
   <li><a href="theory_math.php#3dint">1.1 3D Integrals</a></li>
   <li><a href="theory_math.php#int">1.2 Boltzmann Integrals</a></li>
   <li><a href="theory_math.php#fourier">1.3 Fourier transforms</a></li>
+  <li><a href="theory_math.php#fourierintuition">1.3.1 Building intuition for Fourier space</a></li>
   <li><a href="theory_math.php#legendre">1.4 Legendre Multipoles</a></li>
   <li><a href="theory_math.php#gaussianfield">1.5 Gaussian random fields</a></li>
   <li><a href="theory_math.php#power">1.6 Power-Spectrum</a></li>
