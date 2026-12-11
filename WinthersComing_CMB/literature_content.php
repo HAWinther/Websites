@@ -322,3 +322,16 @@ Slides used in the lectures (Spring 2027). Most of them are also shown on the re
 <li><a href="pdfs/polarization_2027.pdf" style="display: inline">The polarized Universe</a>. CMB polarization, E- and B-modes (<a href="theory_observables.php" style="display: inline">M4: Observables</a>).</li>
 </ul>
 </p>
+
+<h3 class="entry-title" id="BoardNotes">Blackboard notes</h3>
+<p>
+Notes for what is written on the blackboard in the lectures, in the order they are given.
+<ul>
+<li><a href="pdfs/gr_board_notes.pdf" style="display: inline">Introduction to General Relativity</a> (<a href="theory_GR.php" style="display: inline">General relativity</a>).</li>
+<li><a href="pdfs/cosmo_background_board_notes.pdf" style="display: inline">Background cosmology</a> (<a href="theory_background.php" style="display: inline">M1: Background cosmology</a>).</li>
+<li><a href="pdfs/thermal_history_board_notes.pdf" style="display: inline">Thermodynamics and the thermal history of the Universe</a> (<a href="theory_thermodynamics.php" style="display: inline">M2: Recombination history</a>).</li>
+<li><a href="pdfs/perturbations_board_notes.pdf" style="display: inline">Perturbations of the Einstein&ndash;Boltzmann system</a> (<a href="theory_perturbations.php" style="display: inline">M3: Perturbations</a>).</li>
+<li><a href="pdfs/observables_board_notes.pdf" style="display: inline">From perturbations to observables: the CMB and matter power spectra</a> (<a href="theory_observables.php" style="display: inline">M4: Observables</a>).</li>
+<li><a href="pdfs/parameters_board_notes.pdf" style="display: inline">Reading the Universe from $C_\ell$ and $P(k)$: parameter dependence and constraints</a> (<a href="theory_observables.php" style="display: inline">M4: Observables</a>).</li>
+</ul>
+</p>
