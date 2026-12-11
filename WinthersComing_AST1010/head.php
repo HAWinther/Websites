@@ -19,3 +19,10 @@
   });
 </script>
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+
+<!-- Visitor statistics: GoatCounter (https://www.goatcounter.com). No cookies and no IP addresses are stored, so no
+     consent banner is needed. All four sites count into one dashboard, https://wintherscoming.goatcounter.com,
+     with the host name in front of each path (cmb.wintherscoming.no/index.php, ...). Visits from localhost are ignored.
+     To stop counting your own visits: open any page with #toggle-goatcounter at the end of the address, once per browser. -->
+<script>window.goatcounter = {path: function(p) { return location.host + p; }};</script>
+<script data-goatcounter="https://wintherscoming.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

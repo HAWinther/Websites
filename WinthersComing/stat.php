@@ -1,41 +1,5 @@
-<!DOCTYPE html>
-<html lang="en-US">
-
-  <head>
-
-  <!-- Include head from file --> 
-  <?php include('head.php'); ?>
-
-  <!-- Set title and description -->
-  <title>Website statistics</title>
-  <meta name="description" content="Statistics">
-
-  </head>
-
-  <body>
-
-  <!-- Include page header from file --> 
-  <?php include('header.php'); ?>
-
-  <!-- Wrap main content to get footer to stick to bottom -->
-  <div class="page-wrap">
-    <main id="main" class="site-main" role="main">
-    <div class="container">
-      <div class="row">
-        <div class="col-xs-12 col-md-12 col-lg-12 body-text-markup">
-
-          <!-- Include page content -->
-          <?php include('stat_content.php'); ?>
-
-          <hr/>
-        </div>
-      </div>
-    </div>
-    </main>
-  </div>
-
-  <!-- Include page footer from file --> 
-  <?php include('footer.php'); ?>
-  
-  </body>
-</html>
+<?php
+// The visitor statistics for all four sites are now in GoatCounter (see head.php), so this page just sends you there.
+// The old counter.txt / visitor.txt logs are no longer written.
+header('Location: https://wintherscoming.goatcounter.com/', true, 302);
+exit;
