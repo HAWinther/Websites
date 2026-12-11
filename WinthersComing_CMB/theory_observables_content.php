@@ -752,6 +752,10 @@ The table below summarises how each key parameter affects the major features of 
 Figure 7.0: Effect of varying six key cosmological parameters on the CMB TT power spectrum. In each panel the fiducial spectrum (blue) is compared to a high (red) and low (green) value of the indicated parameter.
 </p>
 
+<p>
+Try it yourself: on the <a href="cl_explorer.php" style="display: inline">Explore the CMB power-spectrum</a> page you can drag sliders for $\Omega_b$, $\Omega_{\rm CDM}$, $h$, $n_s$, $A_s$ and the $G$-scaling $\lambda$ and watch the TT, EE and TE spectra (computed with the same solver as the online calculator) move in real time against the Planck data. Use it alongside the table above to check each of the trends we discuss below.
+</p>
+
 <h4><b>Sachs-Wolfe plateau ($\ell \lesssim 20$):</b></h4>
 <p>
 The largest scales in the observable Universe (corresponding to the smallest $\ell$) have not entered the horizon before decoupling and the Doppler term is irrelevant so (ignoring the ISW term for now) 
