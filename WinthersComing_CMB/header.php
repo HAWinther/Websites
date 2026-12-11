@@ -25,7 +25,7 @@
             <li><a href="theory_thermodynamics.php">M2: Recombination history</a></li>
             <li><a href="theory_perturbations.php">M3: Perturbations</a></li>
             <li><a href="theory_observables.php">M4: Observables</a></li>
-            <li><a href="theory_nonlinear.php">Non-linear structure</a></li>
+            <li><a href="theory_nonlinear.php">M5: Non-linear structure</a></li>
             <li class="divider"></li>
             <li><a href="pdfs/ast5220_lecture_notes.pdf">Full lecture notes as a PDF book</a></li>
           </ul>
