@@ -630,3 +630,36 @@ figure.cinematic-figure .cinematic-credit {
   .footer-wrapper p, .footer-wrapper p a { font-size: 12.5px; }
   .footer-wrapper .footer-contact a { display: inline-block; }
 }
+
+/* === MOBILE: figures and wide equations (2026-12-11) === */
+/* Figures are sized with width="30%"/"50%" etc. for desktop. On phones that makes them tiny,
+   so there every such figure gets the full text width (side-by-side pairs stack). */
+@media (max-width: 767px) {
+  .body-text-markup img[width$="%"] {
+    width: 100% !important;
+    height: auto;
+    display: block;
+    margin: 12px auto;
+  }
+}
+/* Tablets: the narrowest figures (30-33%) get at least half the width */
+@media (min-width: 768px) and (max-width: 991px) {
+  .body-text-markup img[width="30%"],
+  .body-text-markup img[width="33%"] {
+    width: 48% !important;
+    height: auto;
+  }
+}
+/* Equations wider than the screen scroll sideways on their own instead of making the whole
+   page wider (which pushed the fixed menu button off to the right on phones) */
+.body-text-markup .MJXc-display,
+.body-text-markup .MathJax_Display,
+.body-text-markup .MathJax_SVG_Display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.page-wrap {
+  overflow-x: hidden;   /* fallback */
+  overflow-x: clip;     /* last line of defence: nothing may widen the page */
+}
