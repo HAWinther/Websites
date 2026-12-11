@@ -309,3 +309,16 @@ These are the papers behind the data files that come with the code template and 
 </ul>
 For the statistics used in the fits, see <a href="https://arxiv.org/abs/1008.4686" style="display: inline">Data analysis recipes: Fitting a model to data</a> by Hogg, Bovy &amp; Lang (2010) and <a href="https://arxiv.org/abs/1710.06068" style="display: inline">Data analysis recipes: Using Markov Chain Monte Carlo</a> by Hogg &amp; Foreman-Mackey (2018).
 </p>
+
+<h3 class="entry-title" id="Slides">Lecture slides</h3>
+<p>
+Slides used in the lectures (Spring 2027). Most of them are also shown on the relevant theory page.
+<ul>
+<li><a href="pdfs/lecture1_2027.pdf" style="display: inline">Cosmology II: how the Universe got its structure</a>. The first lecture: an overview of the course and the numerical project (<a href="theory_overview.php" style="display: inline">Overview</a>).</li>
+<li><a href="pdfs/intro_cosmology_2027.pdf" style="display: inline">Introduction to theoretical cosmology</a>. The expanding Universe, the Friedmann equations, distances and the ΛCDM model (<a href="theory_background.php" style="display: inline">M1: Background cosmology</a>).</li>
+<li><a href="pdfs/thermal_history_2027.pdf" style="display: inline">The thermal history of the Universe</a> (<a href="theory_thermodynamics.php" style="display: inline">M2: Recombination history</a>).</li>
+<li><a href="pdfs/recombination_2027.pdf" style="display: inline">Recombination</a> (<a href="theory_thermodynamics.php" style="display: inline">M2: Recombination history</a>).</li>
+<li><a href="pdfs/cmb_math_2027.pdf" style="display: inline">Describing the CMB sky</a>. Spherical harmonics and the angular power spectrum (<a href="theory_observables.php" style="display: inline">M4: Observables</a>).</li>
+<li><a href="pdfs/polarization_2027.pdf" style="display: inline">The polarized Universe</a>. CMB polarization, E- and B-modes (<a href="theory_observables.php" style="display: inline">M4: Observables</a>).</li>
+</ul>
+</p>
