@@ -314,7 +314,7 @@ The first eleven columns are what the template's <code>Perturbations::output</co
 <hr/>
 
 <p>
-This part does all of <a href="milestone4.php" style="display: inline">Milestone IV</a> for the background and recombination history above: it solves the perturbations of section 3 (with polarization and neutrinos, $\ell_{\rm max}+1 = 8$) for many values of $k$, does the line-of-sight integrals and computes the CMB power spectra $C_\ell^{TT}$, $C_\ell^{EE}$, $C_\ell^{TE}$ and the matter power spectrum $P(k)$ today. It takes 5&ndash;30 seconds depending on your computer (about 10 s on a laptop with 4 cores), so it only runs when you press the button. The work is spread over all the cores of your computer (web workers).
+This part does all of <a href="milestone4.php" style="display: inline">Milestone IV</a> for the background and recombination history above: it solves the perturbations of section 3 (with polarization and neutrinos unless you turn them off below, $\ell_{\rm max}+1 = 8$) for many values of $k$, does the line-of-sight integrals and computes the CMB power spectra $C_\ell^{TT}$, $C_\ell^{EE}$, $C_\ell^{TE}$ and the matter power spectrum $P(k)$ today. It takes 5&ndash;30 seconds depending on your computer (about 10 s on a laptop with 4 cores), so it only runs when you press the button. The work is spread over all the cores of your computer (web workers).
 </p>
 <p>
 The method is the one on the Milestone IV page:
@@ -336,6 +336,8 @@ For the fiducial cosmology the results agree with CAMB (same parameters, no lens
   <tr><td>$n_s$</td><td><input type="number" step="any" id="cl_ns" value="0.965"></td><td>Spectral index</td></tr>
   <tr><td>$\ell_{\rm max}$</td><td><input type="number" step="1" id="cl_lmax" value="2000"></td><td>Largest multipole, between 100 and 3000</td></tr>
   <tr><td>Accuracy</td><td><select id="cl_acc"><option value="0.8">Fast</option><option value="1" selected>Standard</option><option value="1.6">High</option></select></td><td>Scales the number of $k$-values in both grids</td></tr>
+  <tr><td>Polarization</td><td><input type="checkbox" id="cl_polarization" checked></td><td>Include the polarization multipoles $\Theta^P_\ell$ in the perturbations. Without them $\Pi = \Theta_2$, and $C_\ell^{EE}$ and $C_\ell^{TE}$ are only a rough approximation (polarization feeds back on the quadrupole)</td></tr>
+  <tr><td>Neutrinos</td><td><input type="checkbox" id="cl_neutrinos" checked></td><td>Include the neutrino multipoles $\mathcal{N}_\ell$ in the perturbations. Without them, set $N_{\rm eff} = 0$ in the background as well, otherwise the neutrinos are in the expansion but not in the perturbations</td></tr>
 </table>
 </div>
 
@@ -1033,8 +1035,8 @@ function CMBCORE(){
   // Solve the perturbations for one k and keep what Milestone IV needs: Delta_M today and (optionally) the
   // source functions on the line-of-sight grid (the last nlos points of the output grid). S_E is stored times k^2,
   // which removes its explicit 1/k^2 and makes it smoother to interpolate in k.
-  function sourcesForK(bg, rc, k, radfac, wantS, nlos){
-    var Q = computePerturbations(bg, rc, { k: k, polarization: true, neutrinos: true, lmax: 8, rtol: 1e-4, radfac: radfac });
+  function sourcesForK(bg, rc, k, radfac, wantS, nlos, pol, nu){
+    var Q = computePerturbations(bg, rc, { k: k, polarization: pol !== false, neutrinos: nu !== false, lmax: 8, rtol: 1e-4, radfac: radfac });
     var n = Q.x.length, out = { k: k, dM: Q.DeltaM[n - 1], ms: Q.ms, nsteps: Q.nsteps };
     if(wantS){
       out.ST = new Float64Array(nlos); out.SE = new Float64Array(nlos);
@@ -1883,12 +1885,13 @@ function CMBCORE(){
   //====================================================
   // CMB and matter power spectra: page logic
   //====================================================
-  var CL_DEFAULT = { As: 2.1e-9, ns: 0.965, lmax: 2000, acc: "1" }, KPIVOT = 0.05;
+  var CL_DEFAULT = { As: 2.1e-9, ns: 0.965, lmax: 2000, acc: "1", pol: true, nu: true }, KPIVOT = 0.05;
   var CLres = null, clPool = null, clBusy = false, clData = null;
 
   function readClParams(){
     var o = { As: parseFloat(document.getElementById("cl_As").value), ns: parseFloat(document.getElementById("cl_ns").value),
-              lmax: Math.round(parseFloat(document.getElementById("cl_lmax").value)), acc: parseFloat(document.getElementById("cl_acc").value) };
+              lmax: Math.round(parseFloat(document.getElementById("cl_lmax").value)), acc: parseFloat(document.getElementById("cl_acc").value),
+              pol: document.getElementById("cl_polarization").checked, nu: document.getElementById("cl_neutrinos").checked };
     if(!(o.As > 0)) throw new Error("A_s must be positive.");
     if(!isFinite(o.ns)) throw new Error("n_s is not a number.");
     if(!(o.lmax >= 100 && o.lmax <= 3000)) throw new Error("l_max must be between 100 and 3000.");
@@ -1902,7 +1905,7 @@ function CMBCORE(){
       var d = e.data;
       try {
         if(d.type == "init"){ bg = core.computeBackground(d.p); rc = core.computeRecombination(bg, d.r); self.postMessage({ id: -1 }); return; }
-        if(d.type == "src"){ var s = core.sourcesForK(bg, rc, d.k, d.radfac, d.wantS, d.nlos); self.postMessage({ id: d.id, res: s }, s.ST ? [s.ST.buffer, s.SE.buffer] : []); return; }
+        if(d.type == "src"){ var s = core.sourcesForK(bg, rc, d.k, d.radfac, d.wantS, d.nlos, d.pol, d.nu); self.postMessage({ id: d.id, res: s }, s.ST ? [s.ST.buffer, s.SE.buffer] : []); return; }
         if(d.type == "los"){ var r = core.losChunk(d.job); self.postMessage({ id: d.id, res: r }, [r.ThT.buffer, r.ThE.buffer]); return; }
       } catch(err){ self.postMessage({ id: d.id, error: String((err && err.message) || err) }); }
     };
@@ -1941,7 +1944,7 @@ function CMBCORE(){
         (function step(){
           if(next >= tasks.length) return;
           var t = tasks[next++];
-          try { finish(next - 1, t.type == "src" ? core.sourcesForK(bg, rc, t.k, t.radfac, t.wantS, t.nlos) : core.losChunk(t.job)); }
+          try { finish(next - 1, t.type == "src" ? core.sourcesForK(bg, rc, t.k, t.radfac, t.wantS, t.nlos, t.pol, t.nu) : core.losChunk(t.job)); }
           catch(err){ reject(err); return; }
           setTimeout(step, 0);
         })();
@@ -1957,8 +1960,8 @@ function CMBCORE(){
     var kc = core.sourceKGrid(kmax, o.acc), kx = [], i, nx = Math.round(10 * o.acc);
     for(i = 1; i <= nx; i++) kx.push(kmax * Math.pow(2.0 / kmax, i / nx));
     var tasks = [];
-    kc.forEach(function(k){ tasks.push({ type: "src", k: k, radfac: 1, wantS: true, nlos: nlos }); });
-    kx.forEach(function(k){ tasks.push({ type: "src", k: k, radfac: 1e4, wantS: false, nlos: 0 }); });
+    kc.forEach(function(k){ tasks.push({ type: "src", k: k, radfac: 1, wantS: true, nlos: nlos, pol: o.pol, nu: o.nu }); });
+    kx.forEach(function(k){ tasks.push({ type: "src", k: k, radfac: 1e4, wantS: false, nlos: 0, pol: o.pol, nu: o.nu }); });
     var order = tasks.map(function(t, j){ return j; }).sort(function(a, b){ return tasks[b].k - tasks[a].k; }); // expensive (large k) first
     var sorted = order.map(function(j){ return tasks[j]; }), out = { o: o, p: p, r: r, bg: bg, kmax: kmax };
     out.workers = clMakePool() ? clPool.workers.length : 1;
@@ -2007,6 +2010,7 @@ function CMBCORE(){
     h += "<tr><td>&sigma;<sub>8</sub></td><td>" + R.pk.sigma8.toFixed(4) + "</td></tr>";
     h += "<tr><td>First TT peak</td><td>&ell; = " + cl.ell[ip] + ", D<sub>&ell;</sub> = " + cl.TT[ip].toFixed(1) + " &mu;K<sup>2</sup></td></tr>";
     h += "<tr><td>D<sub>&ell;</sub><sup>TT</sup> at &ell; = 10</td><td>" + cl.TT[8].toFixed(1) + " &mu;K<sup>2</sup></td></tr>";
+    h += "<tr><td>Included</td><td>" + (R.o.pol ? "polarization" : "no polarization") + ", " + (R.o.nu ? "neutrinos" : "no neutrino perturbations") + (!R.o.nu && R.p.Neff > 0 ? " (but N<sub>eff</sub> = " + R.p.Neff + " in the background)" : "") + "</td></tr>";
     h += "<tr><td>k<sub>max</sub> for C<sub>&ell;</sub></td><td>" + fmt(R.kmax) + " /Mpc</td></tr>";
     h += "<tr><td>Perturbations</td><td>" + R.nk + " k-values, " + (R.tpert / 1000).toFixed(1) + " s (" + R.nsteps + " steps in total)</td></tr>";
     h += "<tr><td>Line of sight</td><td>" + R.ells.length + " values of &ell; &times; " + R.nkf + " values of k, " + (R.tlos / 1000).toFixed(1) + " s</td></tr>";
@@ -2095,6 +2099,7 @@ function CMBCORE(){
     lines.push("# CMB power spectra from cmb.wintherscoming.no/calc.php (unlensed). D_ell = ell(ell+1)C_ell/(2pi) in muK^2");
     lines.push("# h = " + p.h + "  OmegaB = " + p.OmegaB + "  OmegaCDM = " + p.OmegaCDM + "  OmegaK = " + p.OmegaK + "  Neff = " + p.Neff + "  TCMB = " + p.TCMB + " K  w0 = " + p.w0 + "  wa = " + p.wa + "  lambda = " + p.lambdaG);
     lines.push("# Yp = " + r.Yp + "  reionization = " + (r.reion ? "yes (z_reion = " + r.z_reion + ", dz = " + r.dz_reion + ")" : "no") + "  A_s = " + R.As + "  n_s = " + R.ns + "  k_pivot = " + KPIVOT + "/Mpc");
+    lines.push("# Perturbations: polarization " + (R.o.pol ? "yes" : "no") + ", neutrinos " + (R.o.nu ? "yes" : "no"));
     lines.push("# Columns: 1:ell  2:TT  3:EE  4:TE");
     R.cl.ell.forEach(function(l, i){ lines.push(l + " " + R.cl.TT[i].toExponential(6) + " " + R.cl.EE[i].toExponential(6) + " " + R.cl.TE[i].toExponential(6)); });
     clSave(lines.join("\n") + "\n", "cells.txt");
@@ -2118,6 +2123,7 @@ function CMBCORE(){
   function clReset(){
     ["As", "ns", "lmax"].forEach(function(k){ document.getElementById("cl_" + k).value = CL_DEFAULT[k]; });
     document.getElementById("cl_acc").value = CL_DEFAULT.acc;
+    document.getElementById("cl_polarization").checked = CL_DEFAULT.pol; document.getElementById("cl_neutrinos").checked = CL_DEFAULT.nu;
     if(CLres) clShow();
   }
 
