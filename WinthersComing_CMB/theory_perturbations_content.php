@@ -721,7 +721,7 @@ Note that if you don't include massless neutrinos then we simply have $\Phi = -\
 <p>
 What are the other options for the initial conditions? Well if we don't have adiabatic initial conditions then this would imply that
 $$ \frac{\delta_i}{1+w_i} - \frac{\delta_j}{1+w_j} \not = 0$$
-This is the so-called <a href="http://w.astro.berkeley.edu/~mwhite/polar/node17.html" style="display: inline">iso-curvature</a> perturbations (see e.g. <a href="https://arxiv.org/abs/astro-ph/9605193" style="display: inline">this</a> and <a href="https://arxiv.org/pdf/astro-ph/9505030.pdf" style="display: inline">this</a>). However <a href="pdfs/iso.pdf" style="display: inline">observations</a> show no evidence for this and supports the assumption that the initial perturbations are (very close to) adiabatic so we will not go into more details about this possibility.
+This is the so-called <a href="http://w.astro.berkeley.edu/~mwhite/polar/node17.html" style="display: inline">iso-curvature</a> perturbations (see e.g. <a href="https://arxiv.org/abs/astro-ph/9605193" style="display: inline">this</a> and <a href="https://arxiv.org/pdf/astro-ph/9505030.pdf" style="display: inline">this</a>). However observations show no evidence for this and supports the assumption that the initial perturbations are (very close to) adiabatic so we will not go into more details about this possibility.
 </p>
 
 <hr/>
