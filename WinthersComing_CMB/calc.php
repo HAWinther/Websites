@@ -1955,7 +1955,7 @@ function CMBCORE(){
   function clCompute(){
     var p = readParams(), r = readRecParams(), o = readClParams();
     if(!lastRec) throw new Error("Fix the recombination section first.");
-    var bg = lastRec.bg, prog = document.getElementById("cl_progress"), t0 = performance.now();
+    var bg = core.computeBackground(p), prog = document.getElementById("cl_progress"), t0 = performance.now();
     var xs = core.losX(), nlos = xs.length, kmax = 0.3 * Math.max(1, o.lmax / 2000);
     var kc = core.sourceKGrid(kmax, o.acc), kx = [], i, nx = Math.round(10 * o.acc);
     for(i = 1; i <= nx; i++) kx.push(kmax * Math.pow(2.0 / kmax, i / nx));
