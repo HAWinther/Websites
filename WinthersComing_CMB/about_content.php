@@ -585,60 +585,40 @@ n = 10;            // Error: you are not allowed to change something that is con
 </header>
 <hr/>
 
-<p>
-The code template requires the GNU scientific library (GSL) to be installed. See <a href="https://solarianprogrammer.com/2020/01/26/getting-started-gsl-gnu-scientific-library-windows-macos-linux/#gsl_installation_windows" style="display: inline;">this page</a> for how to install it on a Windows machine. On Linux or a Mac you can either use a package manager or install it directly as follows:
-<ul>
-<li>Go to the home directory:<br>
-<b>
-cd `$`HOME
-</b>
-</li>
-<li>Make a local folder to hold libraries:<br>
-<b>
-mkdir local
-</b>
-</li>
-<li>Enter this directory:<br>
-<b>
-cd local
-</b>
-</li>
-<li>Download the code (if you don't have wget you need to get the file to this dir by other means):<br>
-<b>
-wget https://ftp.gnu.org/gnu/gsl/gsl-2.8.tar.gz
-</b>
-</li>
-<li>Untar the code:<br>
-<b>
-tar -xvf gsl-2.8.tar.gz
-</b>
-</li>
-<li>You should now have the gsl-2.8 folder. Enter it:<br>
-<b>
-cd gsl-2.8
-</b>
-</li>
-<li>Run the configure script specifying where to install it:<br>
-./configure --prefix=`$`HOME/local
-</li>
-<li>Compile and install it:<br>
-<b>
-make ; make install
-</b>
-</li>
-<li>In the CMB code Makefile change the include and lib paths to point to where the library was installed:<br>
-<b>
-INC=-I$\text{\$}$(HOME)/local/include<br>
-LIBS=-L$\text{\$}$(HOME)/local/lib -lgsl -lgslcblas
-</b>
-</li>
-<li>If this fails with "libgsl.so not found" then run the command:<br>
-<b>
-export LD_LIBRARY_PATH="$\text{\$}$LD_LIBRARY_PATH:$\text{\$}$HOME/local/lib"
-</b>
-<br>
-and try to run ./cmb again and it should work. To avoid having to run this command every time you open a new terminal open the `$`HOME/.bashrc file and add this line to the end of the file and it will load everytime you open a new window.
-</li>
-</ul>
+<p>The code template requires the GNU Scientific Library (GSL). On Windows, see <a href="https://solarianprogrammer.com/2020/01/26/getting-started-gsl-gnu-scientific-library-windows-macos-linux/#gsl_installation_windows" style="display: inline;">this page</a>. On a Mac or Linux you can use a package manager (e.g. <b>brew install gsl</b> or <b>sudo apt install libgsl-dev</b>), or build it yourself in your home folder with the script below:</p>
+<div style="text-align: center">
+  <div style="width:760px;display: inline-block;text-align: left">
+    <pre class="prettyprint lang-bash">
+#!/bin/bash
+# Install GSL in $HOME/local (no root access needed)
 
-</p>
+# Make a local folder to hold libraries and enter it
+cd $HOME
+mkdir -p local
+cd local
+
+# Download the code (if you don't have wget, use curl -O or get the file here by other means)
+wget https://ftp.gnu.org/gnu/gsl/gsl-2.8.tar.gz
+
+# Untar the code and enter the new gsl-2.8 folder
+tar -xvf gsl-2.8.tar.gz
+cd gsl-2.8
+
+# Run the configure script, specifying where to install it
+./configure --prefix=$HOME/local
+
+# Compile and install it
+make
+make install
+
+# In the CMB code Makefile, change the include and library paths to point to the install:
+#   INC  = -I$(HOME)/local/include
+#   LIBS = -L$(HOME)/local/lib -lgsl -lgslcblas
+
+# If running ./cmb fails with "libgsl.so not found", tell the system where the library is:
+export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$HOME/local/lib"
+
+# To avoid running this every time you open a new terminal, add it to the end of $HOME/.bashrc:
+echo 'export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$HOME/local/lib"' >> $HOME/.bashrc</pre>
+  </div>
+</div>
