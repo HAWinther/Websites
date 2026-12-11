@@ -246,8 +246,8 @@ This part solves the Einstein-Boltzmann equations of <a href="milestone3.php" st
 <table class="bgc-in">
   <tr><td colspan="3"><h3>Parameters</h3></td></tr>
   <tr><td>$k$ (1/Mpc)</td><td><input type="number" step="any" id="pert_k" value="0.1"></td><td>Wavenumber, between $10^{-5}$ and $1$/Mpc (note: not $h$/Mpc)</td></tr>
-  <tr><td>Polarization</td><td><input type="checkbox" id="pert_polarization" checked></td><td>Include the polarization multipoles $\Theta^P_\ell$</td></tr>
-  <tr><td>Neutrinos</td><td><input type="checkbox" id="pert_neutrinos" checked></td><td>Include the neutrino multipoles $\mathcal{N}_\ell$ (without them, set $N_{\rm eff} = 0$ in the background as well)</td></tr>
+  <tr><td>Polarization</td><td><input type="checkbox" id="pert_polarization" checked></td><td>Include the polarization multipoles $\Theta^P_\ell$ (also used for the spectra in section 4; without them $\Pi = \Theta_2$, and $C_\ell^{EE}$ and $C_\ell^{TE}$ are only a rough approximation)</td></tr>
+  <tr><td>Neutrinos</td><td><input type="checkbox" id="pert_neutrinos" checked></td><td>Include the neutrino multipoles $\mathcal{N}_\ell$ (also used for the spectra in section 4; without them, set $N_{\rm eff} = 0$ in the background as well)</td></tr>
   <tr><td>$\ell_{\rm max}+1$</td><td><input type="number" step="1" id="pert_lmax" value="8"></td><td>Number of photon (and neutrino) multipoles, $\ell = 0, 1, \ldots$ (at least 4)</td></tr>
   <tr><td colspan="3"><h3>Output</h3></td></tr>
   <tr><td>Points</td><td><input type="number" step="1" id="pert_npts" value="5000"></td><td>Number of points in the data file (evenly spaced in $x$ from $\ln 10^{-8}$ to 0)</td></tr>
@@ -314,7 +314,7 @@ The first eleven columns are what the template's <code>Perturbations::output</co
 <hr/>
 
 <p>
-This part does all of <a href="milestone4.php" style="display: inline">Milestone IV</a> for the background and recombination history above: it solves the perturbations of section 3 (with polarization and neutrinos unless you turn them off below, $\ell_{\rm max}+1 = 8$) for many values of $k$, does the line-of-sight integrals and computes the CMB power spectra $C_\ell^{TT}$, $C_\ell^{EE}$, $C_\ell^{TE}$ and the matter power spectrum $P(k)$ today. It takes 5&ndash;30 seconds depending on your computer (about 10 s on a laptop with 4 cores), so it only runs when you press the button. The work is spread over all the cores of your computer (web workers).
+This part does all of <a href="milestone4.php" style="display: inline">Milestone IV</a> for the background and recombination history above: it solves the perturbations of section 3 (with polarization and neutrinos as chosen there, $\ell_{\rm max}+1 = 8$) for many values of $k$, does the line-of-sight integrals and computes the CMB power spectra $C_\ell^{TT}$, $C_\ell^{EE}$, $C_\ell^{TE}$ and the matter power spectrum $P(k)$ today. It takes 5&ndash;30 seconds depending on your computer (about 10 s on a laptop with 4 cores), so it only runs when you press the button. The work is spread over all the cores of your computer (web workers).
 </p>
 <p>
 The method is the one on the Milestone IV page:
@@ -336,8 +336,6 @@ For the fiducial cosmology the results agree with CAMB (same parameters, no lens
   <tr><td>$n_s$</td><td><input type="number" step="any" id="cl_ns" value="0.965"></td><td>Spectral index</td></tr>
   <tr><td>$\ell_{\rm max}$</td><td><input type="number" step="1" id="cl_lmax" value="2000"></td><td>Largest multipole, between 100 and 3000</td></tr>
   <tr><td>Accuracy</td><td><select id="cl_acc"><option value="0.8">Fast</option><option value="1" selected>Standard</option><option value="1.6">High</option></select></td><td>Scales the number of $k$-values in both grids</td></tr>
-  <tr><td>Polarization</td><td><input type="checkbox" id="cl_polarization" checked></td><td>Include the polarization multipoles $\Theta^P_\ell$ in the perturbations. Without them $\Pi = \Theta_2$, and $C_\ell^{EE}$ and $C_\ell^{TE}$ are only a rough approximation (polarization feeds back on the quadrupole)</td></tr>
-  <tr><td>Neutrinos</td><td><input type="checkbox" id="cl_neutrinos" checked></td><td>Include the neutrino multipoles $\mathcal{N}_\ell$ in the perturbations. Without them, set $N_{\rm eff} = 0$ in the background as well, otherwise the neutrinos are in the expansion but not in the perturbations</td></tr>
 </table>
 </div>
 
@@ -1880,18 +1878,19 @@ function CMBCORE(){
     PERT_NUM.forEach(function(k){ document.getElementById("pert_" + k).value = PERT_DEFAULT[k]; });
     PERT_BOOL.forEach(function(k){ document.getElementById("pert_" + k).checked = PERT_DEFAULT[k]; });
     pertRun();
+    clStale();
   }
 
   //====================================================
   // CMB and matter power spectra: page logic
   //====================================================
-  var CL_DEFAULT = { As: 2.1e-9, ns: 0.965, lmax: 2000, acc: "1", pol: true, nu: true }, KPIVOT = 0.05;
+  var CL_DEFAULT = { As: 2.1e-9, ns: 0.965, lmax: 2000, acc: "1" }, KPIVOT = 0.05;
   var CLres = null, clPool = null, clBusy = false, clData = null;
 
   function readClParams(){
     var o = { As: parseFloat(document.getElementById("cl_As").value), ns: parseFloat(document.getElementById("cl_ns").value),
               lmax: Math.round(parseFloat(document.getElementById("cl_lmax").value)), acc: parseFloat(document.getElementById("cl_acc").value),
-              pol: document.getElementById("cl_polarization").checked, nu: document.getElementById("cl_neutrinos").checked };
+              pol: document.getElementById("pert_polarization").checked, nu: document.getElementById("pert_neutrinos").checked };
     if(!(o.As > 0)) throw new Error("A_s must be positive.");
     if(!isFinite(o.ns)) throw new Error("n_s is not a number.");
     if(!(o.lmax >= 100 && o.lmax <= 3000)) throw new Error("l_max must be between 100 and 3000.");
@@ -2123,7 +2122,6 @@ function CMBCORE(){
   function clReset(){
     ["As", "ns", "lmax"].forEach(function(k){ document.getElementById("cl_" + k).value = CL_DEFAULT[k]; });
     document.getElementById("cl_acc").value = CL_DEFAULT.acc;
-    document.getElementById("cl_polarization").checked = CL_DEFAULT.pol; document.getElementById("cl_neutrinos").checked = CL_DEFAULT.nu;
     if(CLres) clShow();
   }
 
@@ -2148,6 +2146,7 @@ function CMBCORE(){
   document.getElementById("cl_pkdownload").addEventListener("click", clPkDownload);
   document.getElementById("cl_reset").addEventListener("click", clReset);
   ["cl_As", "cl_ns"].forEach(function(id){ document.getElementById(id).addEventListener("keydown", function(e){ if(e.key === "Enter"){ if(CLres) clShow(); else clRun(); } }); });
+  ["pert_polarization", "pert_neutrinos"].forEach(function(id){ document.getElementById(id).addEventListener("change", clStale); });
   document.getElementById("cl_lmax").addEventListener("keydown", function(e){ if(e.key === "Enter") clRun(); });
   PERT_NUM.forEach(function(k){ document.getElementById("pert_" + k).addEventListener("keydown", function(e){ if(e.key === "Enter") recRun(); }); });
 
