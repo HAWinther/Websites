@@ -15,7 +15,7 @@
   <body>
 
   <!-- Include page header from file --> 
-  <?php include('header.php'); ?>
+  <?php $front_page_hero = true; include('header.php'); ?>
 
   <!-- Wrap main content to get footer to stick to bottom -->
   <div class="page-wrap">
@@ -26,8 +26,6 @@
 
           <!-- Include page content -->
           <?php include('index_content.php'); ?>
-
-          <hr/>
         </div>
       </div>
     </div>
