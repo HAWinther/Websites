@@ -1,4 +1,4 @@
-<!-- Sticky navigation bar -->
+<!-- Sticky navigation bar: everything that used to be in the table of contents and the Links menu -->
 <nav class="navbar navbar-fixed-top" role="navigation">
   <div class="container">
     <div class="navbar-header">
@@ -11,27 +11,84 @@
     </div>
     <div class="collapse navbar-collapse" id="main-nav">
       <ul class="nav navbar-nav">
-        <li><a href="index.php#about">About</a></li>
-        <li><a href="index.php#teaching">Teaching</a></li>
-        <li><a href="index.php#codes">My codes</a></li>
-        <li><a href="index.php#poker">Poker tools</a></li>
+
         <li class="dropdown">
-          <a href="#" class="dropdown-toggle" data-toggle="dropdown">Links <span class="caret"></span></a>
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown">Research <span class="caret"></span></a>
           <ul class="dropdown-menu">
-            <li><a href="https://cmb.wintherscoming.no/">Cosmology II (AST5220)</a></li>
-            <li><a href="https://fml.wintherscoming.no/">FML library</a></li>
-            <li><a href="https://cmb.wintherscoming.no/calc.php">Online CMB calculator</a></li>
-            <li><a href="https://hawinther.github.io/PokerCFR/">Razz trainer and explorer</a></li>
+            <li><a href="index.php#about">About me</a></li>
             <li class="divider"></li>
-            <li><a href="https://github.com/HAWinther">GitHub</a></li>
-            <li><a href="http://arxiv.org/find/astro-ph/1/au:+Winther_H/0/1/0/all/0/1">arXiv</a></li>
+            <li class="dropdown-header">Papers</li>
+            <li><a href="http://arxiv.org/find/astro-ph/1/au:+Winther_H/0/1/0/all/0/1">arXiv &#8599;</a></li>
+            <li><a href="http://inspirehep.net/author/profile/H.A.Winther.1">INSPIRE-HEP &#8599;</a></li>
+            <li><a href="https://scholar.google.com/citations?user=oDCHqpAAAAAJ&amp;hl=no">Google Scholar &#8599;</a></li>
+            <li><a href="files/master_thesis_winther.pdf">Master thesis (2010)</a></li>
+            <li><a href="files/phd_thesis_winther.pdf">PhD thesis (2013)</a></li>
+            <li class="divider"></li>
+            <li class="dropdown-header">Notes</li>
+            <li><a href="gravitationalredshift.php">Gravitational redshift in Einstein and Jordan frames</a></li>
+            <li><a href="https://math.stackexchange.com/users/147873/winther?tab=answers&amp;sort=votes">Answers on Math StackExchange &#8599;</a></li>
           </ul>
         </li>
+
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown">Teaching <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="https://cmb.wintherscoming.no/">Cosmology II (AST5220): course site &#8599;</a></li>
+            <li><a href="https://cmb.wintherscoming.no/calc.php">Online CMB calculator &#8599;</a></li>
+            <li><a href="https://github.com/HAWinther/AST5220-Cosmology">AST5220 code template on GitHub &#8599;</a></li>
+            <li class="divider"></li>
+            <li><a href="https://www.uio.no/studier/emner/matnat/astro/AST1010/index.html">AST1010 Introduction to astronomy &#8599;</a></li>
+            <li><a href="https://github.com/HAWinther/LectureNotes">Introduction to theoretical cosmology (PhD lectures) &#8599;</a></li>
+            <li class="divider"></li>
+            <li><a href="projects.php#teaching">All my teaching</a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown">Codes <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="https://fml.wintherscoming.no/">FML: C++ library for large-scale structure &#8599;</a></li>
+            <li><a href="https://github.com/HAWinther/MG-PICOLA-PUBLIC">MG-PICOLA &#8599;</a></li>
+            <li><a href="projects.php#isis">ISIS</a></li>
+            <li><a href="projects.php#scalar">SCALAR</a></li>
+            <li class="divider"></li>
+            <li><a href="projects.php#codes">All my codes</a></li>
+          </ul>
+        </li>
+
+        <li class="dropdown">
+          <a href="#" class="dropdown-toggle" data-toggle="dropdown">Poker tools <span class="caret"></span></a>
+          <ul class="dropdown-menu">
+            <li><a href="https://github.com/HAWinther/PokerLibrary">PokerLibrary &#8599;</a></li>
+            <li><a href="https://github.com/HAWinther/PokerCFR">PokerCFR &#8599;</a></li>
+            <li><a href="https://github.com/HAWinther/RazzSpotSolver">Razz Spot Solver &#8599;</a></li>
+            <li class="divider"></li>
+            <li class="dropdown-header">In the browser</li>
+            <li><a href="https://hawinther.github.io/PokerCFR/trainer.html">Razz trainer &#8599;</a></li>
+            <li><a href="https://hawinther.github.io/PokerCFR/explorer.html">Razz hand explorer &#8599;</a></li>
+            <li><a href="https://hawinther.github.io/PokerCFR/third_street.html">Third-street charts &#8599;</a></li>
+            <li class="divider"></li>
+            <li><a href="projects.php#poker">All my poker tools</a></li>
+          </ul>
+        </li>
+
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li><a class="nav-github" href="https://github.com/HAWinther"><img src="images/github.png" alt="" width="16" height="16">GitHub</a></li>
       </ul>
     </div>
   </div>
 </nav>
+<style>
+.nav-github img{width:16px;height:16px;filter:invert(1);opacity:.75;margin:-2px 7px 0 0;vertical-align:middle;}
+.nav-github:hover img{opacity:1;}
+.navbar .dropdown-header{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#0d9488;font-weight:600;padding:8px 20px 4px;}
+</style>
 
+<?php if (!empty($front_page_hero)) { ?>
+<!-- Front page: big hero instead of the small banner -->
+<?php include('hero_block.php'); ?>
+<?php } else { ?>
 <!-- Page banner -->
 <div class="my-header-block">
   <div>
@@ -41,3 +98,4 @@
     <h4>Institute of Theoretical Astrophysics, University of Oslo</h4>
   </div>
 </div>
+<?php } ?>
