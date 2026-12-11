@@ -20,6 +20,10 @@ The theory needed in this course is covered in <a href="https://www.google.com/s
 </p>
 
 <p>
+<b>All the lecture notes as one book:</b> the theory pages, the project description with Milestones I&ndash;V, the report guidelines and the problem sets are collected in a single <a href="pdfs/ast5220_lecture_notes.pdf" style="display: inline">PDF book</a> (about 320 pages, 20 MB) for reading offline or printing. The <a href="pdfs/ast5220_lecture_notes_source.tar.gz" style="display: inline">LaTeX source</a> is also available.
+</p>
+
+<p>
 <a href="theory_overview.php">Overview of the course</a>
 <ul>
 <li><a href="theory_overview.php#m1">1.1 Overview of Part I: Background Cosmology</a></li>

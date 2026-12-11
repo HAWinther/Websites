@@ -15,8 +15,9 @@
 <a href="milestone2.php" class="toc-sub">4.3 Milestone II: Recombination History</a><br>
 <a href="milestone3.php" class="toc-sub">4.4 Milestone III: Evolution of structure in the Universe</a><br>
 <a href="milestone4.php" class="toc-sub">4.5 Milestone IV: The CMB and matter power-spectra</a><br>
-<a href="report.php" class="toc-sub">4.6 How to write the report and grading</a><br>
-<a href="calc.php" class="toc-sub">4.7 Check your results with our Online CMB Calculator</a><br>
+<a href="milestone5.php" class="toc-sub">4.6 Milestone V (optional, not graded): Non-linear structure formation</a><br>
+<a href="report.php" class="toc-sub">4.7 How to write the report and grading</a><br>
+<a href="calc.php" class="toc-sub">4.8 Check your results with our Online CMB Calculator</a><br>
 <a href="https://join.slack.com/t/ast5220/shared_invite/zt-2be4risbb-9NECQtYNam3ysUV_ucbEHw">5. Slack group: ask questions about anything on this site or get help with the project</a><br>
 <!-- <a href="https://astro-forum.utenforuio.no/">ITA UiO Astro forum for this course</a> -->
 </p>

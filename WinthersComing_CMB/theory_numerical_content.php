@@ -12,9 +12,10 @@
 <a href="#inference" class="toc-sub">1.4 Fitting models to data</a><br>
 <a href="#recfast" class="toc-sub">1.5 External codes: Recombination solvers</a><br>
 <a href="#cambclass" class="toc-sub">1.6 External codes: Einstein-Boltzmann solvers</a><br>
-<a href="#gaussrng" class="toc-sub">1.7 Generating a gaussian random field (not in the curriculum)</a><br>
-<a href="#cmbmap" class="toc-sub">1.8 Generating a CMB map (not in the curriculum)</a><br>
-<a href="#cosmocodes" class="toc-sub">1.9 List of various cosmology codes</a><br>
+<a href="#fftw" class="toc-sub">1.7 Fast Fourier transforms (FFTW, only needed for Milestone V)</a><br>
+<a href="#gaussrng" class="toc-sub">1.8 Generating a gaussian random field (not in the curriculum)</a><br>
+<a href="#cmbmap" class="toc-sub">1.9 Generating a CMB map (not in the curriculum)</a><br>
+<a href="#cosmocodes" class="toc-sub">1.10 List of various cosmology codes</a><br>
 </p>
 
 <hr/>
@@ -183,6 +184,80 @@ There are several high-quality codes to compute the CMB and matter power-spectra
 </p>
 <p>
 NASA has also made a very useful online tool that you can use to compute the CMB and matter power-spectra using CAMB directy in your browser (just set the parameters on a website and press play), see <a href="https://lambda.gsfc.nasa.gov/toolbox/tb_camb_form.cfm" style="display: inline">CAMB Web Interface</a>.
+</p>
+
+<hr/>
+<header class="entry-header text-center">
+  <h2 class="entry-title" id="fftw">Fast Fourier transforms (FFTW)</h2>
+</header>
+<hr/>
+
+<p>
+Milestones I&ndash;IV need no Fourier transforms on a grid, but the optional <a href="milestone5.php" style="display: inline">Milestone V</a> does: the particle-mesh N-body code solves the Poisson equation in Fourier space, the initial conditions are a gaussian random field generated in Fourier space (see <a href="#gaussrng" style="display: inline">below</a>), and the power spectrum of the simulation is measured from the Fourier transform of the density field. A direct discrete Fourier transform of $N^3$ points costs $\mathcal{O}(N^6)$ operations, while the fast Fourier transform (FFT) does it in $\mathcal{O}(N^3\log N)$. For a $512^3$ grid that is the difference between years and about a second.
+</p>
+
+<p>
+The standard library for this is <a href="https://www.fftw.org/" style="display: inline">FFTW</a> ("the Fastest Fourier Transform in the West"), a free C library that works directly from C++. It is <b>only needed for Milestone V</b>: the template for Milestones I&ndash;IV builds without it, and only <code>make milestone5</code> links to it. If you just want to experiment, <code>numpy.fft</code> in Python uses the same conventions and is fine for small grids.
+</p>
+
+<h3>Installing FFTW</h3>
+<p>
+We use the single-precision (<code>float</code>) version with threads, which halves the memory use compared to <code>double</code> and is accurate enough for an N-body code.
+<ul>
+  <li><b>macOS (Homebrew):</b> <code>brew install fftw</code>. This installs the double, float and threaded versions. On Apple Silicon the library ends up in <code>/opt/homebrew/lib</code>, so add <code>-I/opt/homebrew/include -L/opt/homebrew/lib</code> to the compile line.</li>
+  <li><b>Ubuntu / Debian / WSL on Windows:</b> <code>sudo apt install libfftw3-dev</code>.</li>
+  <li><b>From source</b> (e.g. on a cluster without root access): download the tarball from fftw.org, then run <code>./configure --enable-float --enable-threads --enable-openmp --prefix=$HOME/local</code>, then <code>make</code> and <code>make install</code>, and add <code>-I$HOME/local/include -L$HOME/local/lib</code> when compiling.</li>
+</ul>
+Link with <code>-lfftw3f_threads -lfftw3f -lm</code> (in that order) and compile with <code>-fopenmp</code>. To test the installation, compile and run the small example below.
+</p>
+
+<h3>Conventions</h3>
+<p>
+FFTW computes the unnormalized transforms
+$$\delta_{\bf k} = \sum_{\bf j}\delta_{\bf j}\,e^{-2\pi i\,{\bf k}\cdot{\bf j}/N}, \qquad \delta_{\bf j} = \frac{1}{N^3}\sum_{\bf k}\delta_{\bf k}\,e^{+2\pi i\,{\bf k}\cdot{\bf j}/N},$$
+but the backward transform does <b>not</b> include the factor $1/N^3$: you have to divide by $N^3$ yourself after a forward-then-backward round trip. In a box of size $L$ the integer index $k_i$ along each axis corresponds to the wavenumber $2\pi k_i/L$, with $k_i = 0, 1, \ldots, N/2$ followed by the negative frequencies $-N/2+1, \ldots, -1$. The fundamental mode is $k_f = 2\pi/L$ and the Nyquist frequency is $k_{\rm Ny} = \pi N/L$. Relating the discrete transform to the continuous one, $\delta({\bf k}) \approx (L/N)^3\,\delta_{\bf k}$, and the power spectrum estimate is
+$$\hat{P}(k) = \frac{L^3}{N^6}\left<|\delta_{\bf k}|^2\right>_{|{\bf k}| \approx k}.$$
+</p>
+
+<p>
+Since the density field is real, $\delta_{-{\bf k}} = \delta_{\bf k}^*$, and only half of the modes need to be stored. The real-to-complex transform (<code>r2c</code>) returns an array of $N\times N\times(N/2+1)$ complex numbers, with the last index running over $k_z = 0,\ldots,N/2$ only. For an <i>in-place</i> transform the real array must be padded to $N\times N\times 2(N/2+1)$ floats, so element $(i,j,k)$ of the real grid is at index $(iN + j)\cdot 2(N/2+1) + k$. When summing $|\delta_{\bf k}|^2$ over modes, count the planes $k_z = 1,\ldots,N/2-1$ twice, since their mirror images $-k_z$ are not stored.
+</p>
+
+<h3>Basic usage</h3>
+<p>
+An FFTW transform is set up once as a <i>plan</i> and can then be executed many times, for example once per time step:
+<div class="text-center">
+  <div style="width:600px;display: inline-block;text-align: left">
+    <pre class="prettyprint">
+#include &lt;fftw3.h&gt;
+int N = 512;
+fftwf_init_threads();
+fftwf_plan_with_nthreads(4);               // use 4 threads
+// Padded real grid, also used for the complex output (in-place)
+float *grid = fftwf_alloc_real(size_t(N)*N*2*(N/2+1));
+fftwf_complex *cgrid = (fftwf_complex*) grid;
+fftwf_plan fwd = fftwf_plan_dft_r2c_3d(N, N, N, grid, cgrid, FFTW_ESTIMATE);
+fftwf_plan bwd = fftwf_plan_dft_c2r_3d(N, N, N, cgrid, grid, FFTW_ESTIMATE);
+
+// ... fill grid[(i*N + j)*2*(N/2+1) + k] with the density contrast ...
+fftwf_execute(fwd);   // now cgrid[(i*N + j)*(N/2+1) + k] holds delta_k
+// ... multiply by e.g. -1/k^2 (Poisson) or -i k_x/k^2 (force) ...
+fftwf_execute(bwd);   // back to real space; divide every element by N^3
+
+fftwf_destroy_plan(fwd); fftwf_destroy_plan(bwd); fftwf_free(grid);</pre>
+  </div>
+</div>
+Make the plans <i>before</i> filling the grid. <code>FFTW_ESTIMATE</code> leaves the data alone, while <code>FFTW_MEASURE</code> finds a faster algorithm but overwrites the array while it tests. Prefix <code>fftwf_</code> is the float version and <code>fftw_</code> the double version.
+</p>
+
+<h3>How it is used in Milestone V</h3>
+<p>
+<ul>
+  <li><b>Initial conditions.</b> Fill a grid with gaussian white noise, transform it, multiply each mode by $\sqrt{N^3P(k)/L^3}$, and obtain the displacement field $\Psi_{\bf k} = i{\bf k}\,\delta_{\bf k}/k^2$ with three backward transforms (one per component).</li>
+  <li><b>Gravity.</b> Each time step assigns the particles to the grid (CIC), does one forward transform, multiplies by $-\tfrac{3}{2}\Omega_m/(a k^2)$ to get the potential, and does three backward transforms of $-ik_i\phi_{\bf k}$ for the force components. See <a href="theory_nonlinear.php#poisson" style="display: inline">Algorithms for solving the Poisson equation</a>.</li>
+  <li><b>Power spectrum.</b> Transform the CIC density field, divide by the squared CIC window function, average $|\delta_{\bf k}|^2$ in shells of $|{\bf k}|$ and subtract the shot noise $L^3/N_{\rm part}$. See <a href="theory_nonlinear.php#powerest" style="display: inline">Algorithms for power-spectrum estimation</a>.</li>
+</ul>
+Memory is usually the limiting factor: one padded $512^3$ float grid takes about 0.5 GB, and the Milestone V code needs two of them plus the particles, about 1.5&ndash;2 GB in total.
 </p>
 
 <hr/>

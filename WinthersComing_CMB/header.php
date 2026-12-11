@@ -26,6 +26,8 @@
             <li><a href="theory_perturbations.php">M3: Perturbations</a></li>
             <li><a href="theory_observables.php">M4: Observables</a></li>
             <li><a href="theory_nonlinear.php">Non-linear structure</a></li>
+            <li class="divider"></li>
+            <li><a href="pdfs/ast5220_lecture_notes.pdf">Full lecture notes as a PDF book</a></li>
           </ul>
         </li>
 
@@ -38,6 +40,7 @@
             <li><a href="milestone2.php">II &mdash; Recombination history</a></li>
             <li><a href="milestone3.php">III &mdash; Evolution of structure</a></li>
             <li><a href="milestone4.php">IV &mdash; CMB &amp; matter power spectra</a></li>
+            <li><a href="milestone5.php">V &mdash; Non-linear structure (optional)</a></li>
             <li class="divider"></li>
             <li><a href="report.php">Writing the report</a></li>
           </ul>

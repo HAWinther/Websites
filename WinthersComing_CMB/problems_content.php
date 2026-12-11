@@ -8,6 +8,7 @@
 <a href="equations.php">1. List of equations, Christoffel symbols, tensors etc. that might be useful when solving problems</a><br>
 <a href="#Sets">2. Problem sets</a><br>
 <a href="#Exams">3. Old exams</a><br>
+<!--
 <a href="#More">4. More problems</a><br>
 <a href="#grcalc" class="toc-sub">4.1 Calculations with General Relativity (FLRW step by step)</a><br>
 <a href="#be2" class="toc-sub">4.2 Boltzmann-like equation for a very simple toy model</a><br>
@@ -18,6 +19,7 @@
 <a href="#basic" class="toc-sub">4.7 Exam problem: Warm up questions</a><br>
 <a href="#pow" class="toc-sub">4.8 Exam problem: The CMB and matter power-spectrum</a><br>
 <a href="#changed" class="toc-sub">4.9 Which parameters have changed?</a><br>
+-->
 </p>
 
 <hr/>
@@ -63,6 +65,7 @@ Here is a list of old exam problems:
 <br><a href="pdfs/exams/ast5220_v10_eng_final.pdf"                    style="display: inline">Exam 2010</a>
 </p>
 
+<!--
 <hr/>
 <header class="entry-header text-center">
   <h1 class="entry-title" id="More">More problems</h1>
@@ -537,4 +540,5 @@ c) Below I show the matter power-spectrum for two models. One with $\Omega_{M0} 
 <p align="center">
 <img src="images/matter_power_lcdm_scdm.png" width="50%"><br>
 </p>
+-->
 
