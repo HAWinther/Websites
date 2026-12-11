@@ -18,7 +18,7 @@
             <li><a href="index.php#about">About me</a></li>
             <li class="divider"></li>
             <li class="dropdown-header">Papers</li>
-            <li><a href="http://arxiv.org/find/astro-ph/1/au:+Winther_H/0/1/0/all/0/1">arXiv &#8599;</a></li>
+            <li><a href="https://arxiv.org/search/?searchtype=author&amp;query=Winther%2C+H+A">arXiv &#8599;</a></li>
             <li><a href="http://inspirehep.net/author/profile/H.A.Winther.1">INSPIRE-HEP &#8599;</a></li>
             <li><a href="https://scholar.google.com/citations?user=oDCHqpAAAAAJ&amp;hl=no">Google Scholar &#8599;</a></li>
             <li><a href="files/master_thesis_winther.pdf">Master thesis (2010)</a></li>

@@ -109,7 +109,7 @@
 </section>
 
 <div class="fp-about-btns fp-wide">
-  <a class="primary" href="http://arxiv.org/find/astro-ph/1/au:+Winther_H/0/1/0/all/0/1">Papers on arXiv</a>
+  <a class="primary" href="https://arxiv.org/search/?searchtype=author&amp;query=Winther%2C+H+A">Papers on arXiv</a>
   <a class="ghost" href="http://inspirehep.net/author/profile/H.A.Winther.1">INSPIRE-HEP</a>
   <a class="ghost" href="https://scholar.google.com/citations?user=oDCHqpAAAAAJ&amp;hl=no">Google Scholar</a>
   <a class="ghost" href="https://github.com/HAWinther">GitHub</a>
