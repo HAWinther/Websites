@@ -12,13 +12,10 @@
 .fp-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s,transform .2s;}
 @media (hover:hover){.fp-card:hover{box-shadow:0 10px 30px rgba(15,23,42,.10);transform:translateY(-2px);}}
 .fp-art{aspect-ratio:1/1;background:#031021 center/cover no-repeat;position:relative;}
-.fp-art span{position:absolute;left:16px;bottom:14px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(3,16,33,.65);padding:3px 9px;border-radius:999px;}
 .fp-copy{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1;}
 .fp-copy h3{margin:0 0 8px;font-size:22px;font-weight:700;color:#0f172a;}
 .body-text-markup .fp-copy p{color:#475569;font-size:15px;line-height:1.6;margin:0 0 18px;}
 .fp-plot{width:100%;height:auto;display:block;border:1px solid #f1f5f9;border-radius:6px;margin-top:auto;}
-.fp-links{margin-top:16px;font-size:14px;font-weight:600;display:flex;flex-wrap:wrap;gap:6px 18px;}
-.fp-links a{color:#2563eb;white-space:nowrap;}
 .body-text-markup p.fp-caption{font-size:13px;color:#64748b;margin:18px 0 0;}
 .fp-about{max-width:none;}
 .fp-github{display:flex;align-items:center;gap:10px;justify-content:center;margin:26px 0 6px;font-weight:600;}
@@ -34,32 +31,29 @@
 
   <div class="fp-cards">
     <article class="fp-card">
-      <div class="fp-art" style="background-image:url(images/card_expansion.jpg)" role="img" aria-label="Illustration of the expansion of the Universe"><span>Milestone I</span></div>
+      <div class="fp-art" style="background-image:url(images/card_expansion.jpg)" role="img" aria-label="Illustration of the expansion of the Universe"></div>
       <div class="fp-copy">
         <h3>The expanding Universe</h3>
         <p>Solve for the expansion history, compute distances to supernovae and BAO, and use them to measure $H_0$, $\Omega_M$ and $\Omega_\Lambda$.</p>
         <img class="fp-plot" src="images/backgroundplot_supernova_bao.png" alt="Luminosity and angular diameter distances from the course code compared with supernova and BAO data">
-        <div class="fp-links"><a href="milestone1.php">Background cosmology &rarr;</a></div>
       </div>
     </article>
 
     <article class="fp-card">
-      <div class="fp-art" style="background-image:url(images/card_cmb.jpg)" role="img" aria-label="Illustration of the CMB temperature fluctuations on the sky"><span>Milestones II &amp; IV</span></div>
+      <div class="fp-art" style="background-image:url(images/card_cmb.jpg)" role="img" aria-label="Illustration of the CMB temperature fluctuations on the sky"></div>
       <div class="fp-copy">
         <h3>The oldest light</h3>
         <p>Follow photons through recombination and connect the sound waves in the early plasma to the acoustic peaks in the CMB power spectrum.</p>
         <img class="fp-plot" src="images/powerspectrumplot_cell.png" alt="CMB temperature power spectrum from the course code compared with Planck data">
-        <div class="fp-links"><a href="milestone2.php">Recombination &rarr;</a><a href="milestone4.php">CMB spectrum &rarr;</a></div>
       </div>
     </article>
 
     <article class="fp-card">
-      <div class="fp-art" style="background-image:url(images/card_web.jpg)" role="img" aria-label="Illustration of the cosmic web of dark matter and galaxies"><span>Milestones III &amp; IV</span></div>
+      <div class="fp-art" style="background-image:url(images/card_web.jpg)" role="img" aria-label="Illustration of the cosmic web of dark matter and galaxies"></div>
       <div class="fp-copy">
         <h3>The cosmic web</h3>
         <p>Evolve the perturbations in dark matter, baryons, photons and neutrinos, and predict how matter clusters on all scales today.</p>
         <img class="fp-plot" src="images/powerspectrumplot_pofk_z0.0.png" alt="Matter power spectrum from the course code compared with galaxy survey data">
-        <div class="fp-links"><a href="milestone3.php">Perturbations &rarr;</a><a href="milestone4.php">Matter spectrum &rarr;</a></div>
       </div>
     </article>
   </div>
