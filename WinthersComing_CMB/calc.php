@@ -91,6 +91,7 @@ Dark energy is a cosmological constant by default. You can also use the <a href=
   <tr><td>$T_{\rm CMB}$ (K)</td><td><input type="number" step="any" id="bgc_TCMB" value="2.7255"></td><td>CMB temperature today</td></tr>
   <tr><td>$w_0$</td><td><input type="number" step="any" id="bgc_w0" value="-1.0"></td><td>Dark energy equation of state today</td></tr>
   <tr><td>$w_a$</td><td><input type="number" step="any" id="bgc_wa" value="0.0"></td><td>Time variation of $w$</td></tr>
+  <tr><td>$\lambda$</td><td><input type="number" step="any" id="bgc_lambdaG" value="1.0"></td><td>Newton's constant $G\to\lambda^2 G$ at fixed physical densities $\omega_i = \Omega_i h^2$, so $H_0 = 100\lambda h$ km/s/Mpc (the <a href="milestone1.php#Models" style="display: inline">varying-$G$ variant</a>)</td></tr>
   <tr><td colspan="3"><h3>Output</h3></td></tr>
   <tr><td>$x_{\rm min}$</td><td><input type="number" step="any" id="bgc_xmin" value="-18.42"></td><td>First point in the plots and the file ($\ge \ln 10^{-8} \approx -18.42$)</td></tr>
   <tr><td>$x_{\rm max}$</td><td><input type="number" step="any" id="bgc_xmax" value="0.0"></td><td>Last point (up to 5 to see the future)</td></tr>
@@ -381,8 +382,10 @@ function CMBCORE(){
   // Background solver
   //====================================================
   function computeBackground(p){
-    var H0 = p.h * C.H0_over_h;
-    var OmegaR  = 2.0 * Math.PI * Math.PI / 30.0 * Math.pow(C.kb * p.TCMB, 4) / (Math.pow(C.hbar, 3) * Math.pow(C.c, 5)) * 8.0 * Math.PI * C.G / (3.0 * H0 * H0);
+    // G -> lambda^2 G at fixed physical densities omega_i = Omega_i h^2: H -> lambda H, and rho_crit = 3H0^2/(8 pi G) does not change
+    var lambdaG = (p.lambdaG === undefined) ? 1.0 : p.lambdaG, Geff = lambdaG * lambdaG * C.G;
+    var H0 = p.h * lambdaG * C.H0_over_h;
+    var OmegaR  = 2.0 * Math.PI * Math.PI / 30.0 * Math.pow(C.kb * p.TCMB, 4) / (Math.pow(C.hbar, 3) * Math.pow(C.c, 5)) * 8.0 * Math.PI * Geff / (3.0 * H0 * H0);
     var OmegaNu = p.Neff * 7.0 / 8.0 * Math.pow(4.0 / 11.0, 4.0 / 3.0) * OmegaR;
     var OmegaLambda = 1.0 - p.OmegaB - p.OmegaCDM - p.OmegaK - OmegaR - OmegaNu;
     var OmegaM = p.OmegaB + p.OmegaCDM;
@@ -485,7 +488,7 @@ function CMBCORE(){
     if(ev.acc === null) ev.acc = root(function(xx){ return u3(xx)[1]; }, -5.0, 5.0);
     ev.mL  = (OmegaLambda != 0) ? root(function(xx){ return OmegaM * Math.exp(-3 * xx) - OmegaLambda * de(xx)[0]; }, -10.0, 5.0) : null;
 
-    return { p: p, H0: H0, OmegaR: OmegaR, OmegaNu: OmegaNu, OmegaLambda: OmegaLambda, OmegaM: OmegaM,
+    return { p: p, H0: H0, Geff: Geff, hH: H0 / C.H0_over_h, OmegaR: OmegaR, OmegaNu: OmegaNu, OmegaLambda: OmegaLambda, OmegaM: OmegaM,
              Hp: Hp, dHpdx: dHpdx, ddHpddx: ddHpddx, Omegas: Omegas, eta: eta, t: t_of, chi: chi, dA: dA, dL: dL,
              D: D_of, f: f_of, eta0: eta0, events: ev };
   }
@@ -502,7 +505,7 @@ function CMBCORE(){
   function computeRecombination(bg, r){
     var H0 = bg.H0, OmegaB = bg.p.OmegaB, OmegaR = bg.OmegaR, TCMB = bg.p.TCMB, Yp = r.Yp;
     if(!(OmegaB > 0)) throw new Error("Recombination needs baryons (OmegaB > 0).");
-    var nb0 = 3.0 * H0 * H0 * OmegaB / (8.0 * Math.PI * C.G * C.m_H);
+    var nb0 = 3.0 * H0 * H0 * OmegaB / (8.0 * Math.PI * bg.Geff * C.m_H);
     var fHe = Yp / (4.0 * (1.0 - Yp));
     function nb(x){ return nb0 * Math.exp(-3 * x); }
     function nH(x){ return (1.0 - Yp) * nb(x); }
@@ -1362,8 +1365,8 @@ function CMBCORE(){
   //====================================================
   // Page logic
   //====================================================
-  var FIDUCIAL = { h: 0.67, OmegaB: 0.05, OmegaCDM: 0.267, OmegaK: 0.0, Neff: 3.046, TCMB: 2.7255, w0: -1.0, wa: 0.0, xmin: -18.42, xmax: 0.0, npts: 2000 };
-  var KEYS = ["h", "OmegaB", "OmegaCDM", "OmegaK", "Neff", "TCMB", "w0", "wa", "xmin", "xmax", "npts"];
+  var FIDUCIAL = { h: 0.67, OmegaB: 0.05, OmegaCDM: 0.267, OmegaK: 0.0, Neff: 3.046, TCMB: 2.7255, w0: -1.0, wa: 0.0, lambdaG: 1.0, xmin: -18.42, xmax: 0.0, npts: 2000 };
+  var KEYS = ["h", "OmegaB", "OmegaCDM", "OmegaK", "Neff", "TCMB", "w0", "wa", "lambdaG", "xmin", "xmax", "npts"];
   var supernovae = null, last = null;
   var COL = { s1: "#257de0", s2: "#f47230", s3: "#00b894", s4: "#f2a600", ink: "#191919" };
 
@@ -1380,6 +1383,7 @@ function CMBCORE(){
     if(!(p.OmegaB + p.OmegaCDM > 0)) throw new Error("You need some matter (OmegaB + OmegaCDM > 0).");
     if(!(p.TCMB > 0)) throw new Error("TCMB must be positive (the integration starts deep in the radiation era).");
     if(p.Neff < 0) throw new Error("Neff must be non-negative.");
+    if(!(p.lambdaG > 0 && p.lambdaG < 10)) throw new Error("lambda must be between 0 and 10.");
     if(p.xmin < X_START - 1e-6) p.xmin = X_START;
     if(p.xmax > 5) throw new Error("xmax must be at most 5.");
     if(!(p.xmax > p.xmin)) throw new Error("xmax must be larger than xmin.");
@@ -1489,7 +1493,7 @@ function CMBCORE(){
   function makeFile(bg){
     var p = bg.p, lines = [];
     lines.push("# Background cosmology computed with https://cmb.wintherscoming.no/calc.php");
-    lines.push("# h = " + p.h + "  OmegaB = " + p.OmegaB + "  OmegaCDM = " + p.OmegaCDM + "  OmegaK = " + p.OmegaK + "  Neff = " + p.Neff + "  TCMB = " + p.TCMB + " K  w0 = " + p.w0 + "  wa = " + p.wa);
+    lines.push("# h = " + p.h + "  OmegaB = " + p.OmegaB + "  OmegaCDM = " + p.OmegaCDM + "  OmegaK = " + p.OmegaK + "  Neff = " + p.Neff + "  TCMB = " + p.TCMB + " K  w0 = " + p.w0 + "  wa = " + p.wa + "  lambda = " + p.lambdaG);
     lines.push("# Derived: OmegaR (photons) = " + bg.OmegaR.toExponential(8) + "  OmegaNu = " + bg.OmegaNu.toExponential(8) + "  OmegaLambda = " + bg.OmegaLambda.toPrecision(10) + "  H0 = " + bg.H0.toExponential(8) + " 1/s");
     lines.push("# Columns (SI units): 1:x  2:eta [m]  3:Hp [1/s]  4:dHp/dx [1/s]  5:OmegaB  6:OmegaCDM  7:OmegaLambda  8:OmegaR  9:OmegaNu  10:OmegaK");
     lines.push("#                     11:d2Hp/dx2 [1/s]  12:t [s]  13:chi [m]  14:d_A [m]  15:d_L [m]  16:D (D(x=0)=1)  17:f = dlnD/dx");
@@ -1666,7 +1670,7 @@ function CMBCORE(){
   function makeRecFile(rc){
     var r = rc.r, p = rc.bg.p, d = rc.derived, lines = [];
     lines.push("# Recombination history computed with https://cmb.wintherscoming.no/calc.php");
-    lines.push("# h = " + p.h + "  OmegaB = " + p.OmegaB + "  OmegaCDM = " + p.OmegaCDM + "  OmegaK = " + p.OmegaK + "  Neff = " + p.Neff + "  TCMB = " + p.TCMB + " K  w0 = " + p.w0 + "  wa = " + p.wa);
+    lines.push("# h = " + p.h + "  OmegaB = " + p.OmegaB + "  OmegaCDM = " + p.OmegaCDM + "  OmegaK = " + p.OmegaK + "  Neff = " + p.Neff + "  TCMB = " + p.TCMB + " K  w0 = " + p.w0 + "  wa = " + p.wa + "  lambda = " + p.lambdaG);
     lines.push("# Yp = " + r.Yp + "  helium = " + (r.helium ? "yes" : "no") + "  reionization = " + (r.reion ? "yes (z_reion = " + r.z_reion + ", dz = " + r.dz_reion + (r.helium ? ", z_He = " + r.z_He + ", dz_He = " + r.dz_He : "") + ")" : "no") + "  fudge = " + r.fudge);
     var z = function(x){ return x === null ? "none" : (Math.exp(-x) - 1).toFixed(3); };
     lines.push("# Without reionization: z* (tau=1) = " + z(d.x_star) + "  z_d (tau_b=1) = " + z(d.x_drag) + "  r_s = " + (d.rs / C.Mpc).toFixed(4) + " Mpc  r_d = " + (d.rd / C.Mpc).toFixed(4) + " Mpc  100theta* = " + (100 * d.theta).toFixed(6));
@@ -1712,7 +1716,7 @@ function CMBCORE(){
   }
   function recReset(){ recSet(REC_FIDUCIAL); recRun(); }
   function recPlanck(){
-    var h = 0.6736, bgv = { h: h, OmegaB: +(0.02237 / (h * h)).toPrecision(10), OmegaCDM: +(0.1200 / (h * h)).toPrecision(10), OmegaK: 0, Neff: 3.046, TCMB: 2.7255, w0: -1, wa: 0 };
+    var h = 0.6736, bgv = { h: h, OmegaB: +(0.02237 / (h * h)).toPrecision(10), OmegaCDM: +(0.1200 / (h * h)).toPrecision(10), OmegaK: 0, Neff: 3.046, TCMB: 2.7255, w0: -1, wa: 0, lambdaG: 1 };
     for(var k in bgv) document.getElementById("bgc_" + k).value = bgv[k];
     var r = {}; for(var q in REC_FIDUCIAL) r[q] = REC_FIDUCIAL[q];
     r.helium = false; recSet(r);
@@ -1759,7 +1763,7 @@ function CMBCORE(){
     h += row("End of tight coupling", ev.tc);
     h += row("Last scattering, &tau; = 1", ev.star);
     h += "</table><table class='bgc-out'>";
-    h += "<tr><td>k</td><td>" + fmt(Q.k) + " /Mpc = " + fmt(Q.k / bg.p.h) + " h/Mpc</td></tr>";
+    h += "<tr><td>k</td><td>" + fmt(Q.k) + " /Mpc = " + fmt(Q.k / bg.hH) + " h/Mpc</td></tr>";
     h += "<tr><td>Wavelength 2&pi;/k</td><td>" + fmt(2 * Math.PI / Q.k) + " Mpc</td></tr>";
     h += "<tr><td>ck/H<sub>0</sub></td><td>" + fmt(C.c * Q.k / C.Mpc / bg.H0) + "</td></tr>";
     h += "<tr><td>&Phi; today / &Phi; initial</td><td>" + (Q.Phi[Q.Phi.length - 1] / Q.Phi[0]).toFixed(5) + "</td></tr>";
@@ -1834,7 +1838,7 @@ function CMBCORE(){
     var eta0 = bg.eta0, k = Q.k / C.Mpc;
     lines.push("# Perturbations computed with https://cmb.wintherscoming.no/calc.php");
     lines.push("# k = " + Q.k + " /Mpc  polarization = " + (o.polarization ? "yes" : "no") + "  neutrinos = " + (o.neutrinos ? "yes" : "no") + "  number of multipoles = " + o.lmax);
-    lines.push("# h = " + p.h + "  OmegaB = " + p.OmegaB + "  OmegaCDM = " + p.OmegaCDM + "  OmegaK = " + p.OmegaK + "  Neff = " + p.Neff + "  TCMB = " + p.TCMB + " K  w0 = " + p.w0 + "  wa = " + p.wa);
+    lines.push("# h = " + p.h + "  OmegaB = " + p.OmegaB + "  OmegaCDM = " + p.OmegaCDM + "  OmegaK = " + p.OmegaK + "  Neff = " + p.Neff + "  TCMB = " + p.TCMB + " K  w0 = " + p.w0 + "  wa = " + p.wa + "  lambda = " + p.lambdaG);
     lines.push("# Yp = " + r.Yp + "  helium = " + (r.helium ? "yes" : "no") + "  reionization = " + (r.reion ? "yes (z_reion = " + r.z_reion + ", dz = " + r.dz_reion + ")" : "no") + "  fudge = " + r.fudge);
     lines.push("# Columns: 1:x  2:Theta0  3:Theta1  4:Theta2  5:Phi  6:Psi  7:Pi  8:S_T  9:S_T*j_5  10:S_T*j_50  11:S_T*j_500");
     lines.push("#          12:delta_cdm  13:delta_b  14:v_cdm  15:v_b  16:ThetaP0  17:ThetaP1  18:ThetaP2  19:Nu0  20:Nu1  21:Nu2  22:Delta_M");
@@ -1993,7 +1997,7 @@ function CMBCORE(){
     if(!(As > 0) || !isFinite(ns)) throw new Error("A_s must be positive and n_s a number.");
     R.As = As; R.ns = ns;
     R.cl = core.computeCells({ ells: R.ells, kf: R.kf, ThT: R.ThT, ThE: R.ThE, TCMB: R.p.TCMB }, As, ns, KPIVOT);
-    R.pk = core.computePofk(R.kP, R.dM, As, ns, KPIVOT, R.p.h);
+    R.pk = core.computePofk(R.kP, R.dM, As, ns, KPIVOT, R.bg.hH);
   }
 
   function clSummary(R){
@@ -2021,7 +2025,7 @@ function CMBCORE(){
       series: [{ name: "This calculator (unlensed)", x: cl.ell, y: cl.EE, color: COL.s2 }], points: D.EE ? { name: "Planck 2018", x: D.EE.x, y: D.EE.y, e: D.EE.e, color: COL.ink } : null, xinfo: li });
     plot(document.getElementById("cl_p3"), { title: "Temperature-polarization cross spectrum", xlabel: "ℓ", ylabel: "ℓ(ℓ+1)C_ℓ/2π (μK²)", xlog: true, xlim: [2, R.o.lmax],
       series: [{ name: "This calculator (unlensed)", x: cl.ell, y: cl.TE, color: COL.s3 }], points: D.TE ? { name: "Planck 2018", x: D.TE.x, y: D.TE.y, e: D.TE.e, color: COL.ink } : null, hlines: [{ y: 0 }], xinfo: li });
-    var bg = R.bg, keq = bg.events.eq !== null ? bg.Hp(bg.events.eq) / C.c * C.Mpc / R.p.h : null; // k_eq = a_eq H(a_eq)/c
+    var bg = R.bg, keq = bg.events.eq !== null ? bg.Hp(bg.events.eq) / C.c * C.Mpc / R.bg.hH : null; // k_eq = a_eq H(a_eq)/c
     plot(document.getElementById("cl_p4"), { title: "Matter power spectrum today", xlabel: "k (h/Mpc)", ylabel: "P(k) (Mpc/h)³", xlog: true, ylog: true, xlim: [pk.k[0], pk.k[pk.k.length - 1]],
       series: [{ name: "This calculator (linear)", x: pk.k, y: pk.P, color: COL.s1 }], points: D.PK ? { name: "SDSS DR7 LRG, WMAP/ACT", x: D.PK.x, y: D.PK.y, e: D.PK.e, color: COL.ink } : null,
       vlines: keq ? [{ x: keq, label: "k_eq" }] : [], xinfo: function(x){ return "k = " + fmt(x) + " h/Mpc"; } });
@@ -2089,7 +2093,7 @@ function CMBCORE(){
     if(!CLres) return;
     var R = CLres, p = R.p, r = R.r, lines = [];
     lines.push("# CMB power spectra from cmb.wintherscoming.no/calc.php (unlensed). D_ell = ell(ell+1)C_ell/(2pi) in muK^2");
-    lines.push("# h = " + p.h + "  OmegaB = " + p.OmegaB + "  OmegaCDM = " + p.OmegaCDM + "  OmegaK = " + p.OmegaK + "  Neff = " + p.Neff + "  TCMB = " + p.TCMB + " K  w0 = " + p.w0 + "  wa = " + p.wa);
+    lines.push("# h = " + p.h + "  OmegaB = " + p.OmegaB + "  OmegaCDM = " + p.OmegaCDM + "  OmegaK = " + p.OmegaK + "  Neff = " + p.Neff + "  TCMB = " + p.TCMB + " K  w0 = " + p.w0 + "  wa = " + p.wa + "  lambda = " + p.lambdaG);
     lines.push("# Yp = " + r.Yp + "  reionization = " + (r.reion ? "yes (z_reion = " + r.z_reion + ", dz = " + r.dz_reion + ")" : "no") + "  A_s = " + R.As + "  n_s = " + R.ns + "  k_pivot = " + KPIVOT + "/Mpc");
     lines.push("# Columns: 1:ell  2:TT  3:EE  4:TE");
     R.cl.ell.forEach(function(l, i){ lines.push(l + " " + R.cl.TT[i].toExponential(6) + " " + R.cl.EE[i].toExponential(6) + " " + R.cl.TE[i].toExponential(6)); });

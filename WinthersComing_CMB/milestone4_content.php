@@ -379,6 +379,7 @@ Here your variant from the earlier milestones gets its final verdict. Show what 
 <tr><td>$N_{\rm eff}$ (II/III)</td><td>Damping tail relative to the peak spacing; phase shift of the peaks</td><td>Turnover moves with $k_{\rm eq}$</td></tr>
 <tr><td>Varying $m_e$ or $\alpha$ (II)</td><td>Peak positions and damping tail through $z_*$ and $r_s$</td><td>BAO scale</td></tr>
 <tr><td>Clumping, DM annihilation (II)</td><td>Damping tail; extra polarization at low $\ell$ for annihilation</td><td>Little</td></tr>
+<tr><td>Varying $G$ (I-III)</td><td>Peaks barely move ($r_s$ and $D_M(z_*)$ both scale as $1/\lambda$), so the CMB-inferred $H_0$ scales with $\lambda$. What remains is the damping tail (the diffusion length scales as $\lambda^{-1/2}$; about $5\%$ at $\ell = 2000$ for $\lambda = 1.05$) and $\tau_{\rm reion}\propto 1/\lambda$ in low-$\ell$ EE. Fit $\lambda$ together with $h$: how well does Planck measure $G$ at recombination? (This is the scaling symmetry of <a href="https://arxiv.org/abs/2107.13000" style="display: inline">Cyr-Racine, Ge &amp; Knox 2022</a>.)</td><td>Almost none in $h$/Mpc units</td></tr>
 <tr><td>Baryon loading (III)</td><td>Odd/even peak heights</td><td>BAO amplitude and small-scale suppression</td></tr>
 <tr><td>Isocurvature (III)</td><td>Peaks shifted by about half a period; excess on large scales</td><td>Small</td></tr>
 <tr><td>DM sound speed (III)</td><td>Little</td><td>Cut-off below the Jeans scale</td></tr>
