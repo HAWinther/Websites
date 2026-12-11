@@ -1,10 +1,13 @@
 <?php
-// Store a question / feedback from the quiz page in comments.txt.
+// Store a question / feedback from the quiz page in comments.txt (see storage.php for where) and e-mail it to us.
 // Called in the background by the quiz with ajax=1 (answers "OK" or "ERROR: ..."), or opened directly (shows a page).
+require __DIR__ . '/storage.php';
 
 $ajax = !empty($_REQUEST['ajax']);
 $comments = isset($_POST['comments']) ? $_POST['comments'] : (isset($_GET['comments']) ? $_GET['comments'] : "");
 $comments = trim((string) $comments);
+// Spam bots fill in every field; people never see the hidden "website" field. Say OK, but drop it.
+$is_bot = !empty($_POST['website']);
 $errormsg = "";
 $notok = false;
 
@@ -14,19 +17,15 @@ if ($comments === "") {
 } else if (strlen($comments) > 10000) {
   $notok = true;
   $errormsg = "for lang tilbakemelding (maks 10000 tegn)";
-} else {
-  // Obtain lock
-  $lockfile = "/home/5/w/wintherscoming/ast1010/lock.txt";
-  $fp_lock = @fopen($lockfile, "r+");
-  if (!$fp_lock || !flock($fp_lock, LOCK_EX)) {
+} else if (!$is_bot) {
+  $entry = "[" . date('Y-m-d H:i') . "]\n" . $comments . "\n====================\n";
+  if (!ast_append('comments.txt', $entry)) {
     $notok = true;
     $errormsg = "fikk ikke lagret, prøv igjen";
-    if ($fp_lock) fclose($fp_lock);
-  } else {
-    $commentfile = '/home/5/w/wintherscoming/ast1010/comments.txt';
-    file_put_contents($commentfile, $comments . "\n====================\n", FILE_APPEND);
-    flock($fp_lock, LOCK_UN);
-    fclose($fp_lock);
+  } else if (AST_FEEDBACK_EMAIL !== '') {
+    // Best effort: the feedback is stored even if the mail can't be sent
+    @mail(AST_FEEDBACK_EMAIL, '=?UTF-8?B?' . base64_encode('AST1010: ny tilbakemelding') . '?=', $comments,
+          "From: AST1010-quiz <noreply@wintherscoming.no>\r\nContent-Type: text/plain; charset=UTF-8");
   }
 }
 

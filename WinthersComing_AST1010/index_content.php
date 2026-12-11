@@ -204,7 +204,7 @@ function loadResults(){
   playerdata = [];
   
   // Here we use a trick to prevent caching. If no PHP just remove everything after .txt
-  fetch('results.txt?version='+<?= time() ?>)
+  fetch('results.php', {cache: 'no-store'})
   .then(response => response.text())
   .then((_data) => {
   leaderboard = _data;
@@ -218,7 +218,7 @@ function loadResults(){
   });
 }
 
-// Escape text from outside (nicknames in results.txt) before it is put into the page as HTML
+// Escape text from outside (nicknames in the leaderboard) before it is put into the page as HTML
 function escapeHtml(str){
   return String(str).replace(/[&<>"']/g, function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
@@ -580,6 +580,7 @@ function feedbackPage(){
   
   html += "<p align=\"center\">";
   html += "<textarea id=\"comments\" rows=\"7\" maxlength=\"10000\" style=\"resize: vertical;\"></textarea>";
+  html += "<input type=\"text\" id=\"website\" name=\"website\" tabindex=\"-1\" autocomplete=\"off\" aria-hidden=\"true\" style=\"position:absolute;left:-9999px;\">";
   html += "<br><button type=\"button\" onclick=\"send_comments();\">Send tilbakemelding</button>";
   html += "<br><span id=\"feedbackstatus\" class=\"quiz-status\"></span>";
   html += "</p>";
@@ -946,12 +947,12 @@ function saveResult(button){
   var numquestions = questions.length;
   // Hash the UTF-8 bytes, as PHP does (otherwise nicks with æ, ø or å never match)
   var hash = MD5(unescape(encodeURIComponent(nick + points.toString() + numquestions.toString() + time.toString())));
-  var url = "save.php?ajax=1&points="+points+"&nick="+encodeURIComponent(nick)+"&numquestions="+numquestions+"&time="+time+"&control="+hash;
+  var body = new URLSearchParams({ajax: "1", points: points, nick: nick, numquestions: numquestions, time: time, control: hash});
 
   if(button) button.disabled = true;
   status.className = "quiz-status";
   status.textContent = "Lagrer...";
-  fetch(url, {cache: "no-store"})
+  fetch("save.php", {method: "POST", body: body, cache: "no-store"})
     .then(function(response){ return response.text(); })
     .then(function(text){
       if(text.trim() == "OK"){
@@ -1009,6 +1010,7 @@ function send_comments(){
   var body = new URLSearchParams();
   body.append("ajax", "1");
   body.append("comments", comments);
+  body.append("website", document.getElementById('website').value);
   status.className = "quiz-status";
   status.textContent = "Sender...";
   fetch("feedback.php", {method: "POST", body: body})

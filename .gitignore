@@ -43,3 +43,6 @@
 /WinthersComing_AST1010/results.txt
 /WinthersComing_AST1010/comments.txt
 /WinthersComing_AST1010/lock.txt
+
+# Quiz data folder that storage.php makes next to the AST1010 site when it runs locally
+/ast1010_data/

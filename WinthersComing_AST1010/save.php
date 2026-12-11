@@ -1,6 +1,10 @@
 <?php
-// Store a quiz result (nick points numquestions) in results.txt for the leaderboard.
-// Called in the background by the quiz with ajax=1 (answers "OK" or "ERROR: ..."), or opened directly (shows a page).
+// Store a quiz result ("nick points numquestions unixtime") in results.txt for the leaderboard (see storage.php for where).
+// Called in the background by the quiz with a POST and ajax=1 (answers "OK" or "ERROR: ..."), or opened directly (shows a page).
+//
+// Note: the quiz runs in the browser and database.json holds the answers, so a determined student can always fake a
+// score. The checks below only stop broken or hand-edited requests; the leaderboard is for fun, not for grades.
+require __DIR__ . '/storage.php';
 
 $ajax = !empty($_REQUEST['ajax']);
 $errormsg = "";
@@ -8,11 +12,11 @@ $notok = false;
 
 // Read and check the parameters. The nick ends up in results.txt and on the leaderboard,
 // so only letters, digits, - and _ are allowed (no spaces: the file is space separated)
-$points       = isset($_GET['points']) ? $_GET['points'] : "0";
-$nick         = isset($_GET['nick']) ? trim($_GET['nick']) : "";
-$time         = isset($_GET['time']) ? $_GET['time'] : "";
-$numquestions = isset($_GET['numquestions']) ? $_GET['numquestions'] : "";
-$control      = isset($_GET['control']) ? $_GET['control'] : "";
+$points       = isset($_REQUEST['points']) ? $_REQUEST['points'] : "0";
+$nick         = isset($_REQUEST['nick']) ? trim($_REQUEST['nick']) : "";
+$time         = isset($_REQUEST['time']) ? $_REQUEST['time'] : "";
+$numquestions = isset($_REQUEST['numquestions']) ? $_REQUEST['numquestions'] : "";
+$control      = isset($_REQUEST['control']) ? $_REQUEST['control'] : "";
 
 if ($nick === "" || $time === "" || $numquestions === "" || $control === "") {
   $notok = true;
@@ -36,18 +40,9 @@ if ($nick === "" || $time === "" || $numquestions === "" || $control === "") {
 }
 
 if (!$notok) {
-  // Obtain lock
-  $lockfile = "/home/5/w/wintherscoming/ast1010/lock.txt";
-  $fp_lock = @fopen($lockfile, "r+");
-  if (!$fp_lock || !flock($fp_lock, LOCK_EX)) {
+  if (!ast_append('results.txt', $nick . " " . (int) $points . " " . (int) $numquestions . " " . time() . "\n")) {
     $notok = true;
     $errormsg = "fikk ikke lagret, prøv igjen";
-    if ($fp_lock) fclose($fp_lock);
-  } else {
-    $resultfile = '/home/5/w/wintherscoming/ast1010/results.txt';
-    file_put_contents($resultfile, $nick . " " . (int) $points . " " . (int) $numquestions . "\n", FILE_APPEND);
-    flock($fp_lock, LOCK_UN);
-    fclose($fp_lock);
   }
 }
 

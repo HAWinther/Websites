@@ -1,0 +1,4 @@
+# The quiz data is kept outside the site folder (see storage.php); deny the old copies if they are still here
+<FilesMatch "^(results|comments|lock)\.txt$">
+  Require all denied
+</FilesMatch>
