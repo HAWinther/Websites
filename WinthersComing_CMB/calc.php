@@ -7,8 +7,8 @@
   <?php include('head.php'); ?>
 
   <!-- Set title and description -->
-  <title>Online Calculator for the Background, Recombination and Perturbations</title>
-  <meta name="description" content="Compute the background evolution, the recombination history and the perturbations of a FLRW universe in your browser and download the data">
+  <title>Online Calculator for the Background, Recombination, Perturbations and Power Spectra</title>
+  <meta name="description" content="Compute the background evolution, the recombination history, the perturbations and the CMB and matter power spectra of a FLRW universe in your browser and download the data">
 
   <style>
     .bgc-root { --surface-1:#ffffff; --text-primary:#191919; --text-secondary:#666666; --grid:#e6e6e6; --axis:#999999;
@@ -57,6 +57,7 @@
 <a href="calc.php#run">1. Compute Background Evolution</a><br>
 <a href="calc.php#recomb">2. Compute Recombination History</a><br>
 <a href="calc.php#perturbations">3. Compute Perturbations (one k)</a><br>
+<a href="calc.php#spectra">4. Compute the CMB and Matter Power Spectra</a><br>
 </p>
 
 <hr/>
@@ -237,7 +238,7 @@ The first nine columns are what the template's <code>RecombinationHistory::outpu
 <hr/>
 
 <p>
-This part solves the Einstein-Boltzmann equations of <a href="milestone3.php" style="display: inline">Milestone III</a> for a single wavenumber $k$, using the background and the recombination history computed above (all Compute buttons update all sections). The equations, initial conditions and tight coupling approximation are exactly those on the Milestone III page, with $\Psi = -1/(\frac{3}{2}+\frac{2f_\nu}{5})$ initially. Tight coupling ends when $|\tau'| = 10\max(1, ck/\mathcal{H})$, but no later than $x = -8.3$. The ODEs are solved from $a = 10^{-8}$ with an adaptive Runge-Kutta (Dormand-Prince) method with relative tolerance $10^{-7}$. This is an explicit method, so after tight coupling it has to take steps of order $(\mathcal{H}/ck)^2$ to stay stable (see the remark about stiff solvers on the Milestone III page): it takes about 0.1 s for $k = 0.1/$Mpc and a few seconds for $k = 0.5/$Mpc.
+This part solves the Einstein-Boltzmann equations of <a href="milestone3.php" style="display: inline">Milestone III</a> for a single wavenumber $k$, using the background and the recombination history computed above (all Compute buttons update all sections). The equations, initial conditions and tight coupling approximation are exactly those on the Milestone III page, with $\Psi = -1/(\frac{3}{2}+\frac{2f_\nu}{5})$ initially. Tight coupling ends when $|\tau'| = 10\max(1, ck/\mathcal{H})$, but no later than $x = -8.3$. The ODEs are solved from $a = 10^{-8}$ with an adaptive implicit (Rosenbrock) method of fourth order with relative tolerance $10^{-5}$. The equations are linear, $y' = A(x)y$, so the Jacobian $A$ is known exactly. An implicit method is needed because the system is stiff (see the remark about stiff solvers on the Milestone III page): an explicit method like Runge-Kutta would have to take steps of order $(\mathcal{H}/ck)^2$ after tight coupling. Solving takes about 0.1 s for $k = 0.1/$Mpc and 1&ndash;2 s for $k = 0.5/$Mpc.
 </p>
 
 <div class="table-responsive">
@@ -305,8 +306,65 @@ The downloaded file <code>perturbations_k&lt;k&gt;.txt</code> has a header with 
 The first eleven columns are what the template's <code>Perturbations::output</code> writes. The perturbations themselves should agree with yours to better than a percent until well after recombination. The photon multipoles at late times depend on $\ell_{\rm max}$ (the truncation of the hierarchy reflects power back into the low multipoles), and the source function is more sensitive to numerical details than the rest because it contains derivatives.
 </p>
 
+<hr/>
+<header class="entry-header text-center">
+  <h1 class="entry-title" id="spectra">Compute the CMB and Matter Power Spectra</h1>
+</header>
+<hr/>
+
+<p>
+This part does all of <a href="milestone4.php" style="display: inline">Milestone IV</a> for the background and recombination history above: it solves the perturbations of section 3 (with polarization and neutrinos, $\ell_{\rm max}+1 = 8$) for many values of $k$, does the line-of-sight integrals and computes the CMB power spectra $C_\ell^{TT}$, $C_\ell^{EE}$, $C_\ell^{TE}$ and the matter power spectrum $P(k)$ today. It takes 5&ndash;30 seconds depending on your computer (about 10 s on a laptop with 4 cores), so it only runs when you press the button. The work is spread over all the cores of your computer (web workers).
+</p>
+<p>
+The method is the one on the Milestone IV page:
+</p>
+<ul>
+<li>The source functions $\tilde{S}_T(k,x)$ and $\tilde{S}_E(k,x)$ are computed for about 150 values of $k$ up to $k_{\rm max} = 0.3$/Mpc (more for $\ell_{\rm max} > 2000$). The values are spaced logarithmically at the lowest $k$, with $\Delta k = 1.5\cdot 10^{-4}$/Mpc up to $0.01$/Mpc (the late-time sources oscillate in $k$ with a period of about $2\pi/\eta$) and then evenly in $\sqrt{k}$. This is the time-consuming part. The ODEs are solved with relative tolerance $10^{-4}$.</li>
+<li>The line-of-sight integrals $\Theta_\ell(k) = \int_{-8.3}^0 \tilde{S}_T(k,x)j_\ell(k(\eta_0-\eta))dx$ and $\Theta^E_\ell(k) = \sqrt{\frac{(\ell+2)!}{(\ell-2)!}}\int \tilde{S}_E(k,x)j_\ell(k(\eta_0-\eta))dx$ use the trapezoid rule with $\Delta x = 0.0025$. They are done for about 65 values of $\ell$ and on a fine $k$-grid with $\Delta k = 2\pi/(6\eta_0)$, interpolating the sources in $k$ with cubic polynomials. The Bessel functions are tabulated with $\Delta z = 0.05$.</li>
+<li>$C_\ell = 4\pi\int_0^{k_{\rm max}} P_{\mathcal{R}}(k)\Theta_\ell(k)^2\frac{dk}{k}$ with $P_{\mathcal{R}} = A_s(k/k_{\rm pivot})^{n_s-1}$ and $k_{\rm pivot} = 0.05$/Mpc, and the result is splined to every $\ell$. If you change only $A_s$ or $n_s$ the spectra update instantly (press Enter), since $\Theta_\ell(k)$ does not depend on them.</li>
+<li>$P(k) = |\Delta_M(k,x=0)|^2\frac{2\pi^2}{k^3}P_{\mathcal{R}}(k)$, using the same $k$-values plus some extra ones up to $k = 2$/Mpc (for these the radiation multipoles are solved with a loose tolerance, as they don't matter for $\Delta_M$ today).</li>
+</ul>
+<p>
+For the fiducial cosmology the results agree with CAMB (same parameters, no lensing) to better than $1\%$ for TT, about $2\%$ for EE (CAMB uses a more accurate recombination history and a slightly different reionization model) and $0.5\%$ for $P(k)$. The spectra are unlensed, so at high $\ell$ they differ from the Planck data (which include lensing) by a few percent; lensing smooths out the peaks. Curvature is not included in the line-of-sight integrals (they use flat-space Bessel functions), so for $\Omega_K \neq 0$ the spectra are only approximate.
+</p>
+
+<div class="table-responsive">
+<table class="bgc-in">
+  <tr><td colspan="3"><h3>Parameters</h3></td></tr>
+  <tr><td>$A_s$</td><td><input type="number" step="any" id="cl_As" value="2.1e-9"></td><td>Amplitude of the primordial power spectrum at $k_{\rm pivot} = 0.05$/Mpc</td></tr>
+  <tr><td>$n_s$</td><td><input type="number" step="any" id="cl_ns" value="0.965"></td><td>Spectral index</td></tr>
+  <tr><td>$\ell_{\rm max}$</td><td><input type="number" step="1" id="cl_lmax" value="2000"></td><td>Largest multipole, between 100 and 3000</td></tr>
+  <tr><td>Accuracy</td><td><select id="cl_acc"><option value="0.8">Fast</option><option value="1" selected>Standard</option><option value="1.6">High</option></select></td><td>Scales the number of $k$-values in both grids</td></tr>
+</table>
+</div>
+
+<button id="cl_run" type="button">Compute spectra</button>
+<button id="cl_download" type="button" disabled>Download C<sub>&ell;</sub></button>
+<button id="cl_pkdownload" type="button" disabled>Download P(k)</button>
+<button id="cl_reset" type="button">Reset to default</button>
+<span id="cl_progress" style="margin-left: 1em;"></span>
+
+<p id="cl_error" style="color: #c0392b; font-weight: bold;"></p>
+
+<h3>Key numbers</h3>
+<div id="cl_summary"><p>Press <i>Compute spectra</i>.</p></div>
+
+<h3>Plots</h3>
+<div class="row" id="cl_plots">
+  <div class="col-xs-12 col-md-6"><div class="bgc-plot" id="cl_p1"></div></div>
+  <div class="col-xs-12 col-md-6"><div class="bgc-plot" id="cl_p2"></div></div>
+  <div class="col-xs-12 col-md-6"><div class="bgc-plot" id="cl_p3"></div></div>
+  <div class="col-xs-12 col-md-6"><div class="bgc-plot" id="cl_p4"></div></div>
+</div>
+
+<h3>The data files</h3>
+<p>
+<code>cells.txt</code> has a header with the parameters and one row per $\ell$ with the columns $\ell$, $D_\ell^{TT}$, $D_\ell^{EE}$ and $D_\ell^{TE}$, where $D_\ell = \ell(\ell+1)C_\ell/(2\pi)$ in $\mu{\rm K}^2$ (the same units as the Planck data files). <code>pofk.txt</code> has the columns $k$ in $h$/Mpc and $P(k)$ in $({\rm Mpc}/h)^3$.
+</p>
+
 <script type="text/javascript">
-(function(){
+// The computational core. It is a self-contained function so that it can also be run inside web workers.
+function CMBCORE(){
   "use strict";
 
   //====================================================
@@ -685,93 +743,170 @@ The first eleven columns are what the template's <code>Perturbations::output</co
       fillSlaved(x, y);
       return y;
     }
-    function common(x, y, dy){
-      var a = Math.exp(x), Hp = bg.Hp(x), ckH = c * k / Hp, Psi = Psi_of(x, y);
-      var N0 = lN ? y[iN] : 0;
-      var dPhi = Psi - ckH * ckH / 3 * y[4] + H0 * H0 / (2 * Hp * Hp) * (Oc / a * y[0] + Ob / a * y[1] + 4 * Og / (a * a) * y[iT] + 4 * On / (a * a) * N0);
-      dy[4] = dPhi;
-      dy[0] = ckH * y[2] - 3 * dPhi;
-      dy[2] = -y[2] - ckH * Psi;
-      dy[1] = ckH * y[3] - 3 * dPhi;
-      dy[iT] = -ckH * y[iT + 1] - dPhi;
+
+    // The equations are linear, y' = A(x) y. Build the matrix A (row-major, nv x nv).
+    // tc = true: tight coupling system (Theta_l>=2 and Theta^P are slaved to Theta_1 and have zero rows).
+    var psi = new Float64Array(nv), dphi = new Float64Array(nv), qv = new Float64Array(nv), r3 = new Float64Array(nv);
+    function buildA(x, tc, A){
+      A.fill(0); psi.fill(0); dphi.fill(0);
+      var a = Math.exp(x), Hp = bg.Hp(x), ckH = c * k / Hp, dtau = rc.dtau(x), R = 4 * Og / (3 * Ob * a), l, j;
+      var alpha = 12 * H0 * H0 / (c * c * k * k * a * a), beta = H0 * H0 / (2 * Hp * Hp);
+      var s2 = (pol ? -8.0 / 15.0 : -20.0 / 45.0) * ckH / dtau; // Theta_2 = s2 Theta_1 in tight coupling
+      // Psi and Phi'
+      psi[4] = -1;
+      if(tc) psi[iT + 1] = -alpha * Og * s2; else psi[iT + 2] = -alpha * Og;
+      if(lN) psi[iN + 2] = -alpha * On;
+      for(j = 0; j < nv; j++) dphi[j] = psi[j];
+      dphi[4] += -ckH * ckH / 3;
+      dphi[0] += beta * Oc / a; dphi[1] += beta * Ob / a; dphi[iT] += beta * 4 * Og / (a * a);
+      if(lN) dphi[iN] += beta * 4 * On / (a * a);
+      function row(i){ return i * nv; }
+      for(j = 0; j < nv; j++){
+        A[row(4) + j] = dphi[j];
+        A[row(0) + j] = -3 * dphi[j]; A[row(1) + j] = -3 * dphi[j];
+        A[row(2) + j] = -ckH * psi[j];
+        A[row(iT) + j] = -dphi[j];
+      }
+      A[row(0) + 2] += ckH; A[row(1) + 3] += ckH; A[row(2) + 2] += -1;
+      A[row(iT) + iT + 1] += -ckH;
       if(lN){
-        var l, eta = bg.eta(x);
-        dy[iN] = -ckH * y[iN + 1] - dPhi;
-        dy[iN + 1] = ckH / 3 * (y[iN] - 2 * y[iN + 2] + Psi);
-        for(l = 2; l < lN - 1; l++) dy[iN + l] = ckH / (2 * l + 1) * (l * y[iN + l - 1] - (l + 1) * y[iN + l + 1]);
-        l = lN - 1; dy[iN + l] = ckH * y[iN + l - 1] - c * (l + 1) / (Hp * eta) * y[iN + l];
+        var eta = bg.eta(x);
+        for(j = 0; j < nv; j++){ A[row(iN) + j] = -dphi[j]; A[row(iN + 1) + j] = ckH / 3 * psi[j]; }
+        A[row(iN) + iN + 1] += -ckH;
+        A[row(iN + 1) + iN] += ckH / 3; A[row(iN + 1) + iN + 2] += -2 * ckH / 3;
+        for(l = 2; l < lN - 1; l++){ A[row(iN + l) + iN + l - 1] = ckH * l / (2 * l + 1); A[row(iN + l) + iN + l + 1] = -ckH * (l + 1) / (2 * l + 1); }
+        l = lN - 1; A[row(iN + l) + iN + l - 1] = ckH; A[row(iN + l) + iN + l] = -c * (l + 1) / (Hp * eta);
       }
-      return { a: a, Hp: Hp, ckH: ckH, Psi: Psi, dPhi: dPhi };
-    }
-    var ytmp = new Float64Array(nv);
-    function rhsTC(x, yin, dy){
-      for(var i = 0; i < nv; i++){ ytmp[i] = yin[i]; dy[i] = 0; }
-      var y = ytmp; fillSlaved(x, y);
-      var q0 = common(x, y, dy), Hp = q0.Hp, ckH = q0.ckH, Psi = q0.Psi;
-      var dHp = bg.dHpdx(x), R = 4 * Og / (3 * Ob * q0.a), dtau = rc.dtau(x), ddtau = rc.ddtau(x);
-      var Th0 = y[iT], Th1 = y[iT + 1], Th2 = y[iT + 2], dTh0 = dy[iT];
-      var q = (-((1 - R) * dtau + (1 + R) * ddtau) * (3 * Th1 + y[3]) - ckH * Psi + (1 - dHp / Hp) * ckH * (-Th0 + 2 * Th2) - ckH * dTh0) / ((1 + R) * dtau + dHp / Hp - 1);
-      dy[3] = (-y[3] - ckH * Psi + R * (q + ckH * (-Th0 + 2 * Th2) - ckH * Psi)) / (1 + R);
-      dy[iT + 1] = (q - dy[3]) / 3;
-    }
-    function rhsFull(x, y, dy){
-      for(var i = 0; i < nv; i++) dy[i] = 0;
-      var q0 = common(x, y, dy), Hp = q0.Hp, ckH = q0.ckH, Psi = q0.Psi;
-      var R = 4 * Og / (3 * Ob * q0.a), dtau = rc.dtau(x), eta = bg.eta(x), l;
-      var Pi = y[iT + 2] + (pol ? y[iP] + y[iP + 2] : 0);
-      dy[3] = -y[3] - ckH * Psi + dtau * R * (3 * y[iT + 1] + y[3]);
-      dy[iT + 1] = ckH / 3 * (y[iT] - 2 * y[iT + 2] + Psi) + dtau * (y[iT + 1] + y[3] / 3);
-      for(l = 2; l < lT - 1; l++) dy[iT + l] = ckH / (2 * l + 1) * (l * y[iT + l - 1] - (l + 1) * y[iT + l + 1]) + dtau * (y[iT + l] - (l == 2 ? Pi / 10 : 0));
-      l = lT - 1; dy[iT + l] = ckH * y[iT + l - 1] - c * (l + 1) / (Hp * eta) * y[iT + l] + dtau * y[iT + l];
-      if(pol){
-        dy[iP] = -ckH * y[iP + 1] + dtau * (y[iP] - Pi / 2);
-        for(l = 1; l < lT - 1; l++) dy[iP + l] = ckH / (2 * l + 1) * (l * y[iP + l - 1] - (l + 1) * y[iP + l + 1]) + dtau * (y[iP + l] - (l == 2 ? Pi / 10 : 0));
-        l = lT - 1; dy[iP + l] = ckH * y[iP + l - 1] - c * (l + 1) / (Hp * eta) * y[iP + l] + dtau * y[iP + l];
+      if(tc){
+        var dHp = bg.dHpdx(x), ddtau = rc.ddtau(x), D = (1 + R) * dtau + dHp / Hp - 1;
+        // q = [-((1-R)tau' + (1+R)tau'')(3 Theta_1 + v_b) - ckH Psi + (1 - Hp'/Hp) ckH (-Theta_0 + 2 Theta_2) - ckH Theta_0'] / D
+        var cq = -((1 - R) * dtau + (1 + R) * ddtau);
+        for(j = 0; j < nv; j++) qv[j] = (-ckH * psi[j] - ckH * A[row(iT) + j]) / D;
+        qv[iT + 1] += (cq * 3 + (1 - dHp / Hp) * ckH * 2 * s2) / D;
+        qv[3] += cq / D;
+        qv[iT] += -(1 - dHp / Hp) * ckH / D;
+        // v_b' = [-v_b - ckH Psi + R (q + ckH(-Theta_0 + 2 Theta_2) - ckH Psi)] / (1+R)
+        for(j = 0; j < nv; j++) r3[j] = (-ckH * psi[j] + R * (qv[j] - ckH * psi[j])) / (1 + R);
+        r3[3] += -1 / (1 + R);
+        r3[iT] += -R * ckH / (1 + R);
+        r3[iT + 1] += R * ckH * 2 * s2 / (1 + R);
+        for(j = 0; j < nv; j++){ A[row(3) + j] = r3[j]; A[row(iT + 1) + j] = (qv[j] - r3[j]) / 3; }
+      } else {
+        var eta2 = bg.eta(x), last = c / (Hp * eta2);
+        for(j = 0; j < nv; j++){ A[row(3) + j] = -ckH * psi[j]; A[row(iT + 1) + j] = ckH / 3 * psi[j]; }
+        A[row(3) + 3] += -1 + dtau * R; A[row(3) + iT + 1] += 3 * dtau * R;
+        A[row(iT + 1) + iT] += ckH / 3; A[row(iT + 1) + iT + 2] += -2 * ckH / 3; A[row(iT + 1) + iT + 1] += dtau; A[row(iT + 1) + 3] += dtau / 3;
+        for(l = 2; l < lT - 1; l++){
+          A[row(iT + l) + iT + l - 1] = ckH * l / (2 * l + 1); A[row(iT + l) + iT + l + 1] = -ckH * (l + 1) / (2 * l + 1); A[row(iT + l) + iT + l] = dtau;
+        }
+        l = lT - 1; A[row(iT + l) + iT + l - 1] = ckH; A[row(iT + l) + iT + l] = -(l + 1) * last + dtau;
+        // Pi = Theta_2 + Theta^P_0 + Theta^P_2
+        var Pi = [iT + 2]; if(pol){ Pi.push(iP); Pi.push(iP + 2); }
+        Pi.forEach(function(jj){ A[row(iT + 2) + jj] += -dtau / 10; });
+        if(pol){
+          A[row(iP) + iP + 1] = -ckH; A[row(iP) + iP] = dtau; Pi.forEach(function(jj){ A[row(iP) + jj] += -dtau / 2; });
+          for(l = 1; l < lT - 1; l++){
+            A[row(iP + l) + iP + l - 1] = ckH * l / (2 * l + 1); A[row(iP + l) + iP + l + 1] = -ckH * (l + 1) / (2 * l + 1); A[row(iP + l) + iP + l] = dtau;
+          }
+          Pi.forEach(function(jj){ A[row(iP + 2) + jj] += -dtau / 10; });
+          l = lT - 1; A[row(iP + l) + iP + l - 1] = ckH; A[row(iP + l) + iP + l] = -(l + 1) * last + dtau;
+        }
       }
+    }
+    function matvec(A, y, out){
+      for(var i = 0; i < nv; i++){ var s = 0, o = i * nv; for(var j = 0; j < nv; j++) s += A[o + j] * y[j]; out[i] = s; }
     }
 
-    // Adaptive Dormand-Prince 5(4) that stops at every output point
-    var nfev = 0, nsteps = 0;
-    function dopri(f, y, xs, store){
-      var A = [[], [1/5], [3/40, 9/40], [44/45, -56/15, 32/9], [19372/6561, -25360/2187, 64448/6561, -212/729],
-               [9017/3168, -355/33, 46732/5247, 49/176, -5103/18656], [35/384, 0, 500/1113, 125/192, -2187/6784, 11/84]];
-      var Cs = [0, 1/5, 3/10, 4/5, 8/9, 1, 1];
-      var E = [71/57600, 0, -71/16695, 71/1920, -17253/339200, 22/525, -1/40];
-      var K = []; for(var s = 0; s < 7; s++) K.push(new Float64Array(nv));
-      var yt = new Float64Array(nv), y5 = new Float64Array(nv), rtol = 1e-7, atol = 1e-10;
-      var x = xs[0], h = 1e-4, i, j, m;
-      store(0, x, y);
-      f(x, y, K[0]); nfev++;
-      for(var io = 1; io < xs.length; io++){
-        var xe = xs[io];
-        while(x < xe){
-          var last = false;
-          if(x + h >= xe){ h = xe - x; last = true; }
-          for(s = 1; s < 7; s++){
-            for(i = 0; i < nv; i++){ var acc = y[i]; for(j = 0; j < s; j++) acc += h * A[s][j] * K[j][i]; yt[i] = acc; }
-            f(x + Cs[s] * h, yt, K[s]); nfev++;
+    // Rosenbrock method (Kaps-Rentrop parameters, 4th order with 3rd order error estimate) with the exact
+    // Jacobian A(x). Solutions at the output points are found by cubic Hermite interpolation within each step.
+    var nsteps = 0, nrej = 0;
+    // Groups for the error control: 0 = Phi, 1 = CDM, 2 = baryons, 3 = photon temperature, 4 = polarization, 5 = neutrinos
+    var rf = o.radfac || 1, ngroup = 6, gmax = new Float64Array(6), grp = new Int32Array(nv), gfac = [1, 1, 1, rf, rf, rf];
+    grp[4] = 0; grp[0] = 1; grp[2] = 1; grp[1] = 2; grp[3] = 2;
+    for(var gi = 0; gi < lT; gi++){ grp[iT + gi] = 3; grp[iP + gi] = 3; }
+    for(gi = 0; gi < lN; gi++) grp[iN + gi] = 5;
+    function rosen(tc, y, x0, x1, xs, store){
+      var GAM = 0.5, A21 = 2, A31 = 48 / 25, A32 = 6 / 25, C21 = -8, C31 = 372 / 25, C32 = 12 / 5,
+          C41 = -112 / 125, C42 = -54 / 125, C43 = -2 / 5, B1 = 19 / 9, B2 = 0.5, B3 = 25 / 108, B4 = 125 / 108,
+          E1 = 17 / 54, E2 = 7 / 36, E4 = 125 / 108, C1X = 0.5, C2X = -1.5, C3X = 121 / 50, C4X = 29 / 250, A2X = 1, A3X = 0.6;
+      var rtol = o.rtol || 1e-5, i, j, kk;
+      var J = new Float64Array(nv * nv), Jd = new Float64Array(nv * nv), Ab = new Float64Array(nv * nv), M = new Float64Array(nv * nv), piv = new Int32Array(nv);
+      var f0 = new Float64Array(nv), fd = new Float64Array(nv), dfdx = new Float64Array(nv), dy = new Float64Array(nv);
+      var g1 = new Float64Array(nv), g2 = new Float64Array(nv), g3 = new Float64Array(nv), g4 = new Float64Array(nv), yt = new Float64Array(nv), ynew = new Float64Array(nv), fnew = new Float64Array(nv);
+      function lu(h){
+        var s = 1 / (GAM * h);
+        for(i = 0; i < nv * nv; i++) M[i] = -J[i];
+        for(i = 0; i < nv; i++) M[i * nv + i] += s;
+        for(kk = 0; kk < nv; kk++){
+          var p = kk, mx = Math.abs(M[kk * nv + kk]);
+          for(i = kk + 1; i < nv; i++) if(Math.abs(M[i * nv + kk]) > mx){ mx = Math.abs(M[i * nv + kk]); p = i; }
+          piv[kk] = p;
+          if(p != kk) for(j = 0; j < nv; j++){ var t = M[p * nv + j]; M[p * nv + j] = M[kk * nv + j]; M[kk * nv + j] = t; }
+          var d = M[kk * nv + kk];
+          for(i = kk + 1; i < nv; i++){
+            var fct = M[i * nv + kk] / d; if(fct == 0) continue; M[i * nv + kk] = fct;
+            for(j = kk + 1; j < nv; j++) M[i * nv + j] -= fct * M[kk * nv + j];
           }
-          for(i = 0; i < nv; i++) y5[i] = yt[i]; // FSAL: stage 7 is the 5th order solution
-          var err = 0;
-          for(i = 0; i < nv; i++){
-            var e = 0; for(j = 0; j < 7; j++) e += E[j] * K[j][i];
-            var sc = atol + rtol * Math.max(Math.abs(y[i]), Math.abs(y5[i]));
-            var r = h * e / sc; err += r * r;
-          }
-          err = Math.sqrt(err / nv);
-          if(!isFinite(err)) err = 1e10;
-          if(err <= 1){
-            x = last ? xe : x + h;
-            for(i = 0; i < nv; i++){ y[i] = y5[i]; K[0][i] = K[6][i]; }
-            nsteps++;
-            h *= Math.min(5, Math.max(0.2, 0.9 * Math.pow(err, -0.2)));
-          } else {
-            h *= Math.max(0.1, 0.9 * Math.pow(err, -0.25));
-            if(h < 1e-14) throw new Error("The perturbation ODE solver failed at x = " + x.toFixed(4) + ".");
-          }
-          if(nsteps > 5e6) throw new Error("Too many steps: try a smaller k.");
         }
-        store(io, x, y);
+      }
+      function solve(b){
+        for(kk = 0; kk < nv; kk++){ var p = piv[kk]; if(p != kk){ var t = b[p]; b[p] = b[kk]; b[kk] = t; } for(i = kk + 1; i < nv; i++) b[i] -= M[i * nv + kk] * b[kk]; }
+        for(i = nv - 1; i >= 0; i--){ var s = b[i]; for(j = i + 1; j < nv; j++) s -= M[i * nv + j] * b[j]; b[i] = s / M[i * nv + i]; }
+      }
+      var x = x0, h = 1e-3, io = 0;
+      while(io < xs.length && xs[io] <= x0){ store(io, x0, y); io++; }
+      buildA(x, tc, J); matvec(J, y, f0);
+      while(x < x1){
+        if(x + h > x1) h = x1 - x;
+        var dxd = 1e-5 * h;
+        buildA(x + dxd, tc, Jd); matvec(Jd, y, fd);
+        for(i = 0; i < nv; i++) dfdx[i] = (fd[i] - f0[i]) / dxd;
+        for(;;){
+          lu(h);
+          for(i = 0; i < nv; i++) g1[i] = f0[i] + h * C1X * dfdx[i];
+          solve(g1);
+          for(i = 0; i < nv; i++) yt[i] = y[i] + A21 * g1[i];
+          buildA(x + A2X * h, tc, Ab); matvec(Ab, yt, dy);
+          for(i = 0; i < nv; i++) g2[i] = dy[i] + h * C2X * dfdx[i] + C21 * g1[i] / h;
+          solve(g2);
+          for(i = 0; i < nv; i++) yt[i] = y[i] + A31 * g1[i] + A32 * g2[i];
+          buildA(x + A3X * h, tc, Ab); matvec(Ab, yt, dy);
+          for(i = 0; i < nv; i++) g3[i] = dy[i] + h * C3X * dfdx[i] + (C31 * g1[i] + C32 * g2[i]) / h;
+          solve(g3);
+          for(i = 0; i < nv; i++) g4[i] = dy[i] + h * C4X * dfdx[i] + (C41 * g1[i] + C42 * g2[i] + C43 * g3[i]) / h;
+          solve(g4);
+          var err = 0;
+          for(i = 0; i < ngroup; i++) gmax[i] = 0;
+          for(i = 0; i < nv; i++){
+            ynew[i] = y[i] + B1 * g1[i] + B2 * g2[i] + B3 * g3[i] + B4 * g4[i];
+            gmax[grp[i]] = Math.max(gmax[grp[i]], Math.abs(y[i]), Math.abs(ynew[i]));
+          }
+          for(i = 0; i < nv; i++){
+            var ee = E1 * g1[i] + E2 * g2[i] + E4 * g4[i];
+            // error relative to the size of the component itself, with a floor set by its group
+            var sc = rtol * gfac[grp[i]] * Math.max(Math.abs(y[i]), Math.abs(ynew[i]), 1e-2 * gmax[grp[i]]) + 1e-30;
+            err = Math.max(err, Math.abs(ee) / sc);
+          }
+          if(!isFinite(err)) err = 1e10;
+          if(err <= 1) break;
+          nrej++;
+          h *= Math.max(0.1, 0.9 * Math.pow(err, -1 / 3));
+          if(h < 1e-12) throw new Error("The perturbation ODE solver failed at x = " + x.toFixed(4) + ".");
+        }
+        nsteps++;
+        var xn = x + h;
+        buildA(xn, tc, J); matvec(J, ynew, fnew);
+        // dense output with cubic Hermite interpolation
+        while(io < xs.length && xs[io] <= xn + 1e-12){
+          var t = (xs[io] - x) / h, t2 = t * t, t3 = t2 * t;
+          var h00 = 2 * t3 - 3 * t2 + 1, h10 = t3 - 2 * t2 + t, h01 = -2 * t3 + 3 * t2, h11 = t3 - t2;
+          for(i = 0; i < nv; i++) yt[i] = h00 * y[i] + h10 * h * f0[i] + h01 * ynew[i] + h11 * h * fnew[i];
+          store(io, xs[io], yt); io++;
+        }
+        x = xn;
+        for(i = 0; i < nv; i++){ y[i] = ynew[i]; f0[i] = fnew[i]; }
+        h *= Math.min(4, Math.max(0.5, 0.9 * Math.pow(Math.max(err, 1e-10), -0.25)));
+        if(nsteps > 2e6) throw new Error("Too many steps.");
       }
     }
 
@@ -783,18 +918,13 @@ The first eleven columns are what the template's <code>Perturbations::output</co
       var xx = X_START + (-8.3 - X_START) * ii / 3999;
       if(Math.abs(rc.dtau(xx)) < 10 * Math.max(1, c * k / bg.Hp(xx))){ x_tc = xx; break; }
     }
-    var Y = new Array(nx), DY = new Array(nx);
+    var Y = new Array(nx);
     var itc = 0; while(itc < nx && X[itc] < x_tc) itc++;
     var y = initial(X_START);
-    var xs1 = X.slice(0, itc).concat([x_tc]);
-    dopri(rhsTC, y, xs1, function(i, x, yy){
-      if(i < itc){ var s = Float64Array.from(yy); fillSlaved(x, s); Y[i] = s; var d = new Float64Array(nv); rhsTC(x, yy, d); DY[i] = d; }
-    });
+    rosen(true, y, X_START, x_tc, X.slice(0, itc), function(i, x, yy){ var s = Float64Array.from(yy); fillSlaved(x, s); Y[i] = s; });
     fillSlaved(x_tc, y);
-    var xs2 = [x_tc].concat(X.slice(itc));
-    dopri(rhsFull, y, xs2, function(i, x, yy){
-      if(i > 0){ Y[itc + i - 1] = Float64Array.from(yy); var d = new Float64Array(nv); rhsFull(x, yy, d); DY[itc + i - 1] = d; }
-    });
+    rosen(false, y, x_tc, 0.0, X.slice(itc), function(i, x, yy){ Y[itc + i] = Float64Array.from(yy); });
+    var nfev = 0;
 
     // Derived quantities on the grid
     var Q = { x: X, dcdm: [], db: [], vcdm: [], vb: [], Phi: [], Psi: [], Pi: [], T0: [], T1: [], T2: [], P0: [], P1: [], P2: [], N0: [], N1: [], N2: [], DeltaM: [], ST: [] };
@@ -818,20 +948,30 @@ The first eleven columns are what the template's <code>Perturbations::output</co
       }
       return D;
     }
-    // Temperature source function (Milestone IV), for comparison with the template output
-    var PmP = [], Hgvb = [], HgPi = [];
+    // Source functions (Milestone IV). x-derivatives of the perturbations are taken from the equations, y' = A y.
+    var Am = new Float64Array(nv * nv), dyv = new Float64Array(nv), inner = new Array(nx), PmPd = new Array(nx), Hgvbd = new Array(nx);
+    var eta0 = bg.eta0;
     for(i = 0; i < nx; i++){
-      var Hp = bg.Hp(X[i]), g = rc.g(X[i]);
-      PmP.push(Q.Psi[i] - Q.Phi[i]); Hgvb.push(Hp * g * Q.vb[i]); HgPi.push(Hp * g * Q.Pi[i]);
+      var xx2 = X[i], a2 = Math.exp(xx2), yy2 = Y[i];
+      buildA(xx2, i < itc, Am); matvec(Am, yy2, dyv);
+      var Hp = bg.Hp(xx2), dHp = bg.dHpdx(xx2), g = rc.g(xx2), dg = rc.dg(xx2);
+      var al = 12 * H0 * H0 / (c * c * k * k * a2 * a2);
+      var st = Og * yy2[iT + 2] + (lN ? On * yy2[iN + 2] : 0), dst = Og * dyv[iT + 2] + (lN ? On * dyv[iN + 2] : 0);
+      var dPsi = -dyv[4] + 2 * al * st - al * dst;
+      PmPd[i] = dPsi - dyv[4];
+      var dPi = dyv[iT + 2] + (pol ? dyv[iP] + dyv[iP + 2] : 0);
+      Hgvbd[i] = (dHp * g + Hp * dg) * yy2[3] + Hp * g * dyv[3];
+      inner[i] = Hp * ((dHp * g + Hp * dg) * Q.Pi[i] + Hp * g * dPi);
     }
-    var dPmP = deriv(PmP), dHgvb = deriv(Hgvb), dHgPi = deriv(HgPi), inner = [];
-    for(i = 0; i < nx; i++) inner.push(bg.Hp(X[i]) * dHgPi[i]);
     var dinner = deriv(inner);
+    Q.SE = [];
     for(i = 0; i < nx; i++){
       var g2 = rc.g(X[i]);
-      Q.ST.push(g2 * (Q.T0[i] + Q.Psi[i] + Q.Pi[i] / 4) + Math.exp(-rc.tau(X[i])) * dPmP[i] - dHgvb[i] / (c * k) + 3 / (4 * c * c * k * k) * dinner[i]);
+      Q.ST.push(g2 * (Q.T0[i] + Q.Psi[i] + Q.Pi[i] / 4) + Math.exp(-rc.tau(X[i])) * PmPd[i] - Hgvbd[i] / (c * k) + 3 / (4 * c * c * k * k) * dinner[i]);
+      var chi = eta0 - bg.eta(X[i]);
+      Q.SE.push(i < nx - 1 ? 3 * g2 * Q.Pi[i] / (4 * k * k * chi * chi) : 0);
     }
-    Q.k = o.k; Q.x_tc = x_tc; Q.nsteps = nsteps; Q.nfev = nfev; Q.o = o; Q.bg = bg; Q.rc = rc;
+    Q.k = o.k; Q.x_tc = x_tc; Q.nsteps = nsteps; Q.nrej = nrej; Q.o = o; Q.bg = bg; Q.rc = rc;
     Q.ms = (typeof performance !== "undefined" ? performance.now() : Date.now()) - t0;
     // Interpolation (cubic Lagrange on the non-uniform grid; the grid is uniform in each part)
     Q.at = function(F, x){
@@ -846,6 +986,185 @@ The first eleven columns are what the template's <code>Perturbations::output</co
     };
     return Q;
   }
+
+  //====================================================
+  // CMB and matter power spectra (Milestone IV)
+  //====================================================
+  function linspace(a, b, n){ var out = new Array(n); for(var i = 0; i < n; i++) out[i] = a + (b - a) * i / (n - 1); return out; }
+
+  // x-grid of the line-of-sight integrals: the part of the output grid of computePerturbations with x >= -8.3
+  function losX(){ return linspace(-10, 0, 4001).filter(function(x){ return x >= -8.3 - 1e-9; }); }
+
+  // Coarse k-grid [1/Mpc] on which the source functions are computed. acc = accuracy factor (1 = standard).
+  // Logarithmic at the lowest k, dense up to k = 0.01/Mpc (the late-time sources oscillate in k with period ~ 2pi/eta),
+  // then evenly spaced in sqrt(k) with a spacing of about 0.007/(acc)/Mpc at the top.
+  function sourceKGrid(kmax, acc){
+    var k = [], i, n;
+    n = Math.round(12 * acc);
+    for(i = 0; i < n; i++) k.push(1e-5 * Math.pow(50, i / n));
+    var dk = 1.5e-4 / acc;
+    for(var kk = 5e-4; kk < 0.01 - 0.5 * dk; kk += dk) k.push(kk);
+    var a = Math.sqrt(0.01), b = Math.sqrt(kmax);
+    n = Math.max(8, Math.round(1 + 2 * b * (b - a) / (0.007 / acc)));
+    for(i = 0; i < n; i++) k.push(Math.pow(a + (b - a) * i / (n - 1), 2));
+    return k;
+  }
+
+  // Fine k-grid for the C_ell integrals: spacing min(0.03 k, 2pi/(6 eta0) / acc)
+  function cellKGrid(kmax, eta0Mpc, acc){
+    var dk = 2 * Math.PI / (6 * eta0Mpc) / acc, k = [1e-5];
+    while(k[k.length - 1] < kmax){ var kl = k[k.length - 1]; k.push(Math.min(kmax, kl + Math.min(dk, 0.03 * kl / acc))); }
+    return k;
+  }
+
+  // The multipoles where Theta_ell(k) is computed; the spectra are splined in between
+  function cellEllList(lmax){
+    var l = [], v;
+    for(v = 2; v <= 10; v++) l.push(v);
+    [12, 15, 20, 25, 30, 40, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200, 225, 250, 275, 300].forEach(function(q){ if(q < lmax) l.push(q); });
+    for(v = 350; v < lmax; v += 50) l.push(v);
+    if(l[l.length - 1] != lmax) l.push(lmax);
+    return l;
+  }
+
+  // Solve the perturbations for one k and keep what Milestone IV needs: Delta_M today and (optionally) the
+  // source functions on the line-of-sight grid (the last nlos points of the output grid). S_E is stored times k^2,
+  // which removes its explicit 1/k^2 and makes it smoother to interpolate in k.
+  function sourcesForK(bg, rc, k, radfac, wantS, nlos){
+    var Q = computePerturbations(bg, rc, { k: k, polarization: true, neutrinos: true, lmax: 8, rtol: 1e-4, radfac: radfac });
+    var n = Q.x.length, out = { k: k, dM: Q.DeltaM[n - 1], ms: Q.ms, nsteps: Q.nsteps };
+    if(wantS){
+      out.ST = new Float64Array(nlos); out.SE = new Float64Array(nlos);
+      for(var i = 0; i < nlos; i++){ out.ST[i] = Q.ST[n - nlos + i]; out.SE[i] = Q.SE[n - nlos + i] * k * k; }
+    }
+    return out;
+  }
+
+  // Line-of-sight integrals Theta_ell(k) = int S_T j_ell(k chi) dx and the same for S_E (without the factor
+  // sqrt((l+2)!/(l-2)!)), for the k-values in job.kf. The sources are interpolated in k (cubic) from the coarse grid.
+  // job = { ells, kc, ST: [Float64Array], SE: [Float64Array], kf: Float64Array, chi: Float64Array [Mpc], dx }
+  function losChunk(job){
+    var ells = job.ells, nl = ells.length, lmax = ells[nl - 1], kc = job.kc, nc = kc.length, kf = job.kf, nk = kf.length;
+    var chi = job.chi, nx = chi.length, dx = job.dx, DZ = 0.05, invdz = 1 / DZ, il, i, ik;
+    // Table of j_ell(z) for z = 0, DZ, 2DZ, ...: upward recurrence when z > lmax, Miller's method otherwise
+    var nz = Math.ceil((kf[nk - 1] * chi[0] + 2 * DZ) / DZ) + 2, T = new Float32Array(nl * nz), jj = new Float64Array(lmax + 2);
+    var Lcap = lmax + Math.ceil(Math.sqrt(40 * lmax)) + 20;
+    for(var iz = 0; iz < nz; iz++){
+      var z = iz * DZ;
+      if(z == 0){ if(ells[0] == 0) T[0] = 1; continue; }
+      var j0 = Math.sin(z) / z, j1 = Math.sin(z) / (z * z) - Math.cos(z) / z;
+      if(z > lmax){
+        var a0 = j0, a1 = j1; jj[0] = a0; jj[1] = a1;
+        for(var nn = 1; nn < lmax; nn++){ var a2 = (2 * nn + 1) / z * a1 - a0; a0 = a1; a1 = a2; jj[nn + 1] = a2; }
+        for(il = 0; il < nl; il++) T[il * nz + iz] = jj[ells[il]];
+      } else {
+        var Ls = Math.min(Lcap, Math.floor(z + 15 * Math.cbrt(z) + 30)), fp = 0, f = 1e-300, top = Math.min(lmax, Ls);
+        for(i = 0; i <= lmax; i++) jj[i] = 0;
+        for(var m = Ls; m > 0; m--){
+          var fm = (2 * m + 1) / z * f - fp; fp = f; f = fm;
+          if(m - 1 <= lmax) jj[m - 1] = f;
+          if(Math.abs(f) > 1e250){ f *= 1e-250; fp *= 1e-250; for(var q = m - 1; q <= top; q++) jj[q] *= 1e-250; }
+        }
+        var norm = Math.abs(j0) > Math.abs(j1) ? j0 / jj[0] : j1 / jj[1];
+        for(il = 0; il < nl; il++){ var l = ells[il]; T[il * nz + iz] = l <= Ls ? jj[l] * norm : 0; }
+      }
+    }
+    // below z = nu - 8 (nu/2)^(1/3) the Bessel function is negligible
+    var zc = ells.map(function(l){ var nu = l + 0.5; return Math.max(0, nu - 8 * Math.cbrt(nu / 2)); });
+    var ThT = new Float64Array(nl * nk), ThE = new Float64Array(nl * nk), sT = new Float64Array(nx), sE = new Float64Array(nx), w = [0, 0, 0, 0], jc = 0;
+    for(ik = 0; ik < nk; ik++){
+      var k = kf[ik];
+      while(jc < nc - 2 && kc[jc + 1] < k) jc++;
+      var c0 = Math.min(Math.max(jc - 1, 0), nc - 4), aa, bb;
+      for(aa = 0; aa < 4; aa++){ w[aa] = 1; for(bb = 0; bb < 4; bb++) if(bb != aa) w[aa] *= (k - kc[c0 + bb]) / (kc[c0 + aa] - kc[c0 + bb]); }
+      var A0 = job.ST[c0], A1 = job.ST[c0 + 1], A2 = job.ST[c0 + 2], A3 = job.ST[c0 + 3];
+      var E0 = job.SE[c0], E1 = job.SE[c0 + 1], E2 = job.SE[c0 + 2], E3 = job.SE[c0 + 3], ik2 = 1 / (k * k);
+      for(i = 0; i < nx; i++){
+        sT[i] = w[0] * A0[i] + w[1] * A1[i] + w[2] * A2[i] + w[3] * A3[i];
+        sE[i] = (w[0] * E0[i] + w[1] * E1[i] + w[2] * E2[i] + w[3] * E3[i]) * ik2;
+      }
+      sT[0] *= 0.5; sE[0] *= 0.5; sT[nx - 1] *= 0.5; sE[nx - 1] *= 0.5; // trapezoid weights
+      for(il = 0; il < nl; il++){
+        var off = il * nz, cut = zc[il], sumT = 0, sumE = 0;
+        for(i = 0; i < nx; i++){
+          var zz = k * chi[i]; if(zz < cut) break;
+          var jv, t = zz * invdz;
+          if(t < 20) jv = sphBessel(ells[il], zz);
+          else { var it = t | 0, fr = t - it; jv = T[off + it] + (T[off + it + 1] - T[off + it]) * fr; }
+          sumT += sT[i] * jv; sumE += sE[i] * jv;
+        }
+        ThT[il * nk + ik] = sumT * dx; ThE[il * nk + ik] = sumE * dx;
+      }
+    }
+    return { ThT: ThT, ThE: ThE };
+  }
+
+  // Natural cubic spline through (xs, ys); returns a function
+  function cspline(xs, ys){
+    var n = xs.length, M = new Float64Array(n), u = new Float64Array(n), i;
+    for(i = 1; i < n - 1; i++){
+      var sig = (xs[i] - xs[i - 1]) / (xs[i + 1] - xs[i - 1]), p = sig * M[i - 1] + 2;
+      M[i] = (sig - 1) / p;
+      u[i] = (6 * ((ys[i + 1] - ys[i]) / (xs[i + 1] - xs[i]) - (ys[i] - ys[i - 1]) / (xs[i] - xs[i - 1])) / (xs[i + 1] - xs[i - 1]) - sig * u[i - 1]) / p;
+    }
+    M[n - 1] = 0;
+    for(i = n - 2; i >= 0; i--) M[i] = M[i] * M[i + 1] + u[i];
+    return function(x){
+      var lo = 0, hi = n - 1;
+      while(hi - lo > 1){ var mm = (lo + hi) >> 1; if(xs[mm] > x) hi = mm; else lo = mm; }
+      var h = xs[hi] - xs[lo], a = (xs[hi] - x) / h, b = (x - xs[lo]) / h;
+      return a * ys[lo] + b * ys[hi] + ((a * a * a - a) * M[lo] + (b * b * b - b) * M[hi]) * h * h / 6;
+    };
+  }
+
+  // C_ell = 4 pi int P_R(k) Theta_ell(k)^2 dk/k with P_R = As (k/kpivot)^(ns-1). Returns D_ell = l(l+1)C_ell/(2pi)
+  // in muK^2 for every ell from 2 to lmax. S = { ells, kf, ThT, ThE, TCMB }
+  function computeCells(S, As, ns, kpivot){
+    var ells = S.ells, nl = ells.length, kf = S.kf, nk = kf.length, T2 = Math.pow(1e6 * S.TCMB, 2), il, ik;
+    var wk = new Float64Array(nk);
+    for(ik = 0; ik < nk; ik++){
+      var dk = (ik < nk - 1 ? kf[ik + 1] - kf[ik] : 0) + (ik > 0 ? kf[ik] - kf[ik - 1] : 0);
+      wk[ik] = 0.5 * dk * As * Math.pow(kf[ik] / kpivot, ns - 1) / kf[ik];
+    }
+    var tt = [], ee = [], te = [];
+    for(il = 0; il < nl; il++){
+      var l = ells[il], ef = Math.sqrt((l + 2) * (l + 1) * l * (l - 1)), a = 0, b = 0, c = 0, o = il * nk;
+      for(ik = 0; ik < nk; ik++){ var T = S.ThT[o + ik], E = ef * S.ThE[o + ik]; a += wk[ik] * T * T; b += wk[ik] * E * E; c += wk[ik] * T * E; }
+      var f = 4 * Math.PI * l * (l + 1) / (2 * Math.PI) * T2;
+      tt.push(a * f); ee.push(b * f); te.push(c * f);
+    }
+    var sT = cspline(ells, tt), sE = cspline(ells, ee), sX = cspline(ells, te), out = { ell: [], TT: [], EE: [], TE: [] };
+    for(var L = 2; L <= ells[nl - 1]; L++){ out.ell.push(L); out.TT.push(sT(L)); out.EE.push(sE(L)); out.TE.push(sX(L)); }
+    return out;
+  }
+
+  // Matter power spectrum today, P(k) = |Delta_M|^2 2pi^2/k^3 P_R(k), in (Mpc/h)^3 against k in h/Mpc, and sigma_8
+  function computePofk(kP, dM, As, ns, kpivot, h){
+    var n = kP.length, lk = [], lp = [], out = { k: [], P: [] }, i;
+    for(i = 0; i < n; i++){
+      var k = kP[i], P = dM[i] * dM[i] * 2 * Math.PI * Math.PI / (k * k * k) * As * Math.pow(k / kpivot, ns - 1);
+      out.k.push(k / h); out.P.push(P * h * h * h); lk.push(Math.log(k)); lp.push(Math.log(P));
+    }
+    var sp = cspline(lk, lp), R = 8 / h, s2 = 0, N = 4000, a = lk[0], b = lk[n - 1], d = (b - a) / N;
+    for(i = 0; i <= N; i++){
+      var kk = Math.exp(a + i * d), x = kk * R, W = x < 1e-3 ? 1 - x * x / 10 : 3 * (Math.sin(x) - x * Math.cos(x)) / (x * x * x);
+      s2 += (i == 0 || i == N ? 0.5 : 1) * d * Math.exp(sp(Math.log(kk))) * W * W * kk * kk * kk / (2 * Math.PI * Math.PI);
+    }
+    out.sigma8 = Math.sqrt(s2);
+    return out;
+  }
+
+  return { C: C, X_START: X_START, DX: DX, computeBackground: computeBackground, computeRecombination: computeRecombination,
+           computePerturbations: computePerturbations, sphBessel: sphBessel, linspace: linspace, losX: losX,
+           sourceKGrid: sourceKGrid, cellKGrid: cellKGrid, cellEllList: cellEllList, sourcesForK: sourcesForK,
+           losChunk: losChunk, cspline: cspline, computeCells: computeCells, computePofk: computePofk };
+}
+
+(function(){
+  "use strict";
+  var core = CMBCORE(), C = core.C, X_START = core.X_START, DX = core.DX;
+  var computeBackground = core.computeBackground, computeRecombination = core.computeRecombination,
+      computePerturbations = core.computePerturbations, sphBessel = core.sphBessel, linspace = core.linspace;
 
   //====================================================
   // Small SVG plotting routine
@@ -1069,7 +1388,6 @@ The first eleven columns are what the template's <code>Perturbations::output</co
     return p;
   }
 
-  function linspace(a, b, n){ var out = new Array(n); for(var i = 0; i < n; i++) out[i] = a + (b - a) * i / (n - 1); return out; }
 
   function summary(bg){
     var ev = bg.events, p = bg.p;
@@ -1373,6 +1691,7 @@ The first eleven columns are what the template's <code>Perturbations::output</co
       recPlots(lastRec);
       document.getElementById("rec_download").disabled = false;
       if(document.getElementById("pert_run")) pertRun();
+      clStale();
     } catch(e){
       err.textContent = e.message;
       document.getElementById("rec_download").disabled = true;
@@ -1445,7 +1764,7 @@ The first eleven columns are what the template's <code>Perturbations::output</co
     h += "<tr><td>ck/H<sub>0</sub></td><td>" + fmt(C.c * Q.k / C.Mpc / bg.H0) + "</td></tr>";
     h += "<tr><td>&Phi; today / &Phi; initial</td><td>" + (Q.Phi[Q.Phi.length - 1] / Q.Phi[0]).toFixed(5) + "</td></tr>";
     h += "<tr><td>&delta;<sub>CDM</sub> today</td><td>" + fmt(Q.dcdm[Q.dcdm.length - 1]) + "</td></tr>";
-    h += "<tr><td>Time to solve</td><td>" + Q.ms.toFixed(0) + " ms (" + Q.nsteps + " Runge-Kutta steps)</td></tr>";
+    h += "<tr><td>Time to solve</td><td>" + Q.ms.toFixed(0) + " ms (" + Q.nsteps + " Rosenbrock steps, " + Q.nrej + " rejected)</td></tr>";
     h += "</table>";
     return h;
   }
@@ -1557,6 +1876,247 @@ The first eleven columns are what the template's <code>Perturbations::output</co
     pertRun();
   }
 
+  //====================================================
+  // CMB and matter power spectra: page logic
+  //====================================================
+  var CL_DEFAULT = { As: 2.1e-9, ns: 0.965, lmax: 2000, acc: "1" }, KPIVOT = 0.05;
+  var CLres = null, clPool = null, clBusy = false, clData = null;
+
+  function readClParams(){
+    var o = { As: parseFloat(document.getElementById("cl_As").value), ns: parseFloat(document.getElementById("cl_ns").value),
+              lmax: Math.round(parseFloat(document.getElementById("cl_lmax").value)), acc: parseFloat(document.getElementById("cl_acc").value) };
+    if(!(o.As > 0)) throw new Error("A_s must be positive.");
+    if(!isFinite(o.ns)) throw new Error("n_s is not a number.");
+    if(!(o.lmax >= 100 && o.lmax <= 3000)) throw new Error("l_max must be between 100 and 3000.");
+    return o;
+  }
+
+  // The worker: it gets the core as source code and runs tasks
+  function clWorkerMain(){
+    var bg = null, rc = null;
+    self.onmessage = function(e){
+      var d = e.data;
+      try {
+        if(d.type == "init"){ bg = core.computeBackground(d.p); rc = core.computeRecombination(bg, d.r); self.postMessage({ id: -1 }); return; }
+        if(d.type == "src"){ var s = core.sourcesForK(bg, rc, d.k, d.radfac, d.wantS, d.nlos); self.postMessage({ id: d.id, res: s }, s.ST ? [s.ST.buffer, s.SE.buffer] : []); return; }
+        if(d.type == "los"){ var r = core.losChunk(d.job); self.postMessage({ id: d.id, res: r }, [r.ThT.buffer, r.ThE.buffer]); return; }
+      } catch(err){ self.postMessage({ id: d.id, error: String((err && err.message) || err) }); }
+    };
+  }
+  function clMakePool(){
+    if(clPool !== null) return clPool;
+    try {
+      var n = Math.max(1, Math.min(16, navigator.hardwareConcurrency || 4));
+      var src = "var core = (" + CMBCORE.toString() + ")();\n(" + clWorkerMain.toString() + ")();\n";
+      var url = URL.createObjectURL(new Blob([src], { type: "text/javascript" })), ws = [];
+      for(var i = 0; i < n; i++) ws.push(new Worker(url));
+      clPool = { workers: ws };
+    } catch(e){ clPool = false; }
+    return clPool;
+  }
+
+  // Run tasks on the workers (or on the main thread if there are none); resolves with the results in task order
+  function clRunTasks(init, tasks, progress){
+    return new Promise(function(resolve, reject){
+      var res = new Array(tasks.length), next = 0, done = 0, failed = false, pool = clMakePool();
+      if(tasks.length == 0){ resolve(res); return; }
+      function finish(id, r){ res[id] = r; done++; progress(done, tasks.length); if(done == tasks.length) resolve(res); }
+      if(pool){
+        pool.workers.forEach(function(w){
+          w.onmessage = function(e){
+            var d = e.data; if(failed) return;
+            if(d.error){ failed = true; reject(new Error(d.error)); return; }
+            if(d.id >= 0) finish(d.id, d.res);
+            if(next < tasks.length){ var t = tasks[next]; t.id = next++; w.postMessage(t); }
+          };
+          w.onerror = function(ev){ if(failed) return; failed = true; ev.preventDefault(); var e = new Error("worker"); e.worker = true; reject(e); };
+          if(init) w.postMessage(init); else w.onmessage({ data: { id: -1 } });
+        });
+      } else {
+        var bg = init ? computeBackground(init.p) : null, rc = init ? computeRecombination(bg, init.r) : null;
+        (function step(){
+          if(next >= tasks.length) return;
+          var t = tasks[next++];
+          try { finish(next - 1, t.type == "src" ? core.sourcesForK(bg, rc, t.k, t.radfac, t.wantS, t.nlos) : core.losChunk(t.job)); }
+          catch(err){ reject(err); return; }
+          setTimeout(step, 0);
+        })();
+      }
+    });
+  }
+
+  function clCompute(){
+    var p = readParams(), r = readRecParams(), o = readClParams();
+    if(!lastRec) throw new Error("Fix the recombination section first.");
+    var bg = lastRec.bg, prog = document.getElementById("cl_progress"), t0 = performance.now();
+    var xs = core.losX(), nlos = xs.length, kmax = 0.3 * Math.max(1, o.lmax / 2000);
+    var kc = core.sourceKGrid(kmax, o.acc), kx = [], i, nx = Math.round(10 * o.acc);
+    for(i = 1; i <= nx; i++) kx.push(kmax * Math.pow(2.0 / kmax, i / nx));
+    var tasks = [];
+    kc.forEach(function(k){ tasks.push({ type: "src", k: k, radfac: 1, wantS: true, nlos: nlos }); });
+    kx.forEach(function(k){ tasks.push({ type: "src", k: k, radfac: 1e4, wantS: false, nlos: 0 }); });
+    var order = tasks.map(function(t, j){ return j; }).sort(function(a, b){ return tasks[b].k - tasks[a].k; }); // expensive (large k) first
+    var sorted = order.map(function(j){ return tasks[j]; }), out = { o: o, p: p, r: r, bg: bg, kmax: kmax };
+    out.workers = clMakePool() ? clPool.workers.length : 1;
+    return clRunTasks({ type: "init", id: -1, p: p, r: r }, sorted, function(d, n){ prog.textContent = "Perturbations: " + d + " of " + n + " k-values"; })
+    .then(function(rs){
+      var R = new Array(tasks.length); order.forEach(function(j, q){ R[j] = rs[q]; });
+      out.tpert = performance.now() - t0; out.nk = tasks.length;
+      out.nsteps = R.reduce(function(s, q){ return s + q.nsteps; }, 0);
+      var S = R.slice(0, kc.length);
+      out.kP = kc.concat(kx); out.dM = R.map(function(q){ return q.dM; });
+      var chi = new Float64Array(nlos); for(i = 0; i < nlos; i++) chi[i] = (bg.eta0 - bg.eta(xs[i])) / C.Mpc;
+      var kf = core.cellKGrid(kmax, bg.eta0 / C.Mpc, o.acc), ells = core.cellEllList(o.lmax);
+      out.kf = kf; out.ells = ells; out.nkf = kf.length;
+      // chunks of the fine k-grid, largest k first
+      var nch = Math.max(1, 2 * out.workers), per = Math.ceil(kf.length / nch), jobs = [];
+      var STs = S.map(function(q){ return q.ST; }), SEs = S.map(function(q){ return q.SE; });
+      for(var c = nch - 1; c >= 0; c--){
+        var a = c * per, b = Math.min(kf.length, a + per); if(a >= b) continue;
+        jobs.push({ type: "los", a: a, job: { ells: ells, kc: kc, ST: STs, SE: SEs, kf: Float64Array.from(kf.slice(a, b)), chi: chi, dx: xs[1] - xs[0] } });
+      }
+      var t1 = performance.now();
+      return clRunTasks(null, jobs, function(d, n){ prog.textContent = "Line-of-sight integrals: " + d + " of " + n + " parts"; }).then(function(ls){
+        var nl = ells.length, nk = kf.length, ThT = new Float64Array(nl * nk), ThE = new Float64Array(nl * nk);
+        ls.forEach(function(L, q){
+          var a = jobs[q].a, m = jobs[q].job.kf.length;
+          for(var il = 0; il < nl; il++) for(var ik = 0; ik < m; ik++){ ThT[il * nk + a + ik] = L.ThT[il * m + ik]; ThE[il * nk + a + ik] = L.ThE[il * m + ik]; }
+        });
+        out.ThT = ThT; out.ThE = ThE; out.tlos = performance.now() - t1; out.ttot = performance.now() - t0;
+        return out;
+      });
+    });
+  }
+
+  function clSpectra(R){
+    var o = R.o, As = parseFloat(document.getElementById("cl_As").value), ns = parseFloat(document.getElementById("cl_ns").value);
+    if(!(As > 0) || !isFinite(ns)) throw new Error("A_s must be positive and n_s a number.");
+    R.As = As; R.ns = ns;
+    R.cl = core.computeCells({ ells: R.ells, kf: R.kf, ThT: R.ThT, ThE: R.ThE, TCMB: R.p.TCMB }, As, ns, KPIVOT);
+    R.pk = core.computePofk(R.kP, R.dM, As, ns, KPIVOT, R.p.h);
+  }
+
+  function clSummary(R){
+    var cl = R.cl, ip = 0, i;
+    for(i = 0; i < cl.ell.length; i++) if(cl.ell[i] >= 100 && cl.ell[i] <= 400 && cl.TT[i] > cl.TT[ip]) ip = i;
+    var h = "<table class='bgc-out'>";
+    h += "<tr><td>&sigma;<sub>8</sub></td><td>" + R.pk.sigma8.toFixed(4) + "</td></tr>";
+    h += "<tr><td>First TT peak</td><td>&ell; = " + cl.ell[ip] + ", D<sub>&ell;</sub> = " + cl.TT[ip].toFixed(1) + " &mu;K<sup>2</sup></td></tr>";
+    h += "<tr><td>D<sub>&ell;</sub><sup>TT</sup> at &ell; = 10</td><td>" + cl.TT[8].toFixed(1) + " &mu;K<sup>2</sup></td></tr>";
+    h += "<tr><td>k<sub>max</sub> for C<sub>&ell;</sub></td><td>" + fmt(R.kmax) + " /Mpc</td></tr>";
+    h += "<tr><td>Perturbations</td><td>" + R.nk + " k-values, " + (R.tpert / 1000).toFixed(1) + " s (" + R.nsteps + " steps in total)</td></tr>";
+    h += "<tr><td>Line of sight</td><td>" + R.ells.length + " values of &ell; &times; " + R.nkf + " values of k, " + (R.tlos / 1000).toFixed(1) + " s</td></tr>";
+    h += "<tr><td>Total time</td><td>" + (R.ttot / 1000).toFixed(1) + " s on " + R.workers + (R.workers > 1 ? " cores" : " core") + "</td></tr>";
+    h += "</table>";
+    return h;
+  }
+
+  function clPlots(R){
+    var cl = R.cl, pk = R.pk, D = clData || {};
+    var lt = " (A_s = " + fmt(R.As) + ", n_s = " + R.ns + ")";
+    var li = function(x){ return "ℓ = " + Math.round(x); };
+    plot(document.getElementById("cl_p1"), { title: "CMB temperature power spectrum", xlabel: "ℓ", ylabel: "ℓ(ℓ+1)C_ℓ/2π (μK²)", xlog: true, xlim: [2, R.o.lmax], yzero: true,
+      series: [{ name: "This calculator (unlensed)", x: cl.ell, y: cl.TT, color: COL.s1 }], points: D.TT ? { name: "Planck 2018", x: D.TT.x, y: D.TT.y, e: D.TT.e, color: COL.ink } : null, xinfo: li });
+    plot(document.getElementById("cl_p2"), { title: "E-mode polarization power spectrum", xlabel: "ℓ", ylabel: "ℓ(ℓ+1)C_ℓ/2π (μK²)", xlog: true, ylog: true, xlim: [2, R.o.lmax],
+      series: [{ name: "This calculator (unlensed)", x: cl.ell, y: cl.EE, color: COL.s2 }], points: D.EE ? { name: "Planck 2018", x: D.EE.x, y: D.EE.y, e: D.EE.e, color: COL.ink } : null, xinfo: li });
+    plot(document.getElementById("cl_p3"), { title: "Temperature-polarization cross spectrum", xlabel: "ℓ", ylabel: "ℓ(ℓ+1)C_ℓ/2π (μK²)", xlog: true, xlim: [2, R.o.lmax],
+      series: [{ name: "This calculator (unlensed)", x: cl.ell, y: cl.TE, color: COL.s3 }], points: D.TE ? { name: "Planck 2018", x: D.TE.x, y: D.TE.y, e: D.TE.e, color: COL.ink } : null, hlines: [{ y: 0 }], xinfo: li });
+    var bg = R.bg, keq = bg.events.eq !== null ? bg.Hp(bg.events.eq) / C.c * C.Mpc / R.p.h : null; // k_eq = a_eq H(a_eq)/c
+    plot(document.getElementById("cl_p4"), { title: "Matter power spectrum today", xlabel: "k (h/Mpc)", ylabel: "P(k) (Mpc/h)³", xlog: true, ylog: true, xlim: [pk.k[0], pk.k[pk.k.length - 1]],
+      series: [{ name: "This calculator (linear)", x: pk.k, y: pk.P, color: COL.s1 }], points: D.PK ? { name: "SDSS DR7 LRG, WMAP/ACT", x: D.PK.x, y: D.PK.y, e: D.PK.e, color: COL.ink } : null,
+      vlines: keq ? [{ x: keq, label: "k_eq" }] : [], xinfo: function(x){ return "k = " + fmt(x) + " h/Mpc"; } });
+  }
+
+  // Planck spectra and the galaxy P(k) (same folder on the server), loaded once
+  function clLoadData(){
+    if(clData) return Promise.resolve(clData);
+    function get(f){ return fetch("data/" + f).then(function(r){ if(!r.ok) throw new Error(); return r.text(); }).then(function(t){
+      return t.split("\n").map(function(s){ return s.trim(); }).filter(function(s){ return s && s[0] != "#"; }).map(function(s){ return s.split(/\s+/).map(parseFloat); });
+    }).catch(function(){ return null; }); }
+    return Promise.all([get("planck_cell_low.txt"), get("COM_PowerSpect_CMB-TT-binned_R3.01.txt"), get("COM_PowerSpect_CMB-EE-binned_R3.02.txt"),
+                        get("COM_PowerSpect_CMB-TE-binned_R3.02.txt"), get("reid_DR7.txt"), get("wmap_act.txt")]).then(function(a){
+      var D = {};
+      function binned(rows){ return rows ? { x: rows.map(function(c){ return c[0]; }), y: rows.map(function(c){ return c[1]; }), e: rows.map(function(c){ return 0.5 * (c[2] + c[3]); }) } : null; }
+      D.TT = binned(a[1]);
+      if(D.TT && a[0]){ var low = a[0].filter(function(c){ return c[0] < 30; }); D.TT = { x: low.map(function(c){ return c[0]; }).concat(D.TT.x), y: low.map(function(c){ return c[1]; }).concat(D.TT.y), e: low.map(function(c){ return 0.5 * (c[2] + c[3]); }).concat(D.TT.e) }; }
+      D.EE = binned(a[2]); D.TE = binned(a[3]);
+      if(D.EE){ // log axis: keep positive points and cut the error bars at zero
+        var ok = D.EE.y.map(function(y){ return y > 0; }), f = function(arr){ return arr.filter(function(v, i){ return ok[i]; }); };
+        D.EE = { x: f(D.EE.x), y: f(D.EE.y), e: f(D.EE.e) };
+        D.EE.e = D.EE.e.map(function(e, i){ return Math.min(e, 0.95 * D.EE.y[i]); });
+      }
+      if(a[4]){
+        D.PK = { x: a[4].map(function(c){ return c[0]; }), y: a[4].map(function(c){ return c[1]; }), e: a[4].map(function(c){ return c[2]; }) };
+        if(a[5]) a[5].forEach(function(c){ D.PK.x.push(c[0]); D.PK.y.push(c[1]); D.PK.e.push(c[2] - c[1]); });
+      }
+      clData = D; return D;
+    });
+  }
+
+  function clShow(){
+    var err = document.getElementById("cl_error");
+    err.textContent = "";
+    try {
+      clSpectra(CLres);
+      document.getElementById("cl_summary").innerHTML = clSummary(CLres);
+      clPlots(CLres);
+      document.getElementById("cl_download").disabled = false; document.getElementById("cl_pkdownload").disabled = false;
+    } catch(e){ err.textContent = e.message; }
+  }
+
+  function clRun(){
+    if(clBusy) return;
+    var err = document.getElementById("cl_error"), btn = document.getElementById("cl_run"), prog = document.getElementById("cl_progress");
+    err.textContent = "";
+    var pr;
+    try { pr = clCompute(); } catch(e){ err.textContent = e.message; return; }
+    clBusy = true; btn.disabled = true;
+    Promise.all([pr, clLoadData()]).then(function(a){ CLres = a[0]; prog.textContent = ""; clShow(); })
+    .catch(function(e){
+      if(e && e.worker && clPool){ // workers not allowed here: fall back to the main thread
+        clPool.workers.forEach(function(w){ w.terminate(); }); clPool = false; clBusy = false; btn.disabled = false; clRun(); return;
+      }
+      err.textContent = "The computation failed: " + e.message; prog.textContent = "";
+    })
+    .then(function(){ clBusy = false; btn.disabled = false; });
+  }
+
+  function clStale(){
+    if(CLres && !clBusy) document.getElementById("cl_progress").textContent = "The parameters above have changed: press Compute spectra to update.";
+  }
+
+  function clDownload(){
+    if(!CLres) return;
+    var R = CLres, p = R.p, r = R.r, lines = [];
+    lines.push("# CMB power spectra from cmb.wintherscoming.no/calc.php (unlensed). D_ell = ell(ell+1)C_ell/(2pi) in muK^2");
+    lines.push("# h = " + p.h + "  OmegaB = " + p.OmegaB + "  OmegaCDM = " + p.OmegaCDM + "  OmegaK = " + p.OmegaK + "  Neff = " + p.Neff + "  TCMB = " + p.TCMB + " K  w0 = " + p.w0 + "  wa = " + p.wa);
+    lines.push("# Yp = " + r.Yp + "  reionization = " + (r.reion ? "yes (z_reion = " + r.z_reion + ", dz = " + r.dz_reion + ")" : "no") + "  A_s = " + R.As + "  n_s = " + R.ns + "  k_pivot = " + KPIVOT + "/Mpc");
+    lines.push("# Columns: 1:ell  2:TT  3:EE  4:TE");
+    R.cl.ell.forEach(function(l, i){ lines.push(l + " " + R.cl.TT[i].toExponential(6) + " " + R.cl.EE[i].toExponential(6) + " " + R.cl.TE[i].toExponential(6)); });
+    clSave(lines.join("\n") + "\n", "cells.txt");
+  }
+  function clPkDownload(){
+    if(!CLres) return;
+    var R = CLres, p = R.p, lines = [];
+    lines.push("# Linear matter power spectrum today from cmb.wintherscoming.no/calc.php. sigma_8 = " + R.pk.sigma8.toFixed(5));
+    lines.push("# h = " + p.h + "  OmegaB = " + p.OmegaB + "  OmegaCDM = " + p.OmegaCDM + "  OmegaK = " + p.OmegaK + "  Neff = " + p.Neff + "  A_s = " + R.As + "  n_s = " + R.ns);
+    lines.push("# Columns: 1:k (h/Mpc)  2:P(k) (Mpc/h)^3");
+    var idx = R.pk.k.map(function(k, i){ return i; }).sort(function(a, b){ return R.pk.k[a] - R.pk.k[b]; });
+    idx.forEach(function(i){ lines.push(R.pk.k[i].toExponential(6) + " " + R.pk.P[i].toExponential(6)); });
+    clSave(lines.join("\n") + "\n", "pofk.txt");
+  }
+  function clSave(text, name){
+    var blob = new Blob([text], { type: "text/plain" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function clReset(){
+    ["As", "ns", "lmax"].forEach(function(k){ document.getElementById("cl_" + k).value = CL_DEFAULT[k]; });
+    document.getElementById("cl_acc").value = CL_DEFAULT.acc;
+    if(CLres) clShow();
+  }
+
   // Exposed for testing outside the browser
   if(typeof window !== "undefined"){ window.bgcCompute = computeBackground; window.recCompute = computeRecombination; window.pertCompute = computePerturbations; }
   if(typeof document === "undefined" || !document.getElementById("bgc_run")) return;
@@ -1573,6 +2133,12 @@ The first eleven columns are what the template's <code>Perturbations::output</co
   document.getElementById("pert_run").addEventListener("click", recRun);
   document.getElementById("pert_download").addEventListener("click", pertDownload);
   document.getElementById("pert_reset").addEventListener("click", pertReset);
+  document.getElementById("cl_run").addEventListener("click", clRun);
+  document.getElementById("cl_download").addEventListener("click", clDownload);
+  document.getElementById("cl_pkdownload").addEventListener("click", clPkDownload);
+  document.getElementById("cl_reset").addEventListener("click", clReset);
+  ["cl_As", "cl_ns"].forEach(function(id){ document.getElementById(id).addEventListener("keydown", function(e){ if(e.key === "Enter"){ if(CLres) clShow(); else clRun(); } }); });
+  document.getElementById("cl_lmax").addEventListener("keydown", function(e){ if(e.key === "Enter") clRun(); });
   PERT_NUM.forEach(function(k){ document.getElementById("pert_" + k).addEventListener("keydown", function(e){ if(e.key === "Enter") recRun(); }); });
 
   // Load the supernova data (same folder on the server) and compute with the default parameters
