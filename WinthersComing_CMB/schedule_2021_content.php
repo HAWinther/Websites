@@ -187,7 +187,7 @@ You should know what the distribution function is and how we can compute macrosc
 </p>
 <p>
 <h3>Problems:</h3>
-The problems from last week and <a href="pdfs/exams/ast5220_v16_eng_with_answers.pdf#page=6" style="display: inline">The Saha Equation (Problem 3 Exam 2016)</a> (this is basically the derivation covered in the lectures). If you want a more challenging problem see: <a href="problems.php#rechelium" style="display: inline">Exam problem - Recombination including Helium</a> (for a solution see <a href="pdfs/exams/ast5220_v20_eng_with_answers.pdf">this</a>). If you want a (much more extensive) problem (theoretical and numerical) on dark matter freeze-out you can take a look at the <a href="pdfs/AST3320_projet2_2020.pdf" style="display: inline">project</a> given in AST3220 last year.
+The problems from last week and <a href="pdfs/exams/ast5220_v16_eng_with_answers.pdf#page=6" style="display: inline">The Saha Equation (Problem 3 Exam 2016)</a> (this is basically the derivation covered in the lectures). If you want a more challenging problem see: <a href="problems.php#rechelium" style="display: inline">Exam problem - Recombination including Helium</a> (for a solution see <a href="pdfs/exams/ast5220_v20_eng_with_answers.pdf">this</a>).
 </p>
 <p>
 <h3>Summary:</h3>
