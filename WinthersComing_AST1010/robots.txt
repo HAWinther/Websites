@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ast1010.wintherscoming.no/sitemap.txt

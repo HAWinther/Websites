@@ -32,3 +32,14 @@
 /WinthersComing_CMB/pdfs/polarization.pdf
 /WinthersComing_FML/images/frattonstation.jpg
 /WinthersComing_FML/images/frattonstation.png
+
+# AST1010: images over 1 MB, and the files the quiz writes on the server (leaderboard, feedback, lock)
+/WinthersComing_AST1010/images/irreguler.png
+/WinthersComing_AST1010/images/kulehop.png
+/WinthersComing_AST1010/images/cmb.png
+/WinthersComing_AST1010/images/galaksehop.png
+/WinthersComing_AST1010/images/spiral.png
+/WinthersComing_AST1010/images/elliptisk.png
+/WinthersComing_AST1010/results.txt
+/WinthersComing_AST1010/comments.txt
+/WinthersComing_AST1010/lock.txt
