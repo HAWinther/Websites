@@ -69,7 +69,7 @@
 
       </ul>
       <ul class="nav navbar-nav navbar-right">
-        <li><a class="nav-slack" href="https://join.slack.com/t/ast5220/shared_invite/zt-2be4risbb-9NECQtYNam3ysUV_ucbEHw" title="Ask questions about anything on this site or get help with the project">Ask on Slack</a></li>
+        <li><a class="nav-slack" href="https://join.slack.com/t/ast5220/shared_invite/zt-4kbkwrf10-JZU0dPgB6CBFzVWxHOebHQ" title="Ask questions about anything on this site or get help with the project">Ask on Slack</a></li>
       </ul>
     </div>
   </div>

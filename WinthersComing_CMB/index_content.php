@@ -95,5 +95,5 @@
 
 <div class="fp-about-btns">
   <a class="primary" href="https://github.com/HAWinther/AST5220-Cosmology/"><img src="images/github.png" alt="">Code template on GitHub</a>
-  <a class="ghost" href="https://join.slack.com/t/ast5220/shared_invite/zt-2be4risbb-9NECQtYNam3ysUV_ucbEHw">Ask questions on Slack</a>
+  <a class="ghost" href="https://join.slack.com/t/ast5220/shared_invite/zt-4kbkwrf10-JZU0dPgB6CBFzVWxHOebHQ">Ask questions on Slack</a>
 </div>
