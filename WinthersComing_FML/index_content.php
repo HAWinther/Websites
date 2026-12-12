@@ -71,7 +71,7 @@
 
   <div class="fp-cards">
     <article class="fp-card">
-      <div class="fp-art" style="background-image:url(images/cinematic/03-gravity-assembling-halo.jpg)" role="img" aria-label="Illustration of gravity assembling a halo"></div>
+      <div class="fp-art" style="background-image:url(images/card_simulate.jpg)" role="img" aria-label="Zoom on the largest halo in a SimulationCode run, with the filaments feeding it"></div>
       <div class="fp-copy">
         <h3><a href="nbodycode.php">Simulate</a></h3>
         <p>Initial conditions with LPT, then PM/COLA, adaptive-mesh or TreePM N-body codes, also with neutrinos, baryons, wave dark matter and some twenty gravity and dark-energy models.</p>
@@ -80,7 +80,7 @@
     </article>
 
     <article class="fp-card">
-      <div class="fp-art" style="background-image:url(images/cinematic/04-inside-cosmic-void.jpg)" role="img" aria-label="Illustration of the view from inside a cosmic void"></div>
+      <div class="fp-art" style="background-image:url(images/card_analyse.jpg)" role="img" aria-label="The same simulation with the Friends-of-Friends halos found by FML circled"></div>
       <div class="fp-copy">
         <h3><a href="snapshotanalyzer.php">Analyse</a></h3>
         <p>Power spectra and polyspectra, survey multipoles and windows, halos, subhalos and voids, tessellations, the cosmic web and summary statistics, for simulations and surveys alike.</p>
@@ -89,7 +89,7 @@
     </article>
 
     <article class="fp-card">
-      <div class="fp-art" style="background-image:url(images/cinematic/11-sound-horizon.jpg)" role="img" aria-label="Illustration of the sound horizon imprinted in the galaxy distribution"></div>
+      <div class="fp-art" style="background-image:url(images/card_infer.jpg)" role="img" aria-label="The same region at redshift 9 on the left turning into the cosmic web today on the right"></div>
       <div class="fp-copy">
         <h3><a href="inference.php">Infer</a></h3>
         <p>MCMC, nested sampling and HMC with likelihoods for supernovae, DESI BAO, Planck and cosmic shear, emulators, and field-level inference of the initial conditions.</p>
@@ -97,7 +97,7 @@
       </div>
     </article>
   </div>
-  <p class="fp-caption">The plots are made with FML (the tessellation is a sketch). The illustrations above them are AI-generated concept art, not simulation results.</p>
+  <p class="fp-caption">All the pictures come from one SimulationCode run (320<sup>3</sup> particles in 250&nbsp;Mpc/<i>h</i>): a zoom on its largest halo, the Friends-of-Friends halos FML finds around it, and the same region at <i>z</i>&nbsp;=&nbsp;9 turning into the web we see today. The plots are made with FML too (the tessellation is a sketch).</p>
 </section>
 
 <section class="fp-section fp-wide">

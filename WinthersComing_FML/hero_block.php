@@ -49,7 +49,7 @@
 @media (prefers-reduced-motion:reduce){.fml-hero-map,.fml-hero-code pre > span{animation:none;opacity:1;}}
 </style>
 <section class="fml-hero" aria-label="FML: a C++ library for large-scale-structure cosmology">
-  <img class="fml-hero-map" src="images/fml-cosmic-web.jpg" width="1024" height="1024" alt="Projected dark-matter density from a SimulationCode run: bright filaments and clusters around dark voids">
+  <img class="fml-hero-map" src="images/fml-hero-web.jpg" width="1400" height="1400" alt="Projected dark-matter density from a SimulationCode run: bright filaments and clusters around dark voids">
   <div class="fml-hero-text">
     <div class="fml-hero-kicker">C++17 &middot; MPI + OpenMP &middot; open source</div>
     <h1>FML</h1>
@@ -64,5 +64,5 @@
     <div class="bar"><i></i><i></i><i></i><span>QuickStart/example/pofk.cpp, shortened</span></div>
 <pre><span style="animation-delay:.3s"><span class="c">// Any type with get_pos() is a particle</span></span><span style="animation-delay:.5s"><span class="k">struct</span> <span class="t">Particle</span> {</span><span style="animation-delay:.7s">    <span class="k">double</span> x[<span class="p">3</span>];</span><span style="animation-delay:.9s">    <span class="k">double</span> * <span class="f">get_pos</span>() { <span class="k">return</span> x; }</span><span style="animation-delay:1.1s">};</span><span style="animation-delay:1.3s"> </span><span style="animation-delay:1.5s"><span class="c">// Spread the catalogue over the MPI tasks</span></span><span style="animation-delay:1.7s">FML::PARTICLE::<span class="t">MPIParticles</span>&lt;Particle&gt; part;</span><span style="animation-delay:1.9s">part.<span class="f">create</span>(catalogue, nalloc, Input::Replicated);</span><span style="animation-delay:2.1s"> </span><span style="animation-delay:2.3s"><span class="c">// P(k): cloud-in-cell with interlacing</span></span><span style="animation-delay:2.5s"><span class="t">PowerSpectrumBinning</span>&lt;<span class="p">3</span>&gt; pofk(Nmesh / <span class="p">2</span>);</span><span style="animation-delay:2.7s"><span class="f">compute_power_spectrum</span>&lt;<span class="p">3</span>&gt;(Nmesh, part.<span class="f">get_particles_ptr</span>(),</span><span style="animation-delay:2.9s">    part.<span class="f">get_npart</span>(), part.<span class="f">get_npart_total</span>(), pofk, <span class="s">"CIC"</span>, <span class="k">true</span>);</span><span style="animation-delay:3.3s"> </span><span style="animation-delay:3.5s"><span class="s">$</span> mpirun -np 4 ./pofk   <span class="c"># no MPI code above, any number of tasks</span></span></pre>
   </div>
-  <div class="fml-hero-credit">Dark matter today from a <a href="nbodycode.php">SimulationCode</a> run, drawn by FML itself</div>
+  <div class="fml-hero-credit">Dark matter today in a 250&nbsp;Mpc/<i>h</i> <a href="nbodycode.php">SimulationCode</a> run</div>
 </section>
