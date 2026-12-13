@@ -33,4 +33,4 @@ exact exploitability of each solution.
 
 <h2>Taiwanese <span class="status-badge">Experimental prototype</span></h2>
 <p><a href="taiwanese.php">Taiwanese poker trainer</a>: split seven natural cards into one-, two- and four-card rows before two boards are revealed. Feedback uses fresh Monte Carlo deals and shows its uncertainty.</p>
-<p>The prototype currently includes a clearly marked random-opponent demo. A compressed top-four average strategy can be installed later. It is an approximate practice tool, not a claim that the game is solved.</p>
+<p>Choose the random-opponent demo or load the included compressed top-four average strategy, trained for four billion iterations. It is an approximate practice tool, not a claim that the game is solved.</p>

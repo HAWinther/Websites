@@ -61,7 +61,7 @@
 <section class="fp-section fp-wide">
   <p class="fp-kicker">The tools</p>
   <h2 class="fp-title">Every game in the rotation, not just hold'em</h2>
-  <p class="fp-intro">Two open-source engines evaluate hands and ranges for mixed games: a JavaScript calculator that runs in your browser, and the C++ PokerLibrary engine for your own programs. Separate Razz solvers provide strategies and practice tools.</p>
+  <p class="fp-intro">Two open-source engines evaluate hands and ranges for mixed games: a JavaScript calculator that runs in your browser, and the C++ PokerLibrary engine for your own programs. Razz and Taiwanese solvers provide strategies and practice tools.</p>
 
   <div class="fp-cards">
     <article class="fp-card">
@@ -99,11 +99,12 @@
       <div class="fp-copy">
         <p class="fp-tag">Solvers</p>
         <h3><a href="solvers.php">GTO solvers</a></h3>
-        <span class="status-badge live">Razz available</span>
-        <p>Counterfactual regret minimisation for limit games. Limit razz is solved heads-up over all streets, and you can play against the solution in the browser.</p>
+        <span class="status-badge live">Razz &amp; Taiwanese available</span>
+        <p>Practise limit razz against its solved strategy, or arrange seven cards in the Taiwanese poker trainer using an approximate trained heads-up strategy.</p>
         <p class="fp-also">Also: <a href="https://github.com/HAWinther/RazzSpotSolver">Razz Spot Solver</a> for specific spots.</p>
         <div class="fp-links">
           <a class="primary" href="https://hawinther.github.io/PokerCFR/trainer.html">Razz trainer</a>
+          <a href="taiwanese.php">Taiwanese trainer</a>
           <a href="solvers.php">Solvers</a>
         </div>
       </div>
@@ -123,7 +124,7 @@
       </div>
     </article>
   </div>
-  <p class="fp-caption">Choose a tool above to explore equity, range notation or solved Razz strategies. Starting-hand strength rankings describe equity against random hands; they are not betting strategies.</p>
+  <p class="fp-caption">Choose a tool above to explore equity, range notation, solved Razz strategies or Taiwanese practice. Starting-hand strength rankings describe equity against random hands; they are not betting strategies.</p>
 </section>
 
 <section class="fp-section fp-wide">
@@ -140,7 +141,7 @@
     </div>
     <div class="fp-now-item">
       <h3><a href="https://github.com/HAWinther/PokerCFR">PokerCFR</a></h3>
-      <p>Game-theory solvers on top of the library: CFR+ and Monte Carlo CFR, best responses and subgame solving. Limit razz solved heads-up and three-handed, with a <a href="https://hawinther.github.io/PokerCFR/trainer.html">trainer</a>, a <a href="https://hawinther.github.io/PokerCFR/explorer.html">hand explorer</a> and <a href="https://hawinther.github.io/PokerCFR/third_street.html">third-street charts</a> in the browser.</p>
+      <p>Game-theory solvers on top of the library: CFR+ and Monte Carlo CFR, best responses and subgame solving. Limit razz solved heads-up and three-handed, with a <a href="https://hawinther.github.io/PokerCFR/trainer.html">trainer</a>, a <a href="https://hawinther.github.io/PokerCFR/explorer.html">hand explorer</a> and <a href="https://hawinther.github.io/PokerCFR/third_street.html">third-street charts</a> in the browser. The <a href="taiwanese.php">Taiwanese poker trainer</a> offers two-board arrangement practice with a compressed trained strategy.</p>
     </div>
     <div class="fp-now-item">
       <h3><a href="https://github.com/HAWinther/RazzSpotSolver">Razz Spot Solver</a></h3>
