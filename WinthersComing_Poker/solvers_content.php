@@ -49,6 +49,6 @@ Top, middle and bottom score 1, 2 and 3 points on each board, with an eight-poin
 The optional two jokers are dealt only to players; both boards use natural cards. A joker becomes the best legal card within the selected five, ignoring cards elsewhere; five of a kind is not allowed. The trainer has no betting or row-order restrictions. Calculations run on your device.
 </p>
 <p>
-The trained strategy is an approximation. Decision feedback uses separate search and fresh holdout deals, with Monte Carlo error bars;
+The trained strategy is an approximation. Decision feedback ranks all 105 arrangements by estimated EV, with Monte Carlo error bars;
 it does not certify that the game is solved. The trainer also shows how much original strategy probability is retained for your hand. See the <a href="taiwanese-validation.php">Stud Flop Draw example comparison and validation results</a>.
 </p>
