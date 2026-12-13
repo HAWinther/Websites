@@ -42,7 +42,7 @@ The bottom follows Omaha rules: exactly two of its four cards and three board ca
 <ul>
   <li><a href="taiwanese.php">Play and review</a>: choose your arrangement on the table, then compare its estimated value with a comparison found by searching all 105 arrangements.</li>
   <li>Load the included trained strategy (about 46 MiB), or start immediately against random arrangements. The compressed strategy retains up to four groups of suit-equivalent arrangements per hand, with their frequencies.</li>
-  <li>Add up to two opponents. Two-opponent practice sums your pairwise scores against heads-up policies; it is not a solved multiway strategy.</li>
+  <li>Add up to two opponents. Scores, including scoop bonuses, add pairwise. With all other cards hidden until arrangements are set, a symmetric heads-up equilibrium also applies multiway, so the same strategy is used for both modes. The trained strategy remains approximate; errors in total points can add across opponents.</li>
 </ul>
 <p>
 Top, middle and bottom score 1, 2 and 3 points on each board, with an eight-point bonus for winning all six rows.

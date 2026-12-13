@@ -100,7 +100,7 @@
         <p class="fp-tag">Solvers</p>
         <h3><a href="solvers.php">GTO solvers</a></h3>
         <span class="status-badge live">Razz &amp; Taiwanese available</span>
-        <p>Practise limit razz against its solved strategy, or arrange seven cards in the Taiwanese poker trainer using an approximate trained heads-up strategy.</p>
+        <p>Practise limit razz against its solved strategy, or arrange seven cards in the Taiwanese poker trainer using an approximate trained strategy for one or two opponents.</p>
         <p class="fp-also">Also: <a href="https://github.com/HAWinther/RazzSpotSolver">Razz Spot Solver</a> for specific spots.</p>
         <div class="fp-links">
           <a class="primary" href="https://hawinther.github.io/PokerCFR/trainer.html">Razz trainer</a>
