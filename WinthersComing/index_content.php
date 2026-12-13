@@ -62,10 +62,11 @@
         <p class="fp-tag">Teaching</p>
         <h3><a href="https://cmb.wintherscoming.no/">Cosmology II</a></h3>
         <p>Master and PhD course on the CMB and large-scale structure, with lecture notes, problem sets and videos of every lecture. In the project you write your own Einstein&ndash;Boltzmann solver and fit it to real data.</p>
-        <p class="fp-also">Also: <a href="https://www.uio.no/studier/emner/matnat/astro/AST1010/index.html">AST1010</a> and <a href="https://github.com/HAWinther/LectureNotes">PhD lectures on theoretical cosmology</a>.</p>
+        <p class="fp-also">Also: <a href="https://www.uio.no/studier/emner/matnat/astro/AST1010/index.html">AST1010</a>.</p>
         <div class="fp-links">
           <a class="primary" href="https://cmb.wintherscoming.no/">Course site</a>
           <a href="https://cmb.wintherscoming.no/calc.php">CMB calculator</a>
+          <a href="https://cmb.wintherscoming.no/cl_explorer.php">Explore the CMB</a>
         </div>
       </div>
     </article>
@@ -85,15 +86,15 @@
     </article>
 
     <article class="fp-card">
-      <a class="fp-art" href="https://hawinther.github.io/PokerCFR/trainer.html" style="background-image:url(images/poker-tools.png);background-position:center 8%" aria-label="Razz trainer"></a>
+      <a class="fp-art" href="https://poker.wintherscoming.no/" style="background-image:url(images/poker-tools.png);background-position:center 8%" aria-label="Poker tools website"></a>
       <div class="fp-copy">
         <p class="fp-tag">Poker tools</p>
-        <h3><a href="https://github.com/HAWinther/PokerCFR">Solving razz</a></h3>
-        <p>A C++ poker library for hands, ranges and equity, game-theory solvers that solve limit razz heads-up, and browser tools to play against the solution with every decision graded.</p>
-        <p class="fp-also">Also: <a href="https://github.com/HAWinther/PokerLibrary">PokerLibrary</a> and <a href="https://github.com/HAWinther/RazzSpotSolver">Razz Spot Solver</a>.</p>
+        <h3><a href="https://poker.wintherscoming.no/">Calculators and trainers</a></h3>
+        <p>Browser equity and ICM calculators, range tools, and Razz and Taiwanese practice. The Taiwanese trainer includes natural cards and two jokers, with estimated EVs for all 105 arrangements.</p>
+        <p class="fp-also">Open-source engines: <a href="https://github.com/HAWinther/PokerLibrary">PokerLibrary</a> and <a href="https://github.com/HAWinther/PokerCFR">PokerCFR</a>.</p>
         <div class="fp-links">
-          <a class="primary" href="https://hawinther.github.io/PokerCFR/trainer.html">Razz trainer</a>
-          <a href="https://github.com/HAWinther/PokerCFR">GitHub</a>
+          <a class="primary" href="https://poker.wintherscoming.no/">Poker tools</a>
+          <a href="https://poker.wintherscoming.no/taiwanese.php">Taiwanese trainer</a>
         </div>
       </div>
     </article>
@@ -110,7 +111,7 @@
 
 <div class="fp-about-btns fp-wide">
   <a class="primary" href="https://arxiv.org/search/?searchtype=author&amp;query=Winther%2C+H+A">Papers on arXiv</a>
-  <a class="ghost" href="http://inspirehep.net/author/profile/H.A.Winther.1">INSPIRE-HEP</a>
+  <a class="ghost" href="https://inspirehep.net/authors/1288239?ui-citation-summary=true">INSPIRE-HEP</a>
   <a class="ghost" href="https://scholar.google.com/citations?user=oDCHqpAAAAAJ&amp;hl=no">Google Scholar</a>
   <a class="ghost" href="https://github.com/HAWinther">GitHub</a>
   <a class="ghost" href="https://math.stackexchange.com/users/147873/winther?tab=answers&amp;sort=votes">MSE answers</a>

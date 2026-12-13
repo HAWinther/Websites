@@ -32,9 +32,6 @@
 <a href="https://www.uio.no/studier/emner/matnat/astro/AST1010/index.html"><strong>AST1010 Introduction to astronomy</strong></a> (F2019; F2020). Bachelor course.
 </p>
 
-<p>
-<a href="https://github.com/HAWinther/LectureNotes"><strong>Introduction to theoretical cosmology</strong></a> (2017). PhD lectures. Slides / lecture notes.
-</p>
 
 </div>
 
@@ -74,22 +71,28 @@
 </header>
 <hr/>
 
+<p>All browser tools are collected at <a href="https://poker.wintherscoming.no/"><strong>poker.wintherscoming.no</strong></a>: equity and ICM calculators, range guides, and Razz and Taiwanese practice.</p>
+
 <figure class="section-visual section-visual-poker">
-  <a href="https://github.com/HAWinther/RazzSpotSolver"><img src="images/poker-tools.png" width="1440" height="1534" loading="lazy" alt="Razz Spot Solver practice table with two players, illustrated cards, chips and a saved strategy"></a>
-  <figcaption>Practise heads-up razz spots against a solved strategy.</figcaption>
+  <a href="https://poker.wintherscoming.no/"><img src="images/poker-tools.png" width="1440" height="1534" loading="lazy" alt="Razz practice table with two players, illustrated cards, chips and a saved strategy"></a>
+  <figcaption>Razz practice is one of the tools available on the poker website.</figcaption>
 </figure>
 
 <div class="entry-list">
 <p>
-<a href="https://github.com/HAWinther/PokerLibrary"><strong>PokerLibrary</strong></a> &mdash; a header-only C++20 library for poker. It evaluates hands in high poker (hold'em, stud, draw), Omaha (4&ndash;6 cards, high and 8-or-better), A-5 lowball (razz), 2-7 lowball, Badugi and hi/lo games, all checked against brute force. It handles ranges in the standard shorthand (<code>QQ+,A2s+,KQo</code>) as well as a general syntax for any game and top-X% ranges, computes the equity of hands or ranges exactly or by Monte Carlo, and ranks the starting hands of any game (precomputed rankings for hold'em, Omaha, stud, razz and stud8 are included).
+<a href="https://poker.wintherscoming.no/equity.php"><strong>Equity and tournament tools</strong></a> &mdash; compare hands and ranges in Hold'em, Omaha, Stud, Razz, draw games and Badugi variants. The JavaScript calculator runs on your device; a separate C++ engine is available for your own programs. The site also includes an <a href="https://poker.wintherscoming.no/calculator.php?tool=icm">ICM calculator</a>, a <a href="https://poker.wintherscoming.no/calculator.php?tool=final-table">final-table call-versus-fold calculator</a>, and <a href="https://poker.wintherscoming.no/ranges.php">range syntax guides</a> for both engines.
 </p>
 
 <p>
-<a href="https://github.com/HAWinther/PokerCFR"><strong>PokerCFR</strong></a> &mdash; game-theory solvers built on PokerLibrary: counterfactual regret minimisation (CFR+ and Monte Carlo CFR with pruning, discounting and any number of players), best responses to measure how exploitable a strategy is, and subgame solving. The worked example is <strong>limit razz</strong>, solved heads-up over all streets (a 4-hour solve on a laptop, with sixth and seventh street solved exactly on the fly for the actual ranges) and three-handed. It comes with browser tools built on the solved strategy, which run without a server: a <a href="https://hawinther.github.io/PokerCFR/trainer.html">trainer</a> where you play random hands against the solver and every decision is graded, a <a href="https://hawinther.github.io/PokerCFR/explorer.html">hand explorer</a> that follows a hand street by street with both ranges updating, and <a href="https://hawinther.github.io/PokerCFR/third_street.html">third-street charts</a> in the style of hold'em range grids.
+<a href="https://poker.wintherscoming.no/taiwanese.php"><strong>Taiwanese poker trainer</strong></a> &mdash; arrange seven cards into one-card, two-card and four-card hands before two boards are revealed. Choose natural cards or two jokers and practise against one or two opponents using approximate trained strategies. Review all 105 arrangements, estimated EVs, strategy frequencies and sampling error bars. A <a href="https://poker.wintherscoming.no/taiwanese-validation.php">validation page</a> compares a published example with our results and provides the numerical data and reproduction code.
 </p>
 
 <p>
-<a href="https://github.com/HAWinther/RazzSpotSolver"><strong>Razz Spot Solver</strong></a> &mdash; a local solver and trainer for specific heads-up razz spots. Enter a hand from third street, or a fifth, sixth or seventh street spot directly, with the boards, stakes and ranges for both players (presets, a grid or weighted text), and it solves the rest of the hand exactly: every card, exact card removal, the opponent's seventh card private. You can then browse the strategy by hand class with action frequencies and EVs, and practise the spot against the solution with every decision graded. The quality of each solution is measured by its exact exploitability. Large spots can be packaged and solved on a cluster node and imported back.
+<a href="https://poker.wintherscoming.no/solvers.php"><strong>Razz solvers and practice</strong></a> &mdash; play against a solved limit-razz strategy, explore hands street by street with updating ranges, and browse third-street charts. The poker website links to the browser trainer, hand explorer and charts. For a specific heads-up spot, <a href="https://github.com/HAWinther/RazzSpotSolver">Razz Spot Solver</a> solves from third, fifth, sixth or seventh street, with exact card removal and measured exploitability, then lets you practise against the solution.
+</p>
+
+<p>
+<strong>Open-source code</strong> &mdash; <a href="https://github.com/HAWinther/PokerLibrary">PokerLibrary</a> contains the C++ and JavaScript hand evaluators, range tools and equity engines. <a href="https://github.com/HAWinther/PokerCFR">PokerCFR</a> provides CFR solvers, best-response evaluation, native checkpoints and the browser trainers. <a href="https://github.com/HAWinther/RazzSpotSolver">Razz Spot Solver</a> provides the dedicated local spot solver and trainer.
 </p>
 </div>
 

@@ -19,7 +19,7 @@
             <li class="divider"></li>
             <li class="dropdown-header">Papers</li>
             <li><a href="https://arxiv.org/search/?searchtype=author&amp;query=Winther%2C+H+A">arXiv &#8599;</a></li>
-            <li><a href="http://inspirehep.net/author/profile/H.A.Winther.1">INSPIRE-HEP &#8599;</a></li>
+            <li><a href="https://inspirehep.net/authors/1288239?ui-citation-summary=true">INSPIRE-HEP &#8599;</a></li>
             <li><a href="https://scholar.google.com/citations?user=oDCHqpAAAAAJ&amp;hl=no">Google Scholar &#8599;</a></li>
             <li><a href="files/master_thesis_winther.pdf">Master thesis (2010)</a></li>
             <li><a href="files/phd_thesis_winther.pdf">PhD thesis (2013)</a></li>
@@ -35,10 +35,10 @@
           <ul class="dropdown-menu">
             <li><a href="https://cmb.wintherscoming.no/">Cosmology II (AST5220): course site &#8599;</a></li>
             <li><a href="https://cmb.wintherscoming.no/calc.php">Online CMB calculator &#8599;</a></li>
+            <li><a href="https://cmb.wintherscoming.no/cl_explorer.php">Explore the CMB &#8599;</a></li>
             <li><a href="https://github.com/HAWinther/AST5220-Cosmology">AST5220 code template on GitHub &#8599;</a></li>
             <li class="divider"></li>
-            <li><a href="https://www.uio.no/studier/emner/matnat/astro/AST1010/index.html">AST1010 Introduction to astronomy &#8599;</a></li>
-            <li><a href="https://github.com/HAWinther/LectureNotes">Introduction to theoretical cosmology (PhD lectures) &#8599;</a></li>
+            <li><a href="https://ast1010.wintherscoming.no/">AST1010 Introduction to astronomy &#8599;</a></li>
             <li class="divider"></li>
             <li><a href="projects.php#teaching">All my teaching</a></li>
           </ul>
@@ -59,16 +59,19 @@
         <li class="dropdown">
           <a href="#" class="dropdown-toggle" data-toggle="dropdown">Poker tools <span class="caret"></span></a>
           <ul class="dropdown-menu">
+            <li><a href="https://poker.wintherscoming.no/">Poker tools website &#8599;</a></li>
+            <li><a href="https://poker.wintherscoming.no/equity.php">Equity calculators &#8599;</a></li>
+            <li><a href="https://poker.wintherscoming.no/calculator.php?tool=icm">ICM calculator &#8599;</a></li>
+            <li><a href="https://poker.wintherscoming.no/ranges.php">Ranges &#8599;</a></li>
+            <li><a href="https://poker.wintherscoming.no/solvers.php">Razz and Taiwanese solvers &#8599;</a></li>
+            <li><a href="https://poker.wintherscoming.no/taiwanese.php">Taiwanese trainer: natural cards and jokers &#8599;</a></li>
+            <li class="divider"></li>
+            <li class="dropdown-header">Source code</li>
             <li><a href="https://github.com/HAWinther/PokerLibrary">PokerLibrary &#8599;</a></li>
             <li><a href="https://github.com/HAWinther/PokerCFR">PokerCFR &#8599;</a></li>
             <li><a href="https://github.com/HAWinther/RazzSpotSolver">Razz Spot Solver &#8599;</a></li>
             <li class="divider"></li>
-            <li class="dropdown-header">In the browser</li>
-            <li><a href="https://hawinther.github.io/PokerCFR/trainer.html">Razz trainer &#8599;</a></li>
-            <li><a href="https://hawinther.github.io/PokerCFR/explorer.html">Razz hand explorer &#8599;</a></li>
-            <li><a href="https://hawinther.github.io/PokerCFR/third_street.html">Third-street charts &#8599;</a></li>
-            <li class="divider"></li>
-            <li><a href="projects.php#poker">All my poker tools</a></li>
+            <li><a href="projects.php#poker">About my poker projects</a></li>
           </ul>
         </li>
 
