@@ -9,7 +9,7 @@
   "cardEncoding": "suit*13+rank;shcd;A23456789TJQK",
   "encoding": "four-suit-orbits-original-mass-u8",
   "rules": {"boards": 2, "weights": [1,2,3], "scoop": 8, "jokers": false},
-  "source": {"iterations": 4000000000, "tableDigest": "17564566207396719610", "policy": "average"},
-  "payload": {"url": "strategy.bin", "bytes": 48073336, "crc32": "a830153c"},
-  "diagnostics": {"physicalWeightedRetainedMass": 0.92804136638191104, "minimumRetainedMass": 0.096910957226018404, "physicalWeightedL1": 0.14509641173753368, "unvisitedRows": 0, "tailMassBins": [657365,3137841,960661,832664,420628]}
+  "source": {"iterations": 16753593689, "tableDigest": "7781230519078998620", "policy": "average"},
+  "payload": {"url": "strategy.bin", "bytes": 48073336, "crc32": "b2df5cb4"},
+  "diagnostics": {"physicalWeightedRetainedMass": 0.97887614204355089, "minimumRetainedMass": 0.15610572111353449, "physicalWeightedL1": 0.044603717084807419, "unvisitedRows": 0, "tailMassBins": [3481796,1900425,360278,218530,48130]}
 }

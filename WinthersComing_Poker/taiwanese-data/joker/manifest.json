@@ -1,0 +1,15 @@
+{
+  "format": "taiwanese-joker-top4-v1",
+  "status": "experimental-trained-average",
+  "rowCount": 7106606,
+  "recordBytes": 8,
+  "actions": 105,
+  "indexVersion": "joker-suit-multiset-dp-v1",
+  "actionVersion": "top-middle-lex-v1",
+  "cardEncoding": "suit*13+rank;shcd;A23456789TJQK;52,53=jokers",
+  "encoding": "four-suit-orbits-original-mass-u8",
+  "rules": {"boards": 2, "weights": [1,2,3], "scoop": 8, "jokers": true, "privateDeck": 54, "boardsNaturalOnly": true, "wildRule": "legal-final-five-v1"},
+  "source": {"iterations": 5000000000, "tableDigest": "839384857592616064", "policy": "average"},
+  "payload": {"url": "strategy.bin", "bytes": 56852912, "crc32": "f1ece86e"},
+  "diagnostics": {"physicalWeightedRetainedMass": 0.93881765444110254, "minimumRetainedMass": 0.11578023920816238, "physicalWeightedL1": 0.12376596103592287, "unvisitedRows": 0, "tailMassBins": [1069237,3594741,1126711,907913,408004]}
+}

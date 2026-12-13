@@ -35,20 +35,20 @@ exact exploitability of each solution.
 
 <h2>Taiwanese poker <span class="status-badge live">Available</span></h2>
 <p>
-The <a href="taiwanese.php">Taiwanese poker trainer</a> uses a heads-up CFR strategy trained for four billion iterations.
+The <a href="taiwanese.php">Taiwanese poker trainer</a> offers natural-card and two-joker variants, using heads-up CFR strategies trained for 16.754 billion and five billion iterations respectively.
 Arrange seven cards into a one-card top, two-card middle and four-card bottom before two shared boards are revealed.
 The bottom follows Omaha rules: exactly two of its four cards and three board cards.
 </p>
 <ul>
   <li><a href="taiwanese.php">Play and review</a>: choose your arrangement on the table, then compare its estimated value with a comparison found by searching all 105 arrangements.</li>
-  <li>Load the included trained strategy (about 46 MiB), or start immediately against random arrangements. The compressed strategy retains up to four groups of suit-equivalent arrangements per hand, with their frequencies.</li>
+  <li>Load the included trained strategy (about 46 MiB for natural cards or 54 MiB for two jokers), or start immediately against random arrangements. The compressed strategy retains up to four groups of equivalent arrangements per hand, preserving suit symmetry and interchangeable jokers, with their frequencies.</li>
   <li>Add up to two opponents. Scores, including scoop bonuses, add pairwise. With all other cards hidden until arrangements are set, a symmetric heads-up equilibrium also applies multiway, so the same strategy is used for both modes. The trained strategy remains approximate; errors in total points can add across opponents.</li>
 </ul>
 <p>
 Top, middle and bottom score 1, 2 and 3 points on each board, with an eight-point bonus for winning all six rows.
-The trainer uses no jokers, betting or row-order restrictions. Calculations run on your device.
+The optional two jokers are dealt only to players; both boards use natural cards. A joker becomes the best legal card within the selected five, ignoring cards elsewhere; five of a kind is not allowed. The trainer has no betting or row-order restrictions. Calculations run on your device.
 </p>
 <p>
 The trained strategy is an approximation. Decision feedback uses separate search and fresh holdout deals, with Monte Carlo error bars;
-it does not certify that the game is solved. The trainer also shows how much original strategy probability is retained for your hand.
+it does not certify that the game is solved. The trainer also shows how much original strategy probability is retained for your hand. See the <a href="taiwanese-validation.php">Stud Flop Draw example comparison and validation results</a>.
 </p>
