@@ -8,7 +8,7 @@
 
   <!-- Set title and description -->
   <title>GTO solvers | Poker Tools</title>
-  <meta name="description" content="Game-theory solvers for mixed-game poker">
+  <meta name="description" content="Razz and Taiwanese poker solvers, trained strategies and browser practice tools.">
 
   </head>
 

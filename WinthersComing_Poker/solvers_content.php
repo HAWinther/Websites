@@ -11,6 +11,8 @@ how exploitable a strategy is, and can re-solve subgames. They are built on
 <a href="https://github.com/HAWinther/PokerLibrary">PokerLibrary</a>, so the game is a choice, not a rewrite.
 </p>
 
+<p>Browser practice is available for <a href="https://hawinther.github.io/PokerCFR/trainer.html">Razz</a> and <a href="taiwanese.php">Taiwanese poker</a>.</p>
+
 <h2>Razz <span class="status-badge live">Available</span></h2>
 <p>
 Limit razz is solved heads-up over all streets (a 4-hour solve on a laptop, with sixth and seventh street solved exactly
@@ -31,6 +33,22 @@ exact exploitability of each solution.
   <figcaption>Practise heads-up razz spots against a solved strategy.</figcaption>
 </figure>
 
-<h2>Taiwanese <span class="status-badge">Experimental prototype</span></h2>
-<p><a href="taiwanese.php">Taiwanese poker trainer</a>: split seven natural cards into one-, two- and four-card rows before two boards are revealed. Feedback uses fresh Monte Carlo deals and shows its uncertainty.</p>
-<p>Choose the random-opponent demo or load the included compressed top-four average strategy, trained for four billion iterations. It is an approximate practice tool, not a claim that the game is solved.</p>
+<h2>Taiwanese poker <span class="status-badge live">Available</span></h2>
+<p>
+The <a href="taiwanese.php">Taiwanese poker trainer</a> uses a heads-up CFR strategy trained for four billion iterations.
+Arrange seven cards into a one-card top, two-card middle and four-card bottom before two shared boards are revealed.
+The bottom follows Omaha rules: exactly two of its four cards and three board cards.
+</p>
+<ul>
+  <li><a href="taiwanese.php">Play and review</a>: choose your arrangement on the table, then compare its estimated value with a comparison found by searching all 105 arrangements.</li>
+  <li>Load the included trained strategy (about 46 MiB), or start immediately against random arrangements. The compressed strategy retains up to four groups of suit-equivalent arrangements per hand, with their frequencies.</li>
+  <li>Add up to two opponents. Two-opponent practice sums your pairwise scores against heads-up policies; it is not a solved multiway strategy.</li>
+</ul>
+<p>
+Top, middle and bottom score 1, 2 and 3 points on each board, with an eight-point bonus for winning all six rows.
+The trainer uses no jokers, betting or row-order restrictions. Calculations run on your device.
+</p>
+<p>
+The trained strategy is an approximation. Decision feedback uses separate search and fresh holdout deals, with Monte Carlo error bars;
+it does not certify that the game is solved. The trainer also shows how much original strategy probability is retained for your hand.
+</p>
