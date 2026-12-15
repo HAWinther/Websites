@@ -69,7 +69,7 @@
 
       </ul>
       <ul class="nav navbar-nav navbar-right">
-        <li><a class="nav-slack" href="https://join.slack.com/t/ast5220/shared_invite/zt-4kbkwrf10-JZU0dPgB6CBFzVWxHOebHQ" title="Ask questions about anything on this site or get help with the project">Ask on Slack</a></li>
+        <li><a href="feedback.php?page=<?php echo rawurlencode(substr($_SERVER['REQUEST_URI'] ?? '', 0, 500)); ?>" title="Ask a question or share feedback about the course">Feedback / questions</a></li>
       </ul>
     </div>
   </div>

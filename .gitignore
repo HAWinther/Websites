@@ -46,3 +46,6 @@
 
 # Quiz data folder that storage.php makes next to the AST1010 site when it runs locally
 /ast1010_data/
+
+# Private CMB course feedback and notification/rate-limit data
+/cmb_feedback_data/
