@@ -63,7 +63,7 @@ if ($method === 'POST') {
 <?php include('head.php'); ?>
 <title>Feedback and questions | Cosmology II</title>
 <meta name="description" content="Ask a question, report a correction or share feedback about the Cosmology II course.">
-<link rel="stylesheet" href="style/feedback.css?v=2">
+<link rel="stylesheet" href="style/feedback.css?v=1">
 </head><body>
 <?php include('header.php'); ?>
 <div class="page-wrap"><main id="main" class="site-main" role="main"><div class="container"><section class="cmb-feedback">
@@ -81,10 +81,8 @@ if ($method === 'POST') {
       <div class="feedback-fields"><div><label for="feedback-name">Name <span>(optional)</span></label><input id="feedback-name" name="name" autocomplete="name" maxlength="100" value="<?php echo cmb_feedback_escape($values['name']); ?>"></div>
       <div><label for="feedback-email">Email <span>(optional, for a reply)</span></label><input type="email" id="feedback-email" name="email" autocomplete="email" maxlength="254" value="<?php echo cmb_feedback_escape($values['email']); ?>"></div></div>
       <label for="feedback-page">Page or topic <span>(optional)</span></label><input id="feedback-page" name="page" maxlength="500" placeholder="For example: Milestone 2, recombination" value="<?php echo cmb_feedback_escape($values['page']); ?>">
-      <div class="feedback-message-field">
-        <label for="feedback-message">Your message</label>
-        <textarea id="feedback-message" name="message" rows="9" required maxlength="4000" aria-describedby="feedback-message-help"><?php echo cmb_feedback_escape($values['message']); ?></textarea>
-      </div>
+      <br>
+      <label for="feedback-message">Your message</label><textarea id="feedback-message" name="message" rows="9" required maxlength="4000" aria-describedby="feedback-message-help"><?php echo cmb_feedback_escape($values['message']); ?></textarea>
       <p id="feedback-message-help" class="feedback-help">Up to 4,000 characters. You can include equations as plain text or LaTeX.</p>
       <p class="feedback-help">Messages are sent privately to Hans A. Winther and are not published. Add your email if you would like a reply.</p>
       <button type="submit" class="feedback-submit">Send message</button>
