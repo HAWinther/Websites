@@ -115,4 +115,5 @@
   <a class="ghost" href="https://scholar.google.com/citations?user=oDCHqpAAAAAJ&amp;hl=no">Google Scholar</a>
   <a class="ghost" href="https://github.com/HAWinther">GitHub</a>
   <a class="ghost" href="https://math.stackexchange.com/users/147873/winther?tab=answers&amp;sort=votes">MSE answers</a>
+  <a class="ghost" href="feedback.php">Feedback / ask a question</a>
 </div>

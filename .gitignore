@@ -49,3 +49,8 @@
 
 # Private CMB course feedback and notification/rate-limit data
 /cmb_feedback_data/
+
+# Private feedback for the personal, poker and FML sites
+/wintherscoming_feedback_data/
+/poker_feedback_data/
+/fml_feedback_data/

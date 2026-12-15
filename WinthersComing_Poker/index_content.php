@@ -149,3 +149,7 @@
     </div>
   </div>
 </section>
+
+<div class="fp-about-btns fp-wide">
+  <a class="ghost" href="feedback.php">Feedback / ask a question</a>
+</div>
